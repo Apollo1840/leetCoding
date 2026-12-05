@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="221" viewBox="0 0 380 221" font-family="system-ui, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">按面额分组枚举库存内的选取枚数</title>
+  <defs>
+    <marker id="read-head" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1l5 2-5 2" fill="none" stroke="#234576" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <text x="190" y="19" text-anchor="middle" font-size="14" font-weight="650" fill="#3e3850">已有两枚 1 · 处理两枚 2 这一组</text>
+  <path d="M68 88 C68 120 143.6 107 143.6 135" fill="none" stroke="#234576" stroke-width="1.5" marker-end="url(#read-head)"/>
+  <rect x="15.0" y="35" width="106" height="52" rx="7" fill="#eaf1ff" stroke="#adc2eb"/>
+  <text x="68" y="54" text-anchor="middle" font-size="13" font-weight="500" fill="#234576">旧 dp[4]</text>
+  <text x="68" y="75" text-anchor="middle" font-size="17" font-weight="700" fill="#234576">0 种</text>
+  <rect x="29.5" y="96" width="77" height="22" rx="7" fill="#eaf1ff" stroke="#adc2eb"/>
+  <text x="68" y="111" text-anchor="middle" font-size="12" font-weight="650" fill="#234576">取 0 枚</text>
+  <path d="M190 88 C190 120 190.0 107 190.0 135" fill="none" stroke="#234576" stroke-width="1.5" marker-end="url(#read-head)"/>
+  <rect x="137.0" y="35" width="106" height="52" rx="7" fill="#eaf1ff" stroke="#adc2eb"/>
+  <text x="190" y="54" text-anchor="middle" font-size="13" font-weight="500" fill="#234576">旧 dp[2]</text>
+  <text x="190" y="75" text-anchor="middle" font-size="17" font-weight="700" fill="#234576">1 种</text>
+  <rect x="151.5" y="96" width="77" height="22" rx="7" fill="#eaf1ff" stroke="#adc2eb"/>
+  <text x="190" y="111" text-anchor="middle" font-size="12" font-weight="650" fill="#234576">取 1 枚</text>
+  <path d="M312 88 C312 120 236.4 107 236.4 135" fill="none" stroke="#234576" stroke-width="1.5" marker-end="url(#read-head)"/>
+  <rect x="259.0" y="35" width="106" height="52" rx="7" fill="#eaf1ff" stroke="#adc2eb"/>
+  <text x="312" y="54" text-anchor="middle" font-size="13" font-weight="500" fill="#234576">旧 dp[0]</text>
+  <text x="312" y="75" text-anchor="middle" font-size="17" font-weight="700" fill="#234576">1 种</text>
+  <rect x="273.5" y="96" width="77" height="22" rx="7" fill="#eaf1ff" stroke="#adc2eb"/>
+  <text x="312" y="111" text-anchor="middle" font-size="12" font-weight="650" fill="#234576">取 2 枚</text>
+  <rect x="53.0" y="138" width="274" height="52" rx="7" fill="#e9f6f0" stroke="#9fc6b2"/>
+  <text x="190" y="157" text-anchor="middle" font-size="13" font-weight="500" fill="#225843">更新 dp[4] · 按面额计数</text>
+  <text x="190" y="178" text-anchor="middle" font-size="17" font-weight="700" fill="#225843">0 + 1 + 1 = 2 种</text>
+  <text x="190" y="211" text-anchor="middle" font-size="13" font-weight="500" fill="#3e3850">两种组合是 1+1+2 和 2+2</text>
+</svg>

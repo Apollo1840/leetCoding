@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DS 数据结构 · 观解 · Guanjie</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell topbar">
+      <a class="brand" href="index.html"><span>观解</span><span class="brand-en">· Guanjie</span></a>
+      <nav aria-label="一级导航"><a class="top-link" href="recursive.html" aria-current="true">Method</a></nav>
+    </div>
+    <div class="shell">
+      <nav class="method-nav" aria-label="二级导航">
+        <a href="ds.html" aria-current="page">DS</a>
+        <a href="ts.html">TS</a>
+        <a href="2-pointers.html">2-pointers</a>
+        <a href="recursive.html">Recursive</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell outline">
+    <header class="chapter"><h1>DS 数据结构</h1><p>先列出解题时反复执行的操作，再选能高效完成这些操作的数据结构。</p></header>
+      <section class="lesson-section" id="hash">
+        <h2>哈希集合与哈希表</h2>
+        <p>需要判断是否见过某个值时，用集合记录成员。需要保存次数、下标或前缀和的出现频次时，用字典记录键和值。</p>
+        <p>以判断字母异位词为例，为每个字符计数，再比较两张频次表。</p>
+        <p class="examples"><strong>例题</strong> 128 最长连续序列、242 有效的字母异位词</p>
+        <p><a href="../markdown/DS_hash.md">查看 哈希集合与哈希表 的 Markdown 笔记</a></p>
+      </section>
+      <section class="lesson-section" id="heap">
+        <h2>优先队列</h2>
+        <p>需要反复取当前最小值或最大值时，用堆维护候选项。只需要最大的 K 个元素时，可以维护一个大小最多为 K 的最小堆。</p>
+        <p>堆超过 K 个元素时弹出最小值。扫描结束后，堆顶就是保留元素中最小的一个。</p>
+        <p class="examples"><strong>例题</strong> 347 前 K 个高频元素、1337 矩阵中战斗力最弱的 K 行</p>
+        <p><a href="../markdown/DS_priority_queue.md">查看 优先队列 的 Markdown 笔记</a></p>
+      </section>
+      <section class="lesson-section" id="others">
+        <h2>栈、并查集与 Trie</h2>
+        <p>需要优先处理最近加入的元素时用栈。需要动态合并连通分量时用并查集。需要按字符逐步查找前缀时用 Trie。</p>
+        <p>判断括号是否合法时，左括号入栈。遇到右括号就检查栈顶能否匹配，遍历结束时检查栈是否为空。</p>
+        <p class="examples"><strong>例题</strong> 20 有效的括号、684 冗余连接、1268 搜索推荐系统</p>
+        <p><a href="../markdown/DS_others.md">查看 栈、并查集与 Trie 的 Markdown 笔记</a></p>
+      </section>
+  </main>
+</body>
+</html>

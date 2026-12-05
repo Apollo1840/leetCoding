@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="232" viewBox="0 0 380 232" font-family="system-ui, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">同一枚硬币在倒序与正序中的读取差异</title>
+  <defs>
+    <marker id="write-head" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1l5 2-5 2" fill="none" stroke="#225843" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="error-head" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1l5 2-5 2" fill="none" stroke="#8c3829" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <text x="190" y="25" text-anchor="middle" font-size="14" font-weight="650" fill="#225843">倒序 · 先更新 dp[4]</text>
+  <path d="M150 61h79" fill="none" stroke="#225843" stroke-width="1.5" marker-end="url(#write-head)"/>
+  <text x="190" y="50" text-anchor="middle" font-size="13" font-weight="650" fill="#225843">+2</text>
+  <rect x="22.0" y="34" width="126" height="52" rx="7" fill="#eaf1ff" stroke="#adc2eb"/>
+  <text x="85" y="53" text-anchor="middle" font-size="13" font-weight="500" fill="#234576">读旧 dp[2]</text>
+  <text x="85" y="74" text-anchor="middle" font-size="17" font-weight="700" fill="#234576">不可达</text>
+  <rect x="232.0" y="34" width="126" height="52" rx="7" fill="#e9f6f0" stroke="#9fc6b2"/>
+  <text x="295" y="53" text-anchor="middle" font-size="13" font-weight="500" fill="#225843">更新 dp[4]</text>
+  <text x="295" y="74" text-anchor="middle" font-size="17" font-weight="700" fill="#225843">不可达</text>
+  <text x="190" y="109" text-anchor="middle" font-size="13" font-weight="500" fill="#225843">本轮最多用一次</text>
+  <text x="190" y="138" text-anchor="middle" font-size="14" font-weight="650" fill="#8c3829">正序 · 先更新 dp[2]</text>
+  <path d="M150 174h79" fill="none" stroke="#8c3829" stroke-width="1.5" marker-end="url(#error-head)"/>
+  <text x="190" y="163" text-anchor="middle" font-size="13" font-weight="650" fill="#8c3829">+2</text>
+  <rect x="22.0" y="147" width="126" height="52" rx="7" fill="#fff0ed" stroke="#edb9ae"/>
+  <text x="85" y="166" text-anchor="middle" font-size="13" font-weight="500" fill="#8c3829">读新 dp[2]</text>
+  <text x="85" y="187" text-anchor="middle" font-size="17" font-weight="700" fill="#8c3829">已可达</text>
+  <rect x="232.0" y="147" width="126" height="52" rx="7" fill="#fff0ed" stroke="#edb9ae"/>
+  <text x="295" y="166" text-anchor="middle" font-size="13" font-weight="500" fill="#8c3829">更新 dp[4]</text>
+  <text x="295" y="187" text-anchor="middle" font-size="17" font-weight="700" fill="#8c3829">错误可达</text>
+  <text x="190" y="222" text-anchor="middle" font-size="13" font-weight="500" fill="#8c3829">重复使用</text>
+</svg>

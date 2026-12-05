@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TS 树结构与搜索 · 观解 · Guanjie</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell topbar">
+      <a class="brand" href="index.html"><span>观解</span><span class="brand-en">· Guanjie</span></a>
+      <nav aria-label="一级导航"><a class="top-link" href="recursive.html" aria-current="true">Method</a></nav>
+    </div>
+    <div class="shell">
+      <nav class="method-nav" aria-label="二级导航">
+        <a href="ds.html">DS</a>
+        <a href="ts.html" aria-current="page">TS</a>
+        <a href="2-pointers.html">2-pointers</a>
+        <a href="recursive.html">Recursive</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell outline">
+    <header class="chapter"><h1>TS 树结构与搜索</h1><p>把树节点、网格单元或图顶点看成待访问的状态。根据目标选按层遍历、沿路径深入或回溯枚举。</p></header>
+      <section class="lesson-section" id="bfs">
+        <h2>广度优先搜索（BFS）</h2>
+        <p>用队列按层展开相邻状态。常用于层序遍历、连通区域和无权图的最少步数。笔记也收录了用入度与队列进行拓扑排序的例子。</p>
+        <p>遍历网格时，可以在格子入队时标记已访问，避免同一个格子被重复加入队列。</p>
+        <p class="examples"><strong>例题</strong> 200 岛屿数量、934 最短的桥、207 课程表</p>
+        <p><a href="../markdown/TS_bfs.md">查看 广度优先搜索（BFS） 的 Markdown 笔记</a></p>
+      </section>
+      <section class="lesson-section" id="dfs">
+        <h2>深度优先搜索（DFS）</h2>
+        <p>沿一条路径深入，再返回处理其他分支。可以用递归或显式栈，也可以让递归函数返回子树信息，供父节点汇总。</p>
+        <p>求二叉树直径时，递归返回子树高度，并用左右子树的高度之和更新最长路径。</p>
+        <p class="examples"><strong>例题</strong> 112 路径总和、543 二叉树的直径、110 平衡二叉树</p>
+        <p><a href="../markdown/TS_dfs.md">查看 深度优先搜索（DFS） 的 Markdown 笔记</a></p>
+      </section>
+      <section class="lesson-section" id="backtracking">
+        <h2>DFS 回溯</h2>
+        <p>把每次选择当作搜索树的一条边。选择后递归，返回后撤销选择。遇到无法产生合法答案的分支时提前结束。</p>
+        <p>枚举排列时，记录当前路径与已用元素。每次返回上一层时恢复这两项，方便尝试其他分支。</p>
+        <p class="examples"><strong>例题</strong> 46 全排列、78 子集、131 分割回文串、79 单词搜索</p>
+        <p><a href="../markdown/TS_dfs_backtracking.md">查看 DFS 回溯 的 Markdown 笔记</a></p>
+      </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2-pointers 双指针 · 观解 · Guanjie</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell topbar">
+      <a class="brand" href="index.html"><span>观解</span><span class="brand-en">· Guanjie</span></a>
+      <nav aria-label="一级导航"><a class="top-link" href="recursive.html" aria-current="true">Method</a></nav>
+    </div>
+    <div class="shell">
+      <nav class="method-nav" aria-label="二级导航">
+        <a href="ds.html">DS</a>
+        <a href="ts.html">TS</a>
+        <a href="2-pointers.html" aria-current="page">2-pointers</a>
+        <a href="recursive.html">Recursive</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell outline">
+    <header class="chapter"><h1>2-pointers 双指针</h1><p>先定义两个指针各自代表什么，再决定初始位置、移动条件和停止条件。</p></header>
+      <section class="lesson-section" id="two-arrays">
+        <h2>双序列</h2>
+        <p>两个指针分别追踪两个序列的进度。常见场景包括匹配子序列、比较字符段或同步处理两个有序序列。</p>
+        <p>判断子序列时，遍历较长序列，每次字符匹配才推进较短序列的指针。最后检查较短序列是否全部匹配。</p>
+        <p class="examples"><strong>例题</strong> 392 判断子序列、925 长按键入</p>
+        <p><a href="../markdown/2pointers.md">查看 双序列 的 Markdown 笔记</a></p>
+      </section>
+      <section class="lesson-section" id="slow-fast">
+        <h2>快慢指针与滑动窗口</h2>
+        <p>原地处理时，一个指针扫描数据，另一个标记写入位置。滑动窗口用两个边界维护连续区间，右侧扩张，左侧按条件收缩。</p>
+        <p>找无重复字符的最长子串时，每次加入一个字符，出现重复就收缩左边界，再更新最大长度。</p>
+        <p class="examples"><strong>例题</strong> 3 无重复字符的最长子串、763 划分字母区间</p>
+        <p><a href="../markdown/2pointers_slowFast.md">查看 快慢指针与滑动窗口 的 Markdown 笔记</a></p>
+      </section>
+      <section class="lesson-section" id="left-right">
+        <h2>左右指针</h2>
+        <p>从两端向中间移动，适合对称比较、反转和能根据两端信息排除候选的题目。</p>
+        <p>检查回文时，比较两端字符。匹配后同时向内移动，直到两指针相遇或交错。</p>
+        <p class="examples"><strong>例题</strong> 125 验证回文串、11 盛最多水的容器</p>
+        <p><a href="../markdown/2pointers_leftRight.md">查看 左右指针 的 Markdown 笔记</a></p>
+      </section>
+      <section class="lesson-section" id="binary-search">
+        <h2>二分查找</h2>
+        <p>按笔记把二分放在左右指针下。找到能安全排除一半候选的条件，明确区间边界和每次更新后仍成立的条件。</p>
+        <p>在单调的可行性判断中，求第一个可行值可以使用左闭右开区间。中点可行就收缩右边界，否则把左边界移到中点之后。</p>
+        <p class="examples"><strong>例题</strong> 153 寻找旋转排序数组中的最小值、875 爱吃香蕉的珂珂、1011 在 D 天内送达包裹的能力</p>
+        <p><a href="../markdown/2pointers_BS.md">查看 二分查找 的 Markdown 笔记</a></p>
+      </section>
+  </main>
+</body>
+</html>
