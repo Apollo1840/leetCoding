@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="观解算法知识库 · 动态规划经典题型 Coins Change。">
+  <meta name="description" content="观解算法知识库 · 动态规划经典题型 Coins Change、Climbing Stairs 和 Jump Game。">
   <title>Coins Change · 观解 · Guanjie</title>
   <link rel="stylesheet" href="style.css">
   <script src="recursive.js" defer></script>
@@ -46,14 +46,27 @@
     </aside>
 
     <aside class="page-toc" id="coins-toc">
-      <nav aria-label="Coins Change 小节">
+      <nav data-topic-toc="coins-change" aria-label="Coins Change 小节">
         <p>本页目录</p>
-        <a href="#identify">两类零钱兑换</a>
         <a href="#infinite">无限硬币</a>
         <a href="#finite">有限硬币</a>
-        <a href="#demo">对照状态表</a>
         <a href="#summary">总结</a>
         <a href="#practice">练习</a>
+      </nav>
+      <nav data-topic-toc="climbing-stairs" aria-label="Climbing Stairs 小节" hidden>
+        <p>本页目录</p>
+        <a href="#stairs-count">爬楼梯计数</a>
+        <a href="#stairs-cost">最小花费</a>
+        <a href="#stairs-robber">打家劫舍</a>
+        <a href="#stairs-summary">总结</a>
+        <a href="#stairs-practice">练习</a>
+      </nav>
+      <nav data-topic-toc="jump-game" aria-label="Jump Game 小节" hidden>
+        <p>本页目录</p>
+        <a href="#jump-reachability">跳跃可达性</a>
+        <a href="#jump-minimum">最少跳跃次数</a>
+        <a href="#jump-summary">总结</a>
+        <a href="#jump-practice">练习</a>
       </nav>
     </aside>
 
@@ -70,386 +83,779 @@
           <h1>Coins Change</h1>
           <p>给定一个目标金额，研究如何用手里的硬币恰好凑出这个金额。</p>
         </header>
-        <section id="identify" class="lesson-section">
-          <h2><span>1.3.2.1.1</span> 两类零钱兑换</h2>
-          <div class="coin-types">
-            <section class="coin-type">
-              <h3>无限硬币</h3>
-              <p>输入给出可用的面额，每种面额可以取任意枚。</p>
-              <svg class="coin-illustration" viewBox="0 0 340 205" role="img" aria-labelledby="unlimited-coins-title">
-                <title id="unlimited-coins-title">无限硬币。面额 1 和 2 各有无限枚。取四枚面额 2 的硬币，正好凑出 8。</title>
-                <defs>
-                  <linearGradient id="coin-gold" x2=".8" y2="1">
-                    <stop stop-color="#fff3b1" />
-                    <stop offset=".48" stop-color="#ffda6e" />
-                    <stop offset="1" stop-color="#eba930" />
-                  </linearGradient>
-                  <linearGradient id="coin-bag-fabric" x2=".75" y2="1">
-                    <stop stop-color="#f6d6a2" />
-                    <stop offset="1" stop-color="#ce955d" />
-                  </linearGradient>
-                  <g id="gold-coin">
-                    <circle cy="2" r="16" fill="#a8641f" />
-                    <circle r="16" fill="url(#coin-gold)" stroke="#b37a27" stroke-width="1.25" />
-                    <circle r="12.5" fill="none" stroke="#ac6e1f" stroke-width="1" stroke-dasharray="1 1.8" />
-                    <path d="M-11-7a13 13 0 0 1 9-6" fill="none" stroke="#fff7d3" stroke-width="1.6" stroke-linecap="round" />
-                  </g>
-                  <g id="gold-coin-one" class="coin-face">
-                    <use href="#gold-coin" />
-                    <text y=".5">1</text>
-                  </g>
-                  <g id="gold-coin-two" class="coin-face">
-                    <use href="#gold-coin" />
-                    <text y=".5">2</text>
-                  </g>
-                  <g id="coin-sack">
-                    <ellipse cy="34" rx="42" ry="6" fill="#563526" opacity=".13" />
-                    <path d="M-10-24-19-41q9-5 19 0 10-5 19 0L10-24C24-15 39 1 39 17c0 15-16 19-39 19s-39-4-39-19c0-16 15-32 29-41Z" fill="url(#coin-bag-fabric)" stroke="#936033" stroke-width="1.5" />
-                    <path d="M-12-24q12 4 24 0m-5 1q11 3 12 11" fill="none" stroke="#9b622e" stroke-width="2.5" stroke-linecap="round" />
-                    <path d="M-29 5q3-9 12-17" fill="none" stroke="#ffe8bd" stroke-width="2" stroke-linecap="round" />
-                  </g>
-                  <path id="coin-plus" d="M-4 0h8M0-4v8" />
-                  <path id="coin-equals" d="M-5-3h10m-10 6h10" />
-                  <path id="coin-down" d="M0-8V7m-5-5 5 5 5-5" />
-                  <g id="coin-target">
-                    <circle r="26" fill="#fffdf8" stroke="currentColor" stroke-width="1.4" />
-                    <circle r="21" fill="none" stroke="currentColor" stroke-opacity=".28" />
-                    <text y=".5">8</text>
-                  </g>
-                </defs>
-
-                <rect class="coin-supply" x="12" y="12" width="316" height="96" rx="13" />
-                <path class="coin-tray-line" d="M170 27v66" />
-                <g transform="translate(80 64)">
-                  <use href="#gold-coin-one" transform="translate(-42 20) rotate(-20) scale(.72)" />
-                  <use href="#gold-coin-one" transform="translate(39 23) rotate(15) scale(.72)" />
-                  <use href="#coin-sack" />
-                  <use href="#gold-coin-one" y="8" />
-                </g>
-                <g transform="translate(240 64)">
-                  <use href="#gold-coin-two" transform="translate(-42 20) rotate(-20) scale(.72)" />
-                  <use href="#gold-coin-two" transform="translate(39 23) rotate(15) scale(.72)" />
-                  <use href="#coin-sack" />
-                  <use href="#gold-coin-two" y="8" />
-                </g>
-                <g class="coin-infinity">
-                  <circle cx="134" cy="40" r="14" />
-                  <circle cx="294" cy="40" r="14" />
-                  <text x="134" y="40">∞</text>
-                  <text x="294" y="40">∞</text>
-                </g>
-
-                <g class="coin-operators">
-                  <use href="#coin-down" x="170" y="125" />
-                  <use href="#coin-plus" x="60" y="167" />
-                  <use href="#coin-plus" x="106" y="167" />
-                  <use href="#coin-plus" x="152" y="167" />
-                  <use href="#coin-equals" x="230" y="167" />
-                </g>
-                <use href="#gold-coin-two" x="37" y="167" />
-                <use href="#gold-coin-two" x="83" y="167" />
-                <use href="#gold-coin-two" x="129" y="167" />
-                <use href="#gold-coin-two" x="175" y="167" />
-                <g class="coin-target coin-target-reached" transform="translate(290 167)">
-                  <use href="#coin-target" />
-                  <circle class="coin-status" cx="22" cy="-18" r="10" />
-                  <path d="m18-18 3 3 5-6" />
-                </g>
-              </svg>
-              <ul>
-                <li><a href="#minimum">I</a> · <a href="https://leetcode.com/problems/coin-change/" aria-label="LeetCode 322 零钱兑换">322</a> 求最少枚数</li>
-                <li><a href="#minimum">I+</a> 求最多枚数</li>
-                <li><a href="#infinite-reachable">II*</a> 判断能否凑出目标</li>
-                <li><a href="#sequences">II+</a> · <a href="https://leetcode.com/problems/combination-sum-iv/" aria-label="LeetCode 377 组合总和 Ⅳ">377</a> 数序列，区分选取顺序</li>
-                <li><a href="#counting">II</a> · <a href="https://leetcode.com/problems/coin-change-ii/" aria-label="LeetCode 518 零钱兑换 II">518</a> 数组合，忽略选取顺序</li>
-              </ul>
-            </section>
-            <section class="coin-type">
-              <h3>有限硬币</h3>
-              <p>输入列出袋里的每枚硬币。两枚硬币可以同面额，每枚最多用一次。这类问题使用 0/1 背包的选取规则。</p>
-              <svg class="coin-illustration" viewBox="0 0 340 205" role="img" aria-labelledby="finite-coins-title">
-                <title id="finite-coins-title">有限硬币。面额 1 和 2 各有两枚。每枚最多用一次，全部加起来是 6，凑不出 8。</title>
-                <rect class="coin-supply" x="12" y="12" width="316" height="96" rx="13" />
-                <path class="coin-tray-line" d="M170 27v66" />
-                <rect class="coin-slot" x="32" y="35" width="116" height="50" rx="25" />
-                <rect class="coin-slot" x="192" y="35" width="116" height="50" rx="25" />
-                <use href="#gold-coin-one" x="66" y="59" />
-                <use href="#gold-coin-one" x="114" y="59" />
-                <use href="#gold-coin-two" x="226" y="59" />
-                <use href="#gold-coin-two" x="274" y="59" />
-
-                <g class="coin-operators">
-                  <use href="#coin-down" x="170" y="125" />
-                  <use href="#coin-plus" x="60" y="167" />
-                  <use href="#coin-plus" x="106" y="167" />
-                  <use href="#coin-plus" x="152" y="167" />
-                  <use href="#coin-equals" x="202" y="167" />
-                  <path d="m255 162-8 5 8 5" />
-                </g>
-                <use href="#gold-coin-one" x="37" y="167" />
-                <use href="#gold-coin-one" x="83" y="167" />
-                <use href="#gold-coin-two" x="129" y="167" />
-                <use href="#gold-coin-two" x="175" y="167" />
-                <text class="coin-total" x="224" y="167">6</text>
-                <g class="coin-target coin-target-short" transform="translate(290 167)">
-                  <use href="#coin-target" />
-                  <circle class="coin-status" cx="22" cy="-18" r="10" />
-                  <path d="m19-21 6 6m0-6-6 6" />
-                </g>
-              </svg>
-              <ul>
-                <li><a href="#finite-extrema">III</a> 求最少枚数</li>
-                <li><a href="#finite-extrema">III+</a> 求最多枚数</li>
-                <li><a href="#finite-reachable">IV</a> 判断能否选出总额等于目标的硬币</li>
-                <li><a href="#finite-counting">V</a> 数选取方案，比较同面额硬币的两种定义</li>
-              </ul>
-            </section>
-          </div>
-        </section>
         <section id="infinite" class="lesson-section">
-          <h2><span>1.3.2.1.2</span> 无限硬币</h2>
-          <p class="coin-section-intro">设 <code>coins</code> 是一组互不相同的正整数面额，<code>amount</code> 是目标金额。总额优先时，从小到大求每个金额 <code>i</code>，内层尝试最后放入的硬币 <code>c</code>。因为 <code>i - c &lt; i</code>，取这枚硬币之前的状态已经算完。</p>
-          <section id="minimum" class="coin-variant">
-            <h3>I / I+ · 最少与最多枚数（总额优先）</h3>
-            <p>用 <code>fewest[i]</code> 和 <code>most[i]</code> 分别记录恰好凑出金额 <code>i</code> 的最少和最多枚数。金额 0 对应 0 枚，其余金额分别用正无穷和负无穷表示不可达。</p>
-            <p>固定最后一枚硬币为 <code>c</code>，这个分支的最少和最多枚数等于凑 <code>i - c</code> 的对应枚数加 1。再在所有末尾面额中分别取 <code>min</code> 和 <code>max</code>。</p>
-            <figure class="coin-figure">
-              <img src="figures/coins-change/unlimited-extrema.svg" width="380" height="195" loading="lazy"
-                alt="放入 1 时，从金额 3 得到 3 和 4 枚。放入 2 时，从金额 2 得到 2 和 3 枚。取最小值为 2 枚，最大值为 4 枚。">
-              <figcaption>凑 4 的枚数转移</figcaption>
-            </figure>
-            <pre><code>fewest = [0] + [float("inf")] * amount
-most = [0] + [float("-inf")] * amount
+          <h2><span>1.3.2.1.1</span> 无限硬币</h2>
+          <div class="coin-section-lead">
+            <svg class="coin-illustration" viewBox="0 0 340 222" role="img" aria-labelledby="unlimited-coins-title">
+              <title id="unlimited-coins-title">无限硬币。面额 1 和 2 各有无限枚。取四枚面额 2 的硬币，正好凑出 8。</title>
+              <defs>
+                <linearGradient id="coin-gold" x2=".8" y2="1">
+                  <stop stop-color="#fff3b1" />
+                  <stop offset=".48" stop-color="#ffda6e" />
+                  <stop offset="1" stop-color="#eba930" />
+                </linearGradient>
+                <linearGradient id="coin-bag-fabric" x2=".75" y2="1">
+                  <stop stop-color="#f6d6a2" />
+                  <stop offset="1" stop-color="#ce955d" />
+                </linearGradient>
+                <g id="gold-coin">
+                  <circle cy="2" r="16" fill="#a8641f" />
+                  <circle r="16" fill="url(#coin-gold)" stroke="#b37a27" stroke-width="1.25" />
+                  <circle r="12.5" fill="none" stroke="#ac6e1f" stroke-width="1" stroke-dasharray="1 1.8" />
+                  <path d="M-11-7a13 13 0 0 1 9-6" fill="none" stroke="#fff7d3" stroke-width="1.6" stroke-linecap="round" />
+                </g>
+                <g id="gold-coin-one" class="coin-face">
+                  <use href="#gold-coin" />
+                  <text y="5.5">1</text>
+                </g>
+                <g id="gold-coin-two" class="coin-face">
+                  <use href="#gold-coin" />
+                  <text y="5.5">2</text>
+                </g>
+                <g id="coin-sack">
+                  <ellipse cy="34" rx="42" ry="6" fill="#563526" opacity=".13" />
+                  <path d="M-10-24-19-41q9-5 19 0 10-5 19 0L10-24C24-15 39 1 39 17c0 15-16 19-39 19s-39-4-39-19c0-16 15-32 29-41Z" fill="url(#coin-bag-fabric)" stroke="#936033" stroke-width="1.5" />
+                  <path d="M-12-24q12 4 24 0m-5 1q11 3 12 11" fill="none" stroke="#9b622e" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M-29 5q3-9 12-17" fill="none" stroke="#ffe8bd" stroke-width="2" stroke-linecap="round" />
+                </g>
+                <path id="coin-plus" d="M-4 0h8M0-4v8" />
+                <path id="coin-equals" d="M-5-3h10m-10 6h10" />
+                <path id="coin-down" d="M0-8V7m-5-5 5 5 5-5" />
+                <path id="coin-less-than" d="M5-5-5 0l10 5" />
+                <g id="coin-supply-frame">
+                  <rect class="coin-supply" x="12" y="12" width="316" height="88" rx="13" />
+                  <path class="coin-tray-line" d="M170 23v66" />
+                </g>
+                <g id="coin-infinity" class="coin-infinity">
+                  <circle r="12" />
+                  <path d="M-8 0C-8-4-4-4 0 0S8 4 8 0 4-4 0 0-8 4-8 0Z" />
+                </g>
+                <g id="coin-row-operators" class="coin-operators">
+                  <use href="#coin-down" x="170" y="115" />
+                  <use href="#coin-plus" x="122" y="146" />
+                  <use href="#coin-plus" x="170" y="146" />
+                  <use href="#coin-plus" x="218" y="146" />
+                </g>
+              </defs>
 
-for i in range(1, amount + 1):
+              <use href="#coin-supply-frame" />
+              <g transform="translate(89 56) scale(.86)">
+                <use href="#gold-coin-one" transform="translate(-42 20) rotate(-20) scale(.72)" />
+                <use href="#gold-coin-one" transform="translate(39 23) rotate(15) scale(.72)" />
+                <use href="#coin-sack" />
+                <use href="#gold-coin-one" y="8" />
+              </g>
+              <g transform="translate(251 56) scale(.86)">
+                <use href="#gold-coin-two" transform="translate(-42 20) rotate(-20) scale(.72)" />
+                <use href="#gold-coin-two" transform="translate(39 23) rotate(15) scale(.72)" />
+                <use href="#coin-sack" />
+                <use href="#gold-coin-two" y="8" />
+              </g>
+              <use href="#coin-infinity" x="136" y="35" />
+              <use href="#coin-infinity" x="298" y="35" />
+
+              <use href="#coin-row-operators" />
+              <use href="#gold-coin-two" x="98" y="146" />
+              <use href="#gold-coin-two" x="146" y="146" />
+              <use href="#gold-coin-two" x="194" y="146" />
+              <use href="#gold-coin-two" x="242" y="146" />
+              <g class="coin-comparison coin-comparison-reached">
+                <rect class="coin-comparison-total" x="72" y="178" width="83" height="30" rx="8" />
+                <rect class="coin-comparison-goal" x="185" y="178" width="83" height="30" rx="8" />
+                <text x="113.5" y="198">合计 8</text>
+                <use class="coin-operators" href="#coin-equals" x="170" y="193" />
+                <text class="coin-comparison-target" x="226.5" y="198">目标 8</text>
+              </g>
+            </svg>
+            <div>
+              <p class="coin-section-intro">每种面额都可以取任意枚。设 <code>coins</code> 是一组互不相同的正整数面额，<code>amount</code> 是目标金额。总额优先时，金额从小到大算，内层尝试最后放入的硬币 <code>c</code>，读取已经算好的 <code>i - c</code>。</p>
+              <ul>
+                <li><a href="#minimum">求最少和最多枚数</a></li>
+                <li><a href="#infinite-reachable">判断能否凑出目标</a></li>
+                <li><a href="#sequences">数序列，区分选取顺序</a></li>
+                <li><a href="#counting">数不同的面额组合</a></li>
+              </ul>
+            </div>
+          </div>
+          <section id="minimum" class="coin-variant problem-card extrema-card" aria-labelledby="minimum-title">
+            <header class="problem-card-header">
+              <h3 id="minimum-title"><span lang="en">Coin Change</span> · 最少最多枚数</h3>
+              <a data-extrema="minimum" href="https://leetcode.com/problems/coin-change/" aria-label="力扣参考题 322 · 零钱兑换">力扣参考题</a>
+            </header>
+
+            <fieldset class="extrema-picker">
+              <legend>枚数目标</legend>
+              <label><input type="radio" name="minimum-mode" value="minimum" checked><span>最少枚数</span></label>
+              <label><input type="radio" name="minimum-mode" value="maximum"><span>最多枚数</span></label>
+            </fieldset>
+            <p data-extrema="minimum">每种面额可以用任意次，求凑出目标的最少枚数。</p>
+            <p data-extrema="maximum">每种面额可以用任意次，求凑出目标的最多枚数。</p>
+
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p data-extrema="minimum">用 <code>[1, 2]</code> 凑 4，取 <code>2 + 2</code>，返回 2。凑不到就返回 −1。</p>
+              <p data-extrema="maximum">用 <code>[1, 2]</code> 凑 4，取四枚 1，返回 4。凑不到就返回 −1。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout" data-extrema="minimum"><strong><code>dp[i]</code> 记录恰好凑出 <code>i</code> 的最少枚数。</strong></p>
+            <p class="coin-callout" data-extrema="maximum"><strong><code>dp[i]</code> 记录恰好凑出 <code>i</code> 的最多枚数。</strong></p>
+            <p data-extrema="minimum">试着把面额 <code>c</code> 放在最后。读金额 <code>i - c</code> 的结果，加一枚，留下最小的候选。</p>
+            <p data-extrema="maximum">试着把面额 <code>c</code> 放在最后。读金额 <code>i - c</code> 的结果，加一枚，留下最大的候选。</p>
+
+            <figure class="problem-visual">
+              <figcaption>图像演示</figcaption>
+              <div class="dp-flow" style="--columns: 5; --destination: 90.000%; --output-cell: 5">
+                <p class="visual-label">已算完金额 0–3</p>
+                <ul class="dp-cells" role="list" aria-label="写回前的 DP 状态">
+                <li><code>dp[0]</code><span>0 枚</span></li>
+                <li><code>dp[1]</code><span>1 枚</span></li>
+                <li class="dp-read"><code>dp[2]</code><span data-extrema="minimum">1 枚</span><span data-extrema="maximum">2 枚</span><small>末尾放 2</small></li>
+                <li class="dp-read"><code>dp[3]</code><span data-extrema="minimum">2 枚</span><span data-extrema="maximum">3 枚</span><small>末尾放 1</small></li>
+                <li><code>dp[4]</code><span>待算</span></li>
+                </ul>
+                <div class="dp-flow-lines" aria-hidden="true">
+                <i style="--source: 50.000%; --left: 50.000%; --length: 0.000%"></i>
+                <i style="--source: 70.000%; --left: 50.000%; --length: 20.000%"></i>
+                  <strong data-extrema="minimum">取 MIN</strong><strong data-extrema="maximum">取 MAX</strong>
+                </div>
+                <div class="dp-flow-result">
+                  <div class="dp-write"><code>dp[4]</code><span data-extrema="minimum">2 枚</span><span data-extrema="maximum">4 枚</span></div>
+                </div>
+              </div>
+              <p class="problem-visual-note" data-extrema="minimum">最后放 2 得到 2 枚，最后放 1 得到 3 枚。取较小的 2，写回金额 4。</p>
+              <p class="problem-visual-note" data-extrema="maximum">最后放 2 得到 3 枚，最后放 1 得到 4 枚。取较大的 4，写回金额 4。</p>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre data-extrema="minimum"><code>for i in range(1, amount + 1):
     for c in coins:
         if c &lt;= i:
-            fewest[i] = min(fewest[i], fewest[i - c] + 1)
-            most[i] = max(most[i], most[i - c] + 1)</code></pre>
-            <p><a href="https://leetcode.com/problems/coin-change/" aria-label="LeetCode 322 零钱兑换">322</a> 读取 <code>fewest[amount]</code>，不可达时返回 −1。</p>
-          </section>
-
-          <section id="infinite-reachable" class="coin-variant">
-            <h3>II* · 判断可达性（总额优先）</h3>
-            <p><code>dp[i]</code> 表示金额 <code>i</code> 能否凑出。只要存在一种末尾面额 <code>c</code>，使 <code>i - c</code> 可达，<code>i</code> 就可达。</p>
-            <figure class="coin-figure">
-              <img src="figures/coins-change/unlimited-reachability.svg" width="380" height="195" loading="lazy"
-                alt="面额为 2 和 5。剩 4 可达，剩 1 不可达。两个来源做逻辑或，所以 6 可达。">
-              <figcaption>凑 6 的可达性转移</figcaption>
-            </figure>
-            <pre><code>dp = [True] + [False] * amount
-for i in range(1, amount + 1):
+            dp[i] = min(dp[i], dp[i - c] + 1)</code></pre>
+            <pre data-extrema="maximum"><code>for i in range(1, amount + 1):
     for c in coins:
         if c &lt;= i:
-            dp[i] |= dp[i - c]</code></pre>
+            dp[i] = max(dp[i], dp[i - c] + 1)</code></pre>
+
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre data-extrema="minimum"><code>def minimum_coins(coins: list[int], amount: int) -&gt; int:
+    unreachable = float("inf")
+    dp = [0] + [unreachable] * amount
+
+    for i in range(1, amount + 1):
+        for c in coins:
+            if c &lt;= i:
+                dp[i] = min(dp[i], dp[i - c] + 1)
+
+    return -1 if dp[amount] == unreachable else dp[amount]</code></pre>
+              <pre data-extrema="maximum"><code>def maximum_coins(coins: list[int], amount: int) -&gt; int:
+    unreachable = float("-inf")
+    dp = [0] + [unreachable] * amount
+
+    for i in range(1, amount + 1):
+        for c in coins:
+            if c &lt;= i:
+                dp[i] = max(dp[i], dp[i - c] + 1)
+
+    return -1 if dp[amount] == unreachable else dp[amount]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="minimum-review">
+              <h4 id="minimum-review">评述</h4>
+              <p>先想最后一枚，再往前退它的面额。金额正序，退到的那格已经算好了。</p>
+              <p data-extrema="minimum">力扣 322 问的就是最少枚数。</p>
+              <p data-extrema="maximum">最多枚数和最少枚数用同一条转移，把比较方向改成取大即可。</p>
+            </aside>
           </section>
 
-          <section id="sequences" class="coin-variant">
-            <h3>II+ · <a href="https://leetcode.com/problems/combination-sum-iv/" aria-label="LeetCode 377 组合总和 Ⅳ">377</a> · 排列计数（Permutation Count）</h3>
-            <p>沿用<strong>总额优先</strong>，令 <code>dp[i]</code> 为凑出金额 <code>i</code> 的有序序列数，<code>dp[0] = 1</code> 表示空序列。给凑出 <code>i - c</code> 的每个序列追加一枚 <code>c</code>，就得到所有以 <code>c</code> 结尾的序列。每个非空序列只有一种末尾面额，所以各组的数量可以直接相加。</p>
-            <figure class="coin-figure">
-              <img src="figures/coins-change/permutation-count.svg" width="380" height="195" loading="lazy"
-                alt="用面额 1、2、5 凑 5。最后放入 5、2、1 时，分别读取 dp[0] 的 1、dp[3] 的 3 和 dp[4] 的 5，相加得到 9 种序列。">
-              <figcaption>按最后一枚硬币汇总序列数</figcaption>
+          <section id="infinite-reachable" class="coin-variant problem-card" aria-labelledby="infinite-reachable-title">
+            <header class="problem-card-header">
+              <h3 id="infinite-reachable-title"><span lang="en">Unlimited Reachability</span> · 无限判可达</h3>
+            </header>
+
+            <p>每种面额可以用任意次，判断目标金额能不能凑出。</p>
+
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>用 <code>[2, 5]</code> 凑 6 时返回 <code>True</code>，凑 1 时返回 <code>False</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[i]</code> 记录金额 <code>i</code> 能不能凑出。</strong></p>
+            <p>最后放一枚 <code>c</code> 时，去看金额 <code>i - c</code>。有一条分支可达，当前金额就可达。</p>
+
+            <figure class="problem-visual">
+              <figcaption>图像演示</figcaption>
+              <div class="dp-flow" style="--columns: 7; --destination: 92.857%; --output-cell: 7">
+                <p class="visual-label">从小到大，算到金额 6</p>
+                <ul class="dp-cells" role="list" aria-label="写回前的 DP 状态">
+                <li><code>dp[0]</code><span>可达</span></li>
+                <li class="dp-read"><code>dp[1]</code><span>不可达</span></li>
+                <li><code>dp[2]</code><span>可达</span></li>
+                <li><code>dp[3]</code><span>不可达</span></li>
+                <li class="dp-read"><code>dp[4]</code><span>可达</span></li>
+                <li><code>dp[5]</code><span>可达</span></li>
+                <li><code>dp[6]</code><span>待算</span></li>
+                </ul>
+                <div class="dp-flow-lines" aria-hidden="true">
+                <i style="--source: 21.429%; --left: 21.429%; --length: 28.571%"></i>
+                <i style="--source: 64.286%; --left: 50.000%; --length: 14.286%"></i>
+                  <strong>OR</strong>
+                </div>
+                <div class="dp-flow-result">
+                  <div class="dp-write"><code>dp[6]</code><span>可达</span></div>
+                </div>
+              </div>
+              <p class="problem-visual-note">用 2、5 凑 6。最后放 5，读到金额 1 不可达。最后放 2，读到金额 4 可达。一条路通，金额 6 就可达。</p>
             </figure>
-            <pre><code>dp = [1] + [0] * amount
-for i in range(1, amount + 1):
+
+            <h4>核心代码</h4>
+            <pre><code>for i in range(1, amount + 1):
+    for c in coins:
+        if c &lt;= i:
+            dp[i] = dp[i] or dp[i - c]</code></pre>
+
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def can_make_unlimited(coins: list[int], amount: int) -&gt; bool:
+    dp = [True] + [False] * amount
+
+    for i in range(1, amount + 1):
+        for c in coins:
+            if c &lt;= i:
+                dp[i] = dp[i] or dp[i - c]
+
+    return dp[amount]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="infinite-reachable-review">
+              <h4 id="infinite-reachable-review">评述</h4>
+              <p>问「能不能」，就用 <code>OR</code>。金额 0 用空选就能凑出。</p>
+              <p>和<a href="#finite-reachable-card">有限硬币可达性</a>放一起记：无限次按金额从小到大读，有限枚按枚处理并倒着写。</p>
+            </aside>
+          </section>
+
+          <section id="sequences" class="coin-variant problem-card" aria-labelledby="sequences-title">
+            <header class="problem-card-header">
+              <h3 id="sequences-title"><span lang="en">Permutation Count</span> · 有序方案数</h3>
+              <a href="https://leetcode.com/problems/combination-sum-iv/" aria-label="力扣参考题 377 · 组合总和 Ⅳ">力扣参考题</a>
+            </header>
+
+            <p>每种数可以重复使用，顺序不同就算不同的方案。</p>
+
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>用 <code>[1, 2]</code> 凑 3 时有 3 种：<code>1 + 1 + 1</code>、<code>1 + 2</code>、<code>2 + 1</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[i]</code> 记录总和为 <code>i</code> 的有序序列数。</strong></p>
+            <p>每条非空序列都有唯一的最后一个数。按末尾的 <code>c</code> 分组，把每组的 <code>dp[i - c]</code> 加起来。</p>
+
+            <figure class="problem-visual">
+              <figcaption>图像演示</figcaption>
+              <div class="dp-flow" style="--columns: 4; --destination: 87.500%; --output-cell: 4">
+                <p class="visual-label">用 1、2 凑 3</p>
+                <ul class="dp-cells" role="list" aria-label="写回前的 DP 状态">
+                <li><code>dp[0]</code><span>1 种</span></li>
+                <li class="dp-read"><code>dp[1]</code><span>1 种</span><small>末尾放 2</small></li>
+                <li class="dp-read"><code>dp[2]</code><span>2 种</span><small>末尾放 1</small></li>
+                <li><code>dp[3]</code><span>待算</span></li>
+                </ul>
+                <div class="dp-flow-lines" aria-hidden="true">
+                <i style="--source: 37.500%; --left: 37.500%; --length: 12.500%"></i>
+                <i style="--source: 62.500%; --left: 50.000%; --length: 12.500%"></i>
+                  <strong>按末尾相加</strong>
+                </div>
+                <div class="dp-flow-result">
+                  <div class="dp-write"><code>dp[3]</code><span>3 种</span></div>
+                </div>
+              </div>
+              <div class="sequence-groups">
+                <p><strong>末尾放 2</strong> <code>1 + 2</code></p>
+                <p><strong>末尾放 1</strong> <code>1 + 1 + 1</code> <code>2 + 1</code></p>
+              </div>
+              <p class="problem-visual-note"><code>1 + 2</code> 和 <code>2 + 1</code> 落在不同分支，所以都要数。</p>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i in range(1, amount + 1):
     for c in coins:
         if c &lt;= i:
             dp[i] += dp[i - c]</code></pre>
+
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def count_sequences(nums: list[int], target: int) -&gt; int:
+    dp = [1] + [0] * target
+
+    for i in range(1, target + 1):
+        for c in nums:
+            if c &lt;= i:
+                dp[i] += dp[i - c]
+
+    return dp[target]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="sequences-review">
+              <h4 id="sequences-review">评述</h4>
+              <p>记住「先定总和，再挑末尾」。<code>dp[0] = 1</code> 给第一枚硬币留了一个空序列。</p>
+              <p>力扣 377 的题名是「组合总和」，这里按题目的计数规则把不同顺序分别算进去。</p>
+            </aside>
           </section>
 
-          <section id="counting" class="coin-variant">
-            <h3>II · <a href="https://leetcode.com/problems/coin-change-ii/" aria-label="LeetCode 518 零钱兑换 II">518</a> · 组合计数（Combination Count）</h3>
-            <p>组合只区分每种面额用了几枚。</p>
-            <p>总额优先时，<code>dp[i - c]</code> 已经包含所有面额构造出的序列。用 1、2 凑 3 时，选 1 结尾会从金额 2 的序列 <code>(2)</code> 得到 <code>(2, 1)</code>，选 2 结尾会从金额 1 的序列 <code>(1)</code> 得到 <code>(1, 2)</code>。这两个分支都给同一个组合「一枚 1、一枚 2」加了 1。</p>
-            <p class="coin-callout"><strong>面额优先给每个组合固定了构造顺序。</strong></p>
-            <p>外层按 <code>coins</code> 的顺序逐种开放面额。处理面额 <code>c</code> 时，更新前的 <code>dp[i]</code> 只包含使用此前面额的组合，对应「用 0 枚 <code>c</code>」。金额递增保证较小的 <code>dp[i - c]</code> 已反映本轮可用的面额。</p>
-            <p>给其中每个组合补一枚 <code>c</code>，就得到「至少用 1 枚 <code>c</code>」的组合。反过来，从这类组合中去掉一枚 <code>c</code>，恰好回到唯一的来源。两类互不重叠，所以可以相加。</p>
-            <figure class="coin-figure">
-              <img src="figures/coins-change/combination-count.svg" width="380" height="221" loading="lazy"
-                alt="处理面额 2 时，旧 dp[3] 保留一组 1、1、1；本轮 dp[1] 追加一枚 2 得到 1、2，两组相加为 2 种。">
-              <figcaption>保留旧组合，再加入使用当前面额的组合</figcaption>
+          <section id="counting" class="coin-variant problem-card" aria-labelledby="counting-title">
+            <header class="problem-card-header">
+              <h3 id="counting-title"><span lang="en">Combination Count</span> · 无序组合数</h3>
+              <a href="https://leetcode.com/problems/coin-change-ii/" aria-label="力扣参考题 518 · 零钱兑换 II">力扣参考题</a>
+            </header>
+
+            <p>每种面额可以反复用，按每种面额用了几枚来数方案。</p>
+
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>用 <code>[1, 2]</code> 凑 3 时有 2 种：三枚 1，或一枚 1 加一枚 2。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[i]</code> 记录用目前已开放的面额凑出 <code>i</code> 的组合数。</strong></p>
+            <p>外层一轮开放一种面额 <code>c</code>。旧的 <code>dp[i]</code> 对应一枚 <code>c</code> 都不用，本轮的 <code>dp[i - c]</code> 再补一枚 <code>c</code>，覆盖其余组合。</p>
+
+            <figure class="problem-visual">
+              <figcaption>图像演示</figcaption>
+              <div class="dp-flow" style="--columns: 4; --destination: 87.500%; --output-cell: 4">
+                <p class="visual-label">面额 2 这一轮 · 即将更新金额 3</p>
+                <ul class="dp-cells" role="list" aria-label="写回前的 DP 状态">
+                <li><code>dp[0]</code><span>1 种</span></li>
+                <li class="dp-read"><code>dp[1]</code><span>1 种</span><small>本轮已扫过</small></li>
+                <li><code>dp[2]</code><span>2 种</span></li>
+                <li class="dp-read"><code>dp[3]</code><span>1 种</span><small>仍是上轮</small></li>
+                </ul>
+                <div class="dp-flow-lines" aria-hidden="true">
+                <i style="--source: 37.500%; --left: 37.500%; --length: 12.500%"></i>
+                <i style="--source: 87.500%; --left: 50.000%; --length: 37.500%"></i>
+                  <strong>保留 + 新增</strong>
+                </div>
+                <div class="dp-flow-result">
+                  <div class="dp-write"><code>dp[3]</code><span>2 种</span></div>
+                </div>
+              </div>
+              <p class="problem-visual-note">用 1、2 凑 3。旧的金额 3 保留 <code>1 + 1 + 1</code>，较小的金额 1 已经走过本轮，再补一枚 2 得到 <code>1 + 2</code>。</p>
             </figure>
-            <pre><code>dp = [1] + [0] * amount
-for c in coins:
+
+            <h4>核心代码</h4>
+            <pre><code>for c in coins:
     for i in range(c, amount + 1):
         dp[i] += dp[i - c]</code></pre>
-            <div class="table-scroll" tabindex="0" role="region" aria-label="面额 1、2 凑 3 的两种计数过程">
-              <table>
-                <caption>用面额 1、2 凑 3</caption>
-                <thead><tr><th scope="col">外层循环</th><th scope="col">计入的构造</th><th scope="col">结果</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">总额优先</th><td>末尾为 1 时得到 <code>(1, 1, 1)</code>、<code>(2, 1)</code>，末尾为 2 时得到 <code>(1, 2)</code>。</td><td>3 个序列</td></tr>
-                  <tr><th scope="row">面额优先</th><td>面额 1 轮得到 <code>(1, 1, 1)</code>，面额 2 轮从 <code>(1)</code> 追加 2，得到 <code>(1, 2)</code>。</td><td>2 个组合</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p>构造顺序由 <code>coins</code> 的遍历顺序决定。先处理 2、再处理 1 时，同一个混合组合会通过 <code>(2, 1)</code> 构造，仍然只计一次。</p>
+
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def count_combinations(coins: list[int], amount: int) -&gt; int:
+    dp = [1] + [0] * amount
+
+    for c in coins:
+        for i in range(c, amount + 1):
+            dp[i] += dp[i - c]
+
+    return dp[amount]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="counting-review">
+              <h4 id="counting-review">评述</h4>
+              <p>按面额一轮一轮加，构造顺序就固定了。交换外层的面额顺序，答案也一样。</p>
+              <p>对照<a href="#sequences">排列计数</a>：用 1、2 凑 3，排列会分别数 <code>1 + 2</code> 和 <code>2 + 1</code>，组合只数一次。</p>
+            </aside>
           </section>
 
-          <section id="infinite-coin-first" class="coin-variant">
-            <h3>回到前两题 · 最少、最多与可达性（面额优先）</h3>
-            <p>沿用组合计数的面额优先循环。每轮结束后，三个数组都只考虑已处理的面额。原状态对应使用 0 枚当前面额，从本轮已更新的 <code>i - c</code> 转移对应至少使用 1 枚。总额递增让当前面额可以重复使用。</p>
-            <figure class="coin-figure">
-              <img src="figures/coins-change/unlimited-ascending.svg" width="380" height="160" loading="lazy"
-                alt="处理面额 2 时，先用凑 0 的 0 枚更新凑 2 的最少枚数为 1，再用这个新值更新凑 4 的最少枚数为 2。">
-              <figcaption>正序读取本轮已经写入的状态</figcaption>
-            </figure>
-            <pre><code>fewest = [0] + [float("inf")] * amount
-most = [0] + [float("-inf")] * amount
-reachable = [True] + [False] * amount
+          <section id="infinite-coin-first" class="coin-variant problem-card" aria-labelledby="infinite-coin-first-title">
+            <header class="problem-card-header">
+              <h3 id="infinite-coin-first-title"><span lang="en">Coin Change *</span></h3>
+            </header>
 
-for c in coins:
+            <p>这里用面额优先循环。外层逐种遍历面额，内层按金额从小到大更新，同样能求最少、最多枚数和可达性。</p>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>一轮结束后，每个状态只考虑已开放的面额。</strong></p>
+            <p>本轮金额正序读写。更新 <code>i</code> 时，较小的 <code>i - c</code> 可能刚用过 <code>c</code>，还能再补一枚。</p>
+
+            <figure class="problem-visual">
+              <figcaption>图像演示</figcaption>
+              <div class="visual-relay" aria-label="从金额 0 传到金额 2，再传到金额 4">
+                <div><code>fewest[0]</code><strong>0 枚</strong><small>起点</small></div>
+                <span class="relay-arrow"><span aria-hidden="true">→</span><small>加一枚 2</small></span>
+                <div class="relay-fresh"><code>fewest[2]</code><strong>1 枚</strong><small>本轮刚写入</small></div>
+                <span class="relay-arrow"><span aria-hidden="true">→</span><small>再加一枚 2</small></span>
+                <div class="relay-result"><code>fewest[4]</code><strong>2 枚</strong><small>仍在同一轮</small></div>
+              </div>
+              <p class="problem-visual-note">用 1、2 凑 4。处理面额 2 时，正序让金额 2 刚写入的结果马上成为金额 4 的来源，因此能继续用 2。</p>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for c in coins:
     for i in range(c, amount + 1):
         fewest[i] = min(fewest[i], fewest[i - c] + 1)
         most[i] = max(most[i], most[i - c] + 1)
-        reachable[i] |= reachable[i - c]</code></pre>
-            <p>例如，用面额 1、2 凑 4，处理面额 2 时，<code>fewest[2]</code> 先变成 1，随后 <code>fewest[4]</code> 读取这个值再加 1，得到两枚 2。下表展示每轮结束后的最少枚数。</p>
-            <div class="table-scroll" tabindex="0" role="region" aria-label="逐步加入面额后的最少硬币数">
-              <table class="state-table">
-                <thead><tr><th scope="col">可用面额</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">仅用 1</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
-                  <tr><th scope="row">可用 1、2</th><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="coin-callout"><strong>最少、最多、可达性都可以用两种循环。</strong>总额优先允许同一组合通过多种选取顺序出现，面额优先为每个组合保留一种顺序。一个组合的各个排列具有相同的枚数，也都能凑出同一总额。因此，重复的候选值对 <code>min</code>、<code>max</code> 和逻辑或都没有影响。计数用加法，每出现一次就会多加一次，所以需要根据题目区分组合与排列。</p>
+        reachable[i] = reachable[i] or reachable[i - c]</code></pre>
+
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def coin_first_states(coins: list[int], amount: int) -&gt; tuple[int, int, bool]:
+    fewest = [0] + [float("inf")] * amount
+    most = [0] + [float("-inf")] * amount
+    reachable = [True] + [False] * amount
+
+    for c in coins:
+        for i in range(c, amount + 1):
+            fewest[i] = min(fewest[i], fewest[i - c] + 1)
+            most[i] = max(most[i], most[i - c] + 1)
+            reachable[i] = reachable[i] or reachable[i - c]
+
+    return (-1, -1, False) if not reachable[amount] else (fewest[amount], most[amount], True)</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="infinite-coin-first-review">
+              <h4 id="infinite-coin-first-review">评述</h4>
+              <p>正序能读到本轮结果，所以当前面额可以继续用。和<a href="#finite-descending">有限硬币倒序</a>放一起记。</p>
+              <p>重复候选对 <code>min</code>、<code>max</code> 和 <code>OR</code> 的结果没有影响。用加法计数时，每重复一次都会多算一次。</p>
+            </aside>
           </section>
         </section>
 
         <section id="finite" class="lesson-section">
-          <h2><span>1.3.2.1.3</span> 有限硬币</h2>
-          <p class="coin-section-intro"><code>coins</code> 的每个元素代表一枚硬币，面额为正整数，每枚最多使用一次。外层处理硬币，内层从目标金额 <code>amount</code> 开始倒序更新。</p>
-          <section id="finite-descending" class="coin-variant">
-            <h3>为什么金额要倒序</h3>
-            <p>以最少枚数为例，设 <code>F(k, i)</code> 为只用前 <code>k</code> 枚硬币恰好凑出金额 <code>i</code> 的最少枚数。处理第 <code>k</code> 枚硬币（面额是 <code>c</code>）时，跳过它就读 <code>F(k - 1, i)</code>，取它就读 <code>F(k - 1, i - c) + 1</code>，两种都从上一轮取值。这样，取硬币时依赖的方案没有用过这一枚。</p>
-            <p>压成一维后，倒序遍历保证了同样的依赖。更新 <code>dp[i]</code> 时，它本身还存着「跳过」所需的旧值。因为 <code>i - c &lt; i</code>，较小的 <code>dp[i - c]</code> 也尚未被本轮覆盖，可以用来计算「取一次」。</p>
-            <figure class="coin-figure">
-              <img src="figures/coins-change/finite-descending.svg" width="380" height="232" loading="lazy"
-                alt="倒序先更新 dp[4]，读取仍不可达的旧 dp[2]。正序先把 dp[2] 标为可达，再读取这个新值，错误地把 dp[4] 标为可达。">
-              <figcaption>同一枚 2 元硬币的两种读取顺序</figcaption>
-            </figure>
-            <p class="coin-callout">只有一枚 2 元硬币时，倒序先更新 <code>dp[4]</code>，此时 <code>dp[2]</code> 仍不可达。随后 <code>dp[2]</code> 才变为可达。若正序更新，就会先写入 <code>dp[2]</code>，再用这个新值把 <code>dp[4]</code> 错误标为可达，相当于把同一枚硬币用了两次。</p>
-          </section>
-          <section id="finite-extrema" class="coin-variant">
-            <h3>III / III+ · 最少与最多枚数</h3>
-            <p><code>fewest[i]</code> 和 <code>most[i]</code> 分别记录从已处理的硬币中凑出金额 <code>i</code> 所需的最少和最多枚数。</p>
-            <figure class="coin-figure">
-              <img src="figures/coins-change/finite-extrema.svg" width="380" height="195" loading="lazy"
-                alt="已有 1、1、2，当前处理 4。跳过它保留 3 枚的方案，取它则从金额 0 的旧状态得到 1 枚的方案。最少 1 枚，最多 3 枚。">
-              <figcaption>有限硬币的取与不取</figcaption>
-            </figure>
-            <pre><code>fewest = [0] + [float("inf")] * amount
-most = [0] + [float("-inf")] * amount
+          <h2><span>1.3.2.1.2</span> 有限硬币</h2>
+          <div class="coin-section-lead">
+            <svg class="coin-illustration" viewBox="0 0 340 222" role="img" aria-labelledby="finite-coins-title">
+              <title id="finite-coins-title">有限硬币。面额 1 和 2 各有两枚。每枚最多用一次，全部加起来是 6，凑不出 8。</title>
+              <use href="#coin-supply-frame" />
+              <rect class="coin-slot" x="33" y="33" width="112" height="46" rx="23" />
+              <rect class="coin-slot" x="195" y="33" width="112" height="46" rx="23" />
+              <use href="#gold-coin-one" x="66" y="56" />
+              <use href="#gold-coin-one" x="112" y="56" />
+              <use href="#gold-coin-two" x="228" y="56" />
+              <use href="#gold-coin-two" x="274" y="56" />
 
-for c in coins:
+              <use href="#coin-row-operators" />
+              <use href="#gold-coin-one" x="98" y="146" />
+              <use href="#gold-coin-one" x="146" y="146" />
+              <use href="#gold-coin-two" x="194" y="146" />
+              <use href="#gold-coin-two" x="242" y="146" />
+              <g class="coin-comparison coin-comparison-short">
+                <rect class="coin-comparison-total" x="72" y="178" width="83" height="30" rx="8" />
+                <rect class="coin-comparison-goal" x="185" y="178" width="83" height="30" rx="8" />
+                <text x="113.5" y="198">合计 6</text>
+                <use class="coin-operators" href="#coin-less-than" x="170" y="193" />
+                <text class="coin-comparison-target" x="226.5" y="198">目标 8</text>
+              </g>
+            </svg>
+            <div>
+              <p class="coin-section-intro"><code>coins</code> 按枚列出袋里的硬币，面额可以相同，每枚最多用一次。这是 0/1 背包的选取规则。外层逐枚处理，内层把金额从大到小更新。</p>
+              <ul>
+                <li><a href="#finite-extrema">求最少和最多枚数</a></li>
+                <li><a href="#finite-reachable-card">判断能否选出目标金额</a></li>
+                <li><a href="#finite-counting">数选取方案，比较同面额硬币的两种定义</a></li>
+              </ul>
+            </div>
+          </div>
+          <section id="finite-descending" class="coin-variant problem-card" aria-labelledby="finite-descending-title">
+            <header class="problem-card-header">
+              <h3 id="finite-descending-title"><span lang="en">Descending Update</span> · 倒序只取一次</h3>
+            </header>
+
+            <p>每枚硬币只能用一次，倒序更新让每次读取都留在上一轮。</p>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>处理面额 <code>c</code> 时，<code>dp[i]</code> 和 <code>dp[i - c]</code> 都要读更新前的值。</strong></p>
+            <p>先写大金额，再写小金额。这样写 <code>i</code> 时，左边的 <code>i - c</code> 还没被当前硬币更新。</p>
+
+            <figure class="problem-visual">
+              <figcaption>图像演示</figcaption>
+              <p class="visual-label">手上只有一枚 2，目标金额是 4。</p>
+              <div class="visual-lanes">
+                <div class="visual-lane">
+                  <h6>倒序 · 先看 4</h6>
+                  <ol class="visual-sequence">
+                    <li><code>dp[4] |= dp[2]</code><span>2 还是旧状态，不可达。</span></li>
+                    <li><code>dp[2] |= dp[0]</code><span>把 2 更新成可达，4 仍不可达。</span></li>
+                  </ol>
+                </div>
+                <div class="visual-lane visual-lane-wrong">
+                  <h6>正序 · 先看 2</h6>
+                  <ol class="visual-sequence">
+                    <li><code>dp[2] |= dp[0]</code><span>先把 2 更新成可达。</span></li>
+                    <li><code>dp[4] |= dp[2]</code><span>读到刚写的 2，误判 4 可达。</span></li>
+                  </ol>
+                </div>
+              </div>
+              <p class="problem-visual-note">两边读的都是 <code>dp[2]</code>，区别在于先读还是先覆盖。金额 3 在这个例子里一直不可达。</p>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i in range(amount, c - 1, -1):
+    dp[i] = dp[i] or dp[i - c]</code></pre>
+
+            <aside class="problem-card-review" aria-labelledby="finite-descending-review">
+              <h4 id="finite-descending-review">评述</h4>
+              <p>每枚只能拿一次，就从右往左填。完整的可达性写法见<a href="#finite-reachable-card">判断可否凑</a>。</p>
+            </aside>
+          </section>
+          <section id="finite-extrema" class="coin-variant problem-card extrema-card" aria-labelledby="finite-extrema-title">
+            <header class="problem-card-header">
+              <h3 id="finite-extrema-title"><span lang="en">Finite Coin Change</span> · 有限最少最多</h3>
+              <a href="https://leetcode.com/problems/last-stone-weight-ii/" aria-label="力扣参考题 1049 · 最后一块石头的重量 II">力扣参考题</a>
+            </header>
+
+            <fieldset class="extrema-picker">
+              <legend>枚数目标</legend>
+              <label><input type="radio" name="finite-extrema-mode" value="minimum" checked><span>最少枚数</span></label>
+              <label><input type="radio" name="finite-extrema-mode" value="maximum"><span>最多枚数</span></label>
+            </fieldset>
+            <p data-extrema="minimum">每枚硬币最多用一次，求凑出目标的最少枚数。</p>
+            <p data-extrema="maximum">每枚硬币最多用一次，求凑出目标的最多枚数。</p>
+
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p data-extrema="minimum">用 <code>[1, 1, 2, 4]</code> 凑 4，取一枚 4，返回 1。凑不到就返回 −1。</p>
+              <p data-extrema="maximum">用 <code>[1, 1, 2, 4]</code> 凑 4，取 <code>1 + 1 + 2</code>，返回 3。凑不到就返回 −1。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout" data-extrema="minimum"><strong><code>dp[i]</code> 记录从已处理的硬币中恰好凑出 <code>i</code> 的最少枚数。</strong></p>
+            <p class="coin-callout" data-extrema="maximum"><strong><code>dp[i]</code> 记录从已处理的硬币中恰好凑出 <code>i</code> 的最多枚数。</strong></p>
+            <p data-extrema="minimum">跳过当前硬币就读原格，取一次就读左边的旧格再加 1。倒序更新，留下最小的候选。</p>
+            <p data-extrema="maximum">跳过当前硬币就读原格，取一次就读左边的旧格再加 1。倒序更新，留下最大的候选。</p>
+
+            <figure class="problem-visual">
+              <figcaption>图像演示</figcaption>
+              <div class="dp-flow" style="--columns: 5; --destination: 90.000%; --output-cell: 5">
+                <p class="visual-label">已有 1、1、2 · 处理最后一枚 4</p>
+                <ul class="dp-cells" role="list" aria-label="写回前的 DP 状态">
+                <li class="dp-read"><code>dp[0]</code><span>0 枚</span><small>取 4</small></li>
+                <li><code>dp[1]</code><span>1 枚</span></li>
+                <li><code>dp[2]</code><span data-extrema="minimum">1 枚</span><span data-extrema="maximum">2 枚</span></li>
+                <li><code>dp[3]</code><span>2 枚</span></li>
+                <li class="dp-read"><code>dp[4]</code><span>3 枚</span><small>跳过 4</small></li>
+                </ul>
+                <div class="dp-flow-lines" aria-hidden="true">
+                <i style="--source: 10.000%; --left: 10.000%; --length: 40.000%"></i>
+                <i style="--source: 90.000%; --left: 50.000%; --length: 40.000%"></i>
+                  <strong data-extrema="minimum">取 MIN</strong><strong data-extrema="maximum">取 MAX</strong>
+                </div>
+                <div class="dp-flow-result">
+                  <div class="dp-write"><code>dp[4]</code><span data-extrema="minimum">1 枚</span><span data-extrema="maximum">3 枚</span></div>
+                </div>
+              </div>
+              <p class="problem-visual-note" data-extrema="minimum">跳过 4 要用三枚，取 4 只用一枚。取较小的 1，写回金额 4。</p>
+              <p class="problem-visual-note" data-extrema="maximum">跳过 4 要用三枚，取 4 只用一枚。取较大的 3，写回金额 4。</p>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre data-extrema="minimum"><code>for c in coins:
     for i in range(amount, c - 1, -1):
-        fewest[i] = min(fewest[i], fewest[i - c] + 1)
-        most[i] = max(most[i], most[i - c] + 1)
-
-    # coins = [1, 1, 2, 4], amount = 5
-    # fewest 逐轮为：
-    # [0, 1, inf, inf, inf, inf]
-    # [0, 1, 2, inf, inf, inf]
-    # [0, 1, 1, 2, 3, inf]
-    # [0, 1, 1, 2, 1, 2]</code></pre>
-            <p class="note">相关练习 <a href="https://leetcode.com/problems/last-stone-weight-ii/" aria-label="LeetCode 1049 最后一块石头的重量 II">1049</a> · 最后一块石头的重量 II</p>
-          </section>
-
-          <section id="finite-reachable" class="coin-variant">
-            <h3>IV · 判断可达性</h3>
-            <p><code>dp[i]</code> 表示能否从已处理的硬币中选出总额为 <code>i</code> 的一组。每轮保留原有的可达金额，再加入使用当前硬币后能凑出的金额。</p>
-            <figure class="coin-figure">
-              <img src="figures/coins-change/finite-reachability.svg" width="380" height="221" loading="lazy"
-                alt="已有两枚 1，当前处理一枚 2。旧 dp[4] 不可达，旧 dp[2] 可达。给后者加当前硬币，金额 4 变为可达。">
-              <figcaption>用上一轮的可达状态凑出新金额</figcaption>
-            </figure>
-            <pre><code>dp = [True] + [False] * amount
-for c in coins:
+        dp[i] = min(dp[i], dp[i - c] + 1)</code></pre>
+            <pre data-extrema="maximum"><code>for c in coins:
     for i in range(amount, c - 1, -1):
-        dp[i] |= dp[i - c]
+        dp[i] = max(dp[i], dp[i - c] + 1)</code></pre>
 
-    # coins = [1, 1, 2, 4], amount = 4
-    # 第一枚 1：可达 0、1
-    # 第二枚 1：可达 0、1、2
-    # 加入 2 后：可达 0、1、2、3、4</code></pre>
-            <p class="note">相关练习 <a href="https://leetcode.com/problems/partition-equal-subset-sum/" aria-label="LeetCode 416 分割等和子集">416</a> · 分割等和子集</p>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre data-extrema="minimum"><code>def finite_minimum_coins(coins: list[int], amount: int) -&gt; int:
+    unreachable = float("inf")
+    dp = [0] + [unreachable] * amount
+
+    for c in coins:
+        for i in range(amount, c - 1, -1):
+            dp[i] = min(dp[i], dp[i - c] + 1)
+
+    return -1 if dp[amount] == unreachable else dp[amount]</code></pre>
+              <pre data-extrema="maximum"><code>def finite_maximum_coins(coins: list[int], amount: int) -&gt; int:
+    unreachable = float("-inf")
+    dp = [0] + [unreachable] * amount
+
+    for c in coins:
+        for i in range(amount, c - 1, -1):
+            dp[i] = max(dp[i], dp[i - c] + 1)
+
+    return -1 if dp[amount] == unreachable else dp[amount]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="finite-extrema-review">
+              <h4 id="finite-extrema-review">评述</h4>
+              <p>每轮都问「拿还是不拿」，目标不同，只要换成相应的比较方式。</p>
+              <p>力扣 1049 也是每块石头只选一次。它要找最接近总重一半的可达重量，可以沿用倒序，再去看<a href="#finite-reachable-card">可达性</a>的状态。</p>
+            </aside>
           </section>
 
-          <section id="finite-counting" class="coin-variant">
-            <h3>V · 组合计数</h3>
-            <p class="coin-callout">两种定义都忽略选取顺序，区别在于同面额的两枚硬币是否可以互换。用 <code>[1, 1, 2, 4]</code> 凑 3 时，取第一枚 1 加上 2、取第二枚 1 加上 2，按下标算是 <strong>2 种</strong>，按每种面额的选取枚数算是 <strong>1 种</strong>。</p>
+          <section id="finite-reachable-card" class="coin-variant problem-card" aria-labelledby="finite-reachable-title">
+            <header id="finite-reachable" class="problem-card-header">
+              <h3 id="finite-reachable-title"><span lang="en">Coins Change IV</span> · 判断可否凑</h3>
+              <a href="https://leetcode.com/problems/partition-equal-subset-sum/" aria-label="力扣参考题 416 · 分割等和子集">力扣参考题</a>
+            </header>
+            <p>每枚硬币最多用一次，判断能否恰好凑出目标金额。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>输入是一组正整数面额 <code>coins</code> 和非负整数 <code>amount</code>。同面额的硬币按枚使用。例如 <code>coins = [1, 1, 2, 4]</code>、<code>amount = 4</code>，返回 <code>True</code>，因为可以取 <code>1 + 1 + 2</code>，也可以只取 <code>4</code>。</p>
+            </details>
 
-            <section class="coin-method">
-              <h4>同面额硬币按下标区分</h4>
-              <p>外层逐枚处理硬币。<code>dp[i]</code> 保留跳过当前硬币的方案数，再加上 <code>dp[i - c]</code>，也就是取当前硬币的方案数。两个相同面额的元素分别处理，选中不同下标会得到不同的方案。<code>dp[0] = 1</code> 表示空选法。</p>
-              <figure class="coin-figure">
-                <img src="figures/coins-change/finite-index-count.svg" width="380" height="221" loading="lazy"
-                  alt="已有两枚 1，当前处理一枚 2。读取旧 dp[1] 的 2 种选法，各加同一枚 2，凑 3 共得到 2 种下标组合。">
-                <figcaption>按下标计数时，两条来源都保留</figcaption>
-              </figure>
-              <pre><code>dp = [1] + [0] * amount
-for c in coins:
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[i]</code> 记录已处理的硬币能否凑出 <code>i</code>。</strong></p>
+            <p>对当前硬币 <code>c</code>，跳过它就保留旧的 <code>dp[i]</code>，取它就查看旧的 <code>dp[i - c]</code>。两种方式有一种可行，<code>i</code> 就可达。</p>
+            <p><code>amount = 4</code>，<code>coins = [1, 1, 2, 4]</code></p>
+            <figure class="reachability-step" id="reachability-slides" aria-labelledby="reachability-demo-title">
+              <div class="reachability-header">
+                <h5 id="reachability-demo-title">图像演示</h5>
+                <div class="reachability-controls" role="group" aria-label="动画控件" hidden>
+                  <button type="button" data-slide-previous aria-label="上一步" title="上一步"><span aria-hidden="true">‹</span></button>
+                  <button type="button" data-slide-play>播放</button>
+                  <button type="button" data-slide-next aria-label="下一步" title="下一步"><span aria-hidden="true">›</span></button>
+                  <span class="reachability-count" aria-label="第 1 帧，共 4 帧">1 / 4</span>
+                </div>
+              </div>
+              <p class="reachability-slide-title">处理 2 · 更新 dp[4]</p>
+              <p class="reachability-label">本步更新前</p>
+              <ul class="reachability-array" aria-label="本步更新前的状态" role="list">
+                <li><code>dp[0]</code><span>可达</span></li>
+                <li><code>dp[1]</code><span>可达</span></li>
+                <li class="reachability-source"><code>dp[2]</code><span>可达</span></li>
+                <li><code>dp[3]</code><span>不可达</span></li>
+                <li class="reachability-source"><code>dp[4]</code><span>不可达</span></li>
+              </ul>
+              <div class="reachability-wire" aria-hidden="true">
+                <span class="reachability-take">取 2</span>
+                <span class="reachability-skip">跳过 2</span>
+                <span class="reachability-or">OR</span>
+              </div>
+              <ul class="reachability-array" aria-label="本步更新后的状态" role="list">
+                <li><code>dp[0]</code><span>可达</span></li>
+                <li><code>dp[1]</code><span>可达</span></li>
+                <li><code>dp[2]</code><span>可达</span></li>
+                <li><code>dp[3]</code><span>不可达</span></li>
+                <li class="reachability-target"><code>dp[4]</code><span>可达</span></li>
+              </ul>
+              <p class="reachability-label">本步更新后</p>
+              <figcaption aria-live="polite">旧 <code>dp[4]</code>（不可达）OR 旧 <code>dp[2]</code>（可达） → 新 <code>dp[4]</code>（可达）</figcaption>
+            </figure>
+
+            <h4>核心代码</h4>
+            <p>金额从大到小更新。<code>i - c</code> 比 <code>i</code> 小，读到的仍是上一轮的状态，因此每轮只用一次当前硬币。</p>
+            <pre><code>for c in coins:
+    for i in range(amount, c - 1, -1):
+        dp[i] = dp[i] or dp[i - c]</code></pre>
+
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def can_make_amount(coins: list[int], amount: int) -&gt; bool:
+    dp = [False] * (amount + 1)
+    dp[0] = True  # 空选就能凑出 0
+
+    for c in coins:
+        for i in range(amount, c - 1, -1):
+            dp[i] = dp[i] or dp[i - c]
+
+    return dp[amount]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="finite-reachable-review">
+              <h4 id="finite-reachable-review">评述</h4>
+              <p>不取看本格，取就往左看 <code>c</code> 格。倒着填，每枚只用一次。</p>
+              <p>力扣 416 就是<strong>凑一半</strong>。总和是奇数，分不了。总和是 8，能凑出 4 就行，剩下的刚好也是 4。</p>
+              <p>想按下标数选法？把 <code>OR</code> 换成加号，<code>dp[0]</code> 设成 1。见下节<a href="#finite-counting">组合计数</a>。</p>
+            </aside>
+          </section>
+
+          <section id="finite-counting" class="coin-variant problem-card" aria-labelledby="finite-counting-title">
+            <header class="problem-card-header">
+              <h3 id="finite-counting-title"><span lang="en">Finite Combination Count</span> · 有限组合计数</h3>
+              <a href="https://leetcode.com/problems/target-sum/" aria-label="力扣参考题 494 · 目标和">力扣参考题</a>
+            </header>
+
+            <p>每枚最多用一次，先约定同面额的硬币是否按下标区分，再数凑法。</p>
+
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>用 <code>[1, 1, 2, 4]</code> 凑 3。按下标分别算两个 1，有 2 种。只看各面额用了几枚，有 1 种。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[i]</code> 记录已处理的硬币能凑出 <code>i</code> 的方案数。</strong></p>
+            <p>按下标计数就逐枚倒序做取或不取。按面额计数就先分组，每轮枚举当前面额取几枚。</p>
+
+            <figure class="problem-visual">
+              <figcaption>图像演示</figcaption>
+              <p class="visual-label">用 1、1、2、4 凑 3。把相同面额的两枚 1 叫作 A 和 B。</p>
+              <div class="visual-lanes">
+                <div class="visual-lane">
+                  <h6>按下标算 · 2 种</h6>
+                  <ul class="coin-choices" role="list">
+                    <li><span class="coin-token coin-token-a">1<small>A</small></span><span aria-hidden="true">+</span><span class="coin-token">2</span></li>
+                    <li><span class="coin-token coin-token-b">1<small>B</small></span><span aria-hidden="true">+</span><span class="coin-token">2</span></li>
+                  </ul>
+                </div>
+                <div class="visual-lane">
+                  <h6>按面额算 · 1 种</h6>
+                  <ul class="coin-choices" role="list">
+                    <li><span class="coin-token">1</span><span aria-hidden="true">+</span><span class="coin-token">2</span></li>
+                  </ul>
+                  <p>只记录各用一枚。A 和 B 可以互换。</p>
+                </div>
+              </div>
+              <p class="problem-visual-note">逐枚处理时，选中 A 和选中 B 是两条路径。按面额分组时，「取一枚 1」只走一条。</p>
+            </figure>
+
+            <h4>核心代码</h4>
+            <h5>按下标计数</h5>
+            <pre><code>for c in coins:
     for i in range(amount, c - 1, -1):
         dp[i] += dp[i - c]</code></pre>
-              <p class="note">相关练习 <a href="https://leetcode.com/problems/target-sum/" aria-label="LeetCode 494 目标和">494</a> · 目标和</p>
-            </section>
-
-            <section class="coin-method">
-              <h4>同面额硬币视为相同</h4>
-              <p>先按面额分组。某个面额 <code>c</code> 有 <code>stock</code> 枚时，只需决定取几枚。取 0 枚保留原来的 <code>dp[i]</code>。取 <code>q</code> 枚时，把上一组凑出 <code>i - q * c</code> 的方案数加一次，<code>q</code> 同时受库存和当前金额限制。</p>
-              <figure class="coin-figure">
-                <img src="figures/coins-change/finite-grouped-count.svg" width="380" height="221" loading="lazy"
-                  alt="已有两枚 1，当前处理两枚 2 的库存。取 0、1、2 枚时，分别从旧 dp[4]、dp[2]、dp[0] 得到 0、1、1 种。凑 4 共有 1、1、2 和 2、2 两种面额组合。">
-                <figcaption>按面额计数时，每种取用数量只枚举一次</figcaption>
-              </figure>
-              <pre><code>from collections import Counter
-
-dp = [1] + [0] * amount
-for c, stock in Counter(coins).items():
+            <h5>按面额计数</h5>
+            <pre><code>for c, stock in Counter(coins).items():
     for i in range(amount, c - 1, -1):
         for q in range(1, min(stock, i // c) + 1):
             dp[i] += dp[i - q * c]</code></pre>
-              <p>内层依然倒序。只要 <code>q &gt; 0</code>，<code>i - q * c</code> 就比 <code>i</code> 小，读到的是处理这一组之前的值。这样，每个组合由各面额的选取枚数唯一确定，每组也只能在库存上限内取用。</p>
-            </section>
+
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from collections import Counter
+
+
+def count_by_index(coins: list[int], amount: int) -&gt; int:
+    dp = [1] + [0] * amount
+
+    for c in coins:
+        for i in range(amount, c - 1, -1):
+            dp[i] += dp[i - c]
+
+    return dp[amount]
+
+
+def count_by_value(coins: list[int], amount: int) -&gt; int:
+    dp = [1] + [0] * amount
+
+    for c, stock in Counter(coins).items():
+        for i in range(amount, c - 1, -1):
+            for q in range(1, min(stock, i // c) + 1):
+                dp[i] += dp[i - q * c]
+
+    return dp[amount]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="finite-counting-review">
+              <h4 id="finite-counting-review">评述</h4>
+              <p>两枚 1 能互换，就按面额分组。选中哪一枚算不同，就按下标逐枚处理。</p>
+              <p>力扣 494 的加号组要凑 <code>(sum(nums) + target) / 2</code>。这个目标须是范围内的整数，然后按下标数选法。遇到 0 时，两种符号也要各算一次。</p>
+            </aside>
           </section>
         </section>
-        <section id="demo" class="lesson-section coin-panel">
-          <h2><span>1.3.2.1.4</span> 对照状态表</h2>
-          <p>固定面额 <code>[1, 2]</code>。切换题型，看每个金额对应的状态如何变化。有限硬币模式下，手上只有一枚 1 和一枚 2。</p>
-          <form class="demo-controls" id="coin-demo">
-            <label>题型
-              <select name="mode">
-                <option value="minimum">最少硬币数</option>
-                <option value="combination">组合数</option>
-                <option value="sequence">序列数</option>
-                <option value="finite">有限硬币 · 可达性</option>
-              </select>
-            </label>
-            <label class="range-label"><span>目标金额 <output id="target-value" for="target">4</output></span>
-              <input type="range" name="target" id="target" min="0" max="10" value="4">
-            </label>
-          </form>
-          <p class="demo-result" id="coin-result" aria-live="polite">凑出 4 最少需要 2 枚硬币。</p>
-          <div class="table-scroll" tabindex="0" role="region" aria-label="动态规划状态表">
-            <table class="state-table">
-              <thead><tr id="coin-amounts"><th scope="col">金额</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col" class="target-cell">4</th></tr></thead>
-              <tbody><tr id="coin-states"><th scope="row">状态</th><td>0</td><td>1</td><td>1</td><td>2</td><td class="target-cell">2</td></tr></tbody>
-            </table>
-          </div>
-        </section>
         <section id="summary" class="lesson-section coin-panel closing">
-          <h2><span>1.3.2.1.5</span> 总结</h2>
+          <h2><span>1.3.2.1.3</span> 总结</h2>
           <ul>
-            <li>先定义 <code>dp[i]</code> 的含义，再写 <code>dp[0]</code> 和不可达状态。</li>
-            <li>无限硬币的排列计数用总额优先，组合计数用面额优先。最少枚数、最多枚数和可达性两种循环都可以，金额均按正序更新。</li>
-            <li>有限硬币按枚处理，金额倒序，从上一轮读状态。若同面额硬币在计数时可互换，就按面额分组，倒序枚举金额，并在库存范围内枚举取几枚。</li>
+            <li><strong>有限硬币，硬币在外，总额倒序。</strong> 外层按枚处理，同面额也逐枚算。若题目把同面额的硬币视为相同来数方案，就先分组，每组按库存枚举取几枚，总额仍倒序。</li>
+            <li><strong>无限硬币默认总额优先，问组合数时用面额优先。</strong> 两种写法的总额都按从小到大更新。数排列用总额优先，最少枚数、最多枚数和可达性都可以用两种循环。</li>
+            <li>写循环前，先定义 <code>dp[i]</code> 的含义，再确定 <code>dp[0]</code> 和不可达状态怎么初始化。</li>
           </ul>
         </section>
         <section id="practice" class="lesson-section">
-          <h2><span>1.3.2.1.6</span> 练习</h2>
+          <h2><span>1.3.2.1.4</span> 练习</h2>
           <section class="coin-panel">
             <h3>LeetCode 题单</h3>
             <ul>
@@ -469,13 +875,394 @@ for c, stock in Counter(coins).items():
       </article>
 
       <article id="climbing-stairs" data-lesson>
-        <header class="chapter"><p class="chapter-path">1.3.2.2 <span>DP / Classic</span></p><h1>Climbing Stairs</h1><p>每次走一级或两级。到达第 n 级的方法数等于到达前一级和前两级的方法数之和。</p></header>
-        <section class="lesson-section"><h2>总结与练习</h2><p>用 <code>dp[0] = dp[1] = 1</code> 作为起点。试着手算登上第 4 级的方法数。</p><a href="../markdown/recursive_DP.md#climbing-stairs">查看 Markdown 原笔记</a></section>
+        <header class="chapter">
+          <p class="chapter-path">1.3.2.2 <span>DP / Classic</span></p>
+          <h1>Climbing Stairs</h1>
+          <p>每次走一级或两级，可以数走法，也可以求到楼顶的最低花费。打家劫舍也依赖前两个状态，但它按选不选当前房屋来转移。</p>
+        </header>
+        <section id="stairs-count" class="lesson-section">
+          <h2><span>1.3.2.2.1</span> 爬楼梯计数</h2>
+          <section id="climbing-stairs-card" class="coin-variant problem-card" aria-labelledby="climbing-stairs-card-title">
+            <header class="problem-card-header">
+              <h3 id="climbing-stairs-card-title"><span lang="en">Climbing Stairs</span> · 70</h3>
+              <a href="https://leetcode.com/problems/climbing-stairs/" aria-label="力扣参考题 70 · 爬楼梯">力扣参考题</a>
+            </header>
+
+            <p>每次走一级或两级，数一数能用多少种走法到顶。</p>
+
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p><code>n = 4</code> 时一共有 5 种走法。最后一步从第 3 级走来有 3 种，从第 2 级走来有 2 种。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[i]</code> 记录从地面走到第 <code>i</code> 级的走法数。</strong></p>
+            <p>最后走一级，就从 <code>i - 1</code> 来。最后走两级，就从 <code>i - 2</code> 来。两组加起来就是 <code>dp[i]</code>。</p>
+
+            <figure class="problem-visual">
+              <figcaption>图像演示</figcaption>
+              <div class="stair-visual">
+                <div class="stair-jump" style="--from-level: 2; --arc-top: .35rem; --arc-left: 50%; --arc-right: 11%" aria-hidden="true"><span>走 2 级</span></div>
+                <div class="stair-jump" style="--from-level: 3; --arc-top: 1.65rem; --arc-left: 70%; --arc-right: 8%" aria-hidden="true"><span>走 1 级</span></div>
+                <ol class="stair-trace" aria-label="从地面到第 4 级的走法数">
+                  <li style="--level: 0"><small>地面</small><strong>1 种</strong></li>
+                  <li style="--level: 1"><small>第 1 级</small><strong>1 种</strong></li>
+                  <li class="stair-read" style="--level: 2"><small>第 2 级</small><strong>2 种</strong></li>
+                  <li class="stair-read" style="--level: 3"><small>第 3 级</small><strong>3 种</strong></li>
+                  <li class="stair-write" style="--level: 4"><small>第 4 级</small><strong>5 种</strong></li>
+                </ol>
+              </div>
+              <p class="problem-visual-note">走到第 4 级的最后一步只有两种来路，所以把 <code>dp[2]</code> 和 <code>dp[3]</code> 相加。</p>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i in range(2, n + 1):
+    dp[i] = dp[i - 1] + dp[i - 2]</code></pre>
+
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def climb_stairs(n: int) -&gt; int:
+    dp = [1] * (n + 1)
+
+    for i in range(2, n + 1):
+        dp[i] = dp[i - 1] + dp[i - 2]
+
+    return dp[n]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="climbing-stairs-card-review">
+              <h4 id="climbing-stairs-card-review">评述</h4>
+              <p>站在地面有一种空走法，走到第 1 级也只有一种走法，所以 <code>dp[0] = dp[1] = 1</code>。</p>
+              <p>交换走 1 级和走 2 级的先后会得到不同的走法，例如到第 3 级的 <code>1 + 2</code> 和 <code>2 + 1</code>。</p>
+            </aside>
+          </section>
+        </section>
+
+        <section id="stairs-cost" class="lesson-section">
+          <h2><span>1.3.2.2.2</span> 最小花费</h2>
+          <section id="stairs-cost-card" class="coin-variant problem-card" aria-labelledby="stairs-cost-title">
+            <header class="problem-card-header">
+              <h3 id="stairs-cost-title"><span lang="en">Min Cost Climbing Stairs</span> · 746</h3>
+              <a href="https://leetcode.com/problems/min-cost-climbing-stairs/" aria-label="力扣参考题 746 · 使用最小花费爬楼梯">力扣参考题</a>
+            </header>
+
+            <p>可以从下标 0 或 1 开始。每次离开一个台阶时支付该阶费用，再走一级或两级。求到达楼顶的最低总花费。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p><code>cost = [1, 100, 1, 1]</code> 时，楼顶在下标 4。从下标 0 出发，走 <code>0 → 2 → 4</code>，在 0 和 2 各付 1，总花费是 2。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[i]</code> 记录到达下标 <code>i</code> 时已经支付的最低总花费。</strong></p>
+            <p>起点可以任选，所以 <code>dp[0] = dp[1] = 0</code>。最后从 <code>i - 1</code> 或 <code>i - 2</code> 跳来，给对应的状态加上出发台阶的费用，再取较小值。</p>
+
+            <figure class="problem-visual">
+              <figcaption>图像演示 · 到达楼顶的两条来路</figcaption>
+              <div class="dp-flow" style="--columns: 5; --destination: 90%; --output-cell: 5">
+                <p class="visual-label">费用 [1, 100, 1, 1]，楼顶下标 4</p>
+                <ul class="dp-cells" role="list" aria-label="到达各下标时已经支付的最低花费">
+                  <li><code>dp[0]</code><span>0</span></li>
+                  <li><code>dp[1]</code><span>0</span></li>
+                  <li class="dp-read"><code>dp[2]</code><span>1</span><small>再付 1</small></li>
+                  <li class="dp-read"><code>dp[3]</code><span>2</span><small>再付 1</small></li>
+                  <li><code>dp[4]</code><span>待算</span></li>
+                </ul>
+                <div class="dp-flow-lines" aria-hidden="true">
+                  <i style="--source: 50%; --left: 50%; --length: 0%"></i>
+                  <i style="--source: 70%; --left: 50%; --length: 20%"></i>
+                  <strong>取 MIN</strong>
+                </div>
+                <div class="dp-flow-result">
+                  <div class="dp-write"><code>dp[4]</code><span>2</span></div>
+                </div>
+              </div>
+              <p class="problem-visual-note">从下标 2 出发花 <code>1 + 1 = 2</code>，从下标 3 出发花 <code>2 + 1 = 3</code>，取 2。</p>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i in range(2, n + 1):
+    dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2])</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def min_cost_climbing_stairs(cost: list[int]) -&gt; int:
+    n = len(cost)
+    dp = [0] * (n + 1)
+
+    for i in range(2, n + 1):
+        dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2])
+
+    return dp[n]</code></pre>
+            </details>
+            <aside class="problem-card-review" aria-labelledby="stairs-cost-review">
+              <h4 id="stairs-cost-review">评述</h4>
+              <p>楼顶在最后一个台阶之后，答案取 <code>dp[len(cost)]</code>。费用发生在出发的位置，因此转移读取 <code>cost[i - 1]</code> 或 <code>cost[i - 2]</code>。</p>
+            </aside>
+          </section>
+        </section>
+
+        <section id="stairs-robber" class="lesson-section">
+          <h2><span>1.3.2.2.3</span> 打家劫舍</h2>
+          <section id="stairs-robber-card" class="coin-variant problem-card" aria-labelledby="stairs-robber-title">
+            <header class="problem-card-header">
+              <h3 id="stairs-robber-title"><span lang="en">House Robber</span> · 198</h3>
+              <a href="https://leetcode.com/problems/house-robber/" aria-label="力扣参考题 198 · 打家劫舍">力扣参考题</a>
+            </header>
+
+            <p>每间房屋有一笔金额，选中的房屋不能相邻。求能拿到的最大金额。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p><code>nums = [2, 7, 9, 3]</code> 时，选第 1 和第 3 间，得到 <code>2 + 9 = 11</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[i]</code> 记录只考虑前 <code>i</code> 间房屋时能拿到的最大金额。</strong></p>
+            <p>跳过第 <code>i</code> 间，沿用 <code>dp[i - 1]</code>。选第 <code>i</code> 间，就跳过它左边相邻的一间，把当前金额加到 <code>dp[i - 2]</code> 上。</p>
+
+            <figure class="problem-visual">
+              <figcaption>图像演示 · 选或跳过第 4 间</figcaption>
+              <div class="dp-flow" style="--columns: 5; --destination: 90%; --output-cell: 5">
+                <p class="visual-label">房屋金额 [2, 7, 9, 3]</p>
+                <ul class="dp-cells" role="list" aria-label="前 i 间房屋可取的最大金额">
+                  <li><code>dp[0]</code><span>0</span></li>
+                  <li><code>dp[1]</code><span>2</span></li>
+                  <li class="dp-read"><code>dp[2]</code><span>7</span><small>再加 3</small></li>
+                  <li class="dp-read"><code>dp[3]</code><span>11</span><small>跳过第 4 间</small></li>
+                  <li><code>dp[4]</code><span>待算</span></li>
+                </ul>
+                <div class="dp-flow-lines" aria-hidden="true">
+                  <i style="--source: 50%; --left: 50%; --length: 0%"></i>
+                  <i style="--source: 70%; --left: 50%; --length: 20%"></i>
+                  <strong>取 MAX</strong>
+                </div>
+                <div class="dp-flow-result">
+                  <div class="dp-write"><code>dp[4]</code><span>11</span></div>
+                </div>
+              </div>
+              <p class="problem-visual-note">选第 4 间得到 <code>7 + 3 = 10</code>，跳过它保留 11，因此写入 11。</p>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i in range(2, n + 1):
+    dp[i] = max(dp[i - 2] + nums[i - 1], dp[i - 1])</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def rob(nums: list[int]) -&gt; int:
+    n = len(nums)
+    if n == 0:
+        return 0
+
+    dp = [0] * (n + 1)
+    dp[1] = nums[0]
+
+    for i in range(2, n + 1):
+        dp[i] = max(dp[i - 2] + nums[i - 1], dp[i - 1])
+
+    return dp[n]</code></pre>
+            </details>
+            <aside class="problem-card-review" aria-labelledby="stairs-robber-review">
+              <h4 id="stairs-robber-review">评述</h4>
+              <p>第 <code>i</code> 间房屋对应数组下标 <code>i - 1</code>。每轮只依赖前两个状态，也可以用两个滚动变量保存。</p>
+            </aside>
+          </section>
+        </section>
+
+        <section id="stairs-summary" class="lesson-section coin-panel closing">
+          <h2><span>1.3.2.2.4</span> 总结</h2>
+          <ul>
+            <li><strong>数走法用加法。</strong> 最后一步走一级与走两级分别贡献 <code>dp[i - 1]</code> 和 <code>dp[i - 2]</code>。</li>
+            <li><strong>求最低花费取最小值。</strong> 两条来路各加上出发台阶的费用。</li>
+            <li><strong>求房屋最大金额取最大值。</strong> 比较选当前房屋与跳过当前房屋的收益。</li>
+          </ul>
+        </section>
+        <section id="stairs-practice" class="lesson-section">
+          <h2><span>1.3.2.2.5</span> 练习</h2>
+          <section class="coin-panel">
+            <h3>LeetCode 题单</h3>
+            <ul>
+              <li><a href="https://leetcode.com/problems/climbing-stairs/">70 · 爬楼梯</a></li>
+              <li><a href="https://leetcode.com/problems/min-cost-climbing-stairs/">746 · 使用最小花费爬楼梯</a></li>
+              <li><a href="https://leetcode.com/problems/house-robber/">198 · 打家劫舍</a></li>
+            </ul>
+          </section>
+          <details class="exercise"><summary>1. 到第 5 级有几种走法？</summary><p>8 种。最后一步从第 4 级来有 5 种，从第 3 级来有 3 种。</p></details>
+          <details class="exercise"><summary>2. 费用是 [10, 15, 20]，到楼顶至少花多少？</summary><p>15。从下标 1 起步，付 15 后直接跨两级到楼顶。</p></details>
+          <details class="exercise"><summary>3. 房屋金额是 [2, 1, 1, 2]，最多能拿多少？</summary><p>4。选第 1 和第 4 间，两间不相邻。</p></details>
+        </section>
+        <footer class="source"><a href="../markdown/recursive_DP.md#climbing-stairs">查看 Markdown 原笔记</a></footer>
       </article>
 
       <article id="jump-game" data-lesson>
-        <header class="chapter"><p class="chapter-path">1.3.2.3 <span>DP / Classic</span></p><h1>Jump Game</h1><p>从数组起点出发，每个位置的值给出最大跳跃距离。先区分「能否到达」和「最少跳几次」。</p></header>
-        <section class="lesson-section"><h2>总结与练习</h2><p>做可达性判断时，试着追踪最远可达下标。对照 <code>[2, 3, 1, 1, 4]</code> 和 <code>[3, 2, 1, 0, 4]</code> 的结果。</p><a href="../markdown/recursive_DP.md#jump-game">查看 Markdown 原笔记</a></section>
+        <header class="chapter">
+          <p class="chapter-path">1.3.2.3 <span>DP / Classic</span></p>
+          <h1>Jump Game</h1>
+          <p>从下标 0 出发，每格给出向前跳的最大距离。用最远可达下标判断能否到终点，再按跳跃次数划分范围来求最少步数。</p>
+        </header>
+        <section id="jump-reachability" class="lesson-section">
+          <h2><span>1.3.2.3.1</span> 跳跃可达性</h2>
+          <section id="jump-game-card" class="coin-variant problem-card" aria-labelledby="jump-game-card-title">
+            <header class="problem-card-header">
+              <h3 id="jump-game-card-title"><span lang="en">Jump Game</span> · 55</h3>
+              <a href="https://leetcode.com/problems/jump-game/" aria-label="力扣参考题 55 · 跳跃游戏">力扣参考题</a>
+            </header>
+
+            <p>每格给出最多能往前跳几步，判断能不能跳到最后一格。</p>
+
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p><code>[2, 3, 1, 1, 4]</code> 可以从下标 0 跳到 1，再跳到 4。<code>[3, 2, 1, 0, 4]</code> 最远只能到下标 3。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[i]</code> 是扫描完下标 <code>i</code> 后，从已经扫过的可达格能跳到的最远下标。</strong></p>
+            <p>从左往右扫。先检查 <code>i ≤ dp[i - 1]</code>，再计算 <code>dp[i] = max(dp[i - 1], i + nums[i])</code>。递推只读取上一个状态，因此用 <code>farthest</code> 保存它即可。</p>
+
+            <figure class="problem-visual">
+              <figcaption>图像演示</figcaption>
+              <div class="jump-visual">
+                <fieldset class="jump-cases">
+                  <legend class="visual-label">对照两组输入</legend>
+                  <label><input type="radio" name="jump-example" value="reachable" checked> 能到终点</label>
+                  <label><input type="radio" name="jump-example" value="blocked"> 中途卡住</label>
+                </fieldset>
+                <div class="jump-example" data-jump-example="reachable">
+                  <ol class="jump-cells" aria-label="下标 0 至 4 的跳跃长度">
+                    <li><small>0</small><strong>2</strong></li><li><small>1</small><strong>3</strong></li><li><small>2</small><strong>1</strong></li><li><small>3</small><strong>1</strong></li><li class="jump-goal"><small>4</small><strong>4</strong></li>
+                  </ol>
+                  <div class="jump-coverage">
+                    <div><span style="--covered: 60%">扫过下标 0 · 最远到 2</span></div>
+                    <div><span class="jump-cover-goal" style="--covered: 100%">扫过下标 1 · 最远到 4</span></div>
+                  </div>
+                </div>
+                <div class="jump-example" data-jump-example="blocked">
+                  <ol class="jump-cells" aria-label="下标 0 至 4 的跳跃长度">
+                    <li><small>0</small><strong>3</strong></li><li><small>1</small><strong>2</strong></li><li><small>2</small><strong>1</strong></li><li><small>3</small><strong>0</strong></li><li class="jump-blocked"><small>4</small><strong>4</strong></li>
+                  </ol>
+                  <div class="jump-coverage">
+                    <div><span style="--covered: 80%">扫过下标 0 · 最远到 3</span></div>
+                    <div><span class="jump-cover-stuck" style="--covered: 80%">扫过下标 1、2、3 · 边界仍在 3</span></div>
+                  </div>
+                </div>
+              </div>
+              <p class="problem-visual-note">横条是目前能到的范围。下标还在范围里，才能用这一格把边界往右推。</p>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i, distance in enumerate(nums):
+    if i &gt; farthest:
+        return False
+    farthest = max(farthest, i + distance)
+    if farthest &gt;= len(nums) - 1:
+        return True</code></pre>
+
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def can_jump(nums: list[int]) -&gt; bool:
+    farthest = 0
+
+    for i, distance in enumerate(nums):
+        if i &gt; farthest:
+            return False
+        farthest = max(farthest, i + distance)
+        if farthest &gt;= len(nums) - 1:
+            return True
+
+    return False</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="jump-game-card-review">
+              <h4 id="jump-game-card-review">评述</h4>
+              <p>先看脚下这格能不能到，再看它能把边界推多远。</p>
+              <p>因为每格可以选择小于等于最大距离的任意跳法，可达下标连续覆盖 <code>0</code> 到 <code>farthest</code>。扫描到终点之前，只要边界已经覆盖终点，就可以提前返回。</p>
+            </aside>
+          </section>
+        </section>
+
+        <section id="jump-minimum" class="lesson-section">
+          <h2><span>1.3.2.3.2</span> 最少跳跃次数</h2>
+          <section id="jump-minimum-card" class="coin-variant problem-card" aria-labelledby="jump-minimum-title">
+            <header class="problem-card-header">
+              <h3 id="jump-minimum-title"><span lang="en">Jump Game II</span> · 45</h3>
+              <a href="https://leetcode.com/problems/jump-game-ii/" aria-label="力扣参考题 45 · 跳跃游戏 II">力扣参考题</a>
+            </header>
+
+            <p>从下标 0 到最后一格，求最少跳几次。题目保证终点可达。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p><code>nums = [2, 3, 1, 1, 4]</code> 时，从下标 0 一跳最远到 2，随后可以从 1 跳到 4。最少跳 2 次。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>把最少跳同样次数才能到达的下标放在同一层。扫完当前层，再把跳数加一。</strong></p>
+            <p>按笔记的 DP 思路，<code>dp[i]</code> 表示到下标 <code>i</code> 的最少跳数。在当前层内，<code>dp[i]</code> 保持不变。越过当前层的右边界后，下一格的跳数加一。</p>
+            <p>用 <code>end</code> 记录当前层的右边界，扫描时用 <code>farthest</code> 累积下一层能到的最远位置。扫到 <code>end</code> 时，就用 <code>farthest</code> 作为下一层的右边界。</p>
+
+            <figure class="problem-visual">
+              <figcaption>图像演示 · 每多跳一次能覆盖多远</figcaption>
+              <p class="visual-label">输入 [2, 3, 1, 1, 4]</p>
+              <ol class="jump-cells" aria-label="下标 0 至 4 的最大跳跃距离">
+                <li><small>0</small><strong>2</strong></li>
+                <li><small>1</small><strong>3</strong></li>
+                <li><small>2</small><strong>1</strong></li>
+                <li><small>3</small><strong>1</strong></li>
+                <li class="jump-goal"><small>4</small><strong>4</strong></li>
+              </ol>
+              <div class="jump-coverage">
+                <div><span style="--covered: 20%">跳 0 次 · 只在下标 0</span></div>
+                <div><span style="--covered: 60%">至多跳 1 次 · 覆盖下标 0–2</span></div>
+                <div><span class="jump-cover-goal" style="--covered: 100%">至多跳 2 次 · 覆盖下标 0–4</span></div>
+              </div>
+              <p class="problem-visual-note">扫描下标 1 和 2 时，最远能到的位置分别是 4 和 3。等扫到当前层的右边界 2，把边界更新为 4，跳数加到 2。</p>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i in range(len(nums) - 1):
+    farthest = max(farthest, i + nums[i])
+    if i == end:
+        jumps += 1
+        end = farthest</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def min_jumps(nums: list[int]) -&gt; int:
+    jumps = 0
+    end = 0
+    farthest = 0
+
+    for i in range(len(nums) - 1):
+        farthest = max(farthest, i + nums[i])
+        if i == end:
+            jumps += 1
+            end = farthest
+
+    return jumps</code></pre>
+            </details>
+            <aside class="problem-card-review" aria-labelledby="jump-minimum-review">
+              <h4 id="jump-minimum-review">评述</h4>
+              <p>循环只扫描到倒数第二格，因为到达终点后无需再跳。数组只有一格时，循环不执行，返回 0。用两个边界和一个计数即可在线性时间、常数额外空间内求解。</p>
+            </aside>
+          </section>
+        </section>
+
+        <section id="jump-summary" class="lesson-section coin-panel closing">
+          <h2><span>1.3.2.3.3</span> 总结</h2>
+          <ul>
+            <li><strong>判断可达性看一个边界。</strong> 先确认当前下标可达，再尝试推远 <code>farthest</code>。</li>
+            <li><strong>求最少跳数看两层边界。</strong> <code>end</code> 是当前层的右边界，<code>farthest</code> 是扫描时得到的下一层右边界。扫完当前层才加一次跳数。</li>
+          </ul>
+        </section>
+        <section id="jump-practice" class="lesson-section">
+          <h2><span>1.3.2.3.4</span> 练习</h2>
+          <section class="coin-panel">
+            <h3>LeetCode 题单</h3>
+            <ul>
+              <li><a href="https://leetcode.com/problems/jump-game/">55 · 跳跃游戏</a></li>
+              <li><a href="https://leetcode.com/problems/jump-game-ii/">45 · 跳跃游戏 II</a></li>
+            </ul>
+          </section>
+          <details class="exercise"><summary>1. 输入 [1, 0, 2]，能到最后一格吗？</summary><p>不能。从下标 0 只能跳到 1，下标 1 又不能向前跳。下标 2 的跳跃距离再大也用不上。</p></details>
+          <details class="exercise"><summary>2. 输入 [2, 3, 0, 1, 4]，最少跳几次？</summary><p>2 次。第一跳可以到下标 1 或 2，从下标 1 再跳到 4。第一跳最远到 2，至少还需要一次。</p></details>
+          <details class="exercise"><summary>3. 输入只有一格 [0]，两题分别返回什么？</summary><p>起点就是终点。55 返回 <code>True</code>，45 返回 <code>0</code>。</p></details>
+        </section>
+        <footer class="source"><a href="../markdown/recursive_DP.md#jump-game">查看 Markdown 原笔记</a></footer>
       </article>
     </main>
 

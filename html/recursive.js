@@ -1,7 +1,6 @@
 const topicLinks = [...document.querySelectorAll("[data-topic]")];
 const lessons = [...document.querySelectorAll("[data-lesson]")];
-const topicToc = document.getElementById("coins-toc");
-const tocLinks = [...topicToc.querySelectorAll("a")];
+const topicTocs = [...document.querySelectorAll("[data-topic-toc]")];
 const badgeBar = document.querySelector(".badges");
 
 function showTopic() {
@@ -19,15 +18,18 @@ function showTopic() {
       link.removeAttribute("aria-current");
     }
   }
-  for (const link of tocLinks) {
-    if (link.hash === location.hash) {
-      link.setAttribute("aria-current", "location");
-    } else {
-      link.removeAttribute("aria-current");
+  const activeSection = target?.closest(".lesson-section");
+  for (const toc of topicTocs) {
+    toc.hidden = toc.dataset.topicToc !== activeLesson.id;
+    for (const link of toc.querySelectorAll("a")) {
+      if (!toc.hidden && link.hash === `#${activeSection?.id}`) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
     }
   }
 
-  topicToc.hidden = activeLesson !== lessons[0];
   document.title = `${activeLesson.querySelector("h1").textContent} · 观解 · Guanjie`;
   const scrollTarget = target === activeLesson ? badgeBar : target;
   scrollTarget?.scrollIntoView();
@@ -36,85 +38,106 @@ function showTopic() {
 window.addEventListener("hashchange", showTopic);
 showTopic();
 
-const demo = document.getElementById("coin-demo");
-const targetValue = document.getElementById("target-value");
-const result = document.getElementById("coin-result");
-const amountsRow = document.getElementById("coin-amounts");
-const statesRow = document.getElementById("coin-states");
-const coins = [1, 2];
+const reachabilityFigure = document.getElementById("reachability-slides");
+const reachabilityControls = reachabilityFigure.querySelector(".reachability-controls");
+const previousReachabilitySlide = reachabilityControls.querySelector("[data-slide-previous]");
+const playReachabilitySlides = reachabilityControls.querySelector("[data-slide-play]");
+const nextReachabilitySlide = reachabilityControls.querySelector("[data-slide-next]");
+const reachabilityCount = reachabilityControls.querySelector(".reachability-count");
+const reachabilityTitle = reachabilityFigure.querySelector(".reachability-slide-title");
+const [beforeRow, afterRow] = reachabilityFigure.querySelectorAll(".reachability-array");
+const reachabilityWire = reachabilityFigure.querySelector(".reachability-wire");
+const takeLabel = reachabilityWire.querySelector(".reachability-take");
+const skipLabel = reachabilityWire.querySelector(".reachability-skip");
+const reachabilityCaption = reachabilityFigure.querySelector("figcaption");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-function calculateStates(mode, target) {
-  const amounts = Array.from({ length: target + 1 }, (_, amount) => amount);
-  if (mode === "minimum") {
-    const states = [0, ...Array(target).fill(Infinity)];
-    for (const amount of amounts.slice(1)) {
-      for (const coin of coins) {
-        if (coin <= amount) states[amount] = Math.min(states[amount], states[amount - coin] + 1);
-      }
-    }
-    return states;
+const reachabilitySlides = [];
+const exampleStates = [true, true, true, false, false]; // 已处理两枚 1
+for (const coin of [2, 4]) {
+  for (let amount = exampleStates.length - 1; amount >= coin; amount -= 1) {
+    const before = [...exampleStates];
+    exampleStates[amount] = before[amount] || before[amount - coin];
+    reachabilitySlides.push({ coin, amount, before, after: [...exampleStates] });
   }
+}
 
-  if (mode === "finite") {
-    const states = [true, ...Array(target).fill(false)];
-    for (const coin of coins) {
-      for (let amount = target; amount >= coin; amount -= 1) {
-        states[amount] = states[amount] || states[amount - coin];
-      }
-    }
-    return states;
+let reachabilitySlideIndex = 0;
+let reachabilityTimer = null;
+
+function renderReachabilitySlide(animate = false) {
+  const { coin, amount, before, after } = reachabilitySlides[reachabilitySlideIndex];
+  const takeAmount = amount - coin;
+  const stateLabel = (reachable) => reachable ? "可达" : "不可达";
+  reachabilityTitle.textContent = `处理 ${coin} · 更新 dp[${amount}]`;
+  takeLabel.textContent = `取 ${coin}`;
+  skipLabel.textContent = `跳过 ${coin}`;
+  for (const [i, state] of before.entries()) {
+    beforeRow.children[i].classList.toggle("reachability-source", i === amount || i === takeAmount);
+    beforeRow.children[i].lastElementChild.textContent = stateLabel(state);
+    afterRow.children[i].classList.toggle("reachability-target", i === amount);
+    afterRow.children[i].lastElementChild.textContent = stateLabel(after[i]);
   }
+  reachabilityFigure.style.setProperty("--take-position", `${10 + takeAmount * 20}%`);
+  reachabilityFigure.style.setProperty("--skip-position", `${10 + amount * 20}%`);
+  const outcome = before[amount] && after[amount] ? "仍可达" : stateLabel(after[amount]);
+  reachabilityCaption.textContent = `旧 dp[${amount}]（${stateLabel(before[amount])}）OR 旧 dp[${takeAmount}]（${stateLabel(before[takeAmount])}） → 新 dp[${amount}]（${outcome}）`;
 
-  const states = [1, ...Array(target).fill(0)];
-  if (mode === "combination") {
-    for (const coin of coins) {
-      for (let amount = coin; amount <= target; amount += 1) {
-        states[amount] += states[amount - coin];
-      }
-    }
+  previousReachabilitySlide.disabled = reachabilitySlideIndex === 0;
+  nextReachabilitySlide.disabled = reachabilitySlideIndex === reachabilitySlides.length - 1;
+  reachabilityCount.textContent = `${reachabilitySlideIndex + 1} / ${reachabilitySlides.length}`;
+  reachabilityCount.setAttribute("aria-label", `第 ${reachabilitySlideIndex + 1} 帧，共 ${reachabilitySlides.length} 帧`);
+  updateReachabilityPlayLabel();
+
+  if (animate && !reducedMotion.matches) {
+    reachabilityWire.animate([{ opacity: 0.15 }, { opacity: 1 }], { duration: 240, easing: "ease-out" });
+    afterRow.children[amount].animate([{ opacity: 0.45 }, { opacity: 1 }], { duration: 280, easing: "ease-out" });
+  }
+}
+
+function updateReachabilityPlayLabel() {
+  if (reachabilityTimer !== null) {
+    playReachabilitySlides.textContent = "暂停";
   } else {
-    for (const amount of amounts.slice(1)) {
-      for (const coin of coins) {
-        if (coin <= amount) states[amount] += states[amount - coin];
-      }
-    }
-  }
-  return states;
-}
-
-function renderDemo() {
-  const mode = demo.elements.namedItem("mode").value;
-  const target = Number(demo.elements.namedItem("target").value);
-  const states = calculateStates(mode, target);
-  const state = states[target];
-  const descriptions = {
-    minimum: state === Infinity ? `无法凑出 ${target}。` : `凑出 ${target} 最少需要 ${state} 枚硬币。`,
-    combination: `凑出 ${target} 有 ${state} 种组合。`,
-    sequence: `凑出 ${target} 有 ${state} 种有序序列。`,
-    finite: state ? `手上的硬币可以凑出 ${target}。` : `手上的硬币无法凑出 ${target}。`,
-  };
-
-  targetValue.value = target;
-  result.textContent = descriptions[mode];
-  amountsRow.replaceChildren(amountsRow.firstElementChild);
-  statesRow.replaceChildren(statesRow.firstElementChild);
-  for (const [amount, value] of states.entries()) {
-    const heading = document.createElement("th");
-    heading.scope = "col";
-    heading.textContent = amount;
-    const cell = document.createElement("td");
-    if (mode === "finite") {
-      cell.textContent = value ? "可达" : "不可达";
-    } else {
-      cell.textContent = value === Infinity ? "∞" : value;
-    }
-    if (amount === target) {
-      heading.className = cell.className = "target-cell";
-    }
-    amountsRow.append(heading);
-    statesRow.append(cell);
+    playReachabilitySlides.textContent = nextReachabilitySlide.disabled ? "重播" : "播放";
   }
 }
 
-demo.addEventListener("input", renderDemo);
-renderDemo();
+function stopReachabilityPlayback() {
+  clearInterval(reachabilityTimer);
+  reachabilityTimer = null;
+  updateReachabilityPlayLabel();
+}
+
+previousReachabilitySlide.addEventListener("click", () => {
+  stopReachabilityPlayback();
+  reachabilitySlideIndex -= 1;
+  renderReachabilitySlide(true);
+});
+nextReachabilitySlide.addEventListener("click", () => {
+  stopReachabilityPlayback();
+  reachabilitySlideIndex += 1;
+  renderReachabilitySlide(true);
+});
+playReachabilitySlides.addEventListener("click", () => {
+  if (reachabilityTimer !== null) {
+    stopReachabilityPlayback();
+    return;
+  }
+  reachabilityTimer = setInterval(() => {
+    reachabilitySlideIndex += 1;
+    renderReachabilitySlide(true);
+    if (nextReachabilitySlide.disabled) {
+      stopReachabilityPlayback();
+    }
+  }, 2300);
+  if (nextReachabilitySlide.disabled) {
+    reachabilitySlideIndex = 0;
+    renderReachabilitySlide(true);
+  } else {
+    updateReachabilityPlayLabel();
+  }
+});
+
+renderReachabilitySlide();
+reachabilityControls.hidden = false;
