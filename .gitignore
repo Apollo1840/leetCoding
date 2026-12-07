@@ -1,0 +1,7 @@
+# IntelliJ IDEA project files
+.idea/
+
+# Obsidian workspace layouts
+/.obsidian/workspace.json
+/.obsidian/workspace-mobile.json
+/.obsidian/workspaces.json
