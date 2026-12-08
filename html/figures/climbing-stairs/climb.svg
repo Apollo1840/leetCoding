@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="210" viewBox="0 0 380 210" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" aria-labelledby="title" role="img">
+  <title id="title">从地面爬到第 4 级。最后一步可以从第 2 级走两级，或从第 3 级走一级。</title>
+  <defs>
+    <linearGradient id="stone" x2="0" y2="1">
+      <stop stop-color="#e2ecff"/>
+      <stop offset="1" stop-color="#f0f4fb"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#5e4693"/>
+    </marker>
+  </defs>
+  <path d="M17 172H86V151H155V130H224V109H293V88H363V199H17Z" fill="url(#stone)" stroke="#9badcb" stroke-linejoin="round"/>
+  <path d="M18 172h67m2-21h67m2-21h67m2-21h67m2-21h68" fill="none" stroke="#7890b8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M96 199h267m-206-23h206m-138-23h138m-70-23h70" fill="none" stroke="#9badcb" opacity=".3"/>
+  <path d="M190 125Q200 10 322 82M259 104Q278 72 305 84" fill="none" stroke="#5e4693" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M330 85V45" fill="none" stroke="#225843" stroke-width="2"/>
+  <path d="M331 45h23l-5 7 5 7h-23Z" fill="#68b498" stroke="#225843" stroke-linejoin="round"/>
+  <g fill="#5e4693" text-anchor="middle" font-size="15" font-weight="700">
+    <text x="233" y="49">走 2 级</text>
+    <text x="248" y="81">走 1 级</text>
+  </g>
+  <g fill="#30466c" text-anchor="middle" font-size="15" font-weight="650">
+    <text x="52" y="190">地面</text>
+    <text x="121" y="169">第 1 级</text>
+    <text x="190" y="148">第 2 级</text>
+    <text x="259" y="127">第 3 级</text>
+    <text x="328" y="106" fill="#225843">第 4 级</text>
+  </g>
+</svg>

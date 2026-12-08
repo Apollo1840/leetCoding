@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="203" viewBox="0 0 380 203" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" aria-labelledby="title" role="img">
+  <title id="title">弹簧板的最大跳距依次为 3、2、1、0、4。下标 0、1、2 最远都只能到下标 3。第 3 格的弹簧板跳距为 0，所以到不了终点。</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#5e4693"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#5e4693" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow)">
+    <path d="M38 108C88 9 208 8 260 108"/>
+    <path d="M114 108Q175 20 257 107"/>
+    <path d="M190 108Q217 68 252 108"/>
+  </g>
+  <path d="M270 107h24" fill="none" stroke="#ad542d" stroke-width="2.1" stroke-dasharray="4 3"/>
+  <path d="m299 102 10 10m0-10-10 10" fill="none" stroke="#ad542d" stroke-width="2.1" stroke-linecap="round"/>
+  <g text-anchor="middle" font-size="15" font-weight="700">
+    <text x="150" y="25" fill="#5e4693">最远都到下标 3</text>
+    <text x="304" y="88" fill="#91451f">跳不动</text>
+  </g>
+  <path d="M342 108V63" stroke="#79869b" stroke-width="2"/>
+  <path d="M343 63h20l-5 7 5 7h-20Z" fill="#e3e8ef" stroke="#79869b" stroke-linejoin="round"/>
+  <path d="M14 167H366" fill="none" stroke="#aabbd1" stroke-width="3" stroke-linecap="round"/>
+  <g text-anchor="middle" font-size="17" font-weight="750" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(38 113)">
+      <path d="M0 25v3l-15 4 30 5-30 5 30 5-15 4v3" fill="none" stroke="#65509c" stroke-width="2.8"/>
+      <rect x="-26" width="52" height="25" rx="6" fill="#ede5fc" stroke="#b3a0d6"/>
+      <text y="18" fill="#573f83">3</text>
+    </g>
+    <g transform="translate(114 113)">
+      <path d="M0 25v4l-12 4 24 6-24 6 12 5v4" fill="none" stroke="#527498" stroke-width="2.6"/>
+      <rect x="-26" width="52" height="25" rx="6" fill="#e2edff" stroke="#92afd1"/>
+      <text y="18" fill="#30466c">2</text>
+    </g>
+    <g transform="translate(190 113)">
+      <path d="M0 25v5l-9 6 18 8-9 6v4" fill="none" stroke="#607ca5" stroke-width="2.4"/>
+      <rect x="-26" width="52" height="25" rx="6" fill="#eaf1ff" stroke="#a6bbd8"/>
+      <text y="18" fill="#30466c">1</text>
+    </g>
+    <g transform="translate(266 141)">
+      <path d="M-21 26h42" stroke="#ad542d" stroke-width="4"/>
+      <path d="M-13 22h26" stroke="#c17d58" stroke-width="3"/>
+      <rect x="-26" width="52" height="20" rx="5" fill="#fff0e6" stroke="#ce9b7a"/>
+      <text y="15" fill="#91451f">0</text>
+    </g>
+    <g transform="translate(342 113)" opacity=".62">
+      <path d="M0 25v3l-17 3 34 4-34 4 34 4-34 4 17 4v3" fill="none" stroke="#63778f" stroke-width="2.8"/>
+      <rect x="-26" width="52" height="25" rx="6" fill="#edf1f5" stroke="#a9b8ce"/>
+      <text y="18" fill="#3d516c">4</text>
+    </g>
+  </g>
+  <g fill="#485a74" text-anchor="middle" font-size="15" font-weight="650">
+    <text x="38" y="190">起点 0</text>
+    <text x="114" y="190">1</text>
+    <text x="190" y="190">2</text>
+    <text x="266" y="190" fill="#91451f">3</text>
+    <text x="342" y="190">终点 4</text>
+  </g>
+</svg>

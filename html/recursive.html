@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="观解算法知识库 · 动态规划经典题型 Coins Change、Climbing Stairs 和 Jump Game。">
-  <title>Coins Change · 观解 · Guanjie</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="recursive.js" defer></script>
+  <meta name="description" content="观解算法知识库 · 动态规划的基本原理、解题方法和经典题型。">
+  <title>Prerequisites &amp; Ideology · 观解 · Guanjie</title>
+  <link rel="stylesheet" href="style.css?v=standard-dp-full-rows">
+  <script src="recursive.js?v=dp-chapters" defer></script>
+  <script src="standard-dp.js?v=full-rows" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -33,20 +34,59 @@
         <details class="tree" open>
           <summary><span class="tree-index">1.3</span> DP</summary>
           <div class="tree-children">
-            <a class="tree-link" href="../markdown/recursive_DP.md">1.3.1 DP 原笔记</a>
-            <details class="tree" open>
-              <summary><span class="tree-index">1.3.2</span> Classic</summary>
-              <div class="tree-children">
-                <a class="tree-link tree-active" href="#classic" aria-current="location">经典题型</a>
-              </div>
-            </details>
+            <a class="tree-link tree-active" href="#prerequisites" data-chapter-link aria-current="location">1.3.1 Prerequisites &amp; Ideology</a>
+            <a class="tree-link" href="#methodology" data-chapter-link>1.3.2 Methodology</a>
+            <a class="tree-link" href="#classic" data-chapter-link>1.3.3 Classic</a>
           </div>
         </details>
       </nav>
     </aside>
 
     <aside class="page-toc" id="coins-toc">
-      <nav data-topic-toc="coins-change" aria-label="Coins Change 小节">
+      <nav data-topic-toc="prerequisites" aria-label="Prerequisites &amp; Ideology 小节">
+        <p>本页目录</p>
+        <a href="#dp-recurrence">递推关系</a>
+        <a href="#dp-reuse">复用子问题</a>
+        <a href="#dp-evaluation">计算顺序</a>
+      </nav>
+      <nav data-topic-toc="standard-dp" aria-label="Standard DP 小节" hidden>
+        <p>本页目录</p>
+        <a href="#standard-overview">分支总览</a>
+        <a href="#standard-intuition">建立 DP 的直觉</a>
+        <a href="#standard-state">Trivial DP</a>
+        <a href="#standard-aligned">Aligned DP</a>
+        <a href="#standard-transitions">Conditional DP</a>
+        <a href="#standard-bounded">Bounded Condition</a>
+        <a href="#standard-unbounded">Unbounded Condition</a>
+        <a href="#standard-word-break">Word Break 前驱对照</a>
+        <a href="#standard-jumping">Jumping DP</a>
+      </nav>
+      <nav data-topic-toc="2d-dp" aria-label="2D DP 小节" hidden>
+        <p>本页目录</p>
+        <a href="#dp-channels">Multi-channel DP</a>
+        <a href="#dp-grid">Matrix / Board</a>
+        <a href="#dp-prefixes">String / 双序列</a>
+        <a href="#dp-other-dimensions">String / 单序列</a>
+        <a href="#dp-dice">其他二维状态</a>
+      </nav>
+      <nav data-topic-toc="multiple-rounds-dp" aria-label="Multiple-rounds DP 小节" hidden>
+        <p>本页目录</p>
+        <a href="#dp-two-passes">Two rounds DP</a>
+        <a href="#dp-item-rounds">Multi-rounds DP</a>
+        <a href="#dp-round-order">背包与遍历方向</a>
+        <a href="#dp-knapsack-variants">背包变体</a>
+      </nav>
+      <nav data-topic-toc="alternative-dp" aria-label="Alternative DP 小节" hidden>
+        <p>本页目录</p>
+        <a href="#alternative-reach">Jump Game</a>
+        <a href="#alternative-minimum">Jump Game II</a>
+      </nav>
+      <nav data-topic-toc="hashmap-dp" aria-label="Hashmap DP 小节" hidden>
+        <p>本页目录</p>
+        <a href="#hashmap-cache">哈希表记忆化</a>
+        <a href="#hashmap-can-i-win">Can I Win</a>
+      </nav>
+      <nav data-topic-toc="coins-change" aria-label="Coins Change 小节" hidden>
         <p>本页目录</p>
         <a href="#infinite">无限硬币</a>
         <a href="#finite">有限硬币</a>
@@ -70,21 +110,2114 @@
       </nav>
     </aside>
 
-    <main class="document" id="classic">
-      <nav class="badges" aria-label="Classic 题型">
-        <a href="#coins-change" data-topic="coins-change" aria-current="true">Coins Change</a>
+    <main class="document">
+      <article id="prerequisites" data-lesson data-chapter="prerequisites">
+        <header class="chapter">
+          <p class="chapter-path">1.3.1 <span>DP</span></p>
+          <h1>Prerequisites &amp; Ideology</h1>
+          <p>把问题写成可以复用的子问题。相同的状态只求一次，再用已知结果推出答案。</p>
+        </header>
+        <section id="dp-recurrence" class="lesson-section">
+          <h2>递推关系</h2>
+          <p>递推数列（Recursive Sequence）用已知项定义后续项。一般形式为</p>
+          <math display="block">
+            <msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mi>f</mi><mo>(</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>)</mo>
+          </math>
+          <ul>
+            <li>相加
+              <math><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msub></math>
+            </li>
+            <li>相乘
+              <math><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>×</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msub></math>
+            </li>
+            <li>结合额外序列取最小值
+              <math><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mi>min</mi><mo>(</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msub><mo>+</mo><msub><mi>b</mi><mi>n</mi></msub><mo>)</mo></math>
+            </li>
+          </ul>
+          <p>代表题是 Fibonacci（509）。它采用第一条递推式，由初值 <code>a₀ = 0</code> 和 <code>a₁ = 1</code> 依次推出后续项。</p>
+          <p>DP 把同样的思路推广到子问题。<strong>状态</strong>说明子问题在问什么，<strong>转移</strong>说明哪些更小的子问题足以推出它，<strong>边界</strong>给出可以直接确定的结果。</p>
+        </section>
+        <section id="dp-reuse" class="lesson-section">
+          <h2>复用子问题</h2>
+          <p>DP 把算好的中间结果存入内存，供后续状态查询。连续整数下标适合用数组，组合状态可以用字典按键查询。用分治或减治写出递归关系后，检查递归是否重复访问同一状态，便能判断记忆化是否能省去重复计算。</p>
+          <p>递归求 <code>F(5)</code> 要用到 <code>F(4)</code> 和 <code>F(3)</code>，而 <code>F(4)</code> 又依赖 <code>F(3)</code>。这就是<strong>重叠子问题</strong>。保存 <code>F(3)</code> 后，两条分支可以共享同一个结果。</p>
+          <p>最优化问题还需要验证<strong>最优子结构</strong>。例如求凑出金额 <code>a</code> 的最少硬币数，固定最后一枚的面额 <code>c</code> 后，前面必须用最少的硬币凑出 <code>a - c</code>。如果余下的部分能用更少的硬币替换，原方案也会变得更好。</p>
+        </section>
+        <section id="dp-evaluation" class="lesson-section">
+          <h2>计算顺序</h2>
+          <ul>
+            <li><strong>自顶向下（记忆化）</strong>从目标递归访问所需状态，用数组或哈希表缓存已经求出的结果。</li>
+            <li><strong>自底向上（填表）</strong>从边界出发，按依赖顺序求值。计算一个状态时，它依赖的状态必须已经可用。</li>
+          </ul>
+          <p>典型的时间复杂度估算是「求值的状态数 × 每个状态的转移开销」。存表需要额外空间。若后续只依赖少量状态，就可以滚动保存，例如 Fibonacci 只需要保留前两项。</p>
+          <p><a href="#methodology">进入 Methodology</a></p>
+        </section>
+        <footer class="source"><a href="../markdown/recursive_DP.md#prerequisites">查看 Markdown 原笔记</a></footer>
+      </article>
+
+      <nav class="badges" id="methodology" data-chapter-badges aria-label="Methodology 方法">
+        <a href="#standard-dp" data-topic="standard-dp">Standard DP</a>
+        <a href="#2d-dp" data-topic="2d-dp">2D DP</a>
+        <a href="#multiple-rounds-dp" data-topic="multiple-rounds-dp">Multiple-rounds DP</a>
+        <a href="#alternative-dp" data-topic="alternative-dp">Alternative DP</a>
+        <a href="#hashmap-dp" data-topic="hashmap-dp">Hashmap DP</a>
+      </nav>
+
+      <article id="standard-dp" data-lesson data-chapter="methodology">
+        <header class="chapter">
+          <p class="chapter-path">1.3.2.1 <span>DP / Methodology</span></p>
+          <h1>Standard DP</h1>
+          <p>用一个下标表示一个子问题，例如前 <code>i</code> 项、以 <code>i</code> 结尾，或目标金额 <code>i</code>。</p>
+        </header>
+        <section id="standard-overview" class="lesson-section">
+          <h2>分支总览</h2>
+          <p>算到 <code>dp[i]</code> 时，先问<strong>我该去哪里找前驱？</strong> 下面按找前驱的方式组织学习顺序。例题中的状态依赖图用方块表示前驱和当前状态。只有实际参与计算的前驱才连箭头。</p>
+          <nav class="standard-map" aria-label="Standard DP 学习路线">
+            <a href="#standard-state">
+              <strong>Trivial DP · 固定依赖</strong>
+              <span class="standard-dependency"><code>dp[i−2], dp[i−1]</code><span>→</span><code>dp[i]</code></span>
+              <span>前驱的位置固定。先看 Fibonacci，再用同一个递推数爬楼梯的走法。</span>
+            </a>
+            <a href="#standard-aligned">
+              <strong>Aligned DP · 结合输入</strong>
+              <span class="standard-dependency"><code>前两项 + 当前输入</code><span>→</span><code>dp[i]</code></span>
+              <span>位置依然固定，费用、收益或字符决定怎么用前驱。</span>
+            </a>
+            <a href="#standard-bounded">
+              <strong>Conditional · Bounded</strong>
+              <span class="standard-dependency"><code>步长 c</code><span>→</span><code>dp[i−c]</code><span>→</span><code>dp[i]</code></span>
+              <span>先拿到候选步长。零钱兑换里，每个面额都给出一个候选下标。</span>
+            </a>
+            <a href="#standard-unbounded">
+              <strong>Conditional · Unbounded</strong>
+              <span class="standard-dependency"><code>j &lt; i</code><span>→ 筛选 →</span><code>dp[i]</code></span>
+              <span>先扫描历史下标。最长递增子序列只接在值比当前值小的位置后面。</span>
+            </a>
+            <a href="#standard-jumping">
+              <strong>Jumping DP · 直接定位</strong>
+              <span class="standard-dependency"><code>dp[⌊i/2⌋]</code><span>→</span><code>dp[i]</code></span>
+              <span>利用下标间的数学关系直接找到前驱。Counting Bits 用右移一位。</span>
+            </a>
+          </nav>
+          <p>读每道题时，依次写清 <strong>状态的含义 → 合法前驱 → 怎么合并 → 初值与答案位置</strong>。学完两种 Conditional DP，再用 <a href="#standard-word-break">Word Break</a> 对照两种找法。</p>
+        </section>
+        <section id="standard-intuition" class="lesson-section">
+          <h2>建立 DP 的直觉</h2>
+          <p>沿着同一排格子看，灰格是已经算出的其他状态，浅色格是当前要读取的前驱，实色格是这一步要计算的状态。</p>
+          <figure class="dp-intuition-figure">
+            <figcaption><a href="#standard-state">① Basic DP — 固定依赖</a></figcaption>
+            <img src="figures/standard-dp/basic.svg" width="340" height="92" alt="从左到右是 i−4、i−3、i−2、i−1 和 i。灰色的 i−4、i−3 留在原位。只有 i−2 和 i−1 的绿色弧线指向 i。">
+            <p>每次都读取相同的相对位置。</p>
+          </figure>
+          <figure class="dp-intuition-figure">
+            <figcaption><a href="#standard-aligned">② Aligned DP — 结合输入</a></figcaption>
+            <img src="figures/standard-dp/aligned.svg" width="340" height="113" alt="a[0] 到 a[3] 排在 dp[0] 到 dp[3] 的正上方。每个输入有向下的箭头，DP 行另有向右的箭头。">
+            <p>同一列的输入也会参与计算。这里画出每一步都使用上一格和本列输入的情形。</p>
+          </figure>
+          <figure class="dp-intuition-figure">
+            <figcaption><a href="#standard-transitions">③④ Conditional DP — 筛选前驱</a></figcaption>
+            <img src="figures/standard-dp/conditional.svg" width="340" height="105" alt="从 i−5 到 i 的六个格子完整排列。i−5、i−3 和 i−1 的紫色弧线指向 i，夹在中间的 i−4 和 i−2 为灰色。">
+            <p>先找候选，再筛选。合法前驱可以隔着几个灰格。</p>
+          </figure>
+          <figure class="dp-intuition-figure">
+            <figcaption><a href="#standard-jumping">⑤ Jumping DP — 数学索引</a></figcaption>
+            <img src="figures/standard-dp/jumping.svg" width="340" height="87" alt="从 0 到 6 的七个格子完整排列。橙色弧线从 3 跨过 4、5，指向 6。">
+            <p>用下标关系直接定位前驱。这里计算第 6 格时，直接读取第 3 格。</p>
+          </figure>
+        </section>
+        <section id="standard-state" class="lesson-section">
+          <h2>Trivial DP</h2>
+          <p>每次都看同样的几个位置。Fibonacci 直接把前两项相加。爬楼梯也做加法，因为最后走一级和走两级对应两组独立走法。</p>
+
+          <section class="coin-variant problem-card" id="method-problem-509" aria-labelledby="method-problem-509-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-509-title"><span lang="en">Fibonacci Number</span> · 509</h3>
+              <a href="https://leetcode.com/problems/fibonacci-number/" aria-label="力扣参考题 509 · Fibonacci Number">力扣参考题</a>
+            </header>
+            <p>求 Fibonacci 数列的第 n 项。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>n = 5</code>，输出 <code>5</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[i]</code> 是数列的第 i 项。</strong></p>
+            <p>已知 <code>dp[0] = 0</code> 和 <code>dp[1] = 1</code>，从小到大把前两项相加。</p>
+
+            <figure class="problem-visual" data-standard-demo="fib">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>初值</small><strong>0、1</strong></li>
+                <li><small>第 2 至 4 项</small><strong>1、2、3</strong></li>
+                <li><small>第 5 项</small><strong>2 + 3 = 5</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i in range(2, n + 1):
+    dp[i] = dp[i - 1] + dp[i - 2]</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def fib(n):
+    dp = [0, 1] + [0] * max(0, n - 1)
+    for i in range(2, n + 1):
+        dp[i] = dp[i - 1] + dp[i - 2]
+    return dp[n]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-509-review">
+              <h4 id="method-problem-509-review">评述</h4>
+              <p>时间 O(n)，空间 O(n)。后续只读前两项，可用两个变量把空间降到 O(1)。</p>
+            </aside>
+          </section>
+
+          <section class="coin-variant problem-card" id="method-problem-70" aria-labelledby="method-problem-70-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-70-title"><span lang="en">Climbing Stairs</span> · 70</h3>
+              <a href="https://leetcode.com/problems/climbing-stairs/" aria-label="力扣参考题 70 · Climbing Stairs">力扣参考题</a>
+            </header>
+            <p>每次走一级或两级，求到第 n 级的走法数。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>n = 4</code>，输出 <code>5</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[i]</code> 是从地面走到第 i 级的走法数。</strong></p>
+            <p>最后一步只可能从第 i−1 级或第 i−2 级出发，两类走法互不重叠，因此把两项相加。地面有一种空走法。</p>
+
+            <figure class="problem-visual" data-standard-demo="stairs">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>到第 2 级</small><strong>2 种</strong></li>
+                <li><small>到第 3 级</small><strong>3 种</strong></li>
+                <li><small>到第 4 级</small><strong>合计 5 种</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i in range(2, n + 1):
+    dp[i] = dp[i - 1] + dp[i - 2]</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def climb_stairs(n):
+    dp = [1] * (n + 1)
+    for i in range(2, n + 1):
+        dp[i] = dp[i - 1] + dp[i - 2]
+    return dp[n]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-70-review">
+              <h4 id="method-problem-70-review">评述</h4>
+              <p>Fibonacci 和爬楼梯使用同一条转移，但初值分别为 (0, 1) 和 (1, 1)。时间 O(n)，空间 O(n)。</p>
+              <p><a href="#stairs-count">查看 Classic 的楼梯图解</a></p>
+            </aside>
+          </section>
+        </section>
+        <section id="standard-aligned" class="lesson-section">
+          <h2>Aligned DP</h2>
+          <p>先画出固定的两条来路，再问当前位置的输入会改变什么。爬楼梯费用改变每条路的代价，房屋金额改变选取收益，解码字符决定一条路能不能走。</p>
+
+          <section class="coin-variant problem-card" id="method-problem-746" aria-labelledby="method-problem-746-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-746-title"><span lang="en">Min Cost Climbing Stairs</span> · 746</h3>
+              <a href="https://leetcode.com/problems/min-cost-climbing-stairs/" aria-label="力扣参考题 746 · Min Cost Climbing Stairs">力扣参考题</a>
+            </header>
+            <p>从下标 0 或 1 起步，每支付一个台阶的费用就能向上走一级或两级。求到楼顶的最低花费。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>cost = [10, 15, 20]</code>，输出 <code>15</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[i]</code> 是到达下标 i 所需的最低花费，楼顶下标为 n。</strong></p>
+            <p>可以免费站到下标 0 或 1。之后从前一格或前两格起跳，分别加上出发格的费用，再取较小值。</p>
+
+            <figure class="problem-visual" data-standard-demo="stairCost">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>从下标 1 到楼顶</small><strong>0 + 15</strong></li>
+                <li><small>从下标 2 到楼顶</small><strong>10 + 20</strong></li>
+                <li><small>最低花费</small><strong>15</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i in range(2, n + 1):
+    dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2])</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def min_cost_climbing_stairs(cost):
+    n = len(cost)
+    dp = [0] * (n + 1)
+    for i in range(2, n + 1):
+        dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2])
+    return dp[n]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-746-review">
+              <h4 id="method-problem-746-review">评述</h4>
+              <p>转移读取的是出发格费用。时间 O(n)，空间 O(n)，可滚动成 O(1)。</p>
+              <p><a href="#stairs-cost">查看 Classic 的花费图解</a></p>
+            </aside>
+          </section>
+
+          <section class="coin-variant problem-card" id="method-problem-198" aria-labelledby="method-problem-198-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-198-title"><span lang="en">House Robber</span> · 198</h3>
+              <a href="https://leetcode.com/problems/house-robber/" aria-label="力扣参考题 198 · House Robber">力扣参考题</a>
+            </header>
+            <p>相邻房间不能同时选，求能拿到的最高金额。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>nums = [4, 2, 1, 5]</code>，输出 <code>9</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[i]</code> 是前 i 间房能取得的最高金额。</strong></p>
+            <p>跳过第 i 间就沿用前 i−1 间的答案。选它就加上本间金额，并接在前 i−2 间的答案上。</p>
+
+            <figure class="problem-visual" data-standard-demo="robbery">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>跳过第 4 间</small><strong>前 3 间最多 5</strong></li>
+                <li><small>拿第 4 间</small><strong>前 2 间最多 4，再加 5</strong></li>
+                <li><small>取最大值</small><strong>9</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i in range(2, len(nums) + 1):
+    dp[i] = max(dp[i - 1], dp[i - 2] + nums[i - 1])</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def rob(nums):
+    dp = [0] * (len(nums) + 1)
+    if nums:
+        dp[1] = nums[0]
+    for i in range(2, len(nums) + 1):
+        dp[i] = max(dp[i - 1], dp[i - 2] + nums[i - 1])
+    return dp[-1]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-198-review">
+              <h4 id="method-problem-198-review">评述</h4>
+              <p>前缀长度 i 对应当前房间下标 i−1。时间 O(n)，空间 O(n)，可滚动成 O(1)。</p>
+              <p><a href="#stairs-robber">查看 Classic 的选房图解</a></p>
+            </aside>
+          </section>
+
+          <section class="coin-variant problem-card" id="method-problem-91" aria-labelledby="method-problem-91-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-91-title"><span lang="en">Decode Ways</span> · 91</h3>
+              <a href="https://leetcode.com/problems/decode-ways/" aria-label="力扣参考题 91 · Decode Ways">力扣参考题</a>
+            </header>
+            <p>将数字串按 1 至 26 对应字母解码，求合法切分的数量。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>s = '106'</code>，输出 <code>1</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[i]</code> 是前 i 个字符的解码数。</strong></p>
+            <p>先只看最后一次切分。取一位时，末字符必须是 1 至 9，贡献来自 <code>dp[i−1]</code>。取两位时，末两位必须是 10 至 26，贡献来自 <code>dp[i−2]</code>。空前缀有一种切分。</p>
+
+            <figure class="problem-visual" data-standard-demo="decode">
+              <figcaption>状态依赖图</figcaption>
+              <p class="problem-visual-note">先看 <code>106</code> 的前两位，再拖到第三位。比较 <code>10</code> 和 <code>06</code> 能不能作为最后一个编码。</p>
+              <ol class="dp-example-steps">
+                <li><small>前缀 1</small><strong>1 种</strong></li>
+                <li><small>前缀 10</small><strong>只能取 10</strong></li>
+                <li><small>前缀 106</small><strong>接上 6，仍为 1 种</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>if s[i - 1] != "0":
+    dp[i] += dp[i - 1]
+if i &gt;= 2 and 10 &lt;= int(s[i - 2:i]) &lt;= 26:
+    dp[i] += dp[i - 2]</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def num_decodings(s):
+    dp = [1] + [0] * len(s)
+    for i in range(1, len(s) + 1):
+        if s[i - 1] != "0":
+            dp[i] += dp[i - 1]
+        if i &gt;= 2 and 10 &lt;= int(s[i - 2:i]) &lt;= 26:
+            dp[i] += dp[i - 2]
+    return dp[-1]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-91-review">
+              <h4 id="method-problem-91-review">评述</h4>
+              <p>0 只能作为 10 或 20 的第二位。每个位置只查两种长度，时间 O(n)，空间 O(n)。</p>
+            </aside>
+          </section>
+        </section>
+        <section id="standard-transitions" class="lesson-section">
+          <h2>Conditional DP</h2>
+          <p>把转移拆成两步。先枚举并筛出合法前驱，再按问题要求取最小值、取最大值、累加或取逻辑或。<a href="#standard-bounded">Bounded</a> 从候选步长出发，<a href="#standard-unbounded">Unbounded</a> 从历史下标出发。</p>
+        </section>
+        <section id="standard-bounded" class="lesson-section">
+          <h2>Bounded Condition</h2>
+          <p>从一组候选偏移量生成前驱 <code>i - step</code>。若候选已按升序排列，遇到 <code>step &gt; i</code> 就可以停止。</p>
+
+          <section class="coin-variant problem-card" id="method-problem-322" aria-labelledby="method-problem-322-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-322-title"><span lang="en">Coin Change</span> · 322</h3>
+              <a href="https://leetcode.com/problems/coin-change/" aria-label="力扣参考题 322 · Coin Change">力扣参考题</a>
+            </header>
+            <p>每种面额可用任意枚，求凑成指定金额至少需要几枚硬币。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>coins = [1, 3, 4], amount = 6</code>，输出 <code>2</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[total]</code> 是恰好凑成 total 的最少硬币数。</strong></p>
+            <p>金额从小到大处理。枚举最后一枚硬币 c，从 dp[total−c] 接一枚。金额 0 需要 0 枚，其余先记为不可达。</p>
+
+            <figure class="problem-visual" data-standard-demo="coins">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>最后放 1</small><strong>dp[5] + 1 = 3</strong></li>
+                <li><small>最后放 3</small><strong>dp[3] + 1 = 2</strong></li>
+                <li><small>最后放 4</small><strong>dp[2] + 1 = 3</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for coin in coins:
+    if coin &lt;= total:
+        dp[total] = min(dp[total], dp[total - coin] + 1)</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def coin_change(coins, amount):
+    unreachable = amount + 1
+    dp = [0] + [unreachable] * amount
+    for total in range(1, amount + 1):
+        for coin in coins:
+            if coin &lt;= total:
+                dp[total] = min(dp[total], dp[total - coin] + 1)
+    return dp[amount] if dp[amount] != unreachable else -1</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-322-review">
+              <h4 id="method-problem-322-review">评述</h4>
+              <p>每个金额的候选偏移固定为面额列表。时间 O(amount × 面额数)，空间 O(amount)。</p>
+              <p><a href="#minimum">查看 Classic 的最少硬币图解</a></p>
+            </aside>
+          </section>
+
+          <section class="coin-variant problem-card" id="method-problem-279" aria-labelledby="method-problem-279-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-279-title"><span lang="en">Perfect Squares</span> · 279</h3>
+              <a href="https://leetcode.com/problems/perfect-squares/" aria-label="力扣参考题 279 · Perfect Squares">力扣参考题</a>
+            </header>
+            <p>把 n 写成若干完全平方数之和，求最少项数。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>n = 13</code>，输出 <code>2</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[total]</code> 是构成 total 所需的最少平方数个数。</strong></p>
+            <p>候选偏移是 1、4、9 等平方数。对每个 total 枚举末项 square，比较 dp[total−square] + 1。</p>
+
+            <figure class="problem-visual" data-standard-demo="squares">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>末项为 1</small><strong>dp[12] + 1 = 4</strong></li>
+                <li><small>末项为 4</small><strong>dp[9] + 1 = 2</strong></li>
+                <li><small>末项为 9</small><strong>dp[4] + 1 = 2</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for square in squares:
+    if square &gt; total:
+        break
+    dp[total] = min(dp[total], dp[total - square] + 1)</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def num_squares(n):
+    from math import isqrt
+    dp = [0] + [n + 1] * n
+    squares = [i * i for i in range(1, isqrt(n) + 1)]
+    for total in range(1, n + 1):
+        for square in squares:
+            if square &gt; total:
+                break
+            dp[total] = min(dp[total], dp[total - square] + 1)
+    return dp[n]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-279-review">
+              <h4 id="method-problem-279-review">评述</h4>
+              <p>这与 322 的转移相同。平方数按升序枚举，超过 total 后即可停止。时间 O(n√n)，空间 O(n)。</p>
+            </aside>
+          </section>
+
+          <section class="coin-variant problem-card" id="method-problem-377" aria-labelledby="method-problem-377-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-377-title"><span lang="en">Combination Sum IV</span> · 377</h3>
+              <a href="https://leetcode.com/problems/combination-sum-iv/" aria-label="力扣参考题 377 · Combination Sum IV">力扣参考题</a>
+            </header>
+            <p>允许重复选数，统计和等于目标值的有序序列。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>nums = [1, 2], target = 3</code>，输出 <code>3</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[total]</code> 是和为 total 的有序序列个数，<code>dp[0] = 1</code>。</strong></p>
+            <p>按总和递增枚举，再尝试在已有序列末尾追加哪个数。不同末项属于不同的计数分支。</p>
+
+            <figure class="problem-visual" data-standard-demo="orderedSums">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>末项 1</small><strong>1+1+1、2+1</strong></li>
+                <li><small>末项 2</small><strong>1+2</strong></li>
+                <li><small>合计</small><strong>3 种有序序列</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for total in range(1, target + 1):
+    for num in nums:
+        if num &lt;= total:
+            dp[total] += dp[total - num]</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def combination_sum(nums, target):
+    dp = [1] + [0] * target
+    for total in range(1, target + 1):
+        for num in nums:
+            if num &lt;= total:
+                dp[total] += dp[total - num]
+    return dp[target]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-377-review">
+              <h4 id="method-problem-377-review">评述</h4>
+              <p>总和在外层，使 1+2 和 2+1 各计一次。时间 O(target × 数字个数)，空间 O(target)。</p>
+              <p><a href="#sequences">查看 Classic 的有序计数示例</a></p>
+            </aside>
+          </section>
+        </section>
+        <section id="standard-unbounded" class="lesson-section">
+          <h2>Unbounded Condition</h2>
+          <p>面对当前位置，先检查前面的哪些位置符合条件，再比较这些位置保存的答案。最长递增子序列的个数（673）沿用这个枚举方式，并<a href="#method-problem-673">同时维护长度和计数</a>。</p>
+
+          <section class="coin-variant problem-card" id="method-problem-300" aria-labelledby="method-problem-300-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-300-title"><span lang="en">Longest Increasing Subsequence</span> · 300</h3>
+              <a href="https://leetcode.com/problems/longest-increasing-subsequence/" aria-label="力扣参考题 300 · Longest Increasing Subsequence">力扣参考题</a>
+            </header>
+            <p>求严格递增子序列的最长长度。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>nums = [3, 1, 2, 5, 0]</code>，输出 <code>3</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[i]</code> 是以 nums[i] 结尾的最长递增子序列长度。</strong></p>
+            <p>先把每项设为 1。枚举 j &lt; i，只有 nums[j] &lt; nums[i] 才能接上当前数。最终对全表取最大值。</p>
+
+            <figure class="problem-visual" data-standard-demo="lis">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>处理 2</small><strong>可接 1，长度 2</strong></li>
+                <li><small>处理 5</small><strong>可接 1、2，长度 3</strong></li>
+                <li><small>处理末尾 0</small><strong>长度 1，全局仍为 3</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i, end in enumerate(nums):
+    for j in range(i):
+        if nums[j] &lt; end:
+            dp[i] = max(dp[i], dp[j] + 1)</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def length_of_lis(nums):
+    dp = [1] * len(nums)
+    for i, end in enumerate(nums):
+        for j in range(i):
+            if nums[j] &lt; end:
+                dp[i] = max(dp[i], dp[j] + 1)
+    return max(dp, default=0)</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-300-review">
+              <h4 id="method-problem-300-review">评述</h4>
+              <p>严格递增要求前驱的值更小。时间 O(n²)，空间 O(n)。</p>
+            </aside>
+          </section>
+
+          <section class="coin-variant problem-card" id="method-problem-1025" aria-labelledby="method-problem-1025-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-1025-title"><span lang="en">Divisor Game</span> · 1025</h3>
+              <a href="https://leetcode.com/problems/divisor-game/" aria-label="力扣参考题 1025 · Divisor Game">力扣参考题</a>
+            </header>
+            <p>轮流减去当前数的一个真因数，无法操作的人输。判断先手能否获胜。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>n = 3</code>，输出 <code>False</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[value]</code> 表示轮到当前玩家、黑板上是 value 时能否获胜。</strong></p>
+            <p>值为 1 时没有合法操作。筛选所有能整除 value 的 move，找到一个能使对手进入必败态的走法就可以判定必胜。</p>
+
+            <figure class="problem-visual" data-standard-demo="divisors">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>值为 1</small><strong>无法移动，必败</strong></li>
+                <li><small>值为 2</small><strong>减 1 送给对手，必胜</strong></li>
+                <li><small>值为 3</small><strong>只能减 1，对手拿到 2</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for value in range(2, n + 1):
+    dp[value] = any(
+        value % move == 0 and not dp[value - move]
+        for move in range(1, value)
+    )</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def divisor_game(n):
+    dp = [False] * (n + 1)
+    for value in range(2, n + 1):
+        dp[value] = any(
+            value % move == 0 and not dp[value - move]
+            for move in range(1, value)
+        )
+    return dp[n]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-1025-review">
+              <h4 id="method-problem-1025-review">评述</h4>
+              <p>枚举法展示了如何从合法前驱判断胜负，时间 O(n²)，空间 O(n)。本题还可用奇偶性化简。</p>
+            </aside>
+          </section>
+
+          <section class="coin-variant problem-card" id="method-problem-368" aria-labelledby="method-problem-368-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-368-title"><span lang="en">Largest Divisible Subset</span> · 368</h3>
+              <a href="https://leetcode.com/problems/largest-divisible-subset/" aria-label="力扣参考题 368 · Largest Divisible Subset">力扣参考题</a>
+            </header>
+            <p>从互异的正整数中挑出最大的子集，任意两数中一个都能整除另一个。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>nums = [9, 2, 1, 4, 8]</code>，输出 <code>[1, 2, 4, 8]</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>排序后，<code>dp[i]</code> 是以 nums[i] 结尾的最长整除链长度，<code>prev[i]</code> 保存前驱。</strong></p>
+            <p>若后项能被前项整除，就可接在前项的链尾。整除关系具有传递性。沿最佳结尾的前驱回溯，可还原整条链。</p>
+
+            <figure class="problem-visual" data-standard-demo="divisibleSubset">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>排序</small><strong>1、2、4、8、9</strong></li>
+                <li><small>最长链尾</small><strong>8，长度 4</strong></li>
+                <li><small>回溯</small><strong>8 → 4 → 2 → 1</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i, end in enumerate(nums):
+    for j in range(i):
+        if end % nums[j] == 0 and dp[j] + 1 &gt; dp[i]:
+            dp[i] = dp[j] + 1
+            prev[i] = j</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def largest_divisible_subset(nums):
+    if not nums:
+        return []
+    nums = sorted(nums)
+    dp = [1] * len(nums)
+    prev = [-1] * len(nums)
+    for i, end in enumerate(nums):
+        for j in range(i):
+            if end % nums[j] == 0 and dp[j] + 1 &gt; dp[i]:
+                dp[i] = dp[j] + 1
+                prev[i] = j
+    index = max(range(len(nums)), key=dp.__getitem__)
+    subset = []
+    while index != -1:
+        subset.append(nums[index])
+        index = prev[index]
+    return subset[::-1]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-368-review">
+              <h4 id="method-problem-368-review">评述</h4>
+              <p>时间 O(n²)，空间 O(n)。保存前驱才能返回子集本身。</p>
+            </aside>
+          </section>
+        </section>
+        <section id="standard-word-break" class="lesson-section">
+          <h2>Word Break 前驱对照</h2>
+
+          <section class="coin-variant problem-card" id="method-problem-139" aria-labelledby="method-problem-139-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-139-title"><span lang="en">Word Break</span> · 139</h3>
+              <a href="https://leetcode.com/problems/word-break/" aria-label="力扣参考题 139 · Word Break">力扣参考题</a>
+            </header>
+            <p>判断字符串能否切成一个或多个字典词，词可以重复使用。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>s = 'catsdog', words = ['cat', 'cats', 'dog']</code>，输出 <code>True</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[i]</code> 表示前缀 s[:i] 是否能拼出。</strong></p>
+            <p>空前缀设为真。每次都要找到一个词恰好贴在末尾，且它之前的前缀已经可以拆分。</p>
+            <ul>
+              <li><strong>Bounded</strong>（词 → 下标）先选词，再用词长算切分点。适合字典较小的情况。</li>
+              <li><strong>Unbounded</strong>（下标 → 词）先选切分点，再查末尾那段是否在词表里。前缀短、候选下标少时值得比较。</li>
+              <li><strong>Hybrid</strong>仍然枚举切分点，但用最长词长缩小搜索范围。词都较短时，可以跳过许多不可能的切分点。</li>
+            </ul>
+
+            <figure class="problem-visual" data-standard-demo="words">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>切到第 3 位</small><strong>cat 可用</strong></li>
+                <li><small>切到第 4 位</small><strong>cats 可用</strong></li>
+                <li><small>切到第 7 位</small><strong>cats 后接 dog</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>if mode == "bounded":
+    dp[i] = any(
+        len(word) &lt;= i and dp[i - len(word)] and s.startswith(word, i - len(word))
+        for word in words
+    )
+else:
+    start = max(0, i - max_word_len) if mode == "hybrid" else 0
+    dp[i] = any(dp[j] and s[j:i] in word_set for j in range(start, i))</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def word_break(s, words, mode="hybrid"):
+    word_set = set(words)
+    max_word_len = max(map(len, words), default=0)
+    dp = [True] + [False] * len(s)
+    for i in range(1, len(s) + 1):
+        if mode == "bounded":
+            dp[i] = any(
+                len(word) &lt;= i and dp[i - len(word)] and s.startswith(word, i - len(word))
+                for word in words
+            )
+        else:
+            start = max(0, i - max_word_len) if mode == "hybrid" else 0
+            dp[i] = any(dp[j] and s[j:i] in word_set for j in range(start, i))
+    return dp[-1]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-139-review">
+              <h4 id="method-problem-139-review">评述</h4>
+              <p>演示列出整组候选，代码找到第一条可行来路就停止。候选数有助于比较搜索范围，实际耗时还取决于字符串匹配、切片和哈希的开销。</p>
+            </aside>
+          </section>
+        </section>
+        <section id="standard-jumping" class="lesson-section">
+          <h2>Jumping DP</h2>
+          <p>前驱的位置随当前下标变化，但可以直接算出来。在 Counting Bits 中，去掉最低位就能复用一个更小整数的计数。</p>
+
+          <section class="coin-variant problem-card" id="method-problem-338" aria-labelledby="method-problem-338-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-338-title"><span lang="en">Counting Bits</span> · 338</h3>
+              <a href="https://leetcode.com/problems/counting-bits/" aria-label="力扣参考题 338 · Counting Bits">力扣参考题</a>
+            </header>
+            <p>求 0 到 n 每个数的二进制表示里有几个 1。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>n = 5</code>，输出 <code>[0, 1, 1, 2, 1, 2]</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[i]</code> 是 i 的二进制表示中 1 的个数。</strong></p>
+            <p>右移一位得到前驱 i // 2，丢掉的最低位就是 i % 2。将前驱计数与最低位相加。</p>
+
+            <figure class="problem-visual" data-standard-demo="bits">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>当前数</small><strong>5 = 101₂</strong></li>
+                <li><small>右移一位</small><strong>2 = 10₂，有 1 个 1</strong></li>
+                <li><small>补上最低位</small><strong>dp[5] = 1 + 1 = 2</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i in range(1, n + 1):
+    dp[i] = dp[i // 2] + i % 2</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def count_bits(n):
+    dp = [0] * (n + 1)
+    for i in range(1, n + 1):
+        dp[i] = dp[i // 2] + i % 2
+    return dp</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-338-review">
+              <h4 id="method-problem-338-review">评述</h4>
+              <p>也可正向理解，从任意 x 生成 2x 与 2x+1，后者多一个 1。时间 O(n)，返回数组占 O(n) 空间。</p>
+            </aside>
+          </section>
+        </section>
+        <footer class="source"><a href="../markdown/recursive_DP.md#1-standard-dp">查看 Markdown 原笔记</a></footer>
+      </article>
+
+      <article id="2d-dp" data-lesson data-chapter="methodology">
+        <header class="chapter">
+          <p class="chapter-path">1.3.2.2 <span>DP / Methodology</span></p>
+          <h1>2D DP</h1>
+          <p>原笔记在这个主题下讨论两种情况。可以在同一位置维护多个状态或统计量，也可以用两个下标定位一个子问题。</p>
+        </header>
+        <section id="dp-channels" class="lesson-section">
+          <h2>Multi-channel DP</h2>
+          <p>同一位置需要记录多个状态时，可以用含义明确的通道名，也可以用第二个下标区分通道。</p>
+
+          <section class="coin-variant problem-card" id="method-problem-256" aria-labelledby="method-problem-256-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-256-title"><span lang="en">Paint House</span> · 256</h3>
+              <a href="https://leetcode.com/problems/paint-house/" aria-label="力扣参考题 256 · Paint House">力扣参考题</a>
+            </header>
+            <p>相邻房间要刷不同颜色，求把所有房间刷完的最小总费用。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>costs = [[2, 5, 7], [3, 1, 4]]</code>，输出 <code>3</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>用三个通道分别记录末间刷红、绿、蓝时的最小前缀总费用。</strong></p>
+            <p>首间房直接用各颜色原价。之后每种颜色从上一间的另两种颜色中取费用较小的，再加当前费用。</p>
+
+            <figure class="problem-visual">
+              <figcaption>状态演示</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>上一间</small><strong>红 2、绿 5、蓝 7</strong></li>
+                <li><small>更新绿通道</small><strong>min(2, 7) + 1 = 3</strong></li>
+                <li><small>三个末态</small><strong>红 8、绿 3、蓝 6</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for red_cost, green_cost, blue_cost in costs:
+    red, green, blue = (
+        red_cost + min(green, blue),
+        green_cost + min(red, blue),
+        blue_cost + min(red, green),
+    )</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def min_paint_cost(costs):
+    red = green = blue = 0
+    for red_cost, green_cost, blue_cost in costs:
+        red, green, blue = (
+            red_cost + min(green, blue),
+            green_cost + min(red, blue),
+            blue_cost + min(red, green),
+        )
+    return min(red, green, blue)</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-256-review">
+              <h4 id="method-problem-256-review">评述</h4>
+              <p>三个通道必须读取同一轮的旧值。元组赋值先计算右侧，再一次性更新。时间 O(n)，空间 O(1)。</p>
+            </aside>
+          </section>
+
+          <section class="coin-variant problem-card" id="method-problem-673" aria-labelledby="method-problem-673-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-673-title"><span lang="en">Number of Longest Increasing Subsequence</span> · 673</h3>
+              <a href="https://leetcode.com/problems/number-of-longest-increasing-subsequence/" aria-label="力扣参考题 673 · Number of Longest Increasing Subsequence">力扣参考题</a>
+            </header>
+            <p>统计达到全局最大长度的严格递增子序列个数。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>nums = [1, 3, 2, 4]</code>，输出 <code>2</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>length[i]</code> 记录以 i 结尾的最长长度，<code>count[i]</code> 记录达到该长度的方案数。</strong></p>
+            <p>每项从长度 1、个数 1 起步。合法前驱带来更长序列时更新两个通道，长度相同时只累加计数。</p>
+
+            <figure class="problem-visual" data-standard-demo="lisCount">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>经由 3</small><strong>1 → 3 → 4</strong></li>
+                <li><small>经由 2</small><strong>1 → 2 → 4</strong></li>
+                <li><small>到达 4</small><strong>最长为 3，共 2 种</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for j in range(i):
+    if nums[j] &gt;= end:
+        continue
+    candidate = length[j] + 1
+    if candidate &gt; length[i]:
+        length[i], count[i] = candidate, count[j]
+    elif candidate == length[i]:
+        count[i] += count[j]</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def number_of_lis(nums):
+    length = [1] * len(nums)
+    count = [1] * len(nums)
+    for i, end in enumerate(nums):
+        for j in range(i):
+            if nums[j] &gt;= end:
+                continue
+            candidate = length[j] + 1
+            if candidate &gt; length[i]:
+                length[i], count[i] = candidate, count[j]
+            elif candidate == length[i]:
+                count[i] += count[j]
+    longest = max(length, default=0)
+    return sum(ways for size, ways in zip(length, count) if size == longest)</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-673-review">
+              <h4 id="method-problem-673-review">评述</h4>
+              <p>最后只汇总长度等于全局最大值的结尾。时间 O(n²)，空间 O(n)。</p>
+              <p><a href="#standard-unbounded">回看按前缀筛选前驱的方法</a></p>
+            </aside>
+          </section>
+        </section>
+        <section id="dp-grid" class="lesson-section">
+          <h2>2D DP · Matrix / Board</h2>
+          <p>用行列坐标定位子问题。<a href="#method-problem-542">01 Matrix（542）</a>也用行列状态，通过两趟扫描完成转移。</p>
+
+          <section class="coin-variant problem-card" id="method-problem-62" aria-labelledby="method-problem-62-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-62-title"><span lang="en">Unique Paths</span> · 62</h3>
+              <a href="https://leetcode.com/problems/unique-paths/" aria-label="力扣参考题 62 · Unique Paths">力扣参考题</a>
+            </header>
+            <p>从空网格左上走到右下，只能向下或向右，求路径数。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>rows = 2, cols = 3</code>，输出 <code>3</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[row][col]</code> 是到达这一格的路径数。</strong></p>
+            <p>首行首列各只有一种走法。内部的路径要么由上到达，要么由左到达，把两个互斥来路相加。</p>
+
+            <figure class="problem-visual">
+              <figcaption>状态依赖图</figcaption>
+              <div class="dp-state-diagram">
+                <ul class="dp-state-branches">
+                  <li class="dp-state-branch">
+                    <div class="dp-state-node" data-tone="source"><small>来自上方</small><strong>dp[0][2] = 1</strong></div>
+                    <span class="dp-state-arrow" aria-hidden="true"></span>
+                  </li>
+                  <li class="dp-state-branch">
+                    <div class="dp-state-node" data-tone="source"><small>来自左方</small><strong>dp[1][1] = 2</strong></div>
+                    <span class="dp-state-arrow" aria-hidden="true"></span>
+                  </li>
+                </ul>
+                <div class="dp-state-node" data-tone="current">
+                  <small class="dp-state-operation">两条来路相加</small>
+                  <small>dp[1][2]</small><strong>1 + 2 = 3</strong>
+                </div>
+              </div>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for row in range(1, rows):
+    for col in range(1, cols):
+        dp[row][col] = dp[row - 1][col] + dp[row][col - 1]</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def unique_paths(rows, cols):
+    dp = [[1] * cols for _ in range(rows)]
+    for row in range(1, rows):
+        for col in range(1, cols):
+            dp[row][col] = dp[row - 1][col] + dp[row][col - 1]
+    return dp[-1][-1]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-62-review">
+              <h4 id="method-problem-62-review">评述</h4>
+              <p>逐行从左到右时依赖已经就绪。时间和空间均为 O(rows × cols)，可滚到一行。</p>
+            </aside>
+          </section>
+
+          <section class="coin-variant problem-card" id="method-problem-63" aria-labelledby="method-problem-63-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-63-title"><span lang="en">Unique Paths II</span> · 63</h3>
+              <a href="https://leetcode.com/problems/unique-paths-ii/" aria-label="力扣参考题 63 · Unique Paths II">力扣参考题</a>
+            </header>
+            <p>网格里有障碍，统计只向右或向下走到终点的路径数。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>grid = [[0, 1, 0], [0, 0, 0]]</code>，输出 <code>1</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>滚动数组 <code>dp[col]</code> 在更新前是上方路径数，更新后是当前格路径数。</strong></p>
+            <p>遇到障碍就清零，空格将左侧路径数加到上方路径数。令 dp[0] 初始为 1，统一处理起点被挡住的情况。</p>
+
+            <figure class="problem-visual">
+              <figcaption>状态演示</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>第一行</small><strong>1、0、0</strong></li>
+                <li><small>第二行</small><strong>1、1、1</strong></li>
+                <li><small>到终点</small><strong>1 条路径</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for row in grid:
+    for col, blocked in enumerate(row):
+        if blocked:
+            dp[col] = 0
+        elif col &gt; 0:
+            dp[col] += dp[col - 1]</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def paths_with_obstacles(grid):
+    dp = [1] + [0] * (len(grid[0]) - 1)
+    for row in grid:
+        for col, blocked in enumerate(row):
+            if blocked:
+                dp[col] = 0
+            elif col &gt; 0:
+                dp[col] += dp[col - 1]
+    return dp[-1]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-63-review">
+              <h4 id="method-problem-63-review">评述</h4>
+              <p>首行和首列也要经过障碍判断。时间 O(rows × cols)，空间 O(cols)。</p>
+            </aside>
+          </section>
+
+          <section class="coin-variant problem-card" id="method-problem-221" aria-labelledby="method-problem-221-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-221-title"><span lang="en">Maximal Square</span> · 221</h3>
+              <a href="https://leetcode.com/problems/maximal-square/" aria-label="力扣参考题 221 · Maximal Square">力扣参考题</a>
+            </header>
+            <p>求 0/1 矩阵中全为 1 的最大正方形面积。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>matrix = [['1', '1', '0'], ['1', '1', '1']]</code>，输出 <code>4</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[i][j]</code> 是以输入格 (i−1, j−1) 为右下角的最大边长。</strong></p>
+            <p>当前格是 0 时边长为 0。是 1 时，能够同时延伸的边长受上、左、左上三处中最短的边长限制。</p>
+
+            <figure class="problem-visual">
+              <figcaption>状态演示</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>右下角候选格</small><strong>(1, 1)</strong></li>
+                <li><small>上、左、左上</small><strong>边长都是 1</strong></li>
+                <li><small>新增一圈</small><strong>边长 2，面积 4</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>if value == "1":
+    dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])
+    longest = max(longest, dp[i][j])</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def maximal_square(matrix):
+    rows, cols = len(matrix), len(matrix[0])
+    dp = [[0] * (cols + 1) for _ in range(rows + 1)]
+    longest = 0
+    for i, row in enumerate(matrix, 1):
+        for j, value in enumerate(row, 1):
+            if value == "1":
+                dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])
+                longest = max(longest, dp[i][j])
+    return longest * longest</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-221-review">
+              <h4 id="method-problem-221-review">评述</h4>
+              <p>补一圈 0 作为边界，统一首行和首列转移。全表取最大边长再平方，时间和空间均为 O(rows × cols)。</p>
+            </aside>
+          </section>
+
+          <section class="coin-variant problem-card" id="method-problem-329" aria-labelledby="method-problem-329-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-329-title"><span lang="en">Longest Increasing Path in a Matrix</span> · 329</h3>
+              <a href="https://leetcode.com/problems/longest-increasing-path-in-a-matrix/" aria-label="力扣参考题 329 · Longest Increasing Path in a Matrix">力扣参考题</a>
+            </header>
+            <p>在网格中每步移动到数值更大的上下左右邻格，求最长路径长度。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>matrix = [[3, 4], [2, 5]]</code>，输出 <code>4</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[row][col]</code> 是从该格出发的最长递增路径长度。</strong></p>
+            <p>一条路径长度至少为 1。按格值降序处理，读取数值更大的邻格时，该邻格的答案已经就绪。</p>
+
+            <figure class="problem-visual">
+              <figcaption>状态演示</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>最大格 5</small><strong>长度 1</strong></li>
+                <li><small>从 3 出发</small><strong>3 → 4 → 5，长度 3</strong></li>
+                <li><small>从 2 出发</small><strong>2 → 3 → 4 → 5，长度 4</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+    r, c = row + dr, col + dc
+    if 0 &lt;= r &lt; rows and 0 &lt;= c &lt; cols and matrix[r][c] &gt; value:
+        dp[row][col] = max(dp[row][col], 1 + dp[r][c])</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def longest_increasing_path(matrix):
+    rows, cols = len(matrix), len(matrix[0])
+    cells = sorted(
+        ((matrix[r][c], r, c) for r in range(rows) for c in range(cols)),
+        reverse=True,
+    )
+    dp = [[1] * cols for _ in range(rows)]
+    for value, row, col in cells:
+        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            r, c = row + dr, col + dc
+            if 0 &lt;= r &lt; rows and 0 &lt;= c &lt; cols and matrix[r][c] &gt; value:
+                dp[row][col] = max(dp[row][col], 1 + dp[r][c])
+    return max(map(max, dp))</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-329-review">
+              <h4 id="method-problem-329-review">评述</h4>
+              <p>严格递增的依赖无环，也可用 DFS 记忆化。这里显式排序，K 为格子数，时间 O(K log K)，空间 O(K)。</p>
+            </aside>
+          </section>
+        </section>
+        <section id="dp-prefixes" class="lesson-section">
+          <h2>2D DP · String / 双序列</h2>
+          <p>两个下标分别表示两个序列的前缀长度。要先说明表中记录的是长度、代价、可行性还是方案数。</p>
+
+          <section class="coin-variant problem-card" id="method-problem-72" aria-labelledby="method-problem-72-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-72-title"><span lang="en">Edit Distance</span> · 72</h3>
+              <a href="https://leetcode.com/problems/edit-distance/" aria-label="力扣参考题 72 · Edit Distance">力扣参考题</a>
+            </header>
+            <p>求把一个字符串改成另一个所需的最少插入、删除、替换次数。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>source = 'cat', target = 'cut'</code>，输出 <code>1</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[i][j]</code> 是把第一个串的前 i 个字符改成第二个串前 j 个字符的最少次数。</strong></p>
+            <p>一边为空时只能逐字插入或删除。末字符相同就沿用左上。末字符不同时，对应删除、插入和替换的上、左、左上各加一次，取最小。</p>
+
+            <figure class="problem-visual">
+              <figcaption>状态演示</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>匹配 c</small><strong>消耗 0 次</strong></li>
+                <li><small>a 改为 u</small><strong>替换 1 次</strong></li>
+                <li><small>匹配 t</small><strong>答案仍为 1</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>if a == b:
+    dp[i][j] = dp[i - 1][j - 1]
+else:
+    dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def edit_distance(source, target):
+    m, n = len(source), len(target)
+    dp = [list(range(n + 1))] + [[i] + [0] * n for i in range(1, m + 1)]
+    for i, a in enumerate(source, 1):
+        for j, b in enumerate(target, 1):
+            if a == b:
+                dp[i][j] = dp[i - 1][j - 1]
+            else:
+                dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])
+    return dp[m][n]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-72-review">
+              <h4 id="method-problem-72-review">评述</h4>
+              <p>三种操作对应三条不同来路。时间和空间均为 O(mn)。</p>
+            </aside>
+          </section>
+
+          <section class="coin-variant problem-card" id="method-problem-718" aria-labelledby="method-problem-718-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-718-title"><span lang="en">Maximum Length of Repeated Subarray</span> · 718</h3>
+              <a href="https://leetcode.com/problems/maximum-length-of-repeated-subarray/" aria-label="力扣参考题 718 · Maximum Length of Repeated Subarray">力扣参考题</a>
+            </header>
+            <p>求两个数组中最长的相同连续片段长度。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>a = [1, 2, 3, 2], b = [3, 2, 4]</code>，输出 <code>2</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[i][j]</code> 是两个前缀结尾处的最长公共后缀长度。</strong></p>
+            <p>末项相同就把左上角的公共后缀长度加 1。末项不同就归零。扫描全表，保留任何位置出现过的最大长度。</p>
+
+            <figure class="problem-visual">
+              <figcaption>状态演示</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>对齐 3 与 3</small><strong>公共后缀 [3]</strong></li>
+                <li><small>再对齐 2 与 2</small><strong>公共后缀 [3, 2]</strong></li>
+                <li><small>记录全局最大</small><strong>长度 2</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>dp[i][j] = dp[i - 1][j - 1] + 1 if x == y else 0
+best = max(best, dp[i][j])</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def repeated_subarray(a, b):
+    dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+    best = 0
+    for i, x in enumerate(a, 1):
+        for j, y in enumerate(b, 1):
+            dp[i][j] = dp[i - 1][j - 1] + 1 if x == y else 0
+            best = max(best, dp[i][j])
+    return best</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-718-review">
+              <h4 id="method-problem-718-review">评述</h4>
+              <p>状态记录连续的公共后缀。时间和空间均为 O(mn)。</p>
+            </aside>
+          </section>
+
+          <section class="coin-variant problem-card" id="method-problem-1143" aria-labelledby="method-problem-1143-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-1143-title"><span lang="en">Longest Common Subsequence</span> · 1143</h3>
+              <a href="https://leetcode.com/problems/longest-common-subsequence/" aria-label="力扣参考题 1143 · Longest Common Subsequence">力扣参考题</a>
+            </header>
+            <p>在两个字符串中各删去若干字符，求能保留的最长相同序列长度。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>a = 'abdc', b = 'adc'</code>，输出 <code>3</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[i][j]</code> 是两个前缀的最长公共子序列长度。</strong></p>
+            <p>末字符相同就把左上角的答案加 1。否则至少要丢掉一侧末字符，取上方和左方的较大值。</p>
+
+            <figure class="problem-visual">
+              <figcaption>状态演示</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>匹配 a</small><strong>长度 1</strong></li>
+                <li><small>跳过 b 后匹配 d</small><strong>长度 2</strong></li>
+                <li><small>匹配 c</small><strong>长度 3</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>if x == y:
+    dp[i][j] = 1 + dp[i - 1][j - 1]
+else:
+    dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def lcs_length(a, b):
+    dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+    for i, x in enumerate(a, 1):
+        for j, y in enumerate(b, 1):
+            if x == y:
+                dp[i][j] = 1 + dp[i - 1][j - 1]
+            else:
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+    return dp[-1][-1]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-1143-review">
+              <h4 id="method-problem-1143-review">评述</h4>
+              <p>子序列允许跳过字符，答案在右下角。时间和空间均为 O(mn)。</p>
+            </aside>
+          </section>
+
+          <section class="coin-variant problem-card" id="method-problem-583" aria-labelledby="method-problem-583-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-583-title"><span lang="en">Delete Operation for Two Strings</span> · 583</h3>
+              <a href="https://leetcode.com/problems/delete-operation-for-two-strings/" aria-label="力扣参考题 583 · Delete Operation for Two Strings">力扣参考题</a>
+            </header>
+            <p>只能删除字符，求让两个字符串相同的最少删除次数。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>a = 'seat', b = 'heat'</code>，输出 <code>2</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>用最长公共子序列的长度 L 表示两串最多能共同保留的字符数。</strong></p>
+            <p>分别计算两个前缀的 LCS。若最大保留长度为 L，两个串分别要删除 m−L 和 n−L 个字符。</p>
+
+            <figure class="problem-visual">
+              <figcaption>状态演示</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>共同保留</small><strong>eat，长度 3</strong></li>
+                <li><small>从 seat 删除</small><strong>s</strong></li>
+                <li><small>从 heat 删除</small><strong>h，合计 2 次</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>kept = dp[m][n]
+return (m - kept) + (n - kept)</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def min_deletions(a, b):
+    m, n = len(a), len(b)
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+    for i, x in enumerate(a, 1):
+        for j, y in enumerate(b, 1):
+            dp[i][j] = (dp[i - 1][j - 1] + 1 if x == y
+                        else max(dp[i - 1][j], dp[i][j - 1]))
+    kept = dp[m][n]
+    return (m - kept) + (n - kept)
+</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-583-review">
+              <h4 id="method-problem-583-review">评述</h4>
+              <p>转移和最长公共子序列相同，最终把共同长度换算成删除次数。时间和空间均为 O(mn)。</p>
+              <p><a href="#method-problem-1143">查看 LCS 转移图解</a></p>
+            </aside>
+          </section>
+
+          <section class="coin-variant problem-card" id="method-problem-97" aria-labelledby="method-problem-97-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-97-title"><span lang="en">Interleaving String</span> · 97</h3>
+              <a href="https://leetcode.com/problems/interleaving-string/" aria-label="力扣参考题 97 · Interleaving String">力扣参考题</a>
+            </header>
+            <p>判断目标串能否由两个源串交错组成，并保持各源串的字符顺序。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>a = 'ac', b = 'bd', target = 'abcd'</code>，输出 <code>True</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[i][j]</code> 表示两源串的前 i、前 j 个字符能否交错成目标串的前 i+j 个字符。</strong></p>
+            <p>如果目标末字符来自第一个串，就检查上格和它的末字符。来自第二个串则检查左格。两条来路取逻辑或。</p>
+
+            <figure class="problem-visual">
+              <figcaption>状态演示</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>已拼 a、b</small><strong>dp[1][1] 为真</strong></li>
+                <li><small>接上源串 1 的 c</small><strong>dp[2][1] 为真</strong></li>
+                <li><small>接上源串 2 的 d</small><strong>dp[2][2] 为真</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>last = target[i + j - 1]
+from_a = i &gt; 0 and dp[i - 1][j] and a[i - 1] == last
+from_b = j &gt; 0 and dp[i][j - 1] and b[j - 1] == last
+dp[i][j] = from_a or from_b</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def is_interleave(a, b, target):
+    m, n = len(a), len(b)
+    if m + n != len(target):
+        return False
+    dp = [[False] * (n + 1) for _ in range(m + 1)]
+    dp[0][0] = True
+    for i in range(m + 1):
+        for j in range(n + 1):
+            if i == j == 0:
+                continue
+            last = target[i + j - 1]
+            from_a = i &gt; 0 and dp[i - 1][j] and a[i - 1] == last
+            from_b = j &gt; 0 and dp[i][j - 1] and b[j - 1] == last
+            dp[i][j] = from_a or from_b
+    return dp[m][n]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-97-review">
+              <h4 id="method-problem-97-review">评述</h4>
+              <p>先检查目标长度是否等于源串长度之和。时间和空间均为 O((m+1)(n+1))。</p>
+            </aside>
+          </section>
+
+          <section class="coin-variant problem-card" id="method-problem-115" aria-labelledby="method-problem-115-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-115-title"><span lang="en">Distinct Subsequences</span> · 115</h3>
+              <a href="https://leetcode.com/problems/distinct-subsequences/" aria-label="力扣参考题 115 · Distinct Subsequences">力扣参考题</a>
+            </header>
+            <p>统计从源串选取下标、拼出目标串的方案数。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>source = 'aab', target = 'ab'</code>，输出 <code>2</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[i][j]</code> 是从源串前 i 个字符选出目标串前 j 个字符的方案数。</strong></p>
+            <p>永远可以跳过源串末字符，沿用上格。如果末字符和目标末字符相同，还可以选它，加上左上格。</p>
+
+            <figure class="problem-visual">
+              <figcaption>状态演示</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>用第 1 个 a</small><strong>下标 0、2</strong></li>
+                <li><small>用第 2 个 a</small><strong>下标 1、2</strong></li>
+                <li><small>合计</small><strong>2 种选法</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>dp[i][j] = dp[i - 1][j]
+if x == y:
+    dp[i][j] += dp[i - 1][j - 1]</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def num_distinct(source, target):
+    dp = [[1] + [0] * len(target) for _ in range(len(source) + 1)]
+    for i, x in enumerate(source, 1):
+        for j, y in enumerate(target, 1):
+            dp[i][j] = dp[i - 1][j]
+            if x == y:
+                dp[i][j] += dp[i - 1][j - 1]
+    return dp[-1][-1]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-115-review">
+              <h4 id="method-problem-115-review">评述</h4>
+              <p>空目标有一种空选法。两条来路按是否选中源串的当前字符划分，互不重叠。时间和空间均为 O(mn)。</p>
+            </aside>
+          </section>
+        </section>
+        <section id="dp-other-dimensions" class="lesson-section">
+          <h2>2D DP · String / 单序列</h2>
+
+          <section class="coin-variant problem-card" id="method-problem-5" aria-labelledby="method-problem-5-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-5-title"><span lang="en">Longest Palindromic Substring</span> · 5</h3>
+              <a href="https://leetcode.com/problems/longest-palindromic-substring/" aria-label="力扣参考题 5 · Longest Palindromic Substring">力扣参考题</a>
+            </header>
+            <p>在一个字符串里找最长的连续回文片段。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>s = 'forgeeksskeegfor'</code>，输出 <code>'geeksskeeg'</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[left][right]</code> 表示该闭区间内的字符串是否为回文。</strong></p>
+            <p>两端相同，且长度不超过 2 或内部已判定为回文时，当前区间成立。区间按长度从小到大处理。</p>
+
+            <figure class="problem-visual">
+              <figcaption>状态演示</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>最内层</small><strong>ss 是回文</strong></li>
+                <li><small>向两侧扩展</small><strong>kssk → eksske</strong></li>
+                <li><small>继续扩展</small><strong>得到 geeksskeeg</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>dp[left][right] = s[left] == s[right] and (
+    length &lt;= 2 or dp[left + 1][right - 1]
+)
+if dp[left][right] and length &gt; best:
+    start, best = left, length</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def longest_palindrome(s):
+    n = len(s)
+    dp = [[False] * n for _ in range(n)]
+    start = best = 0
+    for length in range(1, n + 1):
+        for left in range(n - length + 1):
+            right = left + length - 1
+            dp[left][right] = s[left] == s[right] and (
+                length &lt;= 2 or dp[left + 1][right - 1]
+            )
+            if dp[left][right] and length &gt; best:
+                start, best = left, length
+    return s[start:start + best]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-5-review">
+              <h4 id="method-problem-5-review">评述</h4>
+              <p>记录最优区间的起点和长度才能返回子串。时间和空间均为 O(n²)。</p>
+            </aside>
+          </section>
+        </section>
+        <section id="dp-dice" class="lesson-section">
+          <h2>其他二维状态</h2>
+
+          <section class="coin-variant problem-card" id="method-problem-1155" aria-labelledby="method-problem-1155-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-1155-title"><span lang="en">Number of Dice Rolls With Target Sum</span> · 1155</h3>
+              <a href="https://leetcode.com/problems/number-of-dice-rolls-with-target-sum/" aria-label="力扣参考题 1155 · Number of Dice Rolls With Target Sum">力扣参考题</a>
+            </header>
+            <p>给定骰子数量和每枚的面数，统计点数和等于目标的掷法。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>dice = 2, faces = 6, target = 4</code>，输出 <code>3</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[d][total]</code> 是掷 d 枚骰子得到 total 的方案数。</strong></p>
+            <p>第 0 轮只有总和 0 可达。枚举最后一枚骰子的点数 face，再加上上一轮得到 total−face 的方案数。</p>
+
+            <figure class="problem-visual">
+              <figcaption>状态演示</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>最后掷出 1</small><strong>前一枚是 3</strong></li>
+                <li><small>最后掷出 2</small><strong>前一枚是 2</strong></li>
+                <li><small>最后掷出 3</small><strong>前一枚是 1，合计 3 种</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>dp[d][total] = sum(
+    dp[d - 1][total - face] for face in range(1, min(faces, total) + 1)
+) % modulus</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def dice_rolls(dice, faces, target):
+    modulus = 10**9 + 7
+    dp = [[0] * (target + 1) for _ in range(dice + 1)]
+    dp[0][0] = 1
+    for d in range(1, dice + 1):
+        for total in range(1, target + 1):
+            dp[d][total] = sum(
+                dp[d - 1][total - face] for face in range(1, min(faces, total) + 1)
+            ) % modulus
+    return dp[dice][target]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-1155-review">
+              <h4 id="method-problem-1155-review">评述</h4>
+              <p>每轮只依赖上一轮，可滚动保存。直接填表的时间 O(dice × target × faces)，空间 O(dice × target)。</p>
+            </aside>
+          </section>
+        </section>
+        <footer class="source"><a href="../markdown/recursive_DP.md#2-multi-channel-dp-2d-dp">查看 Markdown 原笔记</a></footer>
+      </article>
+
+      <article id="multiple-rounds-dp" data-lesson data-chapter="methodology">
+        <header class="chapter">
+          <p class="chapter-path">1.3.2.3 <span>DP / Methodology</span></p>
+          <h1>Multiple-rounds DP</h1>
+          <p>按轮扩展或合并子问题。写清每轮处理什么，再判断转移应读上一轮、当前轮，还是另一个方向的结果。</p>
+        </header>
+        <section id="dp-two-passes" class="lesson-section">
+          <h2>Two rounds DP</h2>
+          <p>从不同方向扫描，合并各趟算出的状态。</p>
+
+          <section class="coin-variant problem-card" id="method-problem-821" aria-labelledby="method-problem-821-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-821-title"><span lang="en">Shortest Distance to a Character</span> · 821</h3>
+              <a href="https://leetcode.com/problems/shortest-distance-to-a-character/" aria-label="力扣参考题 821 · Shortest Distance to a Character">力扣参考题</a>
+            </header>
+            <p>对字符串中的每个位置，求到最近目标字符的距离。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>s = 'axaax', target = 'x'</code>，输出 <code>[1, 0, 1, 1, 0]</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dist[i]</code> 先记录到左侧最近目标的距离，第二趟再与右侧距离取最小值。</strong></p>
+            <p>第一趟遇到目标就更新最近的左侧下标。第二趟反向维护右侧下标，尚无目标的一侧按无穷远处理。</p>
+
+            <figure class="problem-visual">
+              <figcaption>状态演示</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>从左看下标 3</small><strong>离下标 1 的 x 有 2 格</strong></li>
+                <li><small>从右看下标 3</small><strong>离下标 4 的 x 有 1 格</strong></li>
+                <li><small>两趟合并</small><strong>dist[3] = 1</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i, ch in enumerate(s):
+    if ch == target:
+        nearest = i
+    if nearest is not None:
+        dist[i] = i - nearest
+
+nearest = None
+for i in range(n - 1, -1, -1):
+    if s[i] == target:
+        nearest = i
+    if nearest is not None:
+        dist[i] = min(dist[i], nearest - i)</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def shortest_to_char(s, target):
+    n = len(s)
+    dist = [n] * n
+    nearest = None
+    for i, ch in enumerate(s):
+        if ch == target:
+            nearest = i
+        if nearest is not None:
+            dist[i] = i - nearest
+
+    nearest = None
+    for i in range(n - 1, -1, -1):
+        if s[i] == target:
+            nearest = i
+        if nearest is not None:
+            dist[i] = min(dist[i], nearest - i)
+    return dist</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-821-review">
+              <h4 id="method-problem-821-review">评述</h4>
+              <p>每趟扫描只维护一个最近下标。时间 O(n)，返回数组占 O(n) 空间。</p>
+            </aside>
+          </section>
+
+          <section class="coin-variant problem-card" id="method-problem-542" aria-labelledby="method-problem-542-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-542-title"><span lang="en">01 Matrix</span> · 542</h3>
+              <a href="https://leetcode.com/problems/01-matrix/" aria-label="力扣参考题 542 · 01 Matrix">力扣参考题</a>
+            </header>
+            <p>对 0/1 网格的每一格，求它到最近 0 的四邻域距离。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>matrix = [[0, 1, 1], [1, 1, 0]]</code>，输出 <code>[[0, 1, 1], [1, 1, 0]]</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dist[row][col]</code> 是当前找到的到 0 的最短距离。</strong></p>
+            <p>0 格已经确定为 0，其余先视作无穷远。正向读上和左，反向读下和右。每次把邻格距离加 1，与原值取最小。</p>
+
+            <figure class="problem-visual">
+              <figcaption>状态演示</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>正扫右上格</small><strong>离左上 0 有 2 步</strong></li>
+                <li><small>逆扫同一格</small><strong>下方就是 0</strong></li>
+                <li><small>更新</small><strong>min(2, 1) = 1</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i in range(rows):
+    for j in range(cols):
+        if i &gt; 0:
+            dist[i][j] = min(dist[i][j], dist[i - 1][j] + 1)
+        if j &gt; 0:
+            dist[i][j] = min(dist[i][j], dist[i][j - 1] + 1)
+
+for i in range(rows - 1, -1, -1):
+    for j in range(cols - 1, -1, -1):
+        if i + 1 &lt; rows:
+            dist[i][j] = min(dist[i][j], dist[i + 1][j] + 1)
+        if j + 1 &lt; cols:
+            dist[i][j] = min(dist[i][j], dist[i][j + 1] + 1)</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def update_matrix(matrix):
+    rows, cols = len(matrix), len(matrix[0])
+    unreachable = rows + cols
+    dist = [[0 if value == 0 else unreachable for value in row] for row in matrix]
+    for i in range(rows):
+        for j in range(cols):
+            if i &gt; 0:
+                dist[i][j] = min(dist[i][j], dist[i - 1][j] + 1)
+            if j &gt; 0:
+                dist[i][j] = min(dist[i][j], dist[i][j - 1] + 1)
+
+    for i in range(rows - 1, -1, -1):
+        for j in range(cols - 1, -1, -1):
+            if i + 1 &lt; rows:
+                dist[i][j] = min(dist[i][j], dist[i + 1][j] + 1)
+            if j + 1 &lt; cols:
+                dist[i][j] = min(dist[i][j], dist[i][j + 1] + 1)
+    return dist</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-542-review">
+              <h4 id="method-problem-542-review">评述</h4>
+              <p>最短路可选为单调行列路径，每趟传递两个方向。时间 O(rows × cols)，返回矩阵占同阶空间。</p>
+              <p><a href="#dp-grid">回看二维网格状态</a></p>
+            </aside>
+          </section>
+        </section>
+        <section id="dp-item-rounds" class="lesson-section">
+          <h2>Multi-rounds DP</h2>
+          <p>每轮引入一个面额或一件物品，基于已处理对象的结果，生成加入当前对象后的状态。</p>
+          <p>以 <a href="#method-problem-knapsack">0/1 背包</a>为例，二维表的每一行只从上一行转移。若压成一行，容量的处理顺序必须保留这种依赖。</p>
+        </section>
+        <section id="dp-round-order" class="lesson-section">
+          <h2>背包与遍历方向</h2>
+          <p>压缩成一行后，容量的遍历方向决定了读到的是上一轮还是当前轮的状态。</p>
+
+          <section class="coin-variant problem-card" id="method-problem-knapsack" aria-labelledby="method-problem-knapsack-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-knapsack-title"><span lang="en">0/1 Knapsack</span></h3>
+            </header>
+            <p>每件物品最多选一次。给定容量上限，求装入物品的最大总价值。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>items = [(2, 3), (3, 5)], capacity = 5</code>，输出 <code>8</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[cap]</code> 是当前已处理物品在容量上限 cap 下的最大价值。</strong></p>
+            <p>每轮加入一个物品。跳过时沿用原值，选中时读取旧的 dp[cap−weight] 再加当前价值。容量倒序保证较小位置仍是上一轮。</p>
+
+            <figure class="problem-visual">
+              <figcaption>状态依赖图</figcaption>
+              <div class="dp-state-diagram">
+                <ul class="dp-state-branches">
+                  <li class="dp-state-branch">
+                    <div class="dp-state-node" data-tone="source"><small>跳过重量为 3 的物品</small><strong>旧 dp[5] = 3</strong></div>
+                    <span class="dp-state-arrow" aria-hidden="true"></span>
+                  </li>
+                  <li class="dp-state-branch">
+                    <div class="dp-state-node" data-tone="source"><small>选重量为 3 的物品</small><strong>旧 dp[2] + 5 = 8</strong></div>
+                    <span class="dp-state-arrow" aria-hidden="true"></span>
+                  </li>
+                </ul>
+                <div class="dp-state-node" data-tone="current">
+                  <small class="dp-state-operation">取较大价值</small>
+                  <small>新 dp[5]</small><strong>max(3, 8) = 8</strong>
+                </div>
+              </div>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for weight, value in items:
+    for cap in range(capacity, weight - 1, -1):
+        dp[cap] = max(dp[cap], dp[cap - weight] + value)</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def knapsack(items, capacity):
+    dp = [0] * (capacity + 1)
+    for weight, value in items:
+        for cap in range(capacity, weight - 1, -1):
+            dp[cap] = max(dp[cap], dp[cap - weight] + value)
+    return dp[capacity]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-knapsack-review">
+              <h4 id="method-problem-knapsack-review">评述</h4>
+              <p>表里记录容量上限内的最优值，未选物品时初始值为 0。时间 O(物品数 × capacity)，空间 O(capacity)。</p>
+              <p><a href="#finite-descending">查看 Classic 的倒序更新演示</a></p>
+            </aside>
+          </section>
+
+          <section class="coin-variant problem-card" id="method-problem-518" aria-labelledby="method-problem-518-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-518-title"><span lang="en">Coin Change II</span> · 518</h3>
+              <a href="https://leetcode.com/problems/coin-change-ii/" aria-label="力扣参考题 518 · Coin Change II">力扣参考题</a>
+            </header>
+            <p>每种面额可用任意枚，统计凑出指定金额的不计顺序组合数。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>coins = [1, 2], amount = 4</code>，输出 <code>3</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[total]</code> 是用已处理的面额凑出 total 的组合数。</strong></p>
+            <p>面额在外层，每轮允许加入一种面额。金额从小到大，读取当前轮较小金额的值，以允许再次使用当前面额。</p>
+
+            <figure class="problem-visual">
+              <figcaption>状态演示</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>只用面额 1</small><strong>1+1+1+1</strong></li>
+                <li><small>加入面额 2</small><strong>多出 2+1+1</strong></li>
+                <li><small>复用面额 2</small><strong>多出 2+2，合计 3 种</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for coin in coins:
+    for total in range(coin, amount + 1):
+        dp[total] += dp[total - coin]</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def change_combinations(coins, amount):
+    dp = [1] + [0] * amount
+    for coin in coins:
+        for total in range(coin, amount + 1):
+            dp[total] += dp[total - coin]
+    return dp[amount]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-518-review">
+              <h4 id="method-problem-518-review">评述</h4>
+              <p>面额的处理次序为组合规定了唯一的增加顺序。时间 O(amount × 面额数)，空间 O(amount)。</p>
+              <p><a href="#counting">查看 Classic 的组合计数演示</a></p>
+            </aside>
+          </section>
+        </section>
+        <section id="dp-knapsack-variants" class="lesson-section">
+          <h2>背包变体</h2>
+
+          <section class="coin-variant problem-card" id="method-problem-474" aria-labelledby="method-problem-474-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-474-title"><span lang="en">Ones and Zeroes</span> · 474</h3>
+              <a href="https://leetcode.com/problems/ones-and-zeroes/" aria-label="力扣参考题 474 · Ones and Zeroes">力扣参考题</a>
+            </header>
+            <p>在 0 和 1 的数量上限内，选尽量多的二进制字符串。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>strs = ['10', '0', '1'], m = 1, n = 1</code>，输出 <code>2</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[i][j]</code> 是在两个容量上限 i、j 下最多能选的字符串数。</strong></p>
+            <p>每轮计算当前字符串消耗的零和一。选择它就从两个容量都扣除相应数量，再加 1。两个容量都倒序更新。</p>
+
+            <figure class="problem-visual">
+              <figcaption>状态演示</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>选 10</small><strong>两类容量都用完，选 1 个</strong></li>
+                <li><small>选 0</small><strong>还可用一个 1</strong></li>
+                <li><small>再选 1</small><strong>合计 2 个</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i in range(m, zeros - 1, -1):
+    for j in range(n, ones - 1, -1):
+        dp[i][j] = max(dp[i][j], dp[i - zeros][j - ones] + 1)</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def find_max_form(strs, m, n):
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+    for word in strs:
+        zeros = word.count("0")
+        ones = len(word) - zeros
+        for i in range(m, zeros - 1, -1):
+            for j in range(n, ones - 1, -1):
+                dp[i][j] = max(dp[i][j], dp[i - zeros][j - ones] + 1)
+    return dp[m][n]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-474-review">
+              <h4 id="method-problem-474-review">评述</h4>
+              <p>两维同时倒序使每个字符串只会计一次。总时间 O(字符总数 + 字符串数 × (m+1) × (n+1))，空间 O((m+1)(n+1))。</p>
+            </aside>
+          </section>
+
+          <section class="coin-variant problem-card" id="method-problem-416" aria-labelledby="method-problem-416-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-416-title"><span lang="en">Partition Equal Subset Sum</span> · 416</h3>
+              <a href="https://leetcode.com/problems/partition-equal-subset-sum/" aria-label="力扣参考题 416 · Partition Equal Subset Sum">力扣参考题</a>
+            </header>
+            <p>判断数组能否分成总和相等的两个子集。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>nums = [1, 2, 3, 4]</code>，输出 <code>True</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[total]</code> 表示已处理数字中能否选出和为 total 的子集。</strong></p>
+            <p>总和为奇数时无法平分。否则目标是总和的一半。每轮加入一个数字，从大到小合并选与不选两种可达性。</p>
+
+            <figure class="problem-visual">
+              <figcaption>状态演示</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>目标</small><strong>总和 10 的一半是 5</strong></li>
+                <li><small>选出一个子集</small><strong>1 + 4 = 5</strong></li>
+                <li><small>剩余数字</small><strong>2 + 3 = 5</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for num in nums:
+    for value in range(goal, num - 1, -1):
+        dp[value] = dp[value] or dp[value - num]</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def can_partition(nums):
+    total = sum(nums)
+    if total % 2:
+        return False
+    goal = total // 2
+    dp = [True] + [False] * goal
+    for num in nums:
+        for value in range(goal, num - 1, -1):
+            dp[value] = dp[value] or dp[value - num]
+    return dp[goal]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-416-review">
+              <h4 id="method-problem-416-review">评述</h4>
+              <p>每个数字最多选一次。设目标为 goal，时间 O(n × goal)，空间 O(goal)。</p>
+            </aside>
+          </section>
+
+          <section class="coin-variant problem-card" id="method-problem-494" aria-labelledby="method-problem-494-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-494-title"><span lang="en">Target Sum</span> · 494</h3>
+              <a href="https://leetcode.com/problems/target-sum/" aria-label="力扣参考题 494 · Target Sum">力扣参考题</a>
+            </header>
+            <p>给每个数加正号或负号，统计表达式求值等于目标的方案。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>nums = [1, 2, 2], target = 3</code>，输出 <code>1</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[i]</code> 是相对于全取负号的基准和，恰好增加 i 的方案数。</strong></p>
+            <p>基准和为 −total。把一个 num 从负改正会增加 2×num。每轮选不选一个改号数字，倒序统计，答案下标是 target + total。</p>
+
+            <figure class="problem-visual">
+              <figcaption>状态演示</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>初始</small><strong>−1−2−2 = −5</strong></li>
+                <li><small>目标</small><strong>增量需为 8</strong></li>
+                <li><small>改正两个 2</small><strong>−1+2+2 = 3</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for num in nums:
+    delta = 2 * num
+    for i in range(goal, delta - 1, -1):
+        dp[i] += dp[i - delta]</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def count_target_sum(nums, target):
+    total = sum(nums)
+    if abs(target) &gt; total:
+        return 0
+    goal = target + total
+    dp = [1] + [0] * goal
+    for num in nums:
+        delta = 2 * num
+        for i in range(goal, delta - 1, -1):
+            dp[i] += dp[i - delta]
+    return dp[goal]</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-494-review">
+              <h4 id="method-problem-494-review">评述</h4>
+              <p>值为 0 的正负号仍是两种选择，转移会把该格方案数翻倍。以 goal 为增量目标，时间 O(n × (goal+1))，空间 O(goal+1)。</p>
+              <p><a href="#finite-counting">查看 Classic 的有限硬币计数</a></p>
+            </aside>
+          </section>
+        </section>
+        <footer class="source"><a href="../markdown/recursive_DP.md#3-multiple-rounds-dp">查看 Markdown 原笔记</a></footer>
+      </article>
+
+      <article id="alternative-dp" data-lesson data-chapter="methodology">
+        <header class="chapter">
+          <p class="chapter-path">1.3.2.4 <span>DP / Methodology</span></p>
+          <h1>Alternative DP</h1>
+          <p>从前一位置的结果和随扫描维护的边界推导当前结果。跳跃游戏可以用 DP 的语言解释这种贪心扫描。</p>
+        </header>
+        <section id="alternative-reach" class="lesson-section">
+          <h2>跳跃可达性</h2>
+
+          <section class="coin-variant problem-card" id="method-problem-55" aria-labelledby="method-problem-55-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-55-title"><span lang="en">Jump Game</span> · 55</h3>
+              <a href="https://leetcode.com/problems/jump-game/" aria-label="力扣参考题 55 · Jump Game">力扣参考题</a>
+            </header>
+            <p>每一格给出最大跳跃长度，判断从起点能否跳到最后一格。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>nums = [2, 3, 0, 1, 4]</code>，输出 <code>True</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>farthest</code> 是已经扫描的可达位置所能覆盖的最远下标。</strong></p>
+            <p>若扫描下标超过 farthest，说明到不了这格。否则把现有边界与 i+nums[i] 比较，保留较远的边界。</p>
+
+            <figure class="problem-visual">
+              <figcaption>状态演示</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>扫过起点</small><strong>最远到 2</strong></li>
+                <li><small>扫到下标 1</small><strong>最远从 2 推到 4</strong></li>
+                <li><small>检查终点</small><strong>下标 4 已覆盖</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i, distance in enumerate(nums):
+    if i &gt; farthest:
+        return False
+    farthest = max(farthest, i + distance)</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def can_jump(nums):
+    if not nums:
+        return False
+    farthest = 0
+    for i, distance in enumerate(nums):
+        if i &gt; farthest:
+            return False
+        farthest = max(farthest, i + distance)
+    return True</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-55-review">
+              <h4 id="method-problem-55-review">评述</h4>
+              <p>farthest 可以视作由上一项滚动更新的 DP 状态。一次扫描，时间 O(n)，空间 O(1)。</p>
+              <p><a href="#jump-reachability">查看 Classic 的覆盖范围图解</a></p>
+            </aside>
+          </section>
+        </section>
+        <section id="alternative-minimum" class="lesson-section">
+          <h2>最少跳跃次数</h2>
+
+          <section class="coin-variant problem-card" id="method-problem-45" aria-labelledby="method-problem-45-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-45-title"><span lang="en">Jump Game II</span> · 45</h3>
+              <a href="https://leetcode.com/problems/jump-game-ii/" aria-label="力扣参考题 45 · Jump Game II">力扣参考题</a>
+            </header>
+            <p>已知能跳到最后一格，求最少需要几次跳跃。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>nums = [2, 3, 0, 1, 4]</code>，输出 <code>2</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>end</code> 是当前跳数覆盖的右边界，<code>farthest</code> 是再跳一次能覆盖的最远下标。</strong></p>
+            <p>扫描当前层可达下标，不断更新 farthest。到达当前层右边界才增加跳数并进入下一层。</p>
+
+            <figure class="problem-visual">
+              <figcaption>状态演示</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>跳 0 次</small><strong>覆盖下标 0</strong></li>
+                <li><small>跳 1 次</small><strong>覆盖下标 0–2</strong></li>
+                <li><small>跳 2 次</small><strong>下标 1 可把边界推到 4</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i in range(len(nums) - 1):
+    farthest = max(farthest, i + nums[i])
+    if i == end:
+        jumps += 1
+        end = farthest</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def min_jumps(nums):
+    jumps = end = farthest = 0
+    for i in range(len(nums) - 1):
+        farthest = max(farthest, i + nums[i])
+        if i == end:
+            jumps += 1
+            end = farthest
+    return jumps</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-45-review">
+              <h4 id="method-problem-45-review">评述</h4>
+              <p>循环只扫描到倒数第二格，避免到终点后额外增加一次跳数。时间 O(n)，空间 O(1)。</p>
+              <p><a href="#jump-minimum">查看 Classic 的分层图解</a></p>
+            </aside>
+          </section>
+        </section>
+        <footer class="source"><a href="../markdown/recursive_DP.md#extra-1-alternative-dp">查看 Markdown 原笔记</a></footer>
+      </article>
+
+      <article id="hashmap-dp" data-lesson data-chapter="methodology">
+        <header class="chapter">
+          <p class="chapter-path">1.3.2.5 <span>DP / Methodology</span></p>
+          <h1>Hashmap DP</h1>
+          <p>递归遇到同一个子问题时，用状态作键查询缓存，按需保存实际求值的状态。</p>
+        </header>
+        <section id="hashmap-cache" class="lesson-section">
+          <h2>哈希表记忆化</h2>
+          <p>先确定哪些信息能唯一决定子问题，把它们编码成字典键，例如元组或位掩码。进入递归时先查缓存，未命中时根据边界和子问题求值，返回前存入字典。用 <code>key in memo</code> 检查是否已算过，可以正确取回 <code>False</code> 或 <code>0</code>。</p>
+        </section>
+        <section id="hashmap-can-i-win" class="lesson-section">
+          <h2>位掩码与缓存</h2>
+
+          <section class="coin-variant problem-card" id="method-problem-464" aria-labelledby="method-problem-464-title">
+            <header class="problem-card-header">
+              <h3 id="method-problem-464-title"><span lang="en">Can I Win</span> · 464</h3>
+              <a href="https://leetcode.com/problems/can-i-win/" aria-label="力扣参考题 464 · Can I Win">力扣参考题</a>
+            </header>
+            <p>两人轮流选互不重复的整数，先使累计和达到或超过目标的人赢。判断先手能否保证获胜。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例输入 <code>max_number = 3, target = 4</code>，输出 <code>False</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>位掩码 <code>used</code> 标识已用数字集合，<code>memo[used]</code> 记录轮到当前玩家时能否赢。</strong></p>
+            <p>同一集合决定相同的累计和与剩余候选。若一个选项可以立即达标，或让对手进入必败态，当前状态就为真。</p>
+
+            <figure class="problem-visual">
+              <figcaption>状态演示</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>先选 1</small><strong>对手选 3 达标</strong></li>
+                <li><small>先选 2</small><strong>对手选 3 达标</strong></li>
+                <li><small>先选 3</small><strong>对手选 1 达标</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>if used in memo:
+    return memo[used]
+for choice in range(1, max_number + 1):
+    bit = 1 &lt;&lt; (choice - 1)
+    if used &amp; bit:
+        continue
+    if choice &gt;= remaining or not wins(used | bit, remaining - choice):
+        memo[used] = True
+        return True
+memo[used] = False
+return False</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def can_i_win(max_number, target):
+    if target &lt;= 0:
+        return True
+    if max_number * (max_number + 1) // 2 &lt; target:
+        return False
+    memo = {}
+
+    def wins(used, remaining):
+        if used in memo:
+            return memo[used]
+        for choice in range(1, max_number + 1):
+            bit = 1 &lt;&lt; (choice - 1)
+            if used &amp; bit:
+                continue
+            if choice &gt;= remaining or not wins(used | bit, remaining - choice):
+                memo[used] = True
+                return True
+        memo[used] = False
+        return False
+
+    return wins(0, target)</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="method-problem-464-review">
+              <h4 id="method-problem-464-review">评述</h4>
+              <p>先排除所有数字加起来仍不够的情况。设最大可选数为 m，最坏时间 O(m × 2^m)，空间 O(2^m)。</p>
+            </aside>
+          </section>
+        </section>
+        <footer class="source"><a href="../markdown/recursive_DP.md#extra-2-hashmap-dp">查看 Markdown 原笔记</a></footer>
+      </article>
+
+      <nav class="badges" id="classic" data-chapter-badges aria-label="Classic 题型">
+        <a href="#coins-change" data-topic="coins-change">Coins Change</a>
         <a href="#climbing-stairs" data-topic="climbing-stairs">Climbing Stairs</a>
         <a href="#jump-game" data-topic="jump-game">Jump Game</a>
       </nav>
 
-      <article id="coins-change" data-lesson>
+      <article id="coins-change" data-lesson data-chapter="classic">
         <header class="chapter">
-          <p class="chapter-path">1.3.2.1 <span>DP / Classic</span></p>
+          <p class="chapter-path">1.3.3.1 <span>DP / Classic</span></p>
           <h1>Coins Change</h1>
           <p>给定一个目标金额，研究如何用手里的硬币恰好凑出这个金额。</p>
         </header>
         <section id="infinite" class="lesson-section">
-          <h2><span>1.3.2.1.1</span> 无限硬币</h2>
+          <h2><span>1.3.3.1.1</span> 无限硬币</h2>
           <div class="coin-section-lead">
             <svg class="coin-illustration" viewBox="0 0 340 222" role="img" aria-labelledby="unlimited-coins-title">
               <title id="unlimited-coins-title">无限硬币。面额 1 和 2 各有无限枚。取四枚面额 2 的硬币，正好凑出 8。</title>
@@ -523,7 +2656,7 @@
         </section>
 
         <section id="finite" class="lesson-section">
-          <h2><span>1.3.2.1.2</span> 有限硬币</h2>
+          <h2><span>1.3.3.1.2</span> 有限硬币</h2>
           <div class="coin-section-lead">
             <svg class="coin-illustration" viewBox="0 0 340 222" role="img" aria-labelledby="finite-coins-title">
               <title id="finite-coins-title">有限硬币。面额 1 和 2 各有两枚。每枚最多用一次，全部加起来是 6，凑不出 8。</title>
@@ -847,7 +2980,7 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
           </section>
         </section>
         <section id="summary" class="lesson-section coin-panel closing">
-          <h2><span>1.3.2.1.3</span> 总结</h2>
+          <h2><span>1.3.3.1.3</span> 总结</h2>
           <ul>
             <li><strong>有限硬币，硬币在外，总额倒序。</strong> 外层按枚处理，同面额也逐枚算。若题目把同面额的硬币视为相同来数方案，就先分组，每组按库存枚举取几枚，总额仍倒序。</li>
             <li><strong>无限硬币默认总额优先，问组合数时用面额优先。</strong> 两种写法的总额都按从小到大更新。数排列用总额优先，最少枚数、最多枚数和可达性都可以用两种循环。</li>
@@ -855,7 +2988,7 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
           </ul>
         </section>
         <section id="practice" class="lesson-section">
-          <h2><span>1.3.2.1.4</span> 练习</h2>
+          <h2><span>1.3.3.1.4</span> 练习</h2>
           <section class="coin-panel">
             <h3>LeetCode 题单</h3>
             <ul>
@@ -867,21 +3000,42 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
               <li><a href="https://leetcode.com/problems/target-sum/">494 · 目标和</a></li>
             </ul>
           </section>
-          <details class="exercise"><summary>1. 面额只有 2，金额是 3。<a href="https://leetcode.com/problems/coin-change/" aria-label="LeetCode 322 零钱兑换">322</a> 应返回什么？</summary><p>返回 −1。<code>dp[3]</code> 只能尝试依赖 <code>dp[1]</code>，而金额 1 不可达。</p></details>
-          <details class="exercise"><summary>2. 用 [1, 2] 凑 3。分别列出 <a href="https://leetcode.com/problems/coin-change-ii/" aria-label="LeetCode 518 零钱兑换 II">518</a> 和 <a href="https://leetcode.com/problems/combination-sum-iv/" aria-label="LeetCode 377 组合总和 Ⅳ">377</a> 的方案。</summary><p><a href="https://leetcode.com/problems/coin-change-ii/" aria-label="LeetCode 518 零钱兑换 II">518</a> 有 2 种组合，分别是 <code>1+1+1</code> 和 <code>1+2</code>。<a href="https://leetcode.com/problems/combination-sum-iv/" aria-label="LeetCode 377 组合总和 Ⅳ">377</a> 有 3 种序列，多算一种 <code>2+1</code>。</p></details>
-          <details class="exercise"><summary>3. 只有一枚面额 2 的硬币。正序更新时，为什么会错误地凑出 4？</summary><p>本轮先把 <code>dp[2]</code> 标为可达，再用它更新 <code>dp[4]</code>，等于把同一枚硬币用了两次。</p></details>
+          <details class="exercise">
+            <summary>1. 无限硬币默认采用<span class="exercise-fill"><strong>总</strong></span>额优先循环，总额按<span class="exercise-fill"><strong>正</strong></span>序更新。</summary>
+            <p>外层遍历总额，从小到大更新。求组合数时，改用面额优先。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 有限硬币每枚最多用一次。按枚建模时，外层遍历<span class="exercise-fill"><strong>硬币</strong></span>，内层按总额<span class="exercise-fill"><strong>倒</strong></span>序更新。</summary>
+            <p>外层逐枚处理，内层从大到小更新总额，读到的是处理当前硬币之前的状态。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 无限硬币数排列时用<span class="exercise-fill"><strong>总</strong></span>额优先，数不区分顺序的组合时用<span class="exercise-fill"><strong>面</strong></span>额优先。</summary>
+            <p>总额优先时按最后一枚硬币累加排列。面额优先时，每种组合按固定的面额顺序构造一次。</p>
+          </details>
+          <details class="exercise">
+            <summary>4. 求凑出总额所需的最少硬币数时，<code>dp[0]</code> 初始化为<span class="exercise-fill"><strong>0</strong></span>，其余状态用<span class="exercise-fill"><strong>正无穷</strong></span>表示尚不可达。</summary>
+            <p>凑出总额 0 无需硬币。求最小值时，用正无穷表示尚不可达，可达的候选值会比它小。</p>
+          </details>
+          <details class="exercise">
+            <summary>5. 面额 1 和 2 各有无限枚，凑出 3 有<span class="exercise-fill"><strong>2</strong></span>种组合、<span class="exercise-fill"><strong>3</strong></span>种排列。</summary>
+            <p>两种组合是 <code>1+1+1</code> 和 <code>1+2</code>。数排列时，<code>2+1</code> 另算一种。</p>
+          </details>
+          <details class="exercise">
+            <summary>6. 有限硬币按枚更新时，若总额正序遍历，可能读到<span class="exercise-fill"><strong>本轮</strong></span>刚更新的状态，导致当前硬币被<span class="exercise-fill"><strong>重复</strong></span>使用。</summary>
+            <p>处理面额为 <code>c</code> 的硬币时，正序会先更新较小的 <code>dp[i - c]</code>。这个状态可能已经用了当前硬币，再用它更新 <code>dp[i]</code> 就会重复使用。</p>
+          </details>
         </section>
         <footer class="source"><a href="../markdown/recursive_DP.md#coin-change">查看 Markdown 原笔记</a></footer>
       </article>
 
-      <article id="climbing-stairs" data-lesson>
+      <article id="climbing-stairs" data-lesson data-chapter="classic">
         <header class="chapter">
-          <p class="chapter-path">1.3.2.2 <span>DP / Classic</span></p>
+          <p class="chapter-path">1.3.3.2 <span>DP / Classic</span></p>
           <h1>Climbing Stairs</h1>
           <p>每次走一级或两级，可以数走法，也可以求到楼顶的最低花费。打家劫舍也依赖前两个状态，但它按选不选当前房屋来转移。</p>
         </header>
         <section id="stairs-count" class="lesson-section">
-          <h2><span>1.3.2.2.1</span> 爬楼梯计数</h2>
+          <h2><span>1.3.3.2.1</span> 爬楼梯计数</h2>
           <section id="climbing-stairs-card" class="coin-variant problem-card" aria-labelledby="climbing-stairs-card-title">
             <header class="problem-card-header">
               <h3 id="climbing-stairs-card-title"><span lang="en">Climbing Stairs</span> · 70</h3>
@@ -889,6 +3043,11 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
             </header>
 
             <p>每次走一级或两级，数一数能用多少种走法到顶。</p>
+
+            <figure class="coin-figure">
+              <img src="figures/climbing-stairs/climb.svg" width="380" height="210" alt="从地面到第 4 级的楼梯。最后一步可从第 2 级跨两级，也可从第 3 级跨一级。">
+              <figcaption>以 4 级楼梯为例。到顶的最后一步，可以走一级或两级。</figcaption>
+            </figure>
 
             <details class="problem-card-details">
               <summary>题目详情</summary>
@@ -939,7 +3098,7 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
         </section>
 
         <section id="stairs-cost" class="lesson-section">
-          <h2><span>1.3.2.2.2</span> 最小花费</h2>
+          <h2><span>1.3.3.2.2</span> 最小花费</h2>
           <section id="stairs-cost-card" class="coin-variant problem-card" aria-labelledby="stairs-cost-title">
             <header class="problem-card-header">
               <h3 id="stairs-cost-title"><span lang="en">Min Cost Climbing Stairs</span> · 746</h3>
@@ -947,6 +3106,12 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
             </header>
 
             <p>可以从下标 0 或 1 开始。每次离开一个台阶时支付该阶费用，再走一级或两级。求到达楼顶的最低总花费。</p>
+
+            <figure class="coin-figure">
+              <img src="figures/climbing-stairs/cost.svg" width="380" height="226" alt="下标 0 和 1 都可作为起点。各阶费用依次是 1、100、1、1。箭头从 0 跨到 2，再跨到楼顶 4。">
+              <figcaption>沿 <code>0 → 2 → 4</code> 上楼。离开下标 0 和 2 时各付 1，总共花 2。</figcaption>
+            </figure>
+
             <details class="problem-card-details">
               <summary>题目详情</summary>
               <p><code>cost = [1, 100, 1, 1]</code> 时，楼顶在下标 4。从下标 0 出发，走 <code>0 → 2 → 4</code>，在 0 和 2 各付 1，总花费是 2。</p>
@@ -1001,7 +3166,7 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
         </section>
 
         <section id="stairs-robber" class="lesson-section">
-          <h2><span>1.3.2.2.3</span> 打家劫舍</h2>
+          <h2><span>1.3.3.2.3</span> 打家劫舍</h2>
           <section id="stairs-robber-card" class="coin-variant problem-card" aria-labelledby="stairs-robber-title">
             <header class="problem-card-header">
               <h3 id="stairs-robber-title"><span lang="en">House Robber</span> · 198</h3>
@@ -1067,7 +3232,7 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
         </section>
 
         <section id="stairs-summary" class="lesson-section coin-panel closing">
-          <h2><span>1.3.2.2.4</span> 总结</h2>
+          <h2><span>1.3.3.2.4</span> 总结</h2>
           <ul>
             <li><strong>数走法用加法。</strong> 最后一步走一级与走两级分别贡献 <code>dp[i - 1]</code> 和 <code>dp[i - 2]</code>。</li>
             <li><strong>求最低花费取最小值。</strong> 两条来路各加上出发台阶的费用。</li>
@@ -1075,7 +3240,7 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
           </ul>
         </section>
         <section id="stairs-practice" class="lesson-section">
-          <h2><span>1.3.2.2.5</span> 练习</h2>
+          <h2><span>1.3.3.2.5</span> 练习</h2>
           <section class="coin-panel">
             <h3>LeetCode 题单</h3>
             <ul>
@@ -1084,21 +3249,42 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
               <li><a href="https://leetcode.com/problems/house-robber/">198 · 打家劫舍</a></li>
             </ul>
           </section>
-          <details class="exercise"><summary>1. 到第 5 级有几种走法？</summary><p>8 种。最后一步从第 4 级来有 5 种，从第 3 级来有 3 种。</p></details>
-          <details class="exercise"><summary>2. 费用是 [10, 15, 20]，到楼顶至少花多少？</summary><p>15。从下标 1 起步，付 15 后直接跨两级到楼顶。</p></details>
-          <details class="exercise"><summary>3. 房屋金额是 [2, 1, 1, 2]，最多能拿多少？</summary><p>4。选第 1 和第 4 间，两间不相邻。</p></details>
+          <details class="exercise">
+            <summary>1. 每次走一级或两级，到第 <code>i</code> 级的走法数等于 <code>dp[i - 1]</code> 和 <code>dp[i - 2]</code> 的<span class="exercise-fill"><strong>和</strong></span>。</summary>
+            <p>最后一步走一级或两级，两类走法各有一个出发台阶，可以直接相加。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 数爬楼梯的走法时，地面算第 0 级，<code>dp[0]</code> 初始化为<span class="exercise-fill"><strong>1</strong></span>，<code>dp[1]</code> 初始化为<span class="exercise-fill"><strong>1</strong></span>。</summary>
+            <p>留在地面有一种空走法，到第 1 级只有走一级这一种走法。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 求到达下标 <code>i</code> 的最低花费时，每条来路都加上<span class="exercise-fill"><strong>出发</strong></span>台阶的费用，再取两条来路中的<span class="exercise-fill"><strong>最小值</strong></span>。</summary>
+            <p>从 <code>i - 1</code> 走一级，就加 <code>cost[i - 1]</code>。从 <code>i - 2</code> 走两级，就加 <code>cost[i - 2]</code>。</p>
+          </details>
+          <details class="exercise">
+            <summary>4. 有 <code>n</code> 个收费台阶，下标从 0 开始，楼顶的下标是<span class="exercise-fill"><strong><code>n</code></strong></span>。若费用是 <code>[10, 15, 20]</code>，到楼顶的最低花费为<span class="exercise-fill"><strong>15</strong></span>。</summary>
+            <p>楼顶在最后一个收费台阶之后。从下标 1 起步，付 15 后直接跨两级到楼顶。</p>
+          </details>
+          <details class="exercise">
+            <summary>5. 若 <code>dp[i]</code> 表示前 <code>i</code> 间房屋能拿到的最大金额，跳过第 <code>i</code> 间时沿用<span class="exercise-fill"><strong><code>dp[i - 1]</code></strong></span>，选中时把这间房的金额加到<span class="exercise-fill"><strong><code>dp[i - 2]</code></strong></span>上。</summary>
+            <p>选中第 <code>i</code> 间时必须跳过相邻的第 <code>i - 1</code> 间。比较选中和跳过的收益，取较大值。</p>
+          </details>
+          <details class="exercise">
+            <summary>6. 房屋金额是 <code>[2, 1, 1, 2]</code>，相邻房屋不能同时选。选第 4 间时最多拿<span class="exercise-fill"><strong>4</strong></span>，跳过第 4 间时最多拿<span class="exercise-fill"><strong>3</strong></span>。</summary>
+            <p>选第 4 间，就跳过第 3 间，用前两间的最优收益加上第 4 间的金额，得 <code>dp[2] + 2 = 4</code>。跳过第 4 间，就沿用前三间的最优收益，选第 1 和第 3 间得 <code>dp[3] = 3</code>。</p>
+          </details>
         </section>
         <footer class="source"><a href="../markdown/recursive_DP.md#climbing-stairs">查看 Markdown 原笔记</a></footer>
       </article>
 
-      <article id="jump-game" data-lesson>
+      <article id="jump-game" data-lesson data-chapter="classic">
         <header class="chapter">
-          <p class="chapter-path">1.3.2.3 <span>DP / Classic</span></p>
+          <p class="chapter-path">1.3.3.3 <span>DP / Classic</span></p>
           <h1>Jump Game</h1>
           <p>从下标 0 出发，每格给出向前跳的最大距离。用最远可达下标判断能否到终点，再按跳跃次数划分范围来求最少步数。</p>
         </header>
         <section id="jump-reachability" class="lesson-section">
-          <h2><span>1.3.2.3.1</span> 跳跃可达性</h2>
+          <h2><span>1.3.3.3.1</span> 跳跃可达性</h2>
           <section id="jump-game-card" class="coin-variant problem-card" aria-labelledby="jump-game-card-title">
             <header class="problem-card-header">
               <h3 id="jump-game-card-title"><span lang="en">Jump Game</span> · 55</h3>
@@ -1107,17 +3293,8 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
 
             <p>每格给出最多能往前跳几步，判断能不能跳到最后一格。</p>
 
-            <details class="problem-card-details">
-              <summary>题目详情</summary>
-              <p><code>[2, 3, 1, 1, 4]</code> 可以从下标 0 跳到 1，再跳到 4。<code>[3, 2, 1, 0, 4]</code> 最远只能到下标 3。</p>
-            </details>
-
-            <h4>核心思路</h4>
-            <p class="coin-callout"><strong><code>dp[i]</code> 是扫描完下标 <code>i</code> 后，从已经扫过的可达格能跳到的最远下标。</strong></p>
-            <p>从左往右扫。先检查 <code>i ≤ dp[i - 1]</code>，再计算 <code>dp[i] = max(dp[i - 1], i + nums[i])</code>。递推只读取上一个状态，因此用 <code>farthest</code> 保存它即可。</p>
-
             <figure class="problem-visual">
-              <figcaption>图像演示</figcaption>
+              <figcaption>弹簧板上的数字是最大跳距，可以选择跳得更近。</figcaption>
               <div class="jump-visual">
                 <fieldset class="jump-cases">
                   <legend class="visual-label">对照两组输入</legend>
@@ -1125,18 +3302,14 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
                   <label><input type="radio" name="jump-example" value="blocked"> 中途卡住</label>
                 </fieldset>
                 <div class="jump-example" data-jump-example="reachable">
-                  <ol class="jump-cells" aria-label="下标 0 至 4 的跳跃长度">
-                    <li><small>0</small><strong>2</strong></li><li><small>1</small><strong>3</strong></li><li><small>2</small><strong>1</strong></li><li><small>3</small><strong>1</strong></li><li class="jump-goal"><small>4</small><strong>4</strong></li>
-                  </ol>
+                  <img class="jump-illustration" src="figures/jump-game/reachable.svg" width="380" height="203" alt="最大跳距依次是 2、3、1、1、4。从下标 0 只跳 1 格到下标 1，再跳 3 格到终点。">
                   <div class="jump-coverage">
                     <div><span style="--covered: 60%">扫过下标 0 · 最远到 2</span></div>
                     <div><span class="jump-cover-goal" style="--covered: 100%">扫过下标 1 · 最远到 4</span></div>
                   </div>
                 </div>
                 <div class="jump-example" data-jump-example="blocked">
-                  <ol class="jump-cells" aria-label="下标 0 至 4 的跳跃长度">
-                    <li><small>0</small><strong>3</strong></li><li><small>1</small><strong>2</strong></li><li><small>2</small><strong>1</strong></li><li><small>3</small><strong>0</strong></li><li class="jump-blocked"><small>4</small><strong>4</strong></li>
-                  </ol>
+                  <img class="jump-illustration" src="figures/jump-game/blocked.svg" width="380" height="203" alt="最大跳距依次是 3、2、1、0、4。从下标 0、1、2 最远都只到下标 3，那里跳距为 0，无法到终点。">
                   <div class="jump-coverage">
                     <div><span style="--covered: 80%">扫过下标 0 · 最远到 3</span></div>
                     <div><span class="jump-cover-stuck" style="--covered: 80%">扫过下标 1、2、3 · 边界仍在 3</span></div>
@@ -1146,39 +3319,48 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
               <p class="problem-visual-note">横条是目前能到的范围。下标还在范围里，才能用这一格把边界往右推。</p>
             </figure>
 
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p><code>[2, 3, 1, 1, 4]</code> 可以从下标 0 跳到 1，再跳到 4。<code>[3, 2, 1, 0, 4]</code> 最远只能到下标 3。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong><code>dp[i]</code> 是扫描完下标 <code>i</code> 后，从已经扫过的可达格能跳到的最远下标。</strong></p>
+            <p>起点可达，令 <code>dp[0] = nums[0]</code>。从下标 1 开始，若 <code>i &gt; dp[i - 1]</code>，就无法到达这一格及其右侧。否则用 <code>dp[i] = max(dp[i - 1], i + nums[i])</code> 更新最远可达下标。</p>
+
             <h4>核心代码</h4>
-            <pre><code>for i, distance in enumerate(nums):
-    if i &gt; farthest:
+            <pre><code>for i in range(1, n):
+    if i &gt; dp[i - 1]:
         return False
-    farthest = max(farthest, i + distance)
-    if farthest &gt;= len(nums) - 1:
-        return True</code></pre>
+    dp[i] = max(dp[i - 1], i + nums[i])</code></pre>
 
             <details class="problem-card-details">
               <summary>完整代码</summary>
               <pre><code>def can_jump(nums: list[int]) -&gt; bool:
-    farthest = 0
+    if not nums:
+        return False
 
-    for i, distance in enumerate(nums):
-        if i &gt; farthest:
+    n = len(nums)
+    dp = [0] * n
+    dp[0] = nums[0]
+
+    for i in range(1, n):
+        if i &gt; dp[i - 1]:
             return False
-        farthest = max(farthest, i + distance)
-        if farthest &gt;= len(nums) - 1:
-            return True
+        dp[i] = max(dp[i - 1], i + nums[i])
 
-    return False</code></pre>
+    return True</code></pre>
             </details>
 
             <aside class="problem-card-review" aria-labelledby="jump-game-card-review">
               <h4 id="jump-game-card-review">评述</h4>
-              <p>先看脚下这格能不能到，再看它能把边界推多远。</p>
-              <p>因为每格可以选择小于等于最大距离的任意跳法，可达下标连续覆盖 <code>0</code> 到 <code>farthest</code>。扫描到终点之前，只要边界已经覆盖终点，就可以提前返回。</p>
+              <p>每格可以选择小于等于最大距离的跳法，所以扫描到 <code>i</code> 后，可达下标连续覆盖 <code>0</code> 到 <code>dp[i]</code>。循环能扫完，就说明终点可达。时间复杂度和额外空间复杂度均为 <code>O(n)</code>。</p>
             </aside>
           </section>
         </section>
 
         <section id="jump-minimum" class="lesson-section">
-          <h2><span>1.3.2.3.2</span> 最少跳跃次数</h2>
+          <h2><span>1.3.3.3.2</span> 最少跳跃次数</h2>
           <section id="jump-minimum-card" class="coin-variant problem-card" aria-labelledby="jump-minimum-title">
             <header class="problem-card-header">
               <h3 id="jump-minimum-title"><span lang="en">Jump Game II</span> · 45</h3>
@@ -1186,6 +3368,12 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
             </header>
 
             <p>从下标 0 到最后一格，求最少跳几次。题目保证终点可达。</p>
+
+            <figure class="coin-figure">
+              <img src="figures/jump-game/reachable.svg" width="380" height="203" alt="起点弹簧板最多跳 2 格，终点在下标 4。先从下标 0 跳到 1，再从 1 跳到 4。">
+              <figcaption>第一跳最多到下标 2。沿 <code>0 → 1 → 4</code> 两跳就能到终点。</figcaption>
+            </figure>
+
             <details class="problem-card-details">
               <summary>题目详情</summary>
               <p><code>nums = [2, 3, 1, 1, 4]</code> 时，从下标 0 一跳最远到 2，随后可以从 1 跳到 4。最少跳 2 次。</p>
@@ -1193,8 +3381,8 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
 
             <h4>核心思路</h4>
             <p class="coin-callout"><strong>把最少跳同样次数才能到达的下标放在同一层。扫完当前层，再把跳数加一。</strong></p>
-            <p>按笔记的 DP 思路，<code>dp[i]</code> 表示到下标 <code>i</code> 的最少跳数。在当前层内，<code>dp[i]</code> 保持不变。越过当前层的右边界后，下一格的跳数加一。</p>
-            <p>用 <code>end</code> 记录当前层的右边界，扫描时用 <code>farthest</code> 累积下一层能到的最远位置。扫到 <code>end</code> 时，就用 <code>farthest</code> 作为下一层的右边界。</p>
+            <p><code>dp[i]</code> 表示到下标 <code>i</code> 的最少跳数，起点的跳数是 <code>dp[0] = 0</code>。如果 <code>i</code> 还在当前层，<code>dp[i] = dp[i - 1]</code>。如果进入下一层，<code>dp[i] = dp[i - 1] + 1</code>。</p>
+            <p><code>end</code> 是当前层的右边界。进入下一层时，用此前扫到的 <code>farthest</code> 更新 <code>end</code>。确定 <code>dp[i]</code> 之后，再用 <code>i + nums[i]</code> 更新 <code>farthest</code>。</p>
 
             <figure class="problem-visual">
               <figcaption>图像演示 · 每多跳一次能覆盖多远</figcaption>
@@ -1211,46 +3399,54 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
                 <div><span style="--covered: 60%">至多跳 1 次 · 覆盖下标 0–2</span></div>
                 <div><span class="jump-cover-goal" style="--covered: 100%">至多跳 2 次 · 覆盖下标 0–4</span></div>
               </div>
-              <p class="problem-visual-note">扫描下标 1 和 2 时，最远能到的位置分别是 4 和 3。等扫到当前层的右边界 2，把边界更新为 4，跳数加到 2。</p>
+              <p class="problem-visual-note">下标 1 和 2 都在第 1 层，分别能跳到下标 4 和 3。扫到下标 3 时进入第 2 层，将右边界更新为 4，并令 <code>dp[3] = dp[2] + 1</code>。</p>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(len(nums) - 1):
-    farthest = max(farthest, i + nums[i])
-    if i == end:
-        jumps += 1
-        end = farthest</code></pre>
+            <pre><code>for i in range(1, n):
+    if i &gt; end:
+        dp[i] = dp[i - 1] + 1
+        end = farthest
+    else:
+        dp[i] = dp[i - 1]
+    farthest = max(farthest, i + nums[i])</code></pre>
             <details class="problem-card-details">
               <summary>完整代码</summary>
               <pre><code>def min_jumps(nums: list[int]) -&gt; int:
-    jumps = 0
+    n = len(nums)
+    if n &lt;= 1:
+        return 0
+
+    dp = [0] * n
     end = 0
-    farthest = 0
+    farthest = nums[0]
 
-    for i in range(len(nums) - 1):
-        farthest = max(farthest, i + nums[i])
-        if i == end:
-            jumps += 1
+    for i in range(1, n):
+        if i &gt; end:
+            dp[i] = dp[i - 1] + 1
             end = farthest
+        else:
+            dp[i] = dp[i - 1]
+        farthest = max(farthest, i + nums[i])
 
-    return jumps</code></pre>
+    return dp[-1]</code></pre>
             </details>
             <aside class="problem-card-review" aria-labelledby="jump-minimum-review">
               <h4 id="jump-minimum-review">评述</h4>
-              <p>循环只扫描到倒数第二格，因为到达终点后无需再跳。数组只有一格时，循环不执行，返回 0。用两个边界和一个计数即可在线性时间、常数额外空间内求解。</p>
+              <p>终点的最少跳数保存在 <code>dp[-1]</code>。每格只处理一次，时间复杂度和额外空间复杂度均为 <code>O(n)</code>。</p>
             </aside>
           </section>
         </section>
 
         <section id="jump-summary" class="lesson-section coin-panel closing">
-          <h2><span>1.3.2.3.3</span> 总结</h2>
+          <h2><span>1.3.3.3.3</span> 总结</h2>
           <ul>
-            <li><strong>判断可达性看一个边界。</strong> 先确认当前下标可达，再尝试推远 <code>farthest</code>。</li>
-            <li><strong>求最少跳数看两层边界。</strong> <code>end</code> 是当前层的右边界，<code>farthest</code> 是扫描时得到的下一层右边界。扫完当前层才加一次跳数。</li>
+            <li><strong>判断可达性时，<code>dp[i]</code> 记录最远可达下标。</strong> 先用 <code>dp[i - 1]</code> 检查 <code>i</code> 是否可达，再算新的最远下标。</li>
+            <li><strong>求最少跳数时，<code>dp[i]</code> 记录到达当前下标所需的最少跳数。</strong> 同一层沿用上一格的跳数，进入下一层时跳数加一。</li>
           </ul>
         </section>
         <section id="jump-practice" class="lesson-section">
-          <h2><span>1.3.2.3.4</span> 练习</h2>
+          <h2><span>1.3.3.3.4</span> 练习</h2>
           <section class="coin-panel">
             <h3>LeetCode 题单</h3>
             <ul>
@@ -1258,9 +3454,30 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
               <li><a href="https://leetcode.com/problems/jump-game-ii/">45 · 跳跃游戏 II</a></li>
             </ul>
           </section>
-          <details class="exercise"><summary>1. 输入 [1, 0, 2]，能到最后一格吗？</summary><p>不能。从下标 0 只能跳到 1，下标 1 又不能向前跳。下标 2 的跳跃距离再大也用不上。</p></details>
-          <details class="exercise"><summary>2. 输入 [2, 3, 0, 1, 4]，最少跳几次？</summary><p>2 次。第一跳可以到下标 1 或 2，从下标 1 再跳到 4。第一跳最远到 2，至少还需要一次。</p></details>
-          <details class="exercise"><summary>3. 输入只有一格 [0]，两题分别返回什么？</summary><p>起点就是终点。55 返回 <code>True</code>，45 返回 <code>0</code>。</p></details>
+          <details class="exercise">
+            <summary>1. 判断可达性时，<code>dp[i]</code> 记录扫完下标 <code>i</code> 后的<span class="exercise-fill"><strong>最远可达下标</strong></span>，初始值 <code>dp[0]</code> 是<span class="exercise-fill"><strong><code>nums[0]</code></strong></span>。</summary>
+            <p>扫描从下标 0 开始，处理第一格后，向右最远可以跳到 <code>0 + nums[0]</code>。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 若 <code>i</code> <span class="exercise-fill"><strong>大于</strong></span> <code>dp[i - 1]</code>，下标 <code>i</code> 不可达。若它可达，就用旧边界和<span class="exercise-fill"><strong><code>i + nums[i]</code></strong></span>的较大值更新边界。</summary>
+            <p>先确认当前格在已覆盖的范围内，才能用这一格的跳跃距离把边界推远。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 对于 <code>[1, 0, 2]</code>，从下标 0 出发最远到下标<span class="exercise-fill"><strong>1</strong></span>，所以终点<span class="exercise-fill"><strong>不可达</strong></span>。</summary>
+            <p>从下标 0 只能跳到 1，而下标 1 的跳跃距离为 0。</p>
+          </details>
+          <details class="exercise">
+            <summary>4. 求最少跳数时，同一层的下标具有相同的<span class="exercise-fill"><strong>最少跳数</strong></span>。起点的 <code>dp[0]</code> 初始化为<span class="exercise-fill"><strong>0</strong></span>。</summary>
+            <p>起点在第 0 层。每多跳一次，就能覆盖下一层的下标。</p>
+          </details>
+          <details class="exercise">
+            <summary>5. 扫到 <code>i &gt; end</code> 时进入下一层，最少跳数加<span class="exercise-fill"><strong>1</strong></span>，并把 <code>end</code> 更新为<span class="exercise-fill"><strong><code>farthest</code></strong></span>。</summary>
+            <p>扫完当前层时，<code>farthest</code> 已累计了从该层再跳一次所能到达的最远下标。</p>
+          </details>
+          <details class="exercise">
+            <summary>6. 对于 <code>[2, 3, 0, 1, 4]</code>，从下标 0 出发，第一层的右边界是下标<span class="exercise-fill"><strong>2</strong></span>。要在第二跳到达终点，应从下标<span class="exercise-fill"><strong>1</strong></span>起跳。</summary>
+            <p>第一跳可以落在下标 1 或 2。下标 1 最远能跳到 <code>1 + 3 = 4</code>，下标 2 的跳跃距离为 0。两跳到终点的路线是 <code>0 → 1 → 4</code>。</p>
+          </details>
         </section>
         <footer class="source"><a href="../markdown/recursive_DP.md#jump-game">查看 Markdown 原笔记</a></footer>
       </article>

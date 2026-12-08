@@ -48,8 +48,8 @@ Can be understood as single-channel DP, where an array of answers or answer-rela
 
 `dp[i]` based on `dp[i-1], dp[i-2], ...` and an extra sequence `{a[i]}`:
 
-- (746) Climbing stairs II
 - (198) House Robber 
+- (746) Climbing stairs II
 - (91) decode ways
 ```python
 dp[i] += dp[i - 2]*(self.decodable(s[i - 2], s[i - 1])) + dp[i - 1]*(s[i - 1] != "0")
@@ -177,9 +177,9 @@ To summarize:
 
 #### Jumping DP
 
-`dp[i]` based on some `dp[i-x]`, where `x` is not straightforward:
+`dp[i]` based on some `dp[x]`, where `x` is not straightforward:
 
-- (338) Counting Bits (`dp[i] = dp[i - i//2] + i%2` )(hint: understand it with forward generative)
+- (338) Counting Bits (`dp[i] = dp[i//2] + i%2` )(hint: understand it with forward generative)
 
 ### 2. Multi-channel DP (2D DP)
 

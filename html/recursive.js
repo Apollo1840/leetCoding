@@ -1,15 +1,32 @@
 const topicLinks = [...document.querySelectorAll("[data-topic]")];
 const lessons = [...document.querySelectorAll("[data-lesson]")];
 const topicTocs = [...document.querySelectorAll("[data-topic-toc]")];
-const badgeBar = document.querySelector(".badges");
+const chapterLinks = [...document.querySelectorAll("[data-chapter-link]")];
+const badgeBars = [...document.querySelectorAll("[data-chapter-badges]")];
 
 function showTopic() {
   const hash = location.hash.slice(1);
   const target = document.getElementById(hash);
-  const activeLesson = target?.closest("[data-lesson]") ?? lessons[0];
+  const activeLesson = target?.closest("[data-lesson]")
+    ?? lessons.find((lesson) => lesson.dataset.chapter === hash)
+    ?? lessons[0];
+  const chapter = activeLesson.dataset.chapter;
+  const badgeBar = badgeBars.find((bar) => bar.id === chapter);
 
   for (const lesson of lessons) {
     lesson.hidden = lesson !== activeLesson;
+  }
+  for (const bar of badgeBars) {
+    bar.hidden = bar !== badgeBar;
+  }
+  for (const link of chapterLinks) {
+    const isActive = link.hash === `#${chapter}`;
+    link.classList.toggle("tree-active", isActive);
+    if (isActive) {
+      link.setAttribute("aria-current", "location");
+    } else {
+      link.removeAttribute("aria-current");
+    }
   }
   for (const link of topicLinks) {
     if (link.dataset.topic === activeLesson.id) {
@@ -31,7 +48,7 @@ function showTopic() {
   }
 
   document.title = `${activeLesson.querySelector("h1").textContent} · 观解 · Guanjie`;
-  const scrollTarget = target === activeLesson ? badgeBar : target;
+  const scrollTarget = target === activeLesson ? badgeBar ?? target : target;
   scrollTarget?.scrollIntoView();
 }
 
