@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="观解算法知识库 · 动态规划的基本原理、解题方法和经典题型。">
   <title>Prerequisites &amp; Ideology · 观解 · Guanjie</title>
-  <link rel="stylesheet" href="style.css?v=standard-dp-full-rows">
+  <link rel="stylesheet" href="style.css?v=dp-grid-diagrams">
   <script src="recursive.js?v=dp-chapters" defer></script>
   <script src="standard-dp.js?v=full-rows" defer></script>
+  <script src="dp-grids.js?v=dp-grid-diagrams" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -900,8 +901,8 @@ else:
             <p class="coin-callout"><strong>用三个通道分别记录末间刷红、绿、蓝时的最小前缀总费用。</strong></p>
             <p>首间房直接用各颜色原价。之后每种颜色从上一间的另两种颜色中取费用较小的，再加当前费用。</p>
 
-            <figure class="problem-visual">
-              <figcaption>状态演示</figcaption>
+            <figure class="problem-visual" data-grid-demo="256">
+              <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>上一间</small><strong>红 2、绿 5、蓝 7</strong></li>
                 <li><small>更新绿通道</small><strong>min(2, 7) + 1 = 3</strong></li>
@@ -1012,7 +1013,7 @@ else:
             <p class="coin-callout"><strong><code>dp[row][col]</code> 是到达这一格的路径数。</strong></p>
             <p>首行首列各只有一种走法。内部的路径要么由上到达，要么由左到达，把两个互斥来路相加。</p>
 
-            <figure class="problem-visual">
+            <figure class="problem-visual" data-grid-demo="62">
               <figcaption>状态依赖图</figcaption>
               <div class="dp-state-diagram">
                 <ul class="dp-state-branches">
@@ -1067,8 +1068,8 @@ else:
             <p class="coin-callout"><strong>滚动数组 <code>dp[col]</code> 在更新前是上方路径数，更新后是当前格路径数。</strong></p>
             <p>遇到障碍就清零，空格将左侧路径数加到上方路径数。令 dp[0] 初始为 1，统一处理起点被挡住的情况。</p>
 
-            <figure class="problem-visual">
-              <figcaption>状态演示</figcaption>
+            <figure class="problem-visual" data-grid-demo="63">
+              <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>第一行</small><strong>1、0、0</strong></li>
                 <li><small>第二行</small><strong>1、1、1</strong></li>
@@ -1117,8 +1118,8 @@ else:
             <p class="coin-callout"><strong><code>dp[i][j]</code> 是以输入格 (i−1, j−1) 为右下角的最大边长。</strong></p>
             <p>当前格是 0 时边长为 0。是 1 时，能够同时延伸的边长受上、左、左上三处中最短的边长限制。</p>
 
-            <figure class="problem-visual">
-              <figcaption>状态演示</figcaption>
+            <figure class="problem-visual" data-grid-demo="221">
+              <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>右下角候选格</small><strong>(1, 1)</strong></li>
                 <li><small>上、左、左上</small><strong>边长都是 1</strong></li>
@@ -1165,8 +1166,8 @@ else:
             <p class="coin-callout"><strong><code>dp[row][col]</code> 是从该格出发的最长递增路径长度。</strong></p>
             <p>一条路径长度至少为 1。按格值降序处理，读取数值更大的邻格时，该邻格的答案已经就绪。</p>
 
-            <figure class="problem-visual">
-              <figcaption>状态演示</figcaption>
+            <figure class="problem-visual" data-grid-demo="329">
+              <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>最大格 5</small><strong>长度 1</strong></li>
                 <li><small>从 3 出发</small><strong>3 → 4 → 5，长度 3</strong></li>
@@ -1221,8 +1222,8 @@ else:
             <p class="coin-callout"><strong><code>dp[i][j]</code> 是把第一个串的前 i 个字符改成第二个串前 j 个字符的最少次数。</strong></p>
             <p>一边为空时只能逐字插入或删除。末字符相同就沿用左上。末字符不同时，对应删除、插入和替换的上、左、左上各加一次，取最小。</p>
 
-            <figure class="problem-visual">
-              <figcaption>状态演示</figcaption>
+            <figure class="problem-visual" data-grid-demo="72">
+              <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>匹配 c</small><strong>消耗 0 次</strong></li>
                 <li><small>a 改为 u</small><strong>替换 1 次</strong></li>
@@ -1270,8 +1271,8 @@ else:
             <p class="coin-callout"><strong><code>dp[i][j]</code> 是两个前缀结尾处的最长公共后缀长度。</strong></p>
             <p>末项相同就把左上角的公共后缀长度加 1。末项不同就归零。扫描全表，保留任何位置出现过的最大长度。</p>
 
-            <figure class="problem-visual">
-              <figcaption>状态演示</figcaption>
+            <figure class="problem-visual" data-grid-demo="718">
+              <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>对齐 3 与 3</small><strong>公共后缀 [3]</strong></li>
                 <li><small>再对齐 2 与 2</small><strong>公共后缀 [3, 2]</strong></li>
@@ -1315,8 +1316,8 @@ best = max(best, dp[i][j])</code></pre>
             <p class="coin-callout"><strong><code>dp[i][j]</code> 是两个前缀的最长公共子序列长度。</strong></p>
             <p>末字符相同就把左上角的答案加 1。否则至少要丢掉一侧末字符，取上方和左方的较大值。</p>
 
-            <figure class="problem-visual">
-              <figcaption>状态演示</figcaption>
+            <figure class="problem-visual" data-grid-demo="1143">
+              <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>匹配 a</small><strong>长度 1</strong></li>
                 <li><small>跳过 b 后匹配 d</small><strong>长度 2</strong></li>
@@ -1363,8 +1364,8 @@ else:
             <p class="coin-callout"><strong>用最长公共子序列的长度 L 表示两串最多能共同保留的字符数。</strong></p>
             <p>分别计算两个前缀的 LCS。若最大保留长度为 L，两个串分别要删除 m−L 和 n−L 个字符。</p>
 
-            <figure class="problem-visual">
-              <figcaption>状态演示</figcaption>
+            <figure class="problem-visual" data-grid-demo="583">
+              <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>共同保留</small><strong>eat，长度 3</strong></li>
                 <li><small>从 seat 删除</small><strong>s</strong></li>
@@ -1411,8 +1412,8 @@ return (m - kept) + (n - kept)</code></pre>
             <p class="coin-callout"><strong><code>dp[i][j]</code> 表示两源串的前 i、前 j 个字符能否交错成目标串的前 i+j 个字符。</strong></p>
             <p>如果目标末字符来自第一个串，就检查上格和它的末字符。来自第二个串则检查左格。两条来路取逻辑或。</p>
 
-            <figure class="problem-visual">
-              <figcaption>状态演示</figcaption>
+            <figure class="problem-visual" data-grid-demo="97">
+              <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>已拼 a、b</small><strong>dp[1][1] 为真</strong></li>
                 <li><small>接上源串 1 的 c</small><strong>dp[2][1] 为真</strong></li>
@@ -1465,8 +1466,8 @@ dp[i][j] = from_a or from_b</code></pre>
             <p class="coin-callout"><strong><code>dp[i][j]</code> 是从源串前 i 个字符选出目标串前 j 个字符的方案数。</strong></p>
             <p>永远可以跳过源串末字符，沿用上格。如果末字符和目标末字符相同，还可以选它，加上左上格。</p>
 
-            <figure class="problem-visual">
-              <figcaption>状态演示</figcaption>
+            <figure class="problem-visual" data-grid-demo="115">
+              <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>用第 1 个 a</small><strong>下标 0、2</strong></li>
                 <li><small>用第 2 个 a</small><strong>下标 1、2</strong></li>
@@ -1514,8 +1515,8 @@ if x == y:
             <p class="coin-callout"><strong><code>dp[left][right]</code> 表示该闭区间内的字符串是否为回文。</strong></p>
             <p>两端相同，且长度不超过 2 或内部已判定为回文时，当前区间成立。区间按长度从小到大处理。</p>
 
-            <figure class="problem-visual">
-              <figcaption>状态演示</figcaption>
+            <figure class="problem-visual" data-grid-demo="5">
+              <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>最内层</small><strong>ss 是回文</strong></li>
                 <li><small>向两侧扩展</small><strong>kssk → eksske</strong></li>
@@ -1570,8 +1571,8 @@ if dp[left][right] and length &gt; best:
             <p class="coin-callout"><strong><code>dp[d][total]</code> 是掷 d 枚骰子得到 total 的方案数。</strong></p>
             <p>第 0 轮只有总和 0 可达。枚举最后一枚骰子的点数 face，再加上上一轮得到 total−face 的方案数。</p>
 
-            <figure class="problem-visual">
-              <figcaption>状态演示</figcaption>
+            <figure class="problem-visual" data-grid-demo="1155">
+              <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>最后掷出 1</small><strong>前一枚是 3</strong></li>
                 <li><small>最后掷出 2</small><strong>前一枚是 2</strong></li>
@@ -1631,8 +1632,8 @@ if dp[left][right] and length &gt; best:
             <p class="coin-callout"><strong><code>dist[i]</code> 先记录到左侧最近目标的距离，第二趟再与右侧距离取最小值。</strong></p>
             <p>第一趟遇到目标就更新最近的左侧下标。第二趟反向维护右侧下标，尚无目标的一侧按无穷远处理。</p>
 
-            <figure class="problem-visual">
-              <figcaption>状态演示</figcaption>
+            <figure class="problem-visual" data-grid-demo="821">
+              <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>从左看下标 3</small><strong>离下标 1 的 x 有 2 格</strong></li>
                 <li><small>从右看下标 3</small><strong>离下标 4 的 x 有 1 格</strong></li>
@@ -1695,8 +1696,8 @@ for i in range(n - 1, -1, -1):
             <p class="coin-callout"><strong><code>dist[row][col]</code> 是当前找到的到 0 的最短距离。</strong></p>
             <p>0 格已经确定为 0，其余先视作无穷远。正向读上和左，反向读下和右。每次把邻格距离加 1，与原值取最小。</p>
 
-            <figure class="problem-visual">
-              <figcaption>状态演示</figcaption>
+            <figure class="problem-visual" data-grid-demo="542">
+              <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>正扫右上格</small><strong>离左上 0 有 2 步</strong></li>
                 <li><small>逆扫同一格</small><strong>下方就是 0</strong></li>
@@ -1770,7 +1771,7 @@ for i in range(rows - 1, -1, -1):
             <p class="coin-callout"><strong><code>dp[cap]</code> 是当前已处理物品在容量上限 cap 下的最大价值。</strong></p>
             <p>每轮加入一个物品。跳过时沿用原值，选中时读取旧的 dp[cap−weight] 再加当前价值。容量倒序保证较小位置仍是上一轮。</p>
 
-            <figure class="problem-visual">
+            <figure class="problem-visual" data-grid-demo="knapsack">
               <figcaption>状态依赖图</figcaption>
               <div class="dp-state-diagram">
                 <ul class="dp-state-branches">
@@ -1826,8 +1827,8 @@ for i in range(rows - 1, -1, -1):
             <p class="coin-callout"><strong><code>dp[total]</code> 是用已处理的面额凑出 total 的组合数。</strong></p>
             <p>面额在外层，每轮允许加入一种面额。金额从小到大，读取当前轮较小金额的值，以允许再次使用当前面额。</p>
 
-            <figure class="problem-visual">
-              <figcaption>状态演示</figcaption>
+            <figure class="problem-visual" data-grid-demo="518">
+              <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>只用面额 1</small><strong>1+1+1+1</strong></li>
                 <li><small>加入面额 2</small><strong>多出 2+1+1</strong></li>
@@ -1874,8 +1875,8 @@ for i in range(rows - 1, -1, -1):
             <p class="coin-callout"><strong><code>dp[i][j]</code> 是在两个容量上限 i、j 下最多能选的字符串数。</strong></p>
             <p>每轮计算当前字符串消耗的零和一。选择它就从两个容量都扣除相应数量，再加 1。两个容量都倒序更新。</p>
 
-            <figure class="problem-visual">
-              <figcaption>状态演示</figcaption>
+            <figure class="problem-visual" data-grid-demo="474">
+              <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>选 10</small><strong>两类容量都用完，选 1 个</strong></li>
                 <li><small>选 0</small><strong>还可用一个 1</strong></li>
@@ -1921,8 +1922,8 @@ for i in range(rows - 1, -1, -1):
             <p class="coin-callout"><strong><code>dp[total]</code> 表示已处理数字中能否选出和为 total 的子集。</strong></p>
             <p>总和为奇数时无法平分。否则目标是总和的一半。每轮加入一个数字，从大到小合并选与不选两种可达性。</p>
 
-            <figure class="problem-visual">
-              <figcaption>状态演示</figcaption>
+            <figure class="problem-visual" data-grid-demo="416">
+              <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>目标</small><strong>总和 10 的一半是 5</strong></li>
                 <li><small>选出一个子集</small><strong>1 + 4 = 5</strong></li>
@@ -1969,8 +1970,8 @@ for i in range(rows - 1, -1, -1):
             <p class="coin-callout"><strong><code>dp[i]</code> 是相对于全取负号的基准和，恰好增加 i 的方案数。</strong></p>
             <p>基准和为 −total。把一个 num 从负改正会增加 2×num。每轮选不选一个改号数字，倒序统计，答案下标是 target + total。</p>
 
-            <figure class="problem-visual">
-              <figcaption>状态演示</figcaption>
+            <figure class="problem-visual" data-grid-demo="494">
+              <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>初始</small><strong>−1−2−2 = −5</strong></li>
                 <li><small>目标</small><strong>增量需为 8</strong></li>
@@ -2032,8 +2033,8 @@ for i in range(rows - 1, -1, -1):
             <p class="coin-callout"><strong><code>farthest</code> 是已经扫描的可达位置所能覆盖的最远下标。</strong></p>
             <p>若扫描下标超过 farthest，说明到不了这格。否则把现有边界与 i+nums[i] 比较，保留较远的边界。</p>
 
-            <figure class="problem-visual">
-              <figcaption>状态演示</figcaption>
+            <figure class="problem-visual" data-grid-demo="55">
+              <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>扫过起点</small><strong>最远到 2</strong></li>
                 <li><small>扫到下标 1</small><strong>最远从 2 推到 4</strong></li>
@@ -2084,8 +2085,8 @@ for i in range(rows - 1, -1, -1):
             <p class="coin-callout"><strong><code>end</code> 是当前跳数覆盖的右边界，<code>farthest</code> 是再跳一次能覆盖的最远下标。</strong></p>
             <p>扫描当前层可达下标，不断更新 farthest。到达当前层右边界才增加跳数并进入下一层。</p>
 
-            <figure class="problem-visual">
-              <figcaption>状态演示</figcaption>
+            <figure class="problem-visual" data-grid-demo="45">
+              <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>跳 0 次</small><strong>覆盖下标 0</strong></li>
                 <li><small>跳 1 次</small><strong>覆盖下标 0–2</strong></li>
@@ -2149,8 +2150,8 @@ for i in range(rows - 1, -1, -1):
             <p class="coin-callout"><strong>位掩码 <code>used</code> 标识已用数字集合，<code>memo[used]</code> 记录轮到当前玩家时能否赢。</strong></p>
             <p>同一集合决定相同的累计和与剩余候选。若一个选项可以立即达标，或让对手进入必败态，当前状态就为真。</p>
 
-            <figure class="problem-visual">
-              <figcaption>状态演示</figcaption>
+            <figure class="problem-visual" data-grid-demo="464">
+              <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>先选 1</small><strong>对手选 3 达标</strong></li>
                 <li><small>先选 2</small><strong>对手选 3 达标</strong></li>

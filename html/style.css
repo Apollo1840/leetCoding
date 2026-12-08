@@ -337,6 +337,10 @@ pre { overflow-x: auto; margin: .85rem 0; padding: .85rem 1rem; border: 1px soli
 .dp-state-row .dp-row-note { fill: var(--muted); }
 .dp-state-row [data-tone="current"] :is(.dp-row-index, .dp-row-value) { fill: white; }
 .dp-row-edge { fill: none; stroke: var(--state-accent); stroke-width: 1.65; }
+.dp-state-grid { --state-accent: #0891b2; }
+:is([id="multiple-rounds-dp"], #hashmap-dp) .dp-state-grid { --state-accent: #9333ea; }
+#alternative-dp .dp-state-grid { --state-accent: #d97706; }
+.dp-state-grid .dp-grid-row-label { text-anchor: end; fill: var(--muted); }
 .dp-bit-strip { display: flex; flex-wrap: wrap; gap: .3rem; margin-block: .75rem; }
 .dp-bit-strip span {
   min-width: 2.05rem;
