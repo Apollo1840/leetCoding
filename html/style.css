@@ -248,6 +248,10 @@ pre { overflow-x: auto; margin: .85rem 0; padding: .85rem 1rem; border: 1px soli
   font-size: .86rem;
 }
 .dp-example-steps small { color: var(--muted); }
+[data-recursive-trace] li[aria-current="step"] {
+  border-color: #b49ad5;
+  background: #f2ebfa;
+}
 .standard-map {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));

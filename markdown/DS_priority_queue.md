@@ -23,7 +23,8 @@ print(heappop(h))  # get heap top
 
 ```
 
-## All-in & All-out
+## Method
+### All-in
 
 - sort
     - (506) Rank & Medal
@@ -55,7 +56,7 @@ def kWeakestRows(self, mat: List[List[int]], k: int) -> List[int]:
 "Gradually-in and Gradually-out". Better solutions will be showed later.)
 
 
-## All-in & All-out with replacement
+### All-in & Out with replacement
 
 Those challenges often ends with empty of the heap:
 
@@ -68,7 +69,7 @@ while h:
 
 ```
 
-### Take Two
+#### Take Two
 Take two (first and second) item out of the heap.
 
 - 1046 Stone smash
@@ -128,13 +129,13 @@ def fillCups(self, amount: List[int]) -> int:
 
 ```
 
-### Others
+#### Others
 Often with greedy solution:
 
 - 767 Distinctive adjacent
 - 621 Task Scheduler
 
-## Gradually-in & Gradually-out
+### Gradually-in & Out
 
 Those are typically the hardest application of PQ.
 
@@ -175,6 +176,7 @@ def kWeakestRows(self, mat: List[List[int]], k: int) -> List[int]:
 
 ```
 
+## Classic
 ### Array-based: Sections
 - 253 Meeting Rooms II
 - 1094 Car Pooling

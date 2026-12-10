@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="观解算法知识库 · 动态规划的基本原理、解题方法和经典题型。">
+  <meta name="description" content="观解算法知识库 · 分治、减治与动态规划的基本原理、解题方法和经典题型。">
   <title>Prerequisites &amp; Ideology · 观解 · Guanjie</title>
-  <link rel="stylesheet" href="style.css?v=dp-grid-diagrams">
-  <script src="recursive.js?v=dp-chapters" defer></script>
+  <link rel="stylesheet" href="style.css?v=recursive-lessons">
+  <script src="recursive.js?v=recursive-lessons" defer></script>
   <script src="standard-dp.js?v=full-rows" defer></script>
   <script src="dp-grids.js?v=dp-grid-diagrams" defer></script>
 </head>
@@ -30,8 +30,8 @@
     <aside class="sidebar" aria-label="Recursive 目录">
       <nav aria-label="章节树">
         <p class="sidebar-title">Recursive</p>
-        <a class="tree-link" href="../markdown/recursive_DC.md">1.1 分治</a>
-        <a class="tree-link" href="../markdown/recursive_RC.md">1.2 减治</a>
+        <a class="tree-link" href="#divide-and-conquer" data-chapter-link>1.1 分治</a>
+        <a class="tree-link" href="#reduce-and-conquer" data-chapter-link>1.2 减治</a>
         <details class="tree" open>
           <summary><span class="tree-index">1.3</span> DP</summary>
           <div class="tree-children">
@@ -50,6 +50,21 @@
         <a href="#dp-reuse">复用子问题</a>
         <a href="#dp-evaluation">计算顺序</a>
       </nav>
+      <nav data-topic-toc="divide-and-conquer" aria-label="分治小节" hidden>
+        <p>本页目录</p>
+        <a href="#dc-principles">原理与模板</a>
+        <a href="#dc-power">幂运算</a>
+        <a href="#dc-merge">序列的拆分与合并</a>
+        <a href="#dc-tree">有序数组构造平衡树</a>
+        <a href="#dc-practice">总结与练习</a>
+      </nav>
+      <nav data-topic-toc="reduce-and-conquer" aria-label="减治小节" hidden>
+        <p>本页目录</p>
+        <a href="#rc-principles">原理与模板</a>
+        <a href="#rc-carry">进位与提前结束</a>
+        <a href="#rc-pascal">杨辉三角与单行维护</a>
+        <a href="#rc-practice">总结与练习</a>
+      </nav>
       <nav data-topic-toc="standard-dp" aria-label="Standard DP 小节" hidden>
         <p>本页目录</p>
         <a href="#standard-overview">分支总览</a>
@@ -61,6 +76,7 @@
         <a href="#standard-unbounded">Unbounded Condition</a>
         <a href="#standard-word-break">Word Break 前驱对照</a>
         <a href="#standard-jumping">Jumping DP</a>
+        <a href="#standard-practice">练习</a>
       </nav>
       <nav data-topic-toc="2d-dp" aria-label="2D DP 小节" hidden>
         <p>本页目录</p>
@@ -69,6 +85,7 @@
         <a href="#dp-prefixes">String / 双序列</a>
         <a href="#dp-other-dimensions">String / 单序列</a>
         <a href="#dp-dice">其他二维状态</a>
+        <a href="#two-dimensional-practice">练习</a>
       </nav>
       <nav data-topic-toc="multiple-rounds-dp" aria-label="Multiple-rounds DP 小节" hidden>
         <p>本页目录</p>
@@ -76,16 +93,19 @@
         <a href="#dp-item-rounds">Multi-rounds DP</a>
         <a href="#dp-round-order">背包与遍历方向</a>
         <a href="#dp-knapsack-variants">背包变体</a>
+        <a href="#multiple-rounds-practice">练习</a>
       </nav>
       <nav data-topic-toc="alternative-dp" aria-label="Alternative DP 小节" hidden>
         <p>本页目录</p>
         <a href="#alternative-reach">Jump Game</a>
         <a href="#alternative-minimum">Jump Game II</a>
+        <a href="#alternative-practice">练习</a>
       </nav>
       <nav data-topic-toc="hashmap-dp" aria-label="Hashmap DP 小节" hidden>
         <p>本页目录</p>
         <a href="#hashmap-cache">哈希表记忆化</a>
         <a href="#hashmap-can-i-win">Can I Win</a>
+        <a href="#hashmap-practice">练习</a>
       </nav>
       <nav data-topic-toc="coins-change" aria-label="Coins Change 小节" hidden>
         <p>本页目录</p>
@@ -154,6 +174,700 @@
           <p><a href="#methodology">进入 Methodology</a></p>
         </section>
         <footer class="source"><a href="../markdown/recursive_DP.md#prerequisites">查看 Markdown 原笔记</a></footer>
+      </article>
+
+      <article id="divide-and-conquer" data-lesson data-chapter="divide-and-conquer">
+        <header class="chapter">
+          <p class="chapter-path">1.1 <span>Recursive</span></p>
+          <h1>分治</h1>
+          <p lang="en">Divide and Conquer</p>
+          <p>把问题拆成规模更小、定义相同的子问题。先递归解决子问题，再用它们的返回值构造当前答案。</p>
+        </header>
+        <section id="dc-principles" class="lesson-section">
+          <h2><span>1.1.1</span> 原理与模板</h2>
+          <ol>
+            <li>定义 <code>solve(lo, hi)</code> 的返回值。本章统一用左闭右开区间 <code>[lo, hi)</code>。</li>
+            <li><strong>划分</strong>。取中点 <code>mid</code>，让 <code>[lo, mid)</code> 和 <code>[mid, hi)</code> 覆盖原区间。</li>
+            <li><strong>求解</strong>。最小规模直接返回。其余子问题的规模必须严格变小。</li>
+            <li><strong>合并</strong>。假设子调用都满足返回值定义，说明怎样由它们得到当前答案。</li>
+          </ol>
+          <pre><code class="language-text">solve(lo, hi):
+    if hi - lo &lt;= 1:
+        return 最小区间的答案
+    mid = (lo + hi) // 2
+    left = solve(lo, mid)
+    right = solve(mid, hi)
+    return combine(left, right)
+</code></pre>
+          <p>平衡拆分的递归深度是 O(log n)。归并排序每层合计扫描 O(n) 个元素，总时间为 O(n log n)。建平衡树时每次调用只花常数时间创建和连接一个节点，总时间为 O(n)。</p>
+          <figure class="problem-visual">
+            <figcaption>拆分 [5, 2, 3, 1] 后的两条分支</figcaption>
+            <div class="dp-state-diagram">
+              <ul class="dp-state-branches">
+                <li class="dp-state-branch"><div class="dp-state-node" data-tone="source"><small>递归排序左半 [5, 2]</small><strong>[2, 5]</strong></div><span aria-hidden="true" class="dp-state-arrow"></span></li>
+                <li class="dp-state-branch"><div class="dp-state-node" data-tone="source"><small>递归排序右半 [3, 1]</small><strong>[1, 3]</strong></div><span aria-hidden="true" class="dp-state-arrow"></span></li>
+              </ul>
+              <div class="dp-state-node" data-tone="current"><small class="dp-state-operation">归并左右返回值</small><strong>[1, 2, 3, 5]</strong></div>
+            </div>
+          </figure>
+          <p>图中画出归并排序的顶层拆分。两个长度为 2 的子区间会再拆到单元素，各自归并后才向上返回。</p>
+        </section>
+        <section id="dc-power" class="lesson-section">
+          <h2><span>1.1.2</span> 幂运算</h2>
+          <section class="coin-variant problem-card" id="dc-problem-50" aria-labelledby="dc-problem-50-title">
+            <header class="problem-card-header">
+              <h3 id="dc-problem-50-title"><span lang="en">Pow(x, n)</span> · 50</h3>
+              <a aria-label="力扣参考题 50 · Pow(x, n)" href="https://leetcode.com/problems/powx-n/">力扣参考题</a>
+            </header>
+            <p>给定底数和整数指数，求 <code>xⁿ</code>。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例 <code>x = 2, n = 5</code>，返回 <code>32</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout">令 <code>half = power(x, n // 2)</code>。偶次幂等于 <code>half * half</code>，奇次幂再乘一个 <code>x</code>。指数为零时返回 1。负指数先把底数取倒数、指数取正。</p>
+            <figure class="problem-visual" data-recursive-trace>
+              <figcaption>示例推演</figcaption>
+              <ol class="dp-example-steps">
+                <li><small><code>n = 0</code></small><strong><code>1</code></strong></li>
+                <li><small><code>n = 1</code></small><strong><code>1 × 1 × 2 = 2</code></strong></li>
+                <li><small><code>n = 2</code></small><strong><code>2 × 2 = 4</code></strong></li>
+                <li><small><code>n = 5</code></small><strong><code>4 × 4 × 2 = 32</code></strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>half = power(base, exponent // 2)
+square = half * half
+return square * base if exponent % 2 else square</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def my_pow(x, n):
+    def power(base, exponent):
+        if exponent == 0:
+            return 1.0
+        half = power(base, exponent // 2)
+        square = half * half
+        return square * base if exponent % 2 else square
+
+    if n &lt; 0:
+        x, n = 1 / x, -n
+    return power(x, n)</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="dc-problem-50-review">
+              <h4 id="dc-problem-50-review">评述</h4>
+              <p>指数对半分解后，两半的幂值相同，只需递归一次。按调用次数看，这也是 <a href="#rc-principles">按常数因子缩小的减治</a>。时间与栈空间均为 O(1 + log(|n| + 1))。</p>
+            </aside>
+          </section>
+          <section class="coin-variant problem-card" id="dc-problem-372" aria-labelledby="dc-problem-372-title">
+            <header class="problem-card-header">
+              <h3 id="dc-problem-372-title"><span lang="en">Super Pow</span> · 372</h3>
+              <a aria-label="力扣参考题 372 · Super Pow" href="https://leetcode.com/problems/super-pow/">力扣参考题</a>
+            </header>
+            <p>指数由十进制数字数组给出，求 <code>aⁿ mod 1337</code>。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例 <code>a = 2, digits = [1, 2]</code>，指数是 12，结果是 <code>85</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout">已读前缀表示指数 <code>p</code>，读入下一位 <code>d</code> 后变成 <code>10p + d</code>。设 <code>result = aᵖ mod 1337</code>，新余数就是 <code>result¹⁰ × aᵈ mod 1337</code>。两个小幂用模快速幂求出。</p>
+            <figure class="problem-visual" data-recursive-trace>
+              <figcaption>示例推演</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>空前缀</small><strong><code>1</code></strong></li>
+                <li><small><code>[1]</code></small><strong><code>1¹⁰ × 2 mod 1337 = 2</code></strong></li>
+                <li><small><code>[1, 2]</code></small><strong><code>2¹⁰ × 4 mod 1337 = 85</code></strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for digit in digits:
+    result = mod_power(result, 10) * mod_power(a, digit) % modulus</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def super_pow(a, digits):
+    modulus = 1337
+
+    def mod_power(base, exponent):
+        base %= modulus
+        result = 1
+        while exponent:
+            if exponent % 2:
+                result = result * base % modulus
+            base = base * base % modulus
+            exponent //= 2
+        return result
+
+    result = 1
+    for digit in digits:
+        result = mod_power(result, 10) * mod_power(a, digit) % modulus
+    return result</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="dc-problem-372-review">
+              <h4 id="dc-problem-372-review">评述</h4>
+              <p>外层每次扩展一位，内层反复折半。指数的进制和模数固定时，扫描 <code>m</code> 位需 O(m) 时间、O(1) 辅助空间。乘积可以逐步取模，余数保持正确。</p>
+            </aside>
+          </section>
+        </section>
+        <section id="dc-merge" class="lesson-section">
+          <h2><span>1.1.3</span> 序列的拆分与合并</h2>
+          <section class="coin-variant problem-card" id="dc-problem-14" aria-labelledby="dc-problem-14-title">
+            <header class="problem-card-header">
+              <h3 id="dc-problem-14-title"><span lang="en">Longest Common Prefix</span> · 14</h3>
+              <a aria-label="力扣参考题 14 · Longest Common Prefix" href="https://leetcode.com/problems/longest-common-prefix/">力扣参考题</a>
+            </header>
+            <p>求一组字符串的最长公共前缀。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例 <code>["flower", "flow", "flower", "flute"]</code> 返回 <code>"fl"</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><code>solve(lo, hi)</code> 返回该组字符串的最长公共前缀。一个前缀要被两组共享，它必须同时是左右两组结果的前缀。比较两个结果直到首次不同的位置。</p>
+            <figure class="problem-visual" data-recursive-trace>
+              <figcaption>示例推演</figcaption>
+              <ol class="dp-example-steps">
+                <li><small><code>["flower", "flow"]</code></small><strong><code>"flow"</code></strong></li>
+                <li><small><code>["flower", "flute"]</code></small><strong><code>"fl"</code></strong></li>
+                <li><small>合并左右前缀</small><strong><code>"fl"</code></strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>i = 0
+limit = min(len(left), len(right))
+while i &lt; limit and left[i] == right[i]:
+    i += 1
+return left[:i]</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def longest_common_prefix(strings):
+    def solve(lo, hi):
+        if hi - lo == 1:
+            return strings[lo]
+        mid = (lo + hi) // 2
+        left = solve(lo, mid)
+        right = solve(mid, hi)
+
+        i = 0
+        limit = min(len(left), len(right))
+        while i &lt; limit and left[i] == right[i]:
+            i += 1
+        return left[:i]
+
+    return solve(0, len(strings)) if strings else ""</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="dc-problem-14-review">
+              <h4 id="dc-problem-14-review">评述</h4>
+              <p>单元素返回该字符串，空输入返回空串。设有 <code>n</code> 个字符串，最长长度为 <code>L</code>，时间上界 O(n(L + 1))。每层可能保留 O(L) 个临时前缀字符，含递归栈的辅助空间上界为 O((L + 1) log(n + 1))。</p>
+            </aside>
+          </section>
+          <section class="coin-variant problem-card" id="dc-problem-912" aria-labelledby="dc-problem-912-title">
+            <header class="problem-card-header">
+              <h3 id="dc-problem-912-title"><span lang="en">Sort an Array</span> · 912</h3>
+              <a aria-label="力扣参考题 912 · Sort an Array" href="https://leetcode.com/problems/sort-an-array/">力扣参考题</a>
+            </header>
+            <p>用归并排序把数组按升序排列。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例 <code>[5, 2, 3, 1]</code> 返回 <code>[1, 2, 3, 5]</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><code>sort(lo, hi)</code> 将区间 <code>[lo, hi)</code> 排好。两段递归返回后，反复取两侧尚未消费的首项中较小者，写入缓冲区。区间处理完后，再写回原数组。</p>
+            <figure class="problem-visual" data-recursive-trace>
+              <figcaption>示例推演</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>拆分</small><strong><code>[5, 2] ｜ [3, 1]</code></strong></li>
+                <li><small>子区间各自排好</small><strong><code>[2, 5] ｜ [1, 3]</code></strong></li>
+                <li><small>合并顺序</small><strong>右侧的 1 → 左侧的 2 → 右侧的 3 → 左侧的 5</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>left, right = lo, mid
+for write in range(lo, hi):
+    if left &lt; mid and (right == hi or nums[left] &lt;= nums[right]):
+        buffer[write] = nums[left]
+        left += 1
+    else:
+        buffer[write] = nums[right]
+        right += 1</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def merge_sort(nums):
+    buffer = [0] * len(nums)
+
+    def sort(lo, hi):
+        if hi - lo &lt;= 1:
+            return
+        mid = (lo + hi) // 2
+        sort(lo, mid)
+        sort(mid, hi)
+
+        left, right = lo, mid
+        for write in range(lo, hi):
+            if left &lt; mid and (right == hi or nums[left] &lt;= nums[right]):
+                buffer[write] = nums[left]
+                left += 1
+            else:
+                buffer[write] = nums[right]
+                right += 1
+
+        for i in range(lo, hi):
+            nums[i] = buffer[i]
+
+    sort(0, len(nums))
+    return nums</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="dc-problem-912-review">
+              <h4 id="dc-problem-912-review">评述</h4>
+              <p>用 <code>&lt;=</code> 在值相等时优先取左侧，保持排序的稳定性。时间 O(n log n)，辅助空间 O(n)，包括共用的缓冲区和递归栈。</p>
+            </aside>
+          </section>
+          <section class="coin-variant problem-card" id="dc-problem-23" aria-labelledby="dc-problem-23-title">
+            <header class="problem-card-header">
+              <h3 id="dc-problem-23-title"><span lang="en">Merge k Sorted Lists</span> · 23</h3>
+              <a aria-label="力扣参考题 23 · Merge k Sorted Lists" href="https://leetcode.com/problems/merge-k-sorted-lists/">力扣参考题</a>
+            </header>
+            <p>将 <code>k</code> 条升序链表合并成一条升序链表。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例 <code>[1 → 4]</code>、<code>[2 → 5]</code>、<code>[3]</code> 合并为 <code>1 → 2 → 3 → 4 → 5</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout">切分链表头节点的数组。每个子调用返回一条有序链表。合并两个返回值时，反复将较小的头节点接到结果末尾。一侧耗尽后，直接接上另一侧的剩余链条。</p>
+            <figure class="problem-visual" data-recursive-trace>
+              <figcaption>示例推演</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>左组一条</small><strong><code>1 → 4</code></strong></li>
+                <li><small>右组两条</small><strong><code>2 → 3 → 5</code></strong></li>
+                <li><small>合并两组</small><strong><code>1 → 2 → 3 → 4 → 5</code></strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>while left and right:
+    if left.val &lt;= right.val:
+        tail.next = left
+        left = left.next
+    else:
+        tail.next = right
+        right = right.next
+    tail = tail.next
+tail.next = left if left else right</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+
+def merge_k_lists(lists):
+    def merge(left, right):
+        head = tail = ListNode()
+        while left and right:
+            if left.val &lt;= right.val:
+                tail.next = left
+                left = left.next
+            else:
+                tail.next = right
+                right = right.next
+            tail = tail.next
+        tail.next = left if left else right
+        return head.next
+
+    def solve(lo, hi):
+        if lo == hi:
+            return None
+        if hi - lo == 1:
+            return lists[lo]
+        mid = (lo + hi) // 2
+        return merge(solve(lo, mid), solve(mid, hi))
+
+    return solve(0, len(lists))</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="dc-problem-23-review">
+              <h4 id="dc-problem-23-review">评述</h4>
+              <p>代码重连已有节点，输入链表的节点须互不共享。总节点数为 <code>N</code> 时，时间上界 O(k + N log(k + 1))，递归辅助空间 O(log(k + 1))。访问空链表的头也要计入时间。</p>
+            </aside>
+          </section>
+        </section>
+        <section id="dc-tree" class="lesson-section">
+          <h2><span>1.1.4</span> 有序数组构造平衡树</h2>
+          <section class="coin-variant problem-card" id="dc-problem-108" aria-labelledby="dc-problem-108-title">
+            <header class="problem-card-header">
+              <h3 id="dc-problem-108-title"><span lang="en">Convert Sorted Array to Binary Search Tree</span> · 108</h3>
+              <a aria-label="力扣参考题 108 · Convert Sorted Array to Binary Search Tree" href="https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/">力扣参考题</a>
+            </header>
+            <p>把严格递增的数组转成高度平衡的二叉搜索树。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例 <code>[-3, -1, 0, 2, 4]</code> 可以用 0 作根。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout"><code>build(lo, hi)</code> 返回该区间构造出的树根。中点作为根，左区间 <code>[lo, mid)</code> 的元素都比它小，右区间 <code>[mid + 1, hi)</code> 的元素都比它大。两个区间大小最多相差一，递归地取中点使两棵子树的高度也最多相差一。</p>
+            <figure class="problem-visual" data-recursive-trace>
+              <figcaption>示例推演</figcaption>
+              <ol class="dp-example-steps">
+                <li><small><code>[0, 5)</code></small><strong>根为 0，余下元素分给左右子树</strong></li>
+                <li><small><code>[0, 2)</code> 与 <code>[3, 5)</code></small><strong>分别以 −1 和 4 为根</strong></li>
+                <li><small>空区间</small><strong>返回 <code>None</code></strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>if lo == hi:
+    return None
+mid = (lo + hi) // 2
+return TreeNode(nums[mid], build(lo, mid), build(mid + 1, hi))</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+
+def sorted_array_to_bst(nums):
+    def build(lo, hi):
+        if lo == hi:
+            return None
+        mid = (lo + hi) // 2
+        return TreeNode(nums[mid], build(lo, mid), build(mid + 1, hi))
+
+    return build(0, len(nums))</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="dc-problem-108-review">
+              <h4 id="dc-problem-108-review">评述</h4>
+              <p>长度为偶数时两个中间位置都可作为根，可能得到不同的树。时间 O(n)，递归栈 O(log n)，返回的树占 O(n) 空间。</p>
+            </aside>
+          </section>
+        </section>
+        <section id="dc-practice" class="lesson-section">
+          <h2><span>1.1.5</span> 总结与练习</h2>
+          <table>
+            <thead>
+            <tr>
+            <th>问题</th>
+            <th>子问题返回值</th>
+            <th>组合方式</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>快速幂</td>
+            <td>一半指数对应的幂</td>
+            <td>平方，奇数指数补乘底数</td>
+            </tr>
+            <tr>
+            <td>公共前缀</td>
+            <td>当前组的公共前缀</td>
+            <td>比较左右结果的共同前缀</td>
+            </tr>
+            <tr>
+            <td>数组或链表归并</td>
+            <td>已排序的子区间或链表</td>
+            <td>比较两侧首项，依次写入或接链</td>
+            </tr>
+            <tr>
+            <td>有序数组建树</td>
+            <td>当前区间的树根</td>
+            <td>连接根和两棵子树</td>
+            </tr>
+            </tbody>
+          </table>
+          <details class="exercise">
+            <summary>1. 快速幂算 <code>2⁻³</code> 时，先用正指数算出 <code>2³</code>，再取<span class="exercise-fill"><strong>倒数</strong></span>。递归合并时，奇数指数要在半幂平方后再乘一次<span class="exercise-fill"><strong>底数</strong></span>。</summary>
+            <p><code>2³ = (2¹)² × 2 = 8</code>，所以 <code>2⁻³ = 1/8</code>。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 模幂逐位读十进制指数。已读前缀的数值为 <code>p</code>，读到下一位 <code>d</code> 后，指数变成<span class="exercise-fill"><strong><code>10p + d</code></strong></span>，所以先把旧余数升到<span class="exercise-fill"><strong>10</strong></span>次幂。</summary>
+            <p>如果旧余数是 <code>r</code>，新余数就是 <code>r¹⁰ × aᵈ mod m</code>。每一步都可以对模数 <code>m</code> 取余。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 分治求最长公共前缀。若左半组返回 <code>"flower"</code>，右半组返回 <code>"flow"</code>，合并结果是<span class="exercise-fill"><strong><code>"flow"</code></strong></span>，比较最多进行<span class="exercise-fill"><strong>4</strong></span>个字符。</summary>
+            <p>两组共同的前缀必须是两边返回值的公共前缀。较短的 <code>"flow"</code> 用完后就停止。</p>
+          </details>
+          <details class="exercise">
+            <summary>4. 归并排序比较到相等元素时，应先取<span class="exercise-fill"><strong>左</strong></span>半区的元素，才能保留它们在输入中的<span class="exercise-fill"><strong>相对顺序</strong></span>。</summary>
+            <p>左半区在原数组中更靠前。相等时用 <code>left ≤ right</code> 优先取左侧，合并才是稳定的。</p>
+          </details>
+          <details class="exercise">
+            <summary>5. 分治合并多条有序链表时，每个子问题返回一条<span class="exercise-fill"><strong>有序链表</strong></span>。合并两条链表，其中一条耗尽后，可以直接接上另一条的<span class="exercise-fill"><strong>剩余链段</strong></span>。</summary>
+            <p>合并时逐步比较两个头节点。只剩一条链表时，余下的节点已经有序，接上它的头节点即可。</p>
+          </details>
+          <details class="exercise">
+            <summary>6. 把 <code>[1, 2, 3, 4]</code> 转成平衡二叉搜索树。若选左中点 <code>2</code> 为根，左子树使用<span class="exercise-fill"><strong><code>[1]</code></strong></span>，右子树使用<span class="exercise-fill"><strong><code>[3, 4]</code></strong></span>。</summary>
+            <p>中点左边都比根小，右边都比根大。递归取中点让两侧规模接近，也保留了中序遍历的升序。</p>
+          </details>
+          <p>只有一个更小的子问题时，可以沿 <a href="#reduce-and-conquer">1.2 减治</a> 的单条处理链推导。多个分支反复求同一个状态时，可以参考 <a href="#dp-reuse">1.3 动态规划</a> 保存中间结果。</p>
+        </section>
+        <footer class="source"><a href="../markdown/recursive_DC.md">查看 Markdown 原笔记</a></footer>
+      </article>
+
+      <article id="reduce-and-conquer" data-lesson data-chapter="reduce-and-conquer">
+        <header class="chapter">
+          <p class="chapter-path">1.2 <span>Recursive</span></p>
+          <h1>减治</h1>
+          <p lang="en">Reduce and Conquer</p>
+          <p>每一步只求解一个规模更小的同类问题，再用这一步的信息更新结果。减一常见于前缀与逐行构造。折半也只保留一个子问题，快速幂和二分查找都能用这条思路解释。</p>
+        </header>
+        <section id="rc-principles" class="lesson-section">
+          <h2><span>1.2.1</span> 原理与模板</h2>
+          <ol>
+            <li>说明子问题的输入和结果，例如「剩下尚未处理的数字」或「前 <code>r</code> 行」。</li>
+            <li>选定<strong>缩小方式</strong>。每次去掉一个元素可形成长度为 <code>n − 1</code> 的问题。每次折半可形成长度约为 <code>n / 2</code> 的问题。</li>
+            <li>写出最小输入的答案，或找到能提前停止的条件。</li>
+            <li>确定从子问题回到当前答案的更新规则。只依赖前一步时，可以将递归改成迭代，仅保留后续仍需访问的信息。</li>
+          </ol>
+          <pre><code class="language-text">solve(size):
+    if size == 0:
+        return 初始结果
+    smaller = solve(size - 1)
+    return extend(smaller, size)
+</code></pre>
+          <table>
+            <thead>
+            <tr>
+            <th>缩小方式</th>
+            <th>调用链长度</th>
+            <th>例子</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>每次减少 1</td>
+            <td>最坏 O(n)</td>
+            <td>数组加一、构造杨辉三角</td>
+            </tr>
+            <tr>
+            <td>每次缩成约一半</td>
+            <td>O(log n)</td>
+            <td>快速幂、二分查找</td>
+            </tr>
+            </tbody>
+          </table>
+          <p>调用链长度衡量问题缩小的次数。杨辉三角每次生成一行，第 <code>r</code> 次需要写入 <code>r</code> 个值，总时间为二次量级。可以对照 <a href="#dc-principles">1.1 分治</a> 的多分支调用树，以及 <a href="#dp-reuse">1.3 动态规划</a> 中不同状态之间的复用。杨辉三角整体可以按行减治，逐格观察时，同一个上一行单元也会被两个相邻位置复用。</p>
+        </section>
+        <section id="rc-carry" class="lesson-section">
+          <h2><span>1.2.2</span> 进位与提前结束</h2>
+          <section class="coin-variant problem-card" id="rc-problem-66" aria-labelledby="rc-problem-66-title">
+            <header class="problem-card-header">
+              <h3 id="rc-problem-66-title"><span lang="en">Plus One</span> · 66</h3>
+              <a aria-label="力扣参考题 66 · Plus One" href="https://leetcode.com/problems/plus-one/">力扣参考题</a>
+            </header>
+            <p>十进制数字数组最高位在左，求加一后的数组。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例 <code>[1, 2, 9]</code> 变成 <code>[1, 3, 0]</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout">从个位开始处理进位。当前位小于 9 时加一并返回。当前位等于 9 时改为 0，将进位交给左边更短的前缀。所有位都处理完仍有进位时，在最前面补 1。</p>
+            <figure class="problem-visual" data-recursive-trace>
+              <figcaption>示例推演</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>个位是 9，写入 0</small><strong><code>[1, 2, 0]</code><br>继续向左</strong></li>
+                <li><small>十位从 2 加到 3</small><strong><code>[1, 3, 0]</code><br>消失，返回</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i in range(len(digits) - 1, -1, -1):
+    if digits[i] &lt; 9:
+        digits[i] += 1
+        return digits
+    digits[i] = 0
+
+return [1] + digits</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def plus_one(digits):
+    for i in range(len(digits) - 1, -1, -1):
+        if digits[i] &lt; 9:
+            digits[i] += 1
+            return digits
+        digits[i] = 0
+
+    return [1] + digits</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="rc-problem-66-review">
+              <h4 id="rc-problem-66-review">评述</h4>
+              <p>循环会修改输入数组。最坏时间 O(n)，循环本身使用 O(1) 工作空间。全为 9 时返回一个长一位的新数组，结果数组占 O(n) 空间。末位小于 9 时只处理一位。</p>
+            </aside>
+          </section>
+        </section>
+        <section id="rc-pascal" class="lesson-section">
+          <h2><span>1.2.3</span> 杨辉三角与单行维护</h2>
+          <section class="coin-variant problem-card" id="rc-problem-118" aria-labelledby="rc-problem-118-title">
+            <header class="problem-card-header">
+              <h3 id="rc-problem-118-title"><span lang="en">Pascal's Triangle</span> · 118</h3>
+              <a aria-label="力扣参考题 118 · Pascal's Triangle" href="https://leetcode.com/problems/pascals-triangle/">力扣参考题</a>
+            </header>
+            <p>生成前 <code>num_rows</code> 行。行下标从 0 开始。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>给定 <code>num_rows = 4</code>，结果为 <code>[[1], [1, 1], [1, 2, 1], [1, 3, 3, 1]]</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout">前 <code>r − 1</code> 行能直接扩展出前 <code>r</code> 行。新行两端都是 1，内部第 <code>j</code> 项等于上一行第 <code>j − 1</code> 和第 <code>j</code> 项之和。零行的结果是空列表。</p>
+            <figure class="problem-visual">
+              <figcaption>计算杨辉三角中的一个内部元素</figcaption>
+              <div class="dp-state-diagram">
+                <ul class="dp-state-branches">
+                  <li class="dp-state-branch"><div class="dp-state-node" data-tone="source"><small>上一行 j−1</small><strong>1</strong></div><span class="dp-state-arrow" aria-hidden="true"></span></li>
+                  <li class="dp-state-branch"><div class="dp-state-node" data-tone="source"><small>上一行 j</small><strong>2</strong></div><span class="dp-state-arrow" aria-hidden="true"></span></li>
+                </ul>
+                <div class="dp-state-node" data-tone="current"><small class="dp-state-operation">相邻两项相加</small><strong>新行 j = 3</strong></div>
+              </div>
+            </figure>
+            <figure class="problem-visual" data-recursive-trace>
+              <figcaption>示例推演</figcaption>
+              <ol class="dp-example-steps">
+                <li><small><code>[1]</code></small><strong>两个端点<br><code>[1, 1]</code></strong></li>
+                <li><small><code>[1, 1]</code></small><strong><code>1 + 1</code><br><code>[1, 2, 1]</code></strong></li>
+                <li><small><code>[1, 2, 1]</code></small><strong><code>1 + 2</code> 和 <code>2 + 1</code><br><code>[1, 3, 3, 1]</code></strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for j in range(1, width - 1):
+    row[j] = previous[j - 1] + previous[j]</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def generate(num_rows):
+    triangle = []
+    for width in range(1, num_rows + 1):
+        row = [1] * width
+        if triangle:
+            previous = triangle[-1]
+            for j in range(1, width - 1):
+                row[j] = previous[j - 1] + previous[j]
+        triangle.append(row)
+    return triangle</code></pre>
+            </details>
+
+            <details class="problem-card-details">
+              <summary>递归写法</summary>
+              <p>让子调用返回前 <code>num_rows - 1</code> 行，追加新行后把同一个列表交给上一层。</p>
+              <pre><code>def generate_recursive(num_rows):
+    if num_rows == 0:
+        return []
+    triangle = generate_recursive(num_rows - 1)
+    previous = triangle[-1] if triangle else []
+    middle = [left + right for left, right in zip(previous, previous[1:])]
+    row = [1, *middle, 1] if previous else [1]
+    triangle.append(row)
+    return triangle</code></pre>
+            </details>
+            <aside class="problem-card-review" aria-labelledby="rc-problem-118-review">
+              <h4 id="rc-problem-118-review">评述</h4>
+              <p>原递归写法先求 <code>generate(num_rows - 1)</code>，再追加新行。迭代版按相同顺序构造，省掉递归栈和外层列表的反复拼接。按单次整数运算 O(1) 计，生成 <code>n</code> 行需 O(n²) 时间和 O(n²) 输出空间，除此之外使用 O(1) 辅助空间。</p>
+            </aside>
+          </section>
+          <section class="coin-variant problem-card" id="rc-problem-119" aria-labelledby="rc-problem-119-title">
+            <header class="problem-card-header">
+              <h3 id="rc-problem-119-title"><span lang="en">Pascal's Triangle II</span> · 119</h3>
+              <a aria-label="力扣参考题 119 · Pascal's Triangle II" href="https://leetcode.com/problems/pascals-triangle-ii/">力扣参考题</a>
+            </header>
+            <p>只返回下标为 <code>row_index</code> 的一行。</p>
+            <details class="problem-card-details">
+              <summary>题目详情</summary>
+              <p>示例 <code>row_index = 4</code>，返回 <code>[1, 4, 6, 4, 1]</code>。</p>
+            </details>
+
+            <h4>核心思路</h4>
+            <p class="coin-callout">同一个数组反复承载当前行。先在末尾补 1，再从右向左更新内部元素。更新 <code>row[j]</code> 时，旧的 <code>row[j - 1]</code> 仍在，旧的 <code>row[j]</code> 也尚未覆盖。</p>
+            <figure class="problem-visual" data-recursive-trace>
+              <figcaption>示例推演</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>追加末端 1</small><strong><code>[1, 2, 1, 1]</code></strong></li>
+                <li><small><code>j = 2</code>，读旧值 <code>2 + 1</code></small><strong><code>[1, 2, 3, 1]</code></strong></li>
+                <li><small><code>j = 1</code>，读旧值 <code>1 + 2</code></small><strong><code>[1, 3, 3, 1]</code></strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for j in range(width - 2, 0, -1):
+    row[j] += row[j - 1]</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def get_row(row_index):
+    row = [1]
+    for width in range(2, row_index + 2):
+        row.append(1)
+        for j in range(width - 2, 0, -1):
+            row[j] += row[j - 1]
+    return row</code></pre>
+            </details>
+
+            <aside class="problem-card-review" aria-labelledby="rc-problem-119-review">
+              <h4 id="rc-problem-119-review">评述</h4>
+              <p>左到右会提前覆盖尚需使用的旧值，从 <code>[1, 2, 1]</code> 会错误得到 <code>[1, 3, 4, 1]</code>。设输出长度为 <code>n = row_index + 1</code>，按单次整数运算 O(1) 计，时间 O(n²)，结果数组占 O(n) 空间，额外只用常数个变量。</p>
+            </aside>
+          </section>
+        </section>
+        <section id="rc-practice" class="lesson-section">
+          <h2><span>1.2.4</span> 总结与练习</h2>
+          <table>
+            <thead>
+            <tr>
+            <th>问题</th>
+            <th>规模怎样缩小</th>
+            <th>下一步需要什么</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>加一</td>
+            <td>进位时去掉已处理的末位</td>
+            <td>更短的前缀和一个进位</td>
+            </tr>
+            <tr>
+            <td>生成整张杨辉三角</td>
+            <td>先求前一行及之前的结果</td>
+            <td>上一行用于计算，历史行留作输出</td>
+            </tr>
+            <tr>
+            <td>只求指定的一行</td>
+            <td>从上一行推出当前行</td>
+            <td>单行数组，从右向左更新</td>
+            </tr>
+            </tbody>
+          </table>
+          <details class="exercise">
+            <summary>1. 给十进制数字数组加一时，从<span class="exercise-fill"><strong>右</strong></span>向左扫描。若某一位加一后小于 10，更新该位后可以<span class="exercise-fill"><strong>立即结束</strong></span>。</summary>
+            <p>只有原本为 9 的位需要写成 0 并继续进位。每一位都是 9 时才需要在首位前加 1。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 生成整张杨辉三角时，若上一行是 <code>[1, 3, 3, 1]</code>，下一行的两端都是<span class="exercise-fill"><strong>1</strong></span>，中间三项是<span class="exercise-fill"><strong><code>4、6、4</code></strong></span>。</summary>
+            <p>中间三项由上一行相邻两项求和得到。求 0 行时返回空列表，求 1 行时只有 <code>[1]</code>。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 用同一个数组生成杨辉三角的指定行时，内层必须从<span class="exercise-fill"><strong>右向左</strong></span>更新。若反过来更新，算第二个内部位置时，左侧读到的是<span class="exercise-fill"><strong>本轮</strong></span>刚改过的值。</summary>
+            <p>更新 <code>row[j]</code> 要读上一行的 <code>row[j - 1]</code> 和 <code>row[j]</code>。从右向左时，更靠左的旧值还在。</p>
+          </details>
+          <details class="exercise">
+            <summary>4. 一个问题每次只继续求解<span class="exercise-fill"><strong>一个</strong></span>更小的子问题。若每步规模折半，到达基础情形需要的步数是<span class="exercise-fill"><strong><code>O(log n)</code></strong></span>。</summary>
+            <p>每次减一要走线性步数。快速幂的递归只求一次半幂，合并时复用这个结果。</p>
+          </details>
+        </section>
+        <footer class="source"><a href="../markdown/recursive_RC.md">查看 Markdown 原笔记</a></footer>
       </article>
 
       <nav class="badges" id="methodology" data-chapter-badges aria-label="Methodology 方法">
@@ -872,6 +1586,61 @@ else:
               <p>也可正向理解，从任意 x 生成 2x 与 2x+1，后者多一个 1。时间 O(n)，返回数组占 O(n) 空间。</p>
             </aside>
           </section>
+        </section>
+        <section id="standard-practice" class="lesson-section">
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 斐波那契数的基础状态是 <code>dp[0] = 0</code> 和 <code>dp[1] =</code> <span class="exercise-fill"><strong>1</strong></span>，从下标 2 起每项等于<span class="exercise-fill"><strong>前两项之和</strong></span>。</summary>
+            <p>当前项只依赖前两项，自底向上算时可以用两个变量滚动保存。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 每次爬一级或两级。在走法计数中，<code>dp[0]</code> 设为<span class="exercise-fill"><strong>1</strong></span>，因为到达地面本身有一种<span class="exercise-fill"><strong>空走法</strong></span>。</summary>
+            <p>这个初值让直接从地面走一级或两级的路径各贡献一次。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 最低花费爬楼梯时，若可以从下标 0 或 1 免费起步，两个起始状态都设为<span class="exercise-fill"><strong>0</strong></span>。有 <code>n</code> 个收费台阶时，楼顶对应<span class="exercise-fill"><strong><code>dp[n]</code></strong></span>。</summary>
+            <p>费用在离开台阶时支付，楼顶在最后一个收费台阶之后。</p>
+          </details>
+          <details class="exercise">
+            <summary>4. 相邻房屋不能同时选。若 <code>dp[i]</code> 是前 <code>i</code> 间房的最优收益，选第 <code>i</code> 间时从<span class="exercise-fill"><strong><code>dp[i - 2]</code></strong></span>转移，跳过时从<span class="exercise-fill"><strong><code>dp[i - 1]</code></strong></span>转移。</summary>
+            <p>选当前房屋会排除上一间。比较两个候选，选当前房屋的候选还要加上它的金额。</p>
+          </details>
+          <details class="exercise">
+            <summary>5. 数字串解码时，末尾单个字符为 <code>0</code> 时<span class="exercise-fill"><strong>不能</strong></span>独立解码。末尾两位只有在<span class="exercise-fill"><strong>10 到 26</strong></span>范围内才贡献 <code>dp[i - 2]</code>。</summary>
+            <p>例如 <code>10</code> 可以合在一起解码，<code>06</code> 和 <code>30</code> 都不在合法范围内。</p>
+          </details>
+          <details class="exercise">
+            <summary>6. 求最少硬币数时，若最后加入面额 <code>c</code>，金额 <code>i</code> 的候选是<span class="exercise-fill"><strong><code>dp[i - c] + 1</code></strong></span>，所有可行候选取<span class="exercise-fill"><strong>最小值</strong></span>。</summary>
+            <p>金额 0 需要 0 枚硬币。金额不足 <code>c</code> 的状态不能从这枚硬币转移。</p>
+          </details>
+          <details class="exercise">
+            <summary>7. 求凑成整数 <code>i</code> 的最少平方数个数时，每次只枚举<span class="exercise-fill"><strong>不超过 <code>i</code></strong></span>的正平方数。若选 <code>k²</code>，前驱是<span class="exercise-fill"><strong><code>dp[i - k²]</code></strong></span>。</summary>
+            <p>前驱解再加一个平方数就是当前候选，所有候选取最小值。</p>
+          </details>
+          <details class="exercise">
+            <summary>8. 统计总和为 <code>i</code> 的有序序列数时，按<span class="exercise-fill"><strong>最后一个数</strong></span>划分方案，各组计数用<span class="exercise-fill"><strong>加法</strong></span>合并。</summary>
+            <p>末项为 <code>x</code> 的序列有 <code>dp[i - x]</code> 种。空序列让 <code>dp[0] = 1</code>。</p>
+          </details>
+          <details class="exercise">
+            <summary>9. 最长严格递增子序列中，<code>dp[i]</code> 记录<span class="exercise-fill"><strong>以 <code>i</code> 结尾</strong></span>的最长长度。只有 <code>j &lt; i</code> 且 <code>nums[j]</code> <span class="exercise-fill"><strong>小于</strong></span> <code>nums[i]</code> 才能接在 <code>j</code> 后。</summary>
+            <p>每个单独的元素都能形成长度 1 的序列。最长序列可能在任意位置结束，所以取整张表的最大值。</p>
+          </details>
+          <details class="exercise">
+            <summary>10. 减去真因子的轮流游戏中，只要存在一步合法操作使对手进入<span class="exercise-fill"><strong>必败</strong></span>状态，当前状态就是<span class="exercise-fill"><strong>必胜</strong></span>。</summary>
+            <p>值为 1 时没有合法操作，因此为必败。较大状态可以读取操作后剩余数值的结果。</p>
+          </details>
+          <details class="exercise">
+            <summary>11. 求最大整除子集时，先将正整数按<span class="exercise-fill"><strong>升序</strong></span>排列。若候选前驱为 <code>j</code>，当前数除以前驱的余数必须为<span class="exercise-fill"><strong>0</strong></span>。</summary>
+            <p>整除具有传递性，当前数只需检查能否接到前驱的整除链上。保存前驱下标可还原子集。</p>
+          </details>
+          <details class="exercise">
+            <summary>12. 单词拆分中，切分点 <code>j</code> 必须满足前缀 <code>s[:j]</code> <span class="exercise-fill"><strong>可拆分</strong></span>，且后缀 <code>s[j:i]</code> <span class="exercise-fill"><strong>在词表中</strong></span>。</summary>
+            <p>若最长单词长度为 <code>L</code>，只需搜索从 <code>max(0, i - L)</code> 到 <code>i - 1</code> 的切分点。</p>
+          </details>
+          <details class="exercise">
+            <summary>13. 统计二进制中的 1 时，<code>dp[13]</code> 可以读取<span class="exercise-fill"><strong><code>dp[6]</code></strong></span>，再补上最低位贡献的<span class="exercise-fill"><strong>1</strong></span>。</summary>
+            <p><code>13 // 2 = 6</code> 去掉最低位，<code>13 % 2 = 1</code> 得到被去掉的这一位。</p>
+          </details>
         </section>
         <footer class="source"><a href="../markdown/recursive_DP.md#1-standard-dp">查看 Markdown 原笔记</a></footer>
       </article>
@@ -1604,6 +2373,65 @@ if dp[left][right] and length &gt; best:
             </aside>
           </section>
         </section>
+        <section id="two-dimensional-practice" class="lesson-section">
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 相邻房子必须涂不同颜色。当前房子要涂红色，前一间只考虑另外<span class="exercise-fill"><strong>两种</strong></span>颜色的状态，取费用<span class="exercise-fill"><strong>较小</strong></span>的一项。</summary>
+            <p>分别维护每种颜色的前缀最小费用，再加当前房子的红色费用。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 统计最长递增子序列的条数时，新前驱给出更长长度就<span class="exercise-fill"><strong>替换</strong></span>当前计数，给出相同最长长度就<span class="exercise-fill"><strong>累加</strong></span>计数。</summary>
+            <p>更长的候选使旧方案失去最优性。长度一样的候选按倒数第二个下标分组，可以相加。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 网格中只走向右或向下时，走到某格的路径数等于<span class="exercise-fill"><strong>上方</strong></span>和<span class="exercise-fill"><strong>左方</strong></span>两格的路径数之和。</summary>
+            <p>最后一步只可能来自这两个方向。起点有一种空路径。</p>
+          </details>
+          <details class="exercise">
+            <summary>4. 含障碍的网格用一行数组滚动计数。遇到障碍格时，把该列状态写成<span class="exercise-fill"><strong>0</strong></span>，后续向右更新时会读到这个<span class="exercise-fill"><strong>本行</strong></span>的值。</summary>
+            <p>障碍格上的路径无法再向右或向下。旧值若不清除，就会把来自上方的路径错误地传下去。</p>
+          </details>
+          <details class="exercise">
+            <summary>5. 求全 1 最大正方形时，若当前格为 1，以它为右下角的最大边长等于上、左、左上三格边长的<span class="exercise-fill"><strong>最小值</strong></span>再加<span class="exercise-fill"><strong>1</strong></span>。</summary>
+            <p>三个方向必须同时撑得起扩展后的正方形。最后用最大边长的平方得到面积。</p>
+          </details>
+          <details class="exercise">
+            <summary>6. 求矩阵最长递增路径时，从当前格只转向数值<span class="exercise-fill"><strong>严格更大</strong></span>的相邻格。已算过的路径长度可以用<span class="exercise-fill"><strong>坐标</strong></span>记忆化。</summary>
+            <p>严格递增使依赖无法回到原格。同一坐标的后续最优长度只需求一次。</p>
+          </details>
+          <details class="exercise">
+            <summary>7. 编辑距离中，删除源串末尾字符读<span class="exercise-fill"><strong><code>dp[i - 1][j]</code></strong></span>，替换源串末尾字符读<span class="exercise-fill"><strong><code>dp[i - 1][j - 1]</code></strong></span>。两种操作都在各自的前驱值上加 1。</summary>
+            <p>删除只缩短源前缀。替换对齐两个末尾字符，所以两个前缀都缩短一位。</p>
+          </details>
+          <details class="exercise">
+            <summary>8. 最长公共子数组的状态记录连续的公共后缀。两个末项不等时，当前状态归<span class="exercise-fill"><strong>0</strong></span>，最终答案取整张表的<span class="exercise-fill"><strong>最大值</strong></span>。</summary>
+            <p>不等就断开连续匹配。最长的公共后缀可能结束在任意一对下标。</p>
+          </details>
+          <details class="exercise">
+            <summary>9. 最长公共子序列中，两个末尾字符不等时，比较删掉任意一侧末尾字符后的两个状态，取<span class="exercise-fill"><strong>较大</strong></span>值。两个末尾字符相等时，在<span class="exercise-fill"><strong>左上</strong></span>状态的长度上加 1。</summary>
+            <p>子序列允许跳过字符。末尾匹配时可把这一对字符接到较短前缀的公共子序列上。</p>
+          </details>
+          <details class="exercise">
+            <summary>10. 只允许删除字符时，把 <code>"sea"</code> 和 <code>"eat"</code> 删成相同字符串，可以都保留<span class="exercise-fill"><strong><code>"ea"</code></strong></span>，一共最少删除<span class="exercise-fill"><strong>2</strong></span>次。</summary>
+            <p>保留下来的字符串必须是公共子序列。最大公共子序列长度为 2，因此要删除 <code>3 + 3 - 2 × 2</code> 个字符。</p>
+          </details>
+          <details class="exercise">
+            <summary>11. 判断两个前缀能否交错拼成目标时，已取 <code>i</code> 和 <code>j</code> 个字符，目标串最后一个待匹配字符的下标为<span class="exercise-fill"><strong><code>i + j - 1</code></strong></span>。若两路都可能，用逻辑<span class="exercise-fill"><strong>或</strong></span>合并。</summary>
+            <p>最后一个字符可能来自任一源串。对应前驱可行且末尾字符匹配，当前状态就成立。</p>
+          </details>
+          <details class="exercise">
+            <summary>12. 数源串中有多少子序列能拼出目标串时，空目标的计数恒为<span class="exercise-fill"><strong>1</strong></span>。两个末尾字符相等时，把「使用当前字符」和「跳过当前字符」的方案数<span class="exercise-fill"><strong>相加</strong></span>。</summary>
+            <p>空目标对应一组空选法。使用和跳过当前字符的选法互不重叠。</p>
+          </details>
+          <details class="exercise">
+            <summary>13. 判断区间 <code>s[i:j + 1]</code> 是否回文，长度至少为 3 时，两端要<span class="exercise-fill"><strong>相等</strong></span>，内部区间也要是<span class="exercise-fill"><strong>回文</strong></span>。</summary>
+            <p>内部区间更短，因此可以先处理短区间。长度为 1 时一定成立，长度为 2 时直接比较两端。</p>
+          </details>
+          <details class="exercise">
+            <summary>14. 掷骰子凑目标点数时，0 枚骰子凑出 0 点有<span class="exercise-fill"><strong>1</strong></span>种方案。最后一枚掷出 <code>f</code> 点时，从上一轮总和<span class="exercise-fill"><strong><code>sum - f</code></strong></span>的计数转移。</summary>
+            <p>枚举最后一枚骰子的合法点数，并把对应前驱的计数相加。</p>
+          </details>
+        </section>
         <footer class="source"><a href="../markdown/recursive_DP.md#2-multi-channel-dp-2d-dp">查看 Markdown 原笔记</a></footer>
       </article>
 
@@ -2006,6 +2834,37 @@ for i in range(rows - 1, -1, -1):
             </aside>
           </section>
         </section>
+        <section id="multiple-rounds-practice" class="lesson-section">
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 求每个位置到目标字符的最短距离时，第一趟从左向右记录<span class="exercise-fill"><strong>左侧</strong></span>最近距离，第二趟补上另一侧，两个方向取<span class="exercise-fill"><strong>较小值</strong></span>。</summary>
+            <p>只做第一趟会漏掉右侧更近的目标字符。两趟都遇到目标字符时将其距离置为 0。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 两趟扫描求每格到最近 0 的距离。正向扫描读上、左邻居，反向扫描读<span class="exercise-fill"><strong>下、右</strong></span>邻居。经某个邻居到 0 的候选距离要在邻居距离上加<span class="exercise-fill"><strong>1</strong></span>。</summary>
+            <p>0 格初始化为 0。其它格用四方向相邻移动的代价更新，每步的代价是 1。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 0/1 背包压成一行后，容量应<span class="exercise-fill"><strong>倒序</strong></span>遍历，以保证 <code>dp[w - weight]</code> 仍是<span class="exercise-fill"><strong>上一轮</strong></span>的状态。</summary>
+            <p>正序可能使用刚加入当前物品的收益，将同一件物品再加一次。</p>
+          </details>
+          <details class="exercise">
+            <summary>4. 无限硬币数不区分顺序的组合时，外层遍历<span class="exercise-fill"><strong>面额</strong></span>，内层按总额<span class="exercise-fill"><strong>正序</strong></span>更新。</summary>
+            <p>一轮只引入一个面额，使不同排列合为同一组合。正序允许在本轮继续使用当前面额。</p>
+          </details>
+          <details class="exercise">
+            <summary>5. 在 0 和 1 数量分别受限的背包里，若选择字符串 <code>"001"</code>，容量状态 <code>dp[i][j]</code> 要读取<span class="exercise-fill"><strong><code>dp[i - 2][j - 1]</code></strong></span>再加 1。为保证每个字符串最多选一次，两个容量都按<span class="exercise-fill"><strong>倒序</strong></span>更新。</summary>
+            <p><code>"001"</code> 消耗两个 0 和一个 1。倒序保证读取的位置还没有被当前字符串覆盖。</p>
+          </details>
+          <details class="exercise">
+            <summary>6. 判断能否把正整数数组分成两个等和子集。总和为奇数时直接判为<span class="exercise-fill"><strong>不可分</strong></span>，总和为偶数时找和恰好为<span class="exercise-fill"><strong>总和的一半</strong></span>的子集。</summary>
+            <p>选出一半后，其余元素的和也就是另一半。每个元素最多选一次。</p>
+          </details>
+          <details class="exercise">
+            <summary>7. 把正负号计数化为子集计数。若总和为 <code>S</code>、目标为 <code>T</code>，加号组的和必须为<span class="exercise-fill"><strong><code>(S + T) / 2</code></strong></span>。处理一个 0 时，已有可达总额的方案数会<span class="exercise-fill"><strong>翻倍</strong></span>。</summary>
+            <p>设加号组和为 <code>P</code>，则 <code>P - (S - P) = T</code>。0 取正或取负都不改总和，但计作不同方案。</p>
+          </details>
+        </section>
         <footer class="source"><a href="../markdown/recursive_DP.md#3-multiple-rounds-dp">查看 Markdown 原笔记</a></footer>
       </article>
 
@@ -2119,6 +2978,17 @@ for i in range(rows - 1, -1, -1):
             </aside>
           </section>
         </section>
+        <section id="alternative-practice" class="lesson-section">
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 用滚动边界判断跳跃可达性。若扫到 <code>i</code> 时满足<span class="exercise-fill"><strong><code>i &gt; farthest</code></strong></span>，就能判定终点不可达。当前位置可达时，用<span class="exercise-fill"><strong><code>i + nums[i]</code></strong></span>尝试推远边界。</summary>
+            <p>如果当前格在已覆盖范围外，就不能借它的跳跃距离继续向前。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 用 <code>end</code> 记录当前层的跳跃边界。扫到<span class="exercise-fill"><strong><code>i == end</code></strong></span>并处理完这一格后，跳数加一，同时把 <code>end</code> 更新成<span class="exercise-fill"><strong><code>farthest</code></strong></span>。</summary>
+            <p>这时当前层已完整扫描，<code>farthest</code> 累计了再跳一次可以覆盖的最远下标。循环只需处理到倒数第二格。</p>
+          </details>
+        </section>
         <footer class="source"><a href="../markdown/recursive_DP.md#extra-1-alternative-dp">查看 Markdown 原笔记</a></footer>
       </article>
 
@@ -2201,6 +3071,17 @@ return False</code></pre>
               <p>先排除所有数字加起来仍不够的情况。设最大可选数为 m，最坏时间 O(m × 2^m)，空间 O(2^m)。</p>
             </aside>
           </section>
+        </section>
+        <section id="hashmap-practice" class="lesson-section">
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 记忆化搜索中，不同调用若具有相同的<span class="exercise-fill"><strong>状态键</strong></span>，就应复用结果。缓存里也应保存已经算出的<span class="exercise-fill"><strong>失败</strong></span>结果。</summary>
+            <p>状态键必须包含决定后续结果的信息。若漏存失败结果，同一个失败分支可能反复搜索。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 在两人轮流选数、每个数只能用一次的游戏中，目标固定后，可用<span class="exercise-fill"><strong>已选数字的位掩码</strong></span>作缓存键。若存在一步让对手处于<span class="exercise-fill"><strong>必败</strong></span>状态，当前玩家可以获胜。</summary>
+            <p>已选数字决定了累计和与剩余目标，同一掩码也确定了剩余可选数字。若某一步直接达到目标，当前玩家同样获胜。</p>
+          </details>
         </section>
         <footer class="source"><a href="../markdown/recursive_DP.md#extra-2-hashmap-dp">查看 Markdown 原笔记</a></footer>
       </article>

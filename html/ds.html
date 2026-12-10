@@ -4,7 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DS 数据结构 · 观解 · Guanjie</title>
+  <meta name="description" content="观解算法知识库 · 哈希集合、哈希表与优先队列的概念、方法和经典题型。">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ds-hash.css">
+  <script src="ds-hash-demos.js" defer></script>
+  <link rel="stylesheet" href="ds-heap.css">
+  <script src="ds-navigation.js" defer></script>
+  <script src="ds-heap.js" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -22,29 +28,2052 @@
     </div>
   </header>
 
-  <main class="shell outline">
-    <header class="chapter"><h1>DS 数据结构</h1><p>先列出解题时反复执行的操作，再选能高效完成这些操作的数据结构。</p></header>
-      <section class="lesson-section" id="hash">
-        <h2>哈希集合与哈希表</h2>
-        <p>需要判断是否见过某个值时，用集合记录成员。需要保存次数、下标或前缀和的出现频次时，用字典记录键和值。</p>
-        <p>以判断字母异位词为例，为每个字符计数，再比较两张频次表。</p>
-        <p class="examples"><strong>例题</strong> 128 最长连续序列、242 有效的字母异位词</p>
-        <p><a href="../markdown/DS_hash.md">查看 哈希集合与哈希表 的 Markdown 笔记</a></p>
-      </section>
-      <section class="lesson-section" id="heap">
-        <h2>优先队列</h2>
-        <p>需要反复取当前最小值或最大值时，用堆维护候选项。只需要最大的 K 个元素时，可以维护一个大小最多为 K 的最小堆。</p>
-        <p>堆超过 K 个元素时弹出最小值。扫描结束后，堆顶就是保留元素中最小的一个。</p>
-        <p class="examples"><strong>例题</strong> 347 前 K 个高频元素、1337 矩阵中战斗力最弱的 K 行</p>
-        <p><a href="../markdown/DS_priority_queue.md">查看 优先队列 的 Markdown 笔记</a></p>
-      </section>
-      <section class="lesson-section" id="others">
-        <h2>栈、并查集与 Trie</h2>
-        <p>需要优先处理最近加入的元素时用栈。需要动态合并连通分量时用并查集。需要按字符逐步查找前缀时用 Trie。</p>
-        <p>判断括号是否合法时，左括号入栈。遇到右括号就检查栈顶能否匹配，遍历结束时检查栈是否为空。</p>
-        <p class="examples"><strong>例题</strong> 20 有效的括号、684 冗余连接、1268 搜索推荐系统</p>
-        <p><a href="../markdown/DS_others.md">查看 栈、并查集与 Trie 的 Markdown 笔记</a></p>
-      </section>
-  </main>
+  <div class="shell workspace ds-workspace">
+    <aside class="sidebar" aria-label="DS 目录">
+      <nav aria-label="章节树">
+        <p class="sidebar-title">DS</p>
+        <details class="tree" open>
+          <summary><span class="tree-index">1.1</span> 哈希集合和哈希表</summary>
+          <div class="tree-children">
+            <a class="tree-link" href="#hash" data-ds-chapter>1.1.1 概念</a>
+            <a class="tree-link" href="#hash-methodology" data-ds-chapter>1.1.2 Methodology</a>
+            <a class="tree-link" href="#hash-classic" data-ds-chapter>1.1.3 Classic</a>
+          </div>
+        </details>
+        <details class="tree" open>
+          <summary><span class="tree-index">1.2</span> 优先队列</summary>
+          <div class="tree-children">
+            <a class="tree-link" href="#heap" data-ds-chapter>1.2.1 概念与基础代码</a>
+            <a class="tree-link" href="#heap-methodology" data-ds-chapter>1.2.2 Methodology</a>
+            <a class="tree-link" href="#heap-classic" data-ds-chapter>1.2.3 Classic</a>
+          </div>
+        </details>
+        <a class="tree-link" href="#others" data-ds-chapter>1.3 栈、并查集与 Trie</a>
+      </nav>
+    </aside>
+
+    <aside class="page-toc">
+      <nav data-ds-toc="hash" aria-label="概念 小节">
+        <p>本页目录</p>
+        <a href="#hash-buckets">键是怎样找到位置的</a>
+        <a href="#hash-set-map">同一份输入，两种记法</a>
+        <a href="#hash-roadmap">从要问的问题选方法</a>
+      </nav>
+      <nav data-ds-toc="hash-visited" aria-label="Visited 小节">
+        <p>本页目录</p>
+        <a href="#hash-cycle">节点重复</a>
+        <a href="#hash-happy">计算状态重复</a>
+        <a href="#hash-sudoku">约束签名重复</a>
+      </nav>
+      <nav data-ds-toc="hash-existence" aria-label="Existence 小节">
+        <p>本页目录</p>
+        <a href="#hash-consecutive">只从连续段的起点出发</a>
+      </nav>
+      <nav data-ds-toc="hash-counter" aria-label="Counter 小节">
+        <p>本页目录</p>
+        <a href="#hash-frequency">从频次表开始</a>
+        <a href="#hash-inventory">剩余库存与顺序出库</a>
+        <a href="#hash-degree">给图的节点计数</a>
+        <a href="#hash-pairs">给中间结果计数</a>
+      </nav>
+      <nav data-ds-toc="hash-locator" aria-label="Locator 小节">
+        <p>本页目录</p>
+        <a href="#hash-two-sum">从目标反推查询键</a>
+        <a href="#hash-location-rules">该保存哪个位置</a>
+      </nav>
+      <nav data-ds-toc="hash-classic" aria-label="Classic 小节">
+        <p>本页目录</p>
+        <a href="#hash-anagrams">字母异位词 · 频次签名</a>
+        <a href="#hash-regions">连续区间 · 先选思路</a>
+        <a href="#hash-windows">滑动窗口 · 维护当前区间</a>
+        <a href="#hash-prefix">前缀和 · 查找历史状态</a>
+        <a href="#hash-boundaries">边界定位 · 直接读取区间端点</a>
+        <a href="#hash-practice">练习</a>
+      </nav>
+      <nav data-ds-toc="heap" aria-label="概念与基础代码 小节">
+        <p>本页目录</p>
+        <a href="#heap-overview">堆顶为什么是最小值</a>
+        <a href="#heap-python">Python heapq 基础代码</a>
+        <a href="#heap-tuples">先决定比较键，再装业务信息</a>
+        <a href="#heap-patterns">先看候选从哪里来</a>
+      </nav>
+      <nav data-ds-toc="heap-all-in" aria-label="全量入堆 小节">
+        <p>本页目录</p>
+        <a href="#heap-all-demo">建一次堆，然后连续颁奖</a>
+        <a href="#heap-all-sort">全取 · 排名与按频次排序</a>
+        <a href="#heap-all-prefix">取前 K 个 · 两种排序键</a>
+      </nav>
+      <nav data-ds-toc="heap-replace" aria-label="取出并回填 小节">
+        <p>本页目录</p>
+        <a href="#heap-take-two">同一轮取两个极值</a>
+      </nav>
+      <nav data-ds-toc="heap-deferred" aria-label="延迟回填 小节">
+        <p>本页目录</p>
+        <a href="#heap-cooldown">选了谁，暂时把谁移出候选</a>
+      </nav>
+      <nav data-ds-toc="heap-top-k" aria-label="固定容量 Top K 小节">
+        <p>本页目录</p>
+        <a href="#heap-gate">让最差的入围者守门</a>
+        <a href="#heap-bounded-examples">同一道题，压缩候选空间</a>
+      </nav>
+      <nav data-ds-toc="heap-frontier" aria-label="有序前沿 小节">
+        <p>本页目录</p>
+        <a href="#heap-pairs">弹出一个格子，只推开它右边的门</a>
+        <a href="#heap-frontier-compare">辨认两种逐步入堆</a>
+      </nav>
+      <nav data-ds-toc="heap-classic" aria-label="Classic 小节">
+        <p>本页目录</p>
+        <a href="#heap-sections">Sections · 先释放，再占用</a>
+        <a href="#heap-network">Dijkstra · 按累计到达时间扩展</a>
+        <a href="#heap-state-graphs">图搜索变式 · 状态与代价一起改</a>
+        <a href="#heap-other-classics">其他经典 · 解锁、归并与扫线</a>
+        <a href="#heap-practice">练习</a>
+      </nav>
+      <nav data-ds-toc="others" aria-label="栈、并查集与 Trie 小节"><p>本页目录</p><a href="#others-overview">概览</a></nav>
+    </aside>
+
+    <main class="document">
+      <article id="hash" data-lesson>
+        <header class="chapter">
+          <p class="chapter-path">1.1.1 <span>DS / 哈希集合和哈希表</span></p>
+          <h1>概念</h1>
+          <p>遍历到当前元素时，下一步会问过去什么问题？集合回答“有没有”，字典还能回答“有多少”“在哪里”。</p>
+        </header>
+
+        <section id="hash-buckets" class="lesson-section">
+          <h2>键是怎样找到位置的</h2>
+          <p>哈希函数先把键映射到槽位，再在槽内核对键。不同键可能落到同一个槽位，这叫<strong>哈希冲突</strong>。下面用整数 <code>key % 5</code> 和槽内链表展示这一过程。</p>
+          <figure class="hash-demo" data-hash-demo="buckets">
+            <figcaption>哈希路由台 · 选一个键，追踪它落到哪里</figcaption>
+            <noscript>开启 JavaScript 后可操作演示。</noscript>
+          </figure>
+          <p>键可哈希才能用于集合或字典。例如整数、字符串和元素均可哈希的元组。一次查找平均需要 <code>O(1)</code> 次槽内操作，严重冲突时可能退化到 <code>O(n)</code>。计算长键哈希值本身也有成本。</p>
+        </section>
+
+        <section id="hash-set-map" class="lesson-section">
+          <h2>同一份输入，两种记法</h2>
+          <p>输入 <code>[2, 5, 2, 8, 5]</code>。让同一个元素同时流入 Set 和 Dict，观察重复的 <code>2</code> 会分别改变什么。</p>
+          <figure class="hash-demo" data-hash-demo="compare">
+            <figcaption>并排试验 · 同一个 2 进入集合和频次表</figcaption>
+            <noscript>开启 JavaScript 后可操作演示。</noscript>
+          </figure>
+          <pre><code>seen = set()
+counts = {}
+for x in nums:
+    seen.add(x)
+    counts[x] = counts.get(x, 0) + 1</code></pre>
+        </section>
+
+        <section id="hash-roadmap" class="lesson-section">
+          <h2>从要问的问题选方法</h2>
+          <nav class="standard-map hash-roadmap" aria-label="哈希学习路线">
+            <a href="#hash-visited"><strong>Visited · 遍历时记录</strong><span>现在这个节点或状态以前来过吗？</span><code>seen.add(state)</code></a>
+            <a href="#hash-existence"><strong>Existence · 预先建立集合</strong><span>前驱、后继或某个候选值是否存在？</span><code>x + 1 in values</code></a>
+            <a href="#hash-counter"><strong>Counter · 记数量</strong><span>元素剩几个、历史状态出现过几次？</span><code>key → count</code></a>
+            <a href="#hash-locator"><strong>Locator · 记位置</strong><span>配对对象在哪，区间左端点在哪里？</span><code>key → index</code></a>
+          </nav>
+        </section>
+
+        <footer class="source hash-sources">
+          <a href="../markdown/DS_hash.md">查看 Markdown 原笔记</a>
+          <a href="https://chatgpt.com/share/6b182947-cb8c-83eb-9bb5-efdcc47bd327">查看共享讲解</a>
+        </footer>
+      </article>
+
+      <nav class="badges" id="hash-methodology" data-ds-badges aria-label="Methodology 算法">
+        <a href="#hash-visited">Visited</a>
+        <a href="#hash-existence">Existence</a>
+        <a href="#hash-counter">Counter</a>
+        <a href="#hash-locator">Locator</a>
+      </nav>
+
+      <article id="hash-visited" data-lesson data-ds-group="hash-methodology">
+        <header class="chapter">
+          <p class="chapter-path">1.1.2 <span>哈希 / Methodology</span></p>
+          <h1>Visited</h1>
+          <p>记录已访问的节点、计算状态或约束签名。处理当前对象前先查集合，第一次遇到才写入。</p>
+        </header>
+
+        <section id="hash-cycle" class="lesson-section">
+          <h2>节点重复</h2>
+          <section class="problem-card coin-variant">
+            <header class="problem-card-header">
+              <h3>141 · 环形链表</h3>
+              <a href="https://leetcode.com/problems/linked-list-cycle/">力扣参考题</a>
+            </header>
+            <p>沿 next 前进，判断链表是否有环。节点值可以相同，集合里记录的是节点本身。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>走到同一个节点，后面的路径就会重复。</strong></p>
+            <figure class="hash-demo" data-hash-demo="cycle">
+              <figcaption>沿箭头走 · 同一个节点第二次亮起</figcaption>
+              <noscript>开启 JavaScript 后可操作演示。</noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>if node in seen:
+    return True
+seen.add(node)
+node = node.next</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def has_cycle(head):
+    seen = set()
+    node = head
+    while node is not None:
+        if node in seen:
+            return True
+        seen.add(node)
+        node = node.next
+    return False</code></pre>
+            </details>
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>最多访问 n 个不同节点，平均时间和额外空间均为 O(n)。如果走到 None，路径结束。</p>
+            </aside>
+          </section>
+        </section>
+
+        <section id="hash-happy" class="lesson-section">
+          <h2>计算状态重复</h2>
+          <section class="problem-card coin-variant">
+            <header class="problem-card-header">
+              <h3>202 · 快乐数</h3>
+              <a href="https://leetcode.com/problems/happy-number/">力扣参考题</a>
+            </header>
+            <p>反复用各位数字的平方和替换当前数。到达 1 则返回 True，进入循环则返回 False。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>把当前的整数当作状态，计算前先查是否见过。</strong></p>
+            <figure class="hash-demo" data-hash-demo="happy">
+              <figcaption>两条轨道 · 到达 1 或回到旧状态</figcaption>
+              <noscript>开启 JavaScript 后可操作演示。</noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>while n != 1:
+    if n in seen:
+        return False
+    seen.add(n)
+    n = sum(int(digit) ** 2 for digit in str(n))</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def is_happy(n):
+    seen = set()
+    while n != 1:
+        if n in seen:
+            return False
+        seen.add(n)
+        n = sum(int(digit) ** 2 for digit in str(n))
+    return True</code></pre>
+            </details>
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>设实际访问了 t 个不同状态，集合用 O(t) 空间，每次转换的时间与当前整数的位数成正比。</p>
+            </aside>
+          </section>
+        </section>
+
+        <section id="hash-sudoku" class="lesson-section">
+          <h2>约束签名重复</h2>
+          <section class="problem-card coin-variant">
+            <header class="problem-card-header">
+              <h3>36 · 有效的数独</h3>
+              <a href="https://leetcode.com/problems/valid-sudoku/">力扣参考题</a>
+            </header>
+            <p>只检查当前已填的格子是否违反规则。点号代表空格。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>一张已填数字卡同时盖三个章，行、列或九宫格出现重复章就失败。</strong></p>
+            <figure class="hash-demo" data-hash-demo="sudoku">
+              <figcaption>落下一张数字卡 · 看哪一组出现重复</figcaption>
+              <noscript>开启 JavaScript 后可操作演示。</noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>keys = ((&quot;row&quot;, r, digit), (&quot;col&quot;, c, digit),
+        (&quot;box&quot;, r // 3, c // 3, digit))
+if any(key in seen for key in keys):
+    return False
+seen.update(keys)</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def is_valid_sudoku(board):
+    seen = set()
+    for r, row in enumerate(board):
+        for c, digit in enumerate(row):
+            if digit == &quot;.&quot;:
+                continue
+            keys = ((&quot;row&quot;, r, digit), (&quot;col&quot;, c, digit),
+                    (&quot;box&quot;, r // 3, c // 3, digit))
+            if any(key in seen for key in keys):
+                return False
+            seen.update(keys)
+    return True</code></pre>
+            </details>
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>为三类约束加不同标签，数字 5 可以同时存在于第 0 行和第 0 列的不同记录中。</p>
+            </aside>
+          </section>
+        </section>
+
+        <footer class="source hash-sources">
+          <a href="../markdown/DS_hash.md">查看 Markdown 原笔记</a>
+          <a href="https://chatgpt.com/share/6b182947-cb8c-83eb-9bb5-efdcc47bd327">查看共享讲解</a>
+        </footer>
+      </article>
+
+      <article id="hash-existence" data-lesson data-ds-group="hash-methodology">
+        <header class="chapter">
+          <p class="chapter-path">1.1.2 <span>哈希 / Methodology</span></p>
+          <h1>Existence</h1>
+          <p>先把候选值放入集合，然后在遍历过程中按需查找。</p>
+        </header>
+
+        <section id="hash-consecutive" class="lesson-section">
+          <h2>只从连续段的起点出发</h2>
+          <section class="problem-card coin-variant">
+            <header class="problem-card-header">
+              <h3>128 · 最长连续序列</h3>
+              <a href="https://leetcode.com/problems/longest-consecutive-sequence/">力扣参考题</a>
+            </header>
+            <p>给定乱序数组，找数值连续的最长序列。元素在原数组中的位置可以分散。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>只有 x − 1 不在集合里的 x 才能发起一次向右扩展。</strong></p>
+            <figure class="hash-demo" data-hash-demo="consecutive">
+              <figcaption>数字轨道 · 候选先向左问，起点再向右铺</figcaption>
+              <noscript>开启 JavaScript 后可操作演示。</noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>for start in values:
+    if start - 1 in values:
+        continue
+    end = start + 1
+    while end in values:
+        end += 1
+    best = max(best, end - start)</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def longest_consecutive(nums):
+    values = set(nums)
+    best = 0
+    for start in values:
+        if start - 1 in values:
+            continue
+        end = start + 1
+        while end in values:
+            end += 1
+        best = max(best, end - start)
+    return best</code></pre>
+            </details>
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>每个元素只属于一段连续序列。同一段只从起点扩展一次，去重与全部成员查询合计平均 O(n) 时间，额外空间 O(n)。</p>
+            </aside>
+          </section>
+        </section>
+
+        <footer class="source hash-sources">
+          <a href="../markdown/DS_hash.md">查看 Markdown 原笔记</a>
+          <a href="https://chatgpt.com/share/6b182947-cb8c-83eb-9bb5-efdcc47bd327">查看共享讲解</a>
+        </footer>
+      </article>
+
+      <article id="hash-counter" data-lesson data-ds-group="hash-methodology">
+        <header class="chapter">
+          <p class="chapter-path">1.1.2 <span>哈希 / Methodology</span></p>
+          <h1>Counter</h1>
+          <p>先确定计数的对象，再决定何时增减。字典里可以放元素频次、剩余库存、节点度数和中间状态的出现次数。</p>
+        </header>
+
+        <section id="hash-frequency" class="lesson-section">
+          <h2>从频次表开始</h2>
+          <figure class="hash-demo" data-hash-demo="frequency">
+            <figcaption>一个元素进入，只推动对应的计数柱</figcaption>
+            <noscript>开启 JavaScript 后可操作演示。</noscript>
+          </figure>
+          <pre><code>from collections import Counter
+
+counts = Counter(nums)             # 对现有数据一次计数
+counts[x] += 1                     # 也可以在扫描时更新
+counts[x] -= 1                     # 用完一份就减一</code></pre>
+        </section>
+
+        <section id="hash-inventory" class="lesson-section">
+          <h2>剩余库存与顺序出库</h2>
+          <section class="problem-card coin-variant">
+            <header class="problem-card-header">
+              <h3>350 · 两个数组的交集 II</h3>
+              <a href="https://leetcode.com/problems/intersection-of-two-arrays-ii/">力扣参考题</a>
+            </header>
+            <p>交集要保留重复值，每个值最多输出它在两个数组中的较小出现次数。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>先建立库存。匹配一次就消耗一个，库存归零后跳过该元素。</strong></p>
+            <figure class="hash-demo" data-hash-demo="intersection">
+              <figcaption>库存与传送带 · 第三个 2 没有货可取</figcaption>
+              <noscript>开启 JavaScript 后可操作演示。</noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>if stock[x] &gt; 0:
+    stock[x] -= 1
+    result.append(x)</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from collections import Counter
+
+def intersect(nums1, nums2):
+    stock = Counter(nums1)
+    result = []
+    for x in nums2:
+        if stock[x] &gt; 0:
+            stock[x] -= 1
+            result.append(x)
+    return result</code></pre>
+            </details>
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>可优先统计较短的数组。两次扫描的平均时间为 O(n + m)。</p>
+            </aside>
+          </section>
+          <section class="problem-card coin-variant">
+            <header class="problem-card-header">
+              <h3>791 · 自定义字符串排序</h3>
+              <a href="https://leetcode.com/problems/custom-sort-string/">力扣参考题</a>
+            </header>
+            <p>让出现在 order 中的字符按指定相对顺序排列，其他字符可放到后面。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>先计数，再按 order 的出场顺序整组输出。</strong></p>
+            <figure class="hash-demo" data-hash-demo="custom-sort">
+              <figcaption>按发货单出库 · 一个键同时取走全部同类字符</figcaption>
+              <noscript>开启 JavaScript 后可操作演示。</noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>for char in order:
+    parts.append(char * stock.pop(char, 0))</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from collections import Counter
+
+def custom_sort(order, s):
+    stock = Counter(s)
+    parts = []
+    for char in order:
+        parts.append(char * stock.pop(char, 0))
+    parts.extend(char * count for char, count in stock.items())
+    return &quot;&quot;.join(parts)</code></pre>
+            </details>
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>相同字符一次输出完，再输出字典中的其余字符。平均时间为 O(len(order) + len(s))。</p>
+            </aside>
+          </section>
+        </section>
+
+        <section id="hash-degree" class="lesson-section">
+          <h2>给图的节点计数</h2>
+          <section class="problem-card coin-variant">
+            <header class="problem-card-header">
+              <h3>997 · 找到小镇法官</h3>
+              <a href="https://leetcode.com/problems/find-the-town-judge/">力扣参考题</a>
+            </header>
+            <p>法官被其他 n − 1 人信任，并且自己不信任任何人。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>对每条 a → b，给 a 的净入度减一，给 b 加一。</strong></p>
+            <figure class="hash-demo" data-hash-demo="judge">
+              <figcaption>信任箭头 · 两端同时记账</figcaption>
+              <noscript>开启 JavaScript 后可操作演示。</noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>for a, b in trust:
+    degree[a] -= 1
+    degree[b] += 1</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from collections import Counter
+
+def find_judge(n, trust):
+    degree = Counter()
+    for a, b in trust:
+        degree[a] -= 1
+        degree[b] += 1
+    return next((p for p in range(1, n + 1) if degree[p] == n - 1), -1)</code></pre>
+            </details>
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>信任关系无重复且没有自环，入度最多 n − 1。净入度达到 n − 1 时，出度只能是 0。平均时间 O(n + m)，m 为边数。</p>
+            </aside>
+          </section>
+        </section>
+
+        <section id="hash-pairs" class="lesson-section">
+          <h2>给中间结果计数</h2>
+          <section class="problem-card coin-variant">
+            <header class="problem-card-header">
+              <h3>1128 · 等价多米诺骨牌对的数量</h3>
+              <a href="https://leetcode.com/problems/number-of-equivalent-domino-pairs/">力扣参考题</a>
+            </header>
+            <p>例如 [1,2]、[2,1] 和 [1,2] 属于同一组，共有 3 对。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>将骨牌两端排序得到统一键。已有 m 张同类骨牌时，新骨牌贡献 m 对。</strong></p>
+            <figure class="hash-demo" data-hash-demo="pairs">
+              <figcaption>翻转后归入同组 · 用连线数出新配对</figcaption>
+              <noscript>开启 JavaScript 后可操作演示。</noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>key = (min(a, b), max(a, b))
+total += count[key]
+count[key] += 1</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from collections import Counter
+
+def equivalent_domino_pairs(dominoes):
+    count = Counter()
+    total = 0
+    for a, b in dominoes:
+        key = (min(a, b), max(a, b))
+        total += count[key]
+        count[key] += 1
+    return total</code></pre>
+            </details>
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>每一对只在后出现的骨牌入场时算一次。对同组 m 张骨牌统一计算，也可用 m(m−1)/2。</p>
+            </aside>
+            <ul>
+              <li><a href="https://leetcode.com/problems/number-of-boomerangs/">447 · 回旋镖的数量</a>。逐个固定中心，以平方距离为键计数。同组 m 个点贡献 <code>m * (m - 1)</code> 个有序点对。</li>
+              <li>Perfect pairs。先由题目条件推导配对键或互补键，再统计历史频次。配对是否有序决定最终怎样累加。</li>
+            </ul>
+          </section>
+          <p>当配对双方是两个前缀状态时，同一种计数思路也能解 <a href="#hash-prefix">560 · 和为 K 的子数组</a>。</p>
+        </section>
+
+        <footer class="source hash-sources">
+          <a href="../markdown/DS_hash.md">查看 Markdown 原笔记</a>
+          <a href="https://chatgpt.com/share/6b182947-cb8c-83eb-9bb5-efdcc47bd327">查看共享讲解</a>
+        </footer>
+      </article>
+
+      <article id="hash-locator" data-lesson data-ds-group="hash-methodology">
+        <header class="chapter">
+          <p class="chapter-path">1.1.2 <span>哈希 / Methodology</span></p>
+          <h1>Locator</h1>
+          <p>当答案依赖某个对象的位置时，把对象当键，用字典直接取回下标。</p>
+        </header>
+
+        <section id="hash-two-sum" class="lesson-section">
+          <h2>从目标反推查询键</h2>
+          <section class="problem-card coin-variant">
+            <header class="problem-card-header">
+              <h3>1 · 两数之和</h3>
+              <a href="https://leetcode.com/problems/two-sum/">力扣参考题</a>
+            </header>
+            <p>给定数组和目标值，返回两个不同元素的下标，使它们的和等于目标值。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>当前值为 x，只需查历史值 target − x 的下标。</strong></p>
+            <figure class="hash-demo" data-hash-demo="two-sum">
+              <figcaption>补数搜索 · 用历史下标把一对数字连起来</figcaption>
+              <noscript>开启 JavaScript 后可操作演示。</noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>need = target - x
+if need in index:
+    return [index[need], i]
+index[x] = i</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def two_sum(nums, target):
+    index = {}
+    for i, x in enumerate(nums):
+        need = target - x
+        if need in index:
+            return [index[need], i]
+        index[x] = i
+    return []</code></pre>
+            </details>
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>先查后写。当 target = 6 且只有一个 3 时，当前的 3 不会和自己配对。平均时间和额外空间均为 O(n)。</p>
+            </aside>
+          </section>
+        </section>
+
+        <section id="hash-location-rules" class="lesson-section">
+          <h2>该保存哪个位置</h2>
+          <div class="hash-table-scroll" role="region" aria-label="同样是下标，保留策略随题意改变" tabindex="0">
+            <table class="hash-table">
+              <caption>同样是下标，保留策略随题意改变</caption>
+              <thead><tr><th scope="col">需要回答的问题</th><th scope="col">字典记录</th><th scope="col">使用时机</th></tr></thead>
+              <tbody>
+                <tr><td>互补元素在哪里？</td><td><code>数值 → 历史下标</code></td><td><a href="#hash-two-sum">1 · 两数之和</a>，先查后写</td></tr>
+                <tr><td>哪里还有一个重复字符？</td><td><code>字符 → 最新下标</code></td><td><a href="#hash-windows">3 · 最长无重复子串</a>，用最近位置跳过冲突</td></tr>
+                <tr><td>区间最早能从哪里开始？</td><td><code>前缀和 → 最早下标</code></td><td><a href="#hash-prefix">525 · 连续数组</a>，同一个键只写一次</td></tr>
+                <tr><td>覆盖某个值的全部出现，需要哪两个端点？</td><td><code>元素 → (频次, 首次, 末次)</code></td><td><a href="#hash-boundaries">697 · 数组的度</a>，同时读取两端</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <footer class="source hash-sources">
+          <a href="../markdown/DS_hash.md">查看 Markdown 原笔记</a>
+          <a href="https://chatgpt.com/share/6b182947-cb8c-83eb-9bb5-efdcc47bd327">查看共享讲解</a>
+        </footer>
+      </article>
+
+      <article id="hash-classic" data-lesson>
+        <header class="chapter">
+          <p class="chapter-path">1.1.3 <span>DS / 哈希集合和哈希表</span></p>
+          <h1>Classic</h1>
+          <p>异位词用频次签名识别同类。遇到连续区间时，先看约束来自窗口内部、历史累计，还是可以直接由端点确定。</p>
+        </header>
+
+        <section id="hash-anagrams" class="lesson-section">
+          <h2>字母异位词 · 频次签名</h2>
+          <section class="problem-card coin-variant">
+            <header class="problem-card-header">
+              <h3>242 · 有效的字母异位词</h3>
+              <a href="https://leetcode.com/problems/valid-anagram/">力扣参考题</a>
+            </header>
+            <p>判断两个字符串是否由相同的字符按不同或相同的顺序组成。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>第一串加一，第二串减一。全部余额归零时，字符的种类和次数都相同。</strong></p>
+            <figure class="hash-demo" data-hash-demo="anagram">
+              <figcaption>正负筹码 · 两边的同类字符相互抵消</figcaption>
+              <noscript>开启 JavaScript 后可操作演示。</noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>for a, b in zip(s, t):
+    balance[a] += 1
+    balance[b] -= 1
+return all(value == 0 for value in balance.values())</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from collections import Counter
+
+def is_anagram(s, t):
+    if len(s) != len(t):
+        return False
+    balance = Counter()
+    for a, b in zip(s, t):
+        balance[a] += 1
+        balance[b] -= 1
+    return all(value == 0 for value in balance.values())</code></pre>
+            </details>
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>平均时间 O(n)，额外空间 O(字符种类数)。</p>
+            </aside>
+          </section>
+          <section class="problem-card coin-variant">
+            <header class="problem-card-header">
+              <h3>49 · 字母异位词分组</h3>
+              <a href="https://leetcode.com/problems/group-anagrams/">力扣参考题</a>
+            </header>
+            <p>给一批单词，将字母组成完全相同的单词放进同一组。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>把字母的多重集合变成可哈希的签名，签名相同就进同一组。</strong></p>
+            <figure class="hash-demo" data-hash-demo="group">
+              <figcaption>签名分拣 · 三种拼写流入同一个槽</figcaption>
+              <noscript>开启 JavaScript 后可操作演示。</noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>count = [0] * 26
+for char in word:
+    count[ord(char) - ord(&quot;a&quot;)] += 1
+groups[tuple(count)].append(word)</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from collections import defaultdict
+
+def group_anagrams(words):
+    groups = defaultdict(list)
+    for word in words:
+        count = [0] * 26
+        for char in word:
+            count[ord(char) - ord(&quot;a&quot;)] += 1
+        groups[tuple(count)].append(word)
+    return list(groups.values())</code></pre>
+            </details>
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>小写字母适合 26 格频次元组。任意字符可用 tuple(sorted(Counter(word).items()))，同时保留字符和频次。也可用排序后的字符作为键，此时每个长度为 m 的词需要 O(m log m) 时间。</p>
+            </aside>
+          </section>
+          <p>单词整体比较与分组用完整签名。在长字符串里找所有异位词时，使用下面的 <a href="#hash-windows">438 固定窗口</a> 增量维护签名。</p>
+        </section>
+
+        <section id="hash-regions" class="lesson-section">
+          <h2>连续区间 · 先选思路</h2>
+          <div class="hash-table-scroll" role="region" aria-label="三种方法对应三种约束" tabindex="0">
+            <table class="hash-table">
+              <caption>三种方法对应三种约束</caption>
+              <thead><tr><th scope="col">问题线索</th><th scope="col">怎么找区间</th><th scope="col">代表题</th></tr></thead>
+              <tbody>
+                <tr><td>区间内部是否满足频次或去重？</td><td>滑动窗口，维护当前窗口</td><td><a href="#hash-windows">438 / 76 / 3</a></td></tr>
+                <tr><td>区间和或数量差是多少？</td><td>前缀和，查找匹配的历史状态</td><td><a href="#hash-prefix">560 / 525</a></td></tr>
+                <tr><td>已经知道哪些出现必须包含在内？</td><td>直接由首次与末次确定区间</td><td><a href="#hash-boundaries">697</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><a href="../markdown/special_topics/sub_array.md">更多连续区间题型</a></p>
+        </section>
+
+        <section id="hash-windows" class="lesson-section">
+          <h2>滑动窗口 · 维护当前区间</h2>
+          <section class="problem-card coin-variant">
+            <header class="problem-card-header">
+              <h3>438 · 找到字符串中所有字母异位词</h3>
+              <a href="https://leetcode.com/problems/find-all-anagrams-in-a-string/">力扣参考题</a>
+            </header>
+            <p>给定字符串 s 和非空模式 p，返回所有与 p 互为异位词的子串起点。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>窗口固定为 len(p)。移入字符消耗一份需求，移出字符恢复一份需求。</strong></p>
+            <figure class="hash-demo" data-hash-demo="fixed">
+              <figcaption>固定长度的取景框 · 每次移出一格、移入一格</figcaption>
+              <noscript>开启 JavaScript 后可操作演示。</noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>if char in need:
+    need[char] -= 1
+    if need[char] == 0:
+        matched += 1
+if right &gt;= size and s[right - size] in need:
+    old = s[right - size]
+    need[old] += 1
+    if need[old] == 1:
+        matched -= 1
+if right &gt;= size - 1 and matched == len(need):
+    result.append(right - size + 1)</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from collections import Counter
+
+def find_anagrams(s, p):
+    need = Counter(p)
+    size = len(p)
+    matched = 0
+    result = []
+    for right, char in enumerate(s):
+        if char in need:
+            need[char] -= 1
+            if need[char] == 0:
+                matched += 1
+
+        if right &gt;= size and s[right - size] in need:
+            old = s[right - size]
+            need[old] += 1
+            if need[old] == 1:
+                matched -= 1
+
+        if right &gt;= size - 1 and matched == len(need):
+            result.append(right - size + 1)
+    return result</code></pre>
+            </details>
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>matched 数满足需求的字符种类。窗口恰好有 len(p) 个字符时，全部种类达标就意味着频次完全相同。平均时间 O(n + m)。</p>
+            </aside>
+          </section>
+          <section class="problem-card coin-variant">
+            <header class="problem-card-header">
+              <h3>76 · 最小覆盖子串</h3>
+              <a href="https://leetcode.com/problems/minimum-window-substring/">力扣参考题</a>
+            </header>
+            <p>在 s 中找最短的连续子串，要求覆盖 t 中各字符的全部出现次数。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>右端吸入字符直到达标，左端持续释放字符，找到仍合法的最短窗口。</strong></p>
+            <figure class="hash-demo" data-hash-demo="minimum">
+              <figcaption>可伸缩的取景框 · 集齐才收缩，缺一项就停</figcaption>
+              <noscript>开启 JavaScript 后可操作演示。</noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>while matched == len(need):
+    if right - left + 1 &lt; best_len:
+        best_start, best_len = left, right - left + 1
+    old = s[left]
+    if old in need:
+        need[old] += 1
+        if need[old] == 1:
+            matched -= 1
+    left += 1</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from collections import Counter
+
+def min_window(s, t):
+    if not t:
+        return &quot;&quot;
+    need = Counter(t)
+    left = matched = 0
+    best_start, best_len = 0, len(s) + 1
+
+    for right, char in enumerate(s):
+        if char in need:
+            need[char] -= 1
+            if need[char] == 0:
+                matched += 1
+
+        while matched == len(need):
+            if right - left + 1 &lt; best_len:
+                best_start, best_len = left, right - left + 1
+            old = s[left]
+            if old in need:
+                need[old] += 1
+                if need[old] == 1:
+                    matched -= 1
+            left += 1
+
+    if best_len &gt; len(s):
+        return &quot;&quot;
+    return s[best_start:best_start + best_len]</code></pre>
+            </details>
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>缺额跨过 1→0 时新增一种已满足字符，跨过 0→1 时失去一种。t = "AABC" 要求两份 A，但 A 仍只占一种。两个端点各最多走 n 步，平均时间 O(n + m)。</p>
+            </aside>
+          </section>
+          <section class="problem-card coin-variant">
+            <header class="problem-card-header">
+              <h3>3 · 无重复字符的最长子串</h3>
+              <a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/">力扣参考题</a>
+            </header>
+            <p>找最长的不含重复字符的连续子串。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>遇到窗口内的旧字符，左端可直接跳到它右边。</strong></p>
+            <figure class="hash-demo" data-hash-demo="unique">
+              <figcaption>一次跳过冲突 · 左端不会被窗外旧记录拉回</figcaption>
+              <noscript>开启 JavaScript 后可操作演示。</noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>left = max(left, last.get(char, -1) + 1)
+last[char] = right
+best = max(best, right - left + 1)</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def longest_unique(s):
+    last = {}
+    left = best = 0
+    for right, char in enumerate(s):
+        left = max(left, last.get(char, -1) + 1)
+        last[char] = right
+        best = max(best, right - left + 1)
+    return best</code></pre>
+            </details>
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>旧位置可能已在窗口外。max 保证左端不回退，例如 "abba" 的最后一个 a。平均时间 O(n)，额外空间 O(字符种类数)。</p>
+            </aside>
+          </section>
+        </section>
+
+        <section id="hash-prefix" class="lesson-section">
+          <h2>前缀和 · 查找历史状态</h2>
+          <p>把 <code>P[r]</code> 定义为前 <code>r</code> 个元素的和。边界 <code>l</code> 与 <code>r</code> 之间的元素和是 <code>P[r] − P[l]</code>。扫描时依次<strong>计算当前值 → 查历史 → 写当前值</strong>。统计方案数时关注出现次数，求最长时关注最早边界。</p>
+          <section class="problem-card coin-variant">
+            <header class="problem-card-header">
+              <h3>560 · 和为 K 的子数组</h3>
+              <a href="https://leetcode.com/problems/subarray-sum-equals-k/">力扣参考题</a>
+            </header>
+            <p>统计和为 k 的非空连续子数组，数组可以含负数。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>固定右端，查找所有满足 P[left] = P[right] − k 的历史边界。每个匹配都贡献一个区间。</strong></p>
+            <figure class="hash-demo" data-hash-demo="prefix-count">
+              <figcaption>同一个右端，可连到多个左端 · 每条线贡献一次</figcaption>
+              <noscript>开启 JavaScript 后可操作演示。</noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>total += value
+answer += seen[total - k]
+seen[total] += 1</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from collections import Counter
+
+def subarray_sum(nums, k):
+    seen = Counter({0: 1})
+    total = answer = 0
+    for value in nums:
+        total += value
+        answer += seen[total - k]
+        seen[total] += 1
+    return answer</code></pre>
+            </details>
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>初始 P[0] = 0，对应从开头取的区间。先查后写可防止 k = 0 时把当前边界和自己配成空区间。平均时间与额外空间均为 O(n)。</p>
+            </aside>
+          </section>
+          <section class="problem-card coin-variant">
+            <header class="problem-card-header">
+              <h3>525 · 连续数组</h3>
+              <a href="https://leetcode.com/problems/contiguous-array/">力扣参考题</a>
+            </header>
+            <p>找含相同数量 0 和 1 的最长连续子数组。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>把 0 记为 −1。两条边界的前缀和相同时，中间的 0 和 1 一样多。</strong></p>
+            <figure class="hash-demo" data-hash-demo="prefix-first">
+              <figcaption>同一高度对齐 · 将左端钉在首次出现的位置</figcaption>
+              <noscript>开启 JavaScript 后可操作演示。</noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>total += 1 if bit == 1 else -1
+if total in first:
+    best = max(best, right - first[total])
+else:
+    first[total] = right</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def longest_balanced(nums):
+    first = {0: 0}
+    total = best = 0
+    for right, bit in enumerate(nums, start=1):
+        total += 1 if bit == 1 else -1
+        if total in first:
+            best = max(best, right - first[total])
+        else:
+            first[total] = right
+    return best</code></pre>
+            </details>
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>这里记录的是边界下标，所以空前缀在 0。若记录的是元素下标，空前缀的位置就是 −1。每个和只记第一次，才能让固定右端对应的区间最长。平均时间与额外空间均为 O(n)。</p>
+            </aside>
+          </section>
+        </section>
+
+        <section id="hash-boundaries" class="lesson-section">
+          <h2>边界定位 · 直接读取区间端点</h2>
+          <section class="problem-card coin-variant">
+            <header class="problem-card-header">
+              <h3>697 · 数组的度</h3>
+              <a href="https://leetcode.com/problems/degree-of-an-array/">力扣参考题</a>
+            </header>
+            <p>找与原数组度相同的最短子数组。度是出现最多的元素的频次。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>要带齐某个值的全部出现，最短区间就是它的首次与末次位置之间。</strong></p>
+            <figure class="hash-demo" data-hash-demo="degree">
+              <figcaption>把相同元素钉在尺上 · 读取首尾之间的最短跨度</figcaption>
+              <noscript>开启 JavaScript 后可操作演示。</noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>record = info.setdefault(value, [0, i, i])
+record[0] += 1
+record[2] = i</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>def shortest_same_degree(nums):
+    info = {}
+    for i, value in enumerate(nums):
+        record = info.setdefault(value, [0, i, i])
+        record[0] += 1
+        record[2] = i
+
+    degree = max((count for count, _, _ in info.values()), default=0)
+    return min((last - first + 1 for count, first, last in info.values()
+                if count == degree), default=0)</code></pre>
+            </details>
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>若多个元素并列最高频，分别量它们首末位置之间的跨度，取最短。平均时间 O(n)，额外空间 O(不同元素数量)。</p>
+            </aside>
+          </section>
+        </section>
+
+        <section id="hash-practice" class="lesson-section">
+          <h2>练习</h2>
+          <details class="exercise"><summary>数组 [0, 0, 0] 中有几个和为 0 的非空子数组？</summary><p>6 个。依次查历史前缀 0，每次获得 1、2、3 个左端。前缀和的频次表一开始就有空前缀的 1 次。</p></details>
+          <details class="exercise"><summary>查找模式 AAB 时，窗口 ABX 有几种字符已满足？</summary><p>只有 B 一种。A 需要两份，窗口只有一份。</p></details>
+          <details class="exercise"><summary>输入 [1, 2, 1, 2, 2, 1]，哪些值达到数组的度？最短同度区间有多长？</summary><p>1 和 2 都出现三次。1 的跨度为 6，2 的跨度为 4，所以返回 4。</p></details>
+        </section>
+
+        <footer class="source hash-sources">
+          <a href="../markdown/DS_hash.md">查看 Markdown 原笔记</a>
+          <a href="https://chatgpt.com/share/6b182947-cb8c-83eb-9bb5-efdcc47bd327">查看共享讲解</a>
+        </footer>
+      </article>
+
+      <article id="heap" data-lesson>
+        <header class="chapter">
+          <p class="chapter-path">1.2.1 <span>DS / 优先队列</span></p>
+          <h1>概念与基础代码</h1>
+          <p>优先队列让优先级最高的项目先出队。二叉堆只维护父子之间的次序，就能随时交出当前最小值或最大值。</p>
+        </header>
+
+        <section id="heap-overview" class="lesson-section">
+          <h2>堆顶为什么是最小值</h2>
+          <p>普通队列按进入顺序取出。优先队列按优先级取出。这里用的二叉最小堆按层从左到右填满，每个父节点都不大于自己的孩子。因此沿任意路径向下都不会变小，根自然是全局最小值。</p>
+          <p>用同一个数组存这棵树。下标 <code>i</code> 的孩子在 <code>2*i+1</code> 和 <code>2*i+2</code>，非根节点的父亲在 <code>(i-1)//2</code>。左右子树之间可以交错，数组里的元素也无需全部有序。</p>
+          <figure class="pq-demo" data-pq-demo="heap">
+            <figcaption>追踪一个值 · 看它怎样沿父子边移动</figcaption>
+            <noscript><p>上浮时同父亲比较，下沉时先选较小的孩子。数组下标与树中位置一一对应。</p></noscript>
+          </figure>
+          <p>插入时先放在数组尾部，再向上修复。弹出时先保存根，把末尾元素补到根，再和较小的孩子比较并下沉。建堆从最后一个有孩子的节点开始，向前逐个下沉。</p>
+        </section>
+
+        <section id="heap-python" class="lesson-section">
+          <h2>Python heapq 基础代码</h2>
+          <pre><code>from heapq import heapify, heappop, heappush
+
+heap = [3, 2, 5, 1]
+heapify(heap)          # 原地建堆
+heappush(heap, 0)
+print(heap[0])         # 0，查看堆顶
+print(heappop(heap))   # 0，弹出并修复
+print(heap[0])         # 1</code></pre>
+          <div class="pq-table-wrap" role="region" aria-label="二叉堆常用操作" tabindex="0">
+            <table class="pq-table">
+              <caption>二叉堆常用操作</caption>
+              <thead><tr><th scope="col">操作</th><th scope="col">时间</th><th scope="col">含义</th></tr></thead>
+              <tbody>
+                <tr><td><code>heapify(h)</code></td><td><code>O(n)</code></td><td>原地建堆。多数节点靠近底层，可以下沉的高度很小。</td></tr>
+                <tr><td><code>h[0]</code></td><td><code>O(1)</code></td><td>读非空堆的根。</td></tr>
+                <tr><td><code>heappush(h, item)</code></td><td><code>O(log n)</code></td><td>末尾加入，沿父链上浮。</td></tr>
+                <tr><td><code>heappop(h)</code></td><td><code>O(log n)</code></td><td>弹出根，修复父子顺序。</td></tr>
+                <tr><td><code>heapreplace(h, item)</code></td><td><code>O(log n)</code></td><td>非空堆先弹根再插入，适合先比较后决定替换。</td></tr>
+                <tr><td><code>heappushpop(h, item)</code></td><td><code>O(log n)</code></td><td>先考虑新值再弹出较小者，可用于保留较大的候选。</td></tr>
+              </tbody>
+            </table>
+          </div><p><a href="https://docs.python.org/3/library/heapq.html">Python heapq 文档</a></p>
+        </section>
+
+        <section id="heap-tuples" class="lesson-section">
+          <h2>先决定比较键，再装业务信息</h2>
+          <p>Python 比较元组时从左到右。<code>(value, index)</code> 先比值，同值时用下标打破平局。<code>(-freq, char)</code> 让高频字符先出堆；同频时，字符按字典序比较。对不可比较的业务对象，可使用 <code>(priority, sequence, item)</code>，用唯一的入队序号打破平局。</p>
+          <figure class="pq-demo" data-pq-demo="tuple">
+            <figcaption>比较器 · 切换优先级，看哪张票获得堆顶</figcaption>
+            <noscript><p>频次最高先取可使用 (-freq, char)。数值最小先取可使用 (value, index)。</p></noscript>
+          </figure>
+          <pre><code>from collections import Counter
+from heapq import heapify, heappop
+
+by_frequency = [(-freq, char) for char, freq in Counter("baabccc").items()]
+heapify(by_frequency)
+assert heappop(by_frequency) == (-3, "c")
+assert heappop(by_frequency) == (-2, "a")  # 同频先比较字符
+
+by_value = [(value, i) for i, value in enumerate([4, 1, 1])]
+heapify(by_value)
+assert heappop(by_value) == (1, 1)</code></pre>
+        </section>
+
+        <section id="heap-patterns" class="lesson-section">
+          <h2>先看候选从哪里来</h2>
+          <nav class="standard-map" aria-label="优先队列学习路线">
+            <a href="#heap-all-in"><strong>全量入堆</strong><span>候选已齐，依次取出前几名。</span><code>heapify → pop</code></a>
+            <a href="#heap-replace"><strong>取出并回填</strong><span>处理当前极值后产生新候选。</span><code>pop → process → push</code></a>
+            <a href="#heap-deferred"><strong>延迟回填</strong><span>刚取出的候选要等到再次可用。</span><code>pop → wait → push</code></a>
+            <a href="#heap-top-k"><strong>固定容量 Top K</strong><span>候选依次到来，堆顶是淘汰门槛。</span><code>peek → replace</code></a>
+            <a href="#heap-frontier"><strong>有序前沿</strong><span>只留每一路下一位候选。</span><code>pop → advance</code></a>
+            <a href="#heap-classic"><strong>Classic</strong><span>区间按释放时间，图按累计代价或状态优先级。</span></a>
+          </nav>
+        </section>
+
+        <footer class="source hash-sources">
+          <a href="../markdown/DS_priority_queue.md">查看 Markdown 原笔记</a>
+          <a href="https://chatgpt.com/share/6b19368f-d9cc-83eb-9090-032b4fced511">查看共享讲解</a>
+
+        </footer>
+      </article>
+
+      <nav class="badges" id="heap-methodology" data-ds-badges aria-label="优先队列 Methodology 算法">
+        <a href="#heap-all-in">全量入堆</a>
+        <a href="#heap-replace">取出并回填</a>
+        <a href="#heap-deferred">延迟回填</a>
+        <a href="#heap-top-k">固定容量 Top K</a>
+        <a href="#heap-frontier">有序前沿</a>
+      </nav>
+
+      <article id="heap-all-in" data-lesson data-ds-group="heap-methodology">
+        <header class="chapter">
+          <p class="chapter-path">1.2.2 <span>优先队列 / Methodology</span></p>
+          <h1>全量入堆</h1>
+          <p>All-in。候选已经全部知道，先一次建堆，再按优先级取出全部或前 K 个。</p>
+        </header>
+
+        <section id="heap-all-demo" class="lesson-section">
+          <h2>建一次堆，然后连续颁奖</h2>
+          <figure class="pq-demo" data-pq-demo="ranking">
+            <figcaption>颁奖台 · 比较键不变，堆顶依次变成下一名</figcaption>
+            <noscript><p>全量候选先建堆，再按高分优先逐一颁奖。</p></noscript>
+          </figure>
+          <p>全部取完需要 <code>O(m log m)</code>，只取前 K 个需要 <code>O(m + k log m)</code>，其中 <code>m</code> 是建堆候选数。一次性取完整有序结果时，直接排序也很自然。持续查询或只取少量候选时，堆更有用。</p>
+        </section>
+
+        <section id="heap-all-sort" class="lesson-section">
+          <h2>全取 · 排名与按频次排序</h2>
+          <section class="problem-card coin-variant" id="heap-problem-506">
+            <header class="problem-card-header">
+              <h3>506 · 相对名次</h3>
+              <a href="https://leetcode.com/problems/relative-ranks/">力扣参考题</a>
+            </header>
+            <p>给不同分数的运动员发奖牌或名次，并按原输入顺序输出。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>用 (-score, index) 颁奖，原下标决定奖牌放回哪里。</strong></p>
+
+            <h4>核心代码</h4>
+            <pre><code>score, i = heappop(heap)
+answer[i] = medals[rank - 1] if rank &lt;= 3 else str(rank)</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from heapq import heapify, heappop
+
+def relative_ranks(scores):
+    heap = [(-score, i) for i, score in enumerate(scores)]
+    heapify(heap)
+    answer = [""] * len(scores)
+    medals = ["Gold Medal", "Silver Medal", "Bronze Medal"]
+    for rank in range(1, len(scores) + 1):
+        _, i = heappop(heap)
+        answer[i] = medals[rank - 1] if rank &lt;= 3 else str(rank)
+    return answer</code></pre>
+            </details>
+
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>分数取负只影响优先顺序，原下标保留输出位置。时间 O(m log m)。</p>
+            </aside>
+          </section>
+          <section class="problem-card coin-variant" id="heap-problem-451">
+            <header class="problem-card-header">
+              <h3>451 · 根据字符出现频率排序</h3>
+              <a href="https://leetcode.com/problems/sort-characters-by-frequency/">力扣参考题</a>
+            </header>
+            <p>把相同字符放在一起，频率较高的组在前。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>把 (-freq, char) 当成票。每弹出一张票，输出整组字符。</strong></p>
+
+            <h4>核心代码</h4>
+            <pre><code>freq, char = heappop(heap)
+parts.append(char * -freq)</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from collections import Counter
+from heapq import heapify, heappop
+
+def frequency_sort(s):
+    heap = [(-freq, char) for char, freq in Counter(s).items()]
+    heapify(heap)
+    parts = []
+    while heap:
+        freq, char = heappop(heap)
+        parts.append(char * -freq)
+    return "".join(parts)</code></pre>
+            </details>
+
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>若字符串长 n、字符种类为 m，则耗时 O(n + m log m)。</p>
+            </aside>
+          </section>
+        </section>
+
+        <section id="heap-all-prefix" class="lesson-section">
+          <h2>取前 K 个 · 两种排序键</h2>
+          <section class="problem-card coin-variant" id="heap-problem-347">
+            <header class="problem-card-header">
+              <h3>347 · 前 K 个高频元素</h3>
+              <a href="https://leetcode.com/problems/top-k-frequent-elements/">力扣参考题</a>
+            </header>
+            <p>找出现次数最多的 K 个不同值。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>先聚合频次，再把 (-频次, 值) 一次建堆。</strong></p>
+
+            <h4>核心代码</h4>
+            <pre><code>heapify(heap)
+return [heappop(heap)[1] for _ in range(k)]</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from collections import Counter
+from heapq import heapify, heappop
+
+def top_k_all(nums, k):
+    heap = [(-count, value) for value, count in Counter(nums).items()]
+    heapify(heap)
+    return [heappop(heap)[1] for _ in range(k)]</code></pre>
+            </details>
+
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>先计数 O(n)，对 m 个不同值建堆并弹出 K 次的时间 O(m + k log m)。还可以改用 <a href="#heap-top-k">固定容量堆</a>。</p>
+            </aside>
+          </section>
+          <section class="problem-card coin-variant" id="heap-problem-1337">
+            <header class="problem-card-header">
+              <h3>1337 · 矩阵中战斗力最弱的 K 行</h3>
+              <a href="https://leetcode.com/problems/the-k-weakest-rows-in-a-matrix/">力扣参考题</a>
+            </header>
+            <p>战斗力按士兵数排序，同数时行号较小者更弱。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>直接用 (士兵数, 行号) 当最小堆的比较键。</strong></p>
+
+            <h4>核心代码</h4>
+            <pre><code>heap = [(sum(row), i) for i, row in enumerate(mat)]
+heapify(heap)</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from heapq import heapify, heappop
+
+def weakest_rows_all(mat, k):
+    heap = [(sum(row), i) for i, row in enumerate(mat)]
+    heapify(heap)
+    return [heappop(heap)[1] for _ in range(k)]</code></pre>
+            </details>
+
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>若共有 m 行 c 列，逐行求和 O(mc)，堆阶段 O(m + k log m)。利用行中 1 在 0 前的性质，可二分求士兵数。</p>
+            </aside>
+          </section>
+        </section>
+
+        <footer class="source hash-sources">
+          <a href="../markdown/DS_priority_queue.md">查看 Markdown 原笔记</a>
+
+        </footer>
+      </article>
+
+      <article id="heap-replace" data-lesson data-ds-group="heap-methodology">
+        <header class="chapter">
+          <p class="chapter-path">1.2.2 <span>优先队列 / Methodology</span></p>
+          <h1>取出并回填</h1>
+          <p>All-in & Out with Replacement。候选一开始就位，处理堆顶会消耗资源或产生新候选。</p>
+        </header>
+
+        <section id="heap-take-two" class="lesson-section">
+          <h2>同一轮取两个极值</h2>
+          <section class="problem-card coin-variant" id="heap-problem-1046">
+            <header class="problem-card-header">
+              <h3>1046 · 最后一块石头的重量</h3>
+              <a href="https://leetcode.com/problems/last-stone-weight/">力扣参考题</a>
+            </header>
+            <p>每轮取最重的两块。相等则粉碎，否则留下重量差。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>用负重量模拟大顶堆。一次取两块，只把非零差值放回堆。</strong></p>
+          <figure class="pq-demo" data-pq-demo="stones">
+            <figcaption>双锤碰撞 · 两张重量牌合成一张差值牌</figcaption>
+            <noscript><p>抽出最重的两张石头牌。差值为 0 时两张牌都消失。</p></noscript>
+          </figure>
+            <h4>核心代码</h4>
+            <pre><code>a, b = -heappop(heap), -heappop(heap)
+if a != b:
+    heappush(heap, -(a - b))</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from heapq import heapify, heappop, heappush
+
+def last_stone_weight(stones):
+    heap = [-weight for weight in stones]
+    heapify(heap)
+    while len(heap) &gt; 1:
+        a, b = -heappop(heap), -heappop(heap)
+        if a != b:
+            heappush(heap, -(a - b))
+    return -heap[0] if heap else 0</code></pre>
+            </details>
+
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>每轮石头数至少减少一，时间 O(n log n)。</p>
+            </aside>
+          </section>
+          <section class="problem-card coin-variant" id="heap-problem-2335">
+            <header class="problem-card-header">
+              <h3>2335 · 装满杯子需要的最短总时长</h3>
+              <a href="https://leetcode.com/problems/minimum-amount-of-time-to-fill-cups/">力扣参考题</a>
+            </header>
+            <p>每秒可装满两杯不同类型的水，或者只装一杯。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>每秒优先处理剩余量最大的两种；先同时弹出，再把未完成的类型放回。</strong></p>
+          <figure class="pq-demo" data-pq-demo="cups">
+            <figcaption>双水口对照 · 第一秒选谁，决定哪条路线先装完</figcaption>
+            <noscript><p>两种需求可同时各减一，同一种在一秒里只处理一次。</p></noscript>
+          </figure>
+            <h4>核心代码</h4>
+            <pre><code>take = [heappop(heap) for _ in range(min(2, len(heap)))]
+for remaining in take:
+    if remaining &lt; -1:
+        heappush(heap, remaining + 1)</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from heapq import heapify, heappop, heappush
+
+def fill_cups(amount):
+    heap = [-need for need in amount if need]
+    heapify(heap)
+    seconds = 0
+    while heap:
+        take = [heappop(heap) for _ in range(min(2, len(heap)))]
+        for remaining in take:
+            if remaining &lt; -1:
+                heappush(heap, remaining + 1)
+        seconds += 1
+    return seconds</code></pre>
+            </details>
+
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>每秒最多填两杯，每种每秒最多填一杯。三类需求也可以直接用 max(max(amount), (sum(amount)+1)//2) 求解。</p>
+            </aside>
+          </section>
+        </section>
+
+        <footer class="source hash-sources">
+          <a href="../markdown/DS_priority_queue.md">查看 Markdown 原笔记</a>
+        </footer>
+      </article>
+
+      <article id="heap-deferred" data-lesson data-ds-group="heap-methodology">
+        <header class="chapter">
+          <p class="chapter-path">1.2.2 <span>优先队列 / Methodology</span></p>
+          <h1>延迟回填</h1>
+          <p>堆顶给出当前可用的优先项。刚用过的候选先在堆外等待，满足相邻约束或冷却时间才回堆。</p>
+        </header>
+
+        <section id="heap-cooldown" class="lesson-section">
+          <h2>选了谁，暂时把谁移出候选</h2>
+          <section class="problem-card coin-variant" id="heap-problem-767">
+            <header class="problem-card-header">
+              <h3>767 · 重构字符串</h3>
+              <a href="https://leetcode.com/problems/reorganize-string/">力扣参考题</a>
+            </header>
+            <p>重新排列字符，使相邻位置字符不同。无法实现时返回空串。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>刚输出的字符在堆外等待一个位置，下一次从其余字符中取剩余最多的一种。</strong></p>
+            <figure class="pq-demo" data-pq-demo="reorganize">
+              <figcaption>隔一格再归队 · 等待区拦住刚拼上的字符</figcaption>
+              <noscript><p>选出下一位后，上一位的字符才可以重新入堆。</p></noscript>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>count, char = heappop(heap)
+answer.append(char)
+if hold and hold[0] &lt; 0:
+    heappush(heap, hold)
+hold = (count + 1, char)</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from collections import Counter
+from heapq import heapify, heappop, heappush
+
+def reorganize(s):
+    heap = [(-count, char) for char, count in Counter(s).items()]
+    heapify(heap)
+    answer, hold = [], None
+    while heap:
+        count, char = heappop(heap)
+        answer.append(char)
+        if hold and hold[0] &lt; 0:
+            heappush(heap, hold)
+        hold = (count + 1, char)
+    return "".join(answer) if len(answer) == len(s) else ""</code></pre>
+            </details>
+
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>等待位的字符要等本轮选完才回填，因此不会选到连续两个相同字符。时间 O(n log(m+1))，m 是字符种类数。</p>
+            </aside>
+          </section>
+          <section class="problem-card coin-variant" id="heap-problem-621">
+            <header class="problem-card-header">
+              <h3>621 · 任务调度器</h3>
+              <a href="https://leetcode.com/problems/task-scheduler/">力扣参考题</a>
+            </header>
+            <p>每次执行一个任务，同类型两次执行之间至少隔 cooldown 个时隙。求最短总时长。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>用最大堆管理可执行任务，用队列管理冷却中的任务。就绪时回堆；全在冷却时跳到下一次释放。</strong></p>
+          <figure class="pq-demo" data-pq-demo="cooldown">
+            <figcaption>任务运行与解锁 · 就绪堆、冷却轨、执行轨同时更新</figcaption>
+            <noscript><p>刚执行的任务进入冷却轨，达到解锁时刻时才重新成为堆候选。</p></noscript>
+          </figure>
+            <h4>核心代码</h4>
+            <pre><code>while waiting and waiting[0][0] &lt;= time:
+    _, entry = waiting.popleft()
+    heappush(ready, entry)
+count, task = heappop(ready)</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from collections import Counter, deque
+from heapq import heapify, heappop, heappush
+
+def least_interval(tasks, cooldown):
+    ready = [(-count, task) for task, count in Counter(tasks).items()]
+    heapify(ready)
+    waiting = deque()
+    time = 0
+    while ready or waiting:
+        if not ready:
+            time = waiting[0][0]
+        while waiting and waiting[0][0] &lt;= time:
+            _, entry = waiting.popleft()
+            heappush(ready, entry)
+        count, task = heappop(ready)
+        if count &lt; -1:
+            waiting.append((time + cooldown + 1, (count + 1, task)))
+        time += 1
+    return time</code></pre>
+            </details>
+
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>第 t 格执行后，同类最早能在 t + cooldown + 1 执行。固定冷却使任务的解锁时刻随入队顺序递增。</p>
+            </aside>
+          </section>
+        </section>
+
+        <footer class="source hash-sources">
+          <a href="../markdown/DS_priority_queue.md">查看 Markdown 原笔记</a>
+
+        </footer>
+      </article>
+
+      <article id="heap-top-k" data-lesson data-ds-group="heap-methodology">
+        <header class="chapter">
+          <p class="chapter-path">1.2.2 <span>优先队列 / Methodology</span></p>
+          <h1>固定容量 Top K</h1>
+          <p>Gradually-in & Out。堆只保留目前最好的 K 个，根保存其中最差的那个。</p>
+        </header>
+
+        <section id="heap-gate" class="lesson-section">
+          <h2>让最差的入围者守门</h2>
+          <p>保留最大的 K 个时，用最小堆让最小的入围者站在根。保留最小的 K 个时，用负值把最大的入围者放在根。没填满就加入；填满后只有更优者才能替换根。</p>
+          <figure class="pq-demo" data-pq-demo="topk">
+            <figcaption>分数轴上的闸门 · 切换最大 K 和最小 K，比较入围区在哪一侧</figcaption>
+            <noscript><p>K 个位置排满后，新候选先和堆顶比。只有优于堆顶才入围。</p></noscript>
+          </figure>
+        </section>
+
+        <section id="heap-bounded-examples" class="lesson-section">
+          <h2>同一道题，压缩候选空间</h2>
+          <section class="problem-card coin-variant" id="heap-bounded-top-347">
+            <header class="problem-card-header">
+              <h3>347 · 前 K 个高频元素 · 固定容量</h3>
+              <a href="https://leetcode.com/problems/top-k-frequent-elements/">力扣参考题</a>
+            </header>
+            <p>计数后只保留 K 张高频票。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>最小堆按 (频次, 值) 比较，堆顶是频次最低的入围者。</strong></p>
+
+            <h4>核心代码</h4>
+            <pre><code>if len(heap) &lt; k:
+    heappush(heap, (count, value))
+elif count &gt; heap[0][0]:
+    heapreplace(heap, (count, value))</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from collections import Counter
+from heapq import heappush, heapreplace
+
+def top_k_bounded(nums, k):
+    if k &lt;= 0:
+        return []
+    heap = []
+    for value, count in Counter(nums).items():
+        if len(heap) &lt; k:
+            heappush(heap, (count, value))
+        elif count &gt; heap[0][0]:
+            heapreplace(heap, (count, value))
+    return [value for _, value in heap]</code></pre>
+            </details>
+
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>堆的额外空间 O(k)，频次表仍需 O(m)。总时间 O(n + m log(k+1))，答案允许任意顺序。相较全量建堆的时间优势要看 K 的大小与实际替换次数。</p>
+            </aside>
+          </section>
+          <section class="problem-card coin-variant" id="heap-bounded-top-1337">
+            <header class="problem-card-header">
+              <h3>1337 · 矩阵中战斗力最弱的 K 行 · 固定容量</h3>
+              <a href="https://leetcode.com/problems/the-k-weakest-rows-in-a-matrix/">力扣参考题</a>
+            </header>
+            <p>保留最弱的 K 行，并按题意从弱到强输出。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>对士兵数和行号都取负。堆顶是保留行中最强或同行强度下行号最大的行。</strong></p>
+
+            <h4>核心代码</h4>
+            <pre><code>entry = (-soldiers, -i)
+if len(heap) &lt; k:
+    heappush(heap, entry)
+elif entry &gt; heap[0]:
+    heapreplace(heap, entry)</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from heapq import heappop, heappush, heapreplace
+
+def weakest_rows_bounded(mat, k):
+    if k &lt;= 0:
+        return []
+    heap = []
+    for i, row in enumerate(mat):
+        lo, hi = 0, len(row)
+        while lo &lt; hi:
+            mid = (lo + hi) // 2
+            if row[mid] == 1:
+                lo = mid + 1
+            else:
+                hi = mid
+        soldiers = lo
+        entry = (-soldiers, -i)
+        if len(heap) &lt; k:
+            heappush(heap, entry)
+        elif entry &gt; heap[0]:
+            heapreplace(heap, entry)
+    return [-heappop(heap)[1] for _ in range(len(heap))][::-1]</code></pre>
+            </details>
+
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>两个字段一起比较。按行号正序扫描时，同士兵数的后来行本来就更差。用二分求士兵数后，总时间 O(m log(c+1) + m log(k+1))，堆空间 O(k)。</p>
+            </aside>
+          </section>
+        </section>
+
+        <footer class="source hash-sources">
+          <a href="../markdown/DS_priority_queue.md">查看 Markdown 原笔记</a>
+
+        </footer>
+      </article>
+
+      <article id="heap-frontier" data-lesson data-ds-group="heap-methodology">
+        <header class="chapter">
+          <p class="chapter-path">1.2.2 <span>优先队列 / Methodology</span></p>
+          <h1>有序前沿</h1>
+          <p>Lazy Expansion。只把每条有序候选链最靠前的一项送进堆。</p>
+        </header>
+
+        <section id="heap-pairs" class="lesson-section">
+          <h2>弹出一个格子，只推开它右边的门</h2>
+          <section class="problem-card coin-variant" id="heap-problem-373">
+            <header class="problem-card-header">
+              <h3>373 · 查找和最小的 K 对数字</h3>
+              <a href="https://leetcode.com/problems/find-k-pairs-with-smallest-sums/">力扣参考题</a>
+            </header>
+            <p>两个数组已升序，取配对和最小的 K 个数对。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>把 nums1 的每个值固定成一行。每行只暴露第一项未取的数对，弹出后推进该行的 j。</strong></p>
+          <figure class="pq-demo" data-pq-demo="frontier">
+            <figcaption>滑动门矩阵 · 一扇门取走，只有同行下一扇打开</figcaption>
+            <noscript><p>蓝色格是每行前沿。堆顶从暴露的格子中选最小和。</p></noscript>
+          </figure>
+            <h4>核心代码</h4>
+            <pre><code>_, i, j = heappop(heap)
+result.append([nums1[i], nums2[j]])
+if j + 1 &lt; len(nums2):
+    heappush(heap, (nums1[i] + nums2[j + 1], i, j + 1))</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from heapq import heapify, heappop, heappush
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k &lt;= 0:
+        return []
+    heap = [(a + nums2[0], i, 0) for i, a in enumerate(nums1[:k])]
+    heapify(heap)
+    result = []
+    while heap and len(result) &lt; k:
+        _, i, j = heappop(heap)
+        result.append([nums1[i], nums2[j]])
+        if j + 1 &lt; len(nums2):
+            heappush(heap, (nums1[i] + nums2[j + 1], i, j + 1))
+    return result</code></pre>
+            </details>
+
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>只开前 min(k, len(nums1)) 行即可。后面每行的第一项至少不比前 K 行的第一项更小，同值时可任选。每个坐标只有一个进入堆的前驱，无需 visited。</p>
+            </aside>
+          </section>
+        </section>
+
+        <section id="heap-frontier-compare" class="lesson-section">
+          <h2>辨认两种逐步入堆</h2>
+          <p><strong>固定容量 Top K</strong> 扫描一个无序来源，堆留住当前的入围者。<strong>有序前沿</strong> 同时维护多条有序来源，堆留住每路的下一个候选。前一种关心淘汰谁，后一种关心从哪一路继续。</p>
+          <p><a href="#heap-problem-378">378 有序矩阵中第 K 小的元素</a>复用多路归并。<a href="#heap-network">743 网络延迟时间</a>也在出堆后扩展，但它生成的是图上的新路径，在出堆或松弛时还要处理重复状态。</p>
+        </section>
+
+        <footer class="source hash-sources">
+          <a href="../markdown/DS_priority_queue.md">查看 Markdown 原笔记</a>
+
+        </footer>
+      </article>
+
+      <article id="heap-classic" data-lesson>
+        <header class="chapter">
+          <p class="chapter-path">1.2.3 <span>DS / 优先队列</span></p>
+          <h1>Classic</h1>
+          <p>堆顶可以是最早释放的资源、最早到达的路径候选，也可以是当前最高的建筑。先明确根表示什么，再确定何时写入、何时丢弃。</p>
+        </header>
+
+        <section id="heap-sections" class="lesson-section">
+          <h2>Sections · 先释放，再占用</h2>
+          <p>把区间看成半开区间 <code>[start, end)</code>。按 <code>start</code> 排序，堆用 <code>end</code> 决定最先释放谁。会议的权重是 1 间房，拼车的权重是一组人的人数。<a href="../markdown/special_topics/sections.md">更多区间题型</a></p>
+          <section class="problem-card coin-variant" id="heap-problem-253">
+            <header class="problem-card-header">
+              <h3>253 · 会议室 II</h3>
+              <a href="https://leetcode.com/problems/meeting-rooms-ii/">力扣参考题</a>
+            </header>
+            <p>给定会议区间，计算安排全部会议所需的最少房间数。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>按开始时间扫描。最早能空出的房间在堆顶，结束时间不晚于当前开始时间时可以复用。</strong></p>
+          <figure class="pq-demo" data-pq-demo="rooms">
+            <figcaption>同一条时间线 · 对照已分配房间和正在开的会议</figcaption>
+            <noscript><p>一条轨道代表一间房。会议结束时刻等于下一场开始时刻时，房间可以复用。</p></noscript>
+          </figure>
+            <h4>核心代码</h4>
+            <pre><code>if release and release[0] &lt;= start:
+    heapreplace(release, end)
+else:
+    heappush(release, end)</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from heapq import heappush, heapreplace
+
+def min_meeting_rooms(intervals):
+    release = []
+    for start, end in sorted(intervals):
+        if release and release[0] &lt;= start:
+            heapreplace(release, end)
+        else:
+            heappush(release, end)
+    return len(release)</code></pre>
+            </details>
+
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>堆里每个条目代表一间已分配房间的可用时刻。此法每次只复用一间，保留别的已空房间仍正确。如果改成清空所有结束的会议，堆的语义是活跃会议，答案须取历史最大堆大小。时间 O(n log n)。</p>
+            </aside>
+          </section>
+          <section class="problem-card coin-variant" id="heap-problem-1094">
+            <header class="problem-card-header">
+              <h3>1094 · 拼车</h3>
+              <a href="https://leetcode.com/problems/car-pooling/">力扣参考题</a>
+            </header>
+            <p>每组 passengers 人从 start 上车、在 end 下车，判断是否超过容量。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>堆存 (下车点, 人数)。来到上车点，先释放所有已结束的行程，再把这一组加进去。</strong></p>
+          <figure class="pq-demo" data-pq-demo="carpool">
+            <figcaption>车辆容量 · 一整组人先下车，车座再接下一组</figcaption>
+            <noscript><p>同站下车的人先离开。车内人数是当前活动区间的权重之和。</p></noscript>
+          </figure>
+            <h4>核心代码</h4>
+            <pre><code>while dropoffs and dropoffs[0][0] &lt;= start:
+    _, leaving = heappop(dropoffs)
+    onboard -= leaving
+heappush(dropoffs, (end, passengers))
+onboard += passengers</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from heapq import heappop, heappush
+
+def car_pooling(trips, capacity):
+    dropoffs, onboard = [], 0
+    for passengers, start, end in sorted(trips, key=lambda trip: trip[1]):
+        while dropoffs and dropoffs[0][0] &lt;= start:
+            _, leaving = heappop(dropoffs)
+            onboard -= leaving
+        heappush(dropoffs, (end, passengers))
+        onboard += passengers
+        if onboard &gt; capacity:
+            return False
+    return True</code></pre>
+            </details>
+
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>每段是带权区间 [start, end)，同位置先下后上。把 p 人拆成 p 段等价于会议室问题，但一张 (end, p) 就能保存全部权重，避免按乘客数扩张。时间 O(n log n)。</p>
+            </aside>
+          </section>
+        </section>
+
+        <section id="heap-network" class="lesson-section">
+          <h2>Dijkstra · 按累计到达时间扩展</h2>
+          <div class="pq-contrast" aria-label="最少边数和最短旅行时间">
+            <div><small>一跳直达</small><strong>A → C</strong><span>1 条边 · 时间 6</span></div>
+            <div><small>两跳绕行</small><strong>A → B → C</strong><span>2 条边 · 时间 3</span></div>
+          </div>
+          <p>普通 BFS 按走过的边数分层。边权不同时，边少的路线可能更慢。Dijkstra 把“已经走了多久”当优先级，因此图上的 <code>B → C</code> 边权 1 要加上到 B 的时间 2，得到候选 <code>(3, C)</code>。</p>
+          <section class="problem-card coin-variant">
+            <header class="problem-card-header">
+              <h3>743 · 网络延迟时间</h3>
+              <a href="https://leetcode.com/problems/network-delay-time/">力扣参考题</a>
+            </header>
+            <p>给定带非负权重的有向图，从源点 k 发信号。求所有节点收到信号的最早时刻，有节点不可达时返回 −1。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>每张票是 (累计到达时间, 节点)。节点第一次出堆时锁定最短距离。最后收到信号的节点决定答案。</strong></p>
+          <figure id="heap-743-demo" class="pq-demo" data-pq-demo="network">
+            <figcaption>同步对照 · 信号如何沿边传播，两种 Dijkstra 在哪一刻筛掉候选</figcaption>
+            <noscript><p>比较 dist 与 visited 的写入时机。绕道可能让同一节点更早收到信号，旧候选留在堆中直到弹出时跳过。</p></noscript>
+          </figure>
+            <h4>核心代码</h4>
+            <pre><code>time, node = heappop(heap)
+if node in visited:
+    continue
+visited[node] = time
+for neighbor, weight in graph[node]:
+    if neighbor not in visited:
+        heappush(heap, (time + weight, neighbor))</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from collections import defaultdict
+from heapq import heappop, heappush
+
+def network_delay(times, n, source):
+    graph = defaultdict(list)
+    for u, v, weight in times:
+        graph[u].append((v, weight))
+    heap = [(0, source)]
+    visited = {}
+
+    while heap:
+        time, node = heappop(heap)
+        if node in visited:
+            continue
+        visited[node] = time
+        for neighbor, weight in graph[node]:
+            if neighbor not in visited:
+                heappush(heap, (time + weight, neighbor))
+
+    return max(visited.values()) if len(visited) == n else -1</code></pre>
+            </details>
+          <details class="problem-card-details">
+             <summary>对照代码 · 标准 dist 松弛版</summary>
+             <pre><code>from collections import defaultdict
+from heapq import heappop, heappush
+
+def network_delay_relaxation(times, n, source):
+    graph = defaultdict(list)
+    for u, v, weight in times:
+        graph[u].append((v, weight))
+    heap = [(0, source)]
+    dist = {source: 0}
+
+    while heap:
+        time, node = heappop(heap)
+        if time &gt; dist[node]:
+            continue
+        for neighbor, weight in graph[node]:
+            arrive = time + weight
+            if arrive &lt; dist.get(neighbor, float("inf")):
+                dist[neighbor] = arrive
+                heappush(heap, (arrive, neighbor))
+
+    return max(dist.values()) if len(dist) == n else -1</code></pre>
+           </details>
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>边权非负，所以仍在路上的候选继续前进时，累计代价只会持平或增加。若有更短路径，它跨出已确定集合的第一个候选会更早出堆。每条边最多提供一次新候选，时间 O(V + E log(E+1))，空间 O(V + E)。</p>
+            </aside>
+          </section>
+          <div class="pq-table-wrap" role="region" aria-label="两种实现记录距离的时机" tabindex="0">
+            <table class="pq-table">
+              <caption>两种实现记录距离的时机</caption>
+              <thead><tr><th scope="col">动作</th><th scope="col">标准版 dist</th><th scope="col">简化版 visited</th></tr></thead>
+              <tbody>
+                <tr><td>发现更短路线</td><td>立即改写暂定距离并入堆</td><td>目标节点未确定就先入堆</td></tr>
+                <tr><td>弹出旧路线</td><td>若比 dist 中的记录更长则跳过</td><td>若节点已经确定则跳过</td></tr>
+                <tr><td>字典值的语义</td><td>目前发现的最短值，可降低</td><td>最短值已经确定，写入一次</td></tr>
+                <tr><td>743 的最终答案</td><td><code>max(dist.values())</code></td><td><code>max(visited.values())</code></td></tr>
+              </tbody>
+            </table>
+          </div><p>可以在发现路线时更新 <code>dist</code>。用简化版时，只有出堆才能写 <code>visited</code>，否则第一次发现 C 的距离 6 会阻止它被距离 3 的路线改进。图中的字母对应示例节点编号 A=1、B=2、C=3、D=4、E=5。</p>
+        </section>
+
+        <section id="heap-state-graphs" class="lesson-section">
+          <h2>图搜索变式 · 状态与代价一起改</h2>
+          <section class="problem-card coin-variant" id="heap-problem-787">
+            <header class="problem-card-header">
+              <h3>787 · K 站中转内最便宜的航班</h3>
+              <a href="https://leetcode.com/problems/cheapest-flights-within-k-stops/">力扣参考题</a>
+            </header>
+            <p>至多中转 K 次，从 src 飞到 dst，求最低费用。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>同城而已用航班数不同，是不同状态。堆票为 (费用, 城市, 已用航班数)，预算上限是 k + 1 条边。</strong></p>
+          <figure class="pq-demo" data-pq-demo="flights">
+            <figcaption>分层航线 · 同一个城市出现于不同航班预算层</figcaption>
+            <noscript><p>廉价路线可能已经用完航班预算；保留不同的 (城市, 已用航班数) 才能到达终点。</p></noscript>
+          </figure>
+            <h4>核心代码</h4>
+            <pre><code>if (node, used) in visited:
+    continue
+if node == dst:
+    return cost
+visited.add((node, used))
+if used &lt; k + 1:
+    for neighbor, price in graph[node]:
+        heappush(heap, (cost + price, neighbor, used + 1))</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from collections import defaultdict
+from heapq import heappop, heappush
+
+def cheapest_flight(n, flights, src, dst, k):
+    graph = defaultdict(list)
+    for u, v, price in flights:
+        graph[u].append((v, price))
+    heap = [(0, src, 0)]
+    visited = set()
+    while heap:
+        cost, node, used = heappop(heap)
+        if (node, used) in visited:
+            continue
+        if node == dst:
+            return cost
+        visited.add((node, used))
+        if used &lt; k + 1:
+            for neighbor, price in graph[node]:
+                heappush(heap, (cost + price, neighbor, used + 1))
+    return -1</code></pre>
+            </details>
+
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>先检查是否到终点，再检查能否继续扩展。刚好用完航班预算到达终点仍合法。每个城市最多分成 k+2 个状态层。</p>
+            </aside>
+          </section>
+          <section class="problem-card coin-variant" id="heap-problem-847">
+            <header class="problem-card-header">
+              <h3>847 · 访问所有节点的最短路径</h3>
+              <a href="https://leetcode.com/problems/shortest-path-visiting-all-nodes/">力扣参考题</a>
+            </header>
+            <p>可从任意节点开始，允许重复经过节点，求访问所有节点的最少步数。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>搜索状态是 (当前节点, 已访问集合)，用 bitmask 表示集合。边每条耗时一，多个起点同时进入 BFS。</strong></p>
+            <figure class="pq-demo" data-pq-demo="visit-all">
+              <figcaption>点亮整张地图 · 同一个位置可以带着不同的访问记录</figcaption>
+              <noscript><p>从星形图不同叶子回到中心时，位置相同，已经访问的叶子不同。</p></noscript>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>next_mask = mask | (1 &lt;&lt; neighbor)
+state = (neighbor, next_mask)
+if state not in seen:
+    seen.add(state)
+    queue.append((neighbor, next_mask, steps + 1))</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from collections import deque
+
+def shortest_visit_all(graph):
+    n = len(graph)
+    if n &lt;= 1:
+        return 0
+    target = (1 &lt;&lt; n) - 1
+    queue = deque((node, 1 &lt;&lt; node, 0) for node in range(n))
+    seen = {(node, mask) for node, mask, _ in queue}
+    while queue:
+        node, mask, steps = queue.popleft()
+        if mask == target:
+            return steps
+        for neighbor in graph[node]:
+            next_mask = mask | (1 &lt;&lt; neighbor)
+            state = (neighbor, next_mask)
+            if state not in seen:
+                seen.add(state)
+                queue.append((neighbor, next_mask, steps + 1))
+    return -1</code></pre>
+            </details>
+
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>PQ-guided BFS 也可以把 (步数, 节点, 状态掩码) 放入最小堆。这里单位边权使 FIFO 就能按步数展开，省掉堆的对数开销。共有 O(V · 2^V) 个状态，时间 O((V+E) · 2^V)。</p>
+            </aside>
+          </section>
+          <section class="problem-card coin-variant" id="heap-problem-778">
+            <header class="problem-card-header">
+              <h3>778 · 水位上升的泳池中游泳</h3>
+              <a href="https://leetcode.com/problems/swim-in-rising-water/">力扣参考题</a>
+            </header>
+            <p>从左上游到右下，水位至少覆盖路径上的所有格子。求最早可以到达的水位。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>路径优先级是沿途最高海拔。到邻格时用 max(水位, 邻格海拔) 更新代价。</strong></p>
+          <figure class="pq-demo" data-pq-demo="swim">
+            <figcaption>涨水地形 · 低地先连通，绕过代价高的山脊</figcaption>
+            <noscript><p>当前水位允许通过已淹没地势。堆把所需水位最低的候选格放在前面。</p></noscript>
+          </figure>
+            <h4>核心代码</h4>
+            <pre><code>candidate = max(level, grid[nr][nc])
+if candidate &lt; dist.get((nr, nc), float("inf")):
+    dist[nr, nc] = candidate
+    heappush(heap, (candidate, nr, nc))</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from heapq import heappop, heappush
+
+def swim_in_water(grid):
+    n = len(grid)
+    heap = [(grid[0][0], 0, 0)]
+    dist = {(0, 0): grid[0][0]}
+    while heap:
+        level, r, c = heappop(heap)
+        if level &gt; dist[r, c]:
+            continue
+        if (r, c) == (n - 1, n - 1):
+            return level
+        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nr, nc = r + dr, c + dc
+            if 0 &lt;= nr &lt; n and 0 &lt;= nc &lt; n:
+                candidate = max(level, grid[nr][nc])
+                if candidate &lt; dist.get((nr, nc), float("inf")):
+                    dist[nr, nc] = candidate
+                    heappush(heap, (candidate, nr, nc))</code></pre>
+            </details>
+
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>和 743 一样，扩展路径不会让优先级变小。这里用 max 代替加法，最先确定的终点即答案。n×n 网格的复杂度为 O(n² log(n+1)) 时间、O(n²) 空间。</p>
+            </aside>
+          </section>
+        </section>
+
+        <section id="heap-other-classics" class="lesson-section">
+          <h2>其他经典 · 解锁、归并与扫线</h2>
+          <section class="problem-card coin-variant" id="heap-problem-502">
+            <header class="problem-card-header">
+              <h3>502 · IPO</h3>
+              <a href="https://leetcode.com/problems/ipo/">力扣参考题</a>
+            </header>
+            <p>初始资本为 w，最多选 k 个项目，每个项目有最低启动资本和利润。求最大最终资本。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>先按门槛排序，把当前负担得起的项目全部送入利润大顶堆，每轮只做利润最高的。</strong></p>
+          <figure class="pq-demo" data-pq-demo="ipo">
+            <figcaption>资本门槛 · 拉高资本线，解锁利润堆中的新选项</figcaption>
+            <noscript><p>资本够用后项目才进入利润堆，每轮取利润最高者。</p></noscript>
+          </figure>
+            <h4>核心代码</h4>
+            <pre><code>while i &lt; len(projects) and projects[i][0] &lt;= capital:
+    heappush(ready, -projects[i][1])
+    i += 1
+if not ready:
+    break
+capital -= heappop(ready)</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from heapq import heappop, heappush
+
+def maximize_capital(k, capital, profits, costs):
+    projects = sorted(zip(costs, profits))
+    ready = []
+    i = 0
+    for _ in range(k):
+        while i &lt; len(projects) and projects[i][0] &lt;= capital:
+            heappush(ready, -projects[i][1])
+            i += 1
+        if not ready:
+            break
+        capital -= heappop(ready)
+    return capital</code></pre>
+            </details>
+
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>资本门槛控制何时入堆，利润控制何时出堆。非负利润使选最高利润永远不会减少下一轮的可选集合。</p>
+            </aside>
+          </section>
+          <section class="problem-card coin-variant" id="heap-problem-378">
+            <header class="problem-card-header">
+              <h3>378 · 有序矩阵中第 K 小的元素</h3>
+              <a href="https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/">力扣参考题</a>
+            </header>
+            <p>行和列都已排序，找矩阵第 K 小的元素，重复值也占名次。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>复用 373 的有序前沿。堆保存每行还未取出的最小格，弹出后推进该行。</strong></p>
+
+            <h4>核心代码</h4>
+            <pre><code>value, r, c = heappop(heap)
+if c + 1 &lt; len(matrix[r]):
+    heappush(heap, (matrix[r][c + 1], r, c + 1))</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from heapq import heapify, heappop, heappush
+
+def kth_smallest(matrix, k):
+    heap = [(row[0], r, 0) for r, row in enumerate(matrix[:k])]
+    heapify(heap)
+    for _ in range(k):
+        value, r, c = heappop(heap)
+        if c + 1 &lt; len(matrix[r]):
+            heappush(heap, (matrix[r][c + 1], r, c + 1))
+    return value</code></pre>
+            </details>
+
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>左列升序，因此只需打开前 min(k, 行数) 行。堆的大小最多为打开的行数；也可对值域二分，按不大于中值的格数定位。</p>
+            </aside>
+          </section>
+          <section class="problem-card coin-variant" id="heap-problem-218">
+            <header class="problem-card-header">
+              <h3>218 · 天际线问题</h3>
+              <a href="https://leetcode.com/problems/the-skyline-problem/">力扣参考题</a>
+            </header>
+            <p>给定建筑的左右边界和高度，输出从左到右的天际线转折点。</p>
+            <h4>核心思路</h4>
+            <p class="coin-callout"><strong>扫描所有建筑端点。堆存 (-高度, 右端点)，弹掉堆顶已到期的建筑，只在最高高度变化时记录。</strong></p>
+          <figure class="pq-demo" data-pq-demo="skyline">
+            <figcaption>一束光扫过建筑群 · 从屋顶轮廓读转折点</figcaption>
+            <noscript><p>扫描线处只读取仍覆盖当前位置的最高楼，最高楼变化才画一个轮廓转折。</p></noscript>
+          </figure>
+            <h4>核心代码</h4>
+            <pre><code>while heap[0][1] &lt;= x:
+    heappop(heap)
+height = -heap[0][0]
+if not answer or height != answer[-1][1]:
+    answer.append([x, height])</code></pre>
+            <details class="problem-card-details">
+              <summary>完整代码</summary>
+              <pre><code>from heapq import heappop, heappush
+
+def skyline(buildings):
+    events = [(left, -height, right) for left, right, height in buildings]
+    events.extend((right, 0, 0) for _, right, _ in buildings)
+    events.sort()
+    heap = [(0, float("inf"))]
+    answer = []
+    i = 0
+    while i &lt; len(events):
+        x = events[i][0]
+        while i &lt; len(events) and events[i][0] == x:
+            _, neg_height, right = events[i]
+            if neg_height:
+                heappush(heap, (neg_height, right))
+            i += 1
+        while heap[0][1] &lt;= x:
+            heappop(heap)
+        height = -heap[0][0]
+        if not answer or height != answer[-1][1]:
+            answer.append([x, height])
+    return answer</code></pre>
+            </details>
+
+            <aside class="problem-card-review">
+              <h4>评述</h4>
+              <p>区间由右端决定是否过期，堆由高度决定谁遮住谁。过期建筑埋在堆内时可以暂留，浮到堆顶才需要删除。同一 x 的事件合并，避免中间高度。</p>
+            </aside>
+          </section>
+        </section>
+
+        <section id="heap-practice" class="lesson-section">
+          <h2>练习</h2>
+          <details class="exercise"><summary>要保留最大的 3 个元素，为什么用最小堆？</summary><p>堆顶正好是三个入围者里最小的一个。新值超过它才替换，其他两个入围者无须重查。</p></details>
+          <details class="exercise"><summary>最小堆中有 (3,B)、(5,C)、(8,B)。B → C 的边权是 1。弹出 (3,B) 后会发生什么？</summary><p>新路线的累计距离是 4。若 C 尚未确定，简化版加入 (4,C)。标准版也会用 4 松弛 C 的暂定距离 5。旧票随后出堆时被跳过。</p></details>
+          <details class="exercise"><summary>一组乘客在第 5 站下车，另一组也在第 5 站上车。应该先做什么？</summary><p>先下车再上车，因为区间右端不包含在占用时段内。代码里用 &lt;= 回收。</p></details>
+          <details class="exercise"><summary>到 C 花费 2 用了两班航班，花费 5 只用了一班。总预算两班，能否只记 2？</summary><p>不能。如果还需飞一班到终点，只有花费 5 的状态能继续。</p></details>
+        </section>
+
+        <footer class="source hash-sources">
+          <a href="../markdown/DS_priority_queue.md">查看 Markdown 原笔记</a>
+        </footer>
+      </article>
+
+      <article id="others" data-lesson>
+        <header class="chapter">
+          <p class="chapter-path">1.3 <span>DS</span></p>
+          <h1>栈、并查集与 Trie</h1>
+          <p>根据访问顺序、连通性或前缀查询选择结构。</p>
+        </header>
+        <section id="others-overview" class="lesson-section">
+          <h2>概览</h2>
+          <p>需要优先处理最近加入的元素时用栈。需要动态合并连通分量时用并查集。需要按字符逐步查找前缀时用 Trie。</p>
+          <p>判断括号是否合法时，左括号入栈。遇到右括号就检查栈顶能否匹配，遍历结束时检查栈是否为空。</p>
+          <p class="examples"><strong>例题</strong> 20 有效的括号、684 冗余连接、1268 搜索推荐系统</p>
+          <p><a href="../markdown/DS_others.md">查看 栈、并查集与 Trie 的 Markdown 笔记</a></p>
+        </section>
+      </article>
+    </main>
+  </div>
 </body>
 </html>

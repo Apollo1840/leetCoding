@@ -55,6 +55,42 @@ function showTopic() {
 window.addEventListener("hashchange", showTopic);
 showTopic();
 
+for (const figure of document.querySelectorAll("[data-recursive-trace]")) {
+  const steps = [...figure.querySelectorAll("li")];
+  const controls = document.createElement("div");
+  controls.className = "standard-demo-controls";
+
+  const label = document.createElement("label");
+  const slider = document.createElement("input");
+  slider.type = "range";
+  slider.min = "1";
+  slider.max = String(steps.length);
+  slider.value = "1";
+  const count = document.createElement("span");
+  count.className = "standard-demo-value";
+  count.setAttribute("aria-hidden", "true");
+  label.append("推演步骤", slider, count);
+  controls.append(label);
+  figure.querySelector("figcaption").after(controls);
+
+  function highlightStep() {
+    for (const [index, step] of steps.entries()) {
+      if (index + 1 === Number(slider.value)) {
+        step.setAttribute("aria-current", "step");
+        const stage = step.querySelector("small").textContent;
+        const result = step.querySelector("strong").textContent;
+        slider.setAttribute("aria-valuetext", `第 ${slider.value} 步，共 ${steps.length} 步，${stage}，${result}`);
+      } else {
+        step.removeAttribute("aria-current");
+      }
+    }
+    count.textContent = `${slider.value} / ${steps.length}`;
+  }
+
+  slider.addEventListener("input", highlightStep);
+  highlightStep();
+}
+
 const reachabilityFigure = document.getElementById("reachability-slides");
 const reachabilityControls = reachabilityFigure.querySelector(".reachability-controls");
 const previousReachabilitySlide = reachabilityControls.querySelector("[data-slide-previous]");
