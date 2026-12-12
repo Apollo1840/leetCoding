@@ -1,0 +1,51 @@
+{% from "problem.html" import problem, solution, review %}
+{% set summary %}<p>Lazy Expansion。只把每条有序候选链最靠前的一项送进堆。</p>{% endset %}
+<section id="heap-pairs" class="lesson-section" data-toc>
+          <h2>弹出一个格子，只推开它右边的门</h2>
+          {% call problem('373', 'heap-problem-373') %}
+            <p>两个数组已升序，取配对和最小的 K 个数对。</p>
+            <p class="problem-example">[1, 7] 和 [2, 4] 中和最小的两对是 [1, 2] 和 [1, 4]。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>把 nums1 的每个值固定成一行。每行只暴露第一项未取的数对，弹出后推进该行的 j。</strong></p>
+          <figure class="pq-demo" data-pq-demo="frontier">
+            <figcaption>滑动门矩阵 · 一扇门取走，只有同行下一扇打开</figcaption>
+            <noscript><p>蓝色格是每行前沿。堆顶从暴露的格子中选最小和。</p></noscript>
+          </figure>
+            <h4>核心代码</h4>
+            <pre><code>_, i, j = heappop(heap)
+result.append([nums1[i], nums2[j]])
+if j + 1 &lt; len(nums2):
+    heappush(heap, (nums1[i] + nums2[j + 1], i, j + 1))</code></pre>
+            {% call solution() %}
+              <pre><code>from heapq import heapify, heappop, heappush
+
+def k_smallest_pairs(nums1, nums2, k):
+    if not nums1 or not nums2 or k &lt;= 0:
+        return []
+    heap = [(a + nums2[0], i, 0) for i, a in enumerate(nums1[:k])]
+    heapify(heap)
+    result = []
+    while heap and len(result) &lt; k:
+        _, i, j = heappop(heap)
+        result.append([nums1[i], nums2[j]])
+        if j + 1 &lt; len(nums2):
+            heappush(heap, (nums1[i] + nums2[j + 1], i, j + 1))
+    return result</code></pre>
+            {% endcall %}
+
+            {% call review() %}
+              <p>只开前 min(k, len(nums1)) 行即可。后面每行的第一项至少不比前 K 行的第一项更小，同值时可任选。每个坐标只有一个进入堆的前驱，无需 visited。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+
+        <section id="heap-frontier-compare" class="lesson-section" data-toc>
+          <h2>辨认两种逐步入堆</h2>
+          <p><strong>固定容量 Top K</strong> 扫描一个无序来源，堆留住当前的入围者。<strong>有序前沿</strong> 同时维护多条有序来源，堆留住每路的下一个候选。前一种关心淘汰谁，后一种关心从哪一路继续。</p>
+          <p><a href="#heap-problem-378">378 有序矩阵中第 K 小的元素</a>复用多路归并。<a href="#heap-network">743 网络延迟时间</a>也在出堆后扩展，但它生成的是图上的新路径，在出堆或松弛时还要处理重复状态。</p>
+        </section>
+
+        <footer class="source hash-sources">
+          <a href="../markdown/DS_priority_queue.md">查看 Markdown 原笔记</a>
+
+        </footer>

@@ -1,0 +1,23 @@
+{% set summary %}<p>让课程等到所有先修都完成后才入队。队列存的是可执行的课程。</p>{% endset %}
+<section id="bfs-topology-rule" class="lesson-section" data-toc>
+          <h2>入队规则</h2>
+          <p class="lesson-panel">边从先修指向后修。初始零入度入队，每完成一门课就划掉它的出边，后修课程的剩余入度减到 0 才解锁。</p>
+          <p>207 判断能否处理全部课程；210 把相同的弹出顺序写成答案。停在非空的剩余子图意味着有环。</p>
+        </section>
+
+        <section id="bfs-topology-practice" class="lesson-section" data-toc>
+          <h2>用图看状态变化</h2>
+          <figure class="bfs-demo" data-bfs-demo="courses">
+            <figcaption>先修边被划掉后才解锁</figcaption>
+            <noscript><p>入度从 1 变成 0 的节点进入队尾。</p></noscript>
+          </figure>
+          <nav class="standard-map" aria-label="BFS 学习路线">
+            <a href="#bfs-207"><strong>主例题</strong><span>观察状态何时写入队列。</span><code>打开图解与代码</code></a>
+            <a href="#bfs-210"><strong>对照练习</strong><span>对比其中的起点、边和停止条件。</span><code>打开课内链接</code></a>
+          </nav>
+        </section>
+
+        <footer class="source bfs-sources">
+          <a href="../markdown/TS_bfs.md">查看 Markdown 原笔记</a>
+          <a href="https://chatgpt.com/share/6b196de4-406c-83ed-975f-80eee2272c85">查看共享讲解</a>
+        </footer>

@@ -1,0 +1,37 @@
+{% set summary %}<p>把问题写成可以复用的子问题。相同的状态只求一次，再用已知结果推出答案。</p>{% endset %}
+<section id="dp-recurrence" class="lesson-section" data-toc>
+          <h2>递推关系</h2>
+          <p>递推数列（Recursive Sequence）用已知项定义后续项。一般形式为</p>
+          <math display="block">
+            <msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mi>f</mi><mo>(</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>)</mo>
+          </math>
+          <ul>
+            <li>相加
+              <math><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msub></math>
+            </li>
+            <li>相乘
+              <math><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>×</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msub></math>
+            </li>
+            <li>结合额外序列取最小值
+              <math><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mi>min</mi><mo>(</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msub><mo>+</mo><msub><mi>b</mi><mi>n</mi></msub><mo>)</mo></math>
+            </li>
+          </ul>
+          <p>代表题是 Fibonacci（509）。它采用第一条递推式，由初值 <code>a₀ = 0</code> 和 <code>a₁ = 1</code> 依次推出后续项。</p>
+          <p>DP 把同样的思路推广到子问题。<strong>状态</strong>说明子问题在问什么，<strong>转移</strong>说明哪些更小的子问题足以推出它，<strong>边界</strong>给出可以直接确定的结果。</p>
+        </section>
+        <section id="dp-reuse" class="lesson-section" data-toc>
+          <h2>复用子问题</h2>
+          <p>DP 把算好的中间结果存入内存，供后续状态查询。连续整数下标适合用数组，组合状态可以用字典按键查询。用分治或减治写出递归关系后，检查递归是否重复访问同一状态，便能判断记忆化是否能省去重复计算。</p>
+          <p>递归求 <code>F(5)</code> 要用到 <code>F(4)</code> 和 <code>F(3)</code>，而 <code>F(4)</code> 又依赖 <code>F(3)</code>。这就是<strong>重叠子问题</strong>。保存 <code>F(3)</code> 后，两条分支可以共享同一个结果。</p>
+          <p>最优化问题还需要验证<strong>最优子结构</strong>。例如求凑出金额 <code>a</code> 的最少硬币数，固定最后一枚的面额 <code>c</code> 后，前面必须用最少的硬币凑出 <code>a - c</code>。如果余下的部分能用更少的硬币替换，原方案也会变得更好。</p>
+        </section>
+        <section id="dp-evaluation" class="lesson-section" data-toc>
+          <h2>计算顺序</h2>
+          <ul>
+            <li><strong>自顶向下（记忆化）</strong>从目标递归访问所需状态，用数组或哈希表缓存已经求出的结果。</li>
+            <li><strong>自底向上（填表）</strong>从边界出发，按依赖顺序求值。计算一个状态时，它依赖的状态必须已经可用。</li>
+          </ul>
+          <p>典型的时间复杂度估算是「求值的状态数 × 每个状态的转移开销」。存表需要额外空间。若后续只依赖少量状态，就可以滚动保存，例如 Fibonacci 只需要保留前两项。</p>
+          <p><a href="#methodology">进入 Methodology</a></p>
+        </section>
+        <footer class="source"><a href="../markdown/recursive_DP.md#prerequisites">查看 Markdown 原笔记</a></footer>

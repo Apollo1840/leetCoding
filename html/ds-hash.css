@@ -54,6 +54,10 @@
 }
 .hash-sequence { display: grid; gap: .3rem; min-width: 0; }
 .hash-rack { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: clamp(.12rem, 1cqi, .45rem); }
+.hash-locator-pointers { grid-template-rows: auto auto; text-align: center; font-size: .75rem; font-weight: 700; }
+.hash-locator-pointers [aria-hidden] { display: block; line-height: 1; }
+.hash-locator-left { grid-row: 1; color: var(--hash-purple); }
+.hash-locator-old { grid-row: 2; color: #84362b; }
 .hash-label { font-size: .78rem; font-weight: 700; color: #425c57; }
 .hash-cell {
   display: grid;

@@ -1,0 +1,50 @@
+{% from "problem.html" import problem, solution, review %}
+{% set summary %}<p>用每轮开始时的队长划定一层，在同一深度比较节点和它们的父节点。</p>{% endset %}
+<section class="lesson-section">
+          <h2>深度与父节点</h2>
+          {% call problem('993', 'bfs-993', toc=True) %}
+            <p>判断 x、y 是否同深度而且父节点不同。</p>
+            <p class="problem-example">根的左右孩子各有一个孩子，这两个孙节点深度相同、父节点不同，返回 True。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>按层处理父节点，发现 x 或 y 时记录父亲。当前这一批父节点全部扩展完，再做判断。</strong></p>
+            <figure class="bfs-demo" data-bfs-demo="cousins">
+              <figcaption>层窗向下移动 · 同一行比较父节点连线</figcaption>
+              <noscript><p>切换三对节点，分别观察同层异父、同层同父、不同层。</p></noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>for _ in range(len(queue)):
+    node = queue.popleft()
+    for child in (node.left, node.right):
+        if child is None:
+            continue
+        if child.val in (x, y):
+            parents[child.val] = node
+        queue.append(child)
+if parents:
+    return len(parents) == 2 and parents[x] is not parents[y]</code></pre>
+            {% call solution() %}
+              <pre><code>from collections import deque
+
+def is_cousins(root, x, y):
+    if root is None or root.val in (x, y):
+        return False
+    queue = deque([root])
+    while queue:
+        parents = {}
+        for _ in range(len(queue)):
+            node = queue.popleft()
+            for child in (node.left, node.right):
+                if child is None:
+                    continue
+                if child.val in (x, y):
+                    parents[child.val] = node
+                queue.append(child)
+        if parents:
+            return len(parents) == 2 and parents[x] is not parents[y]
+    return False</code></pre>
+            {% endcall %}
+            {% call review() %}
+              <p>若本层只发现一个目标，另一个无论何时出现都不会同深度，可以直接返回 False。时间 O(n)，队列额外空间与树的最大宽度同阶。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>

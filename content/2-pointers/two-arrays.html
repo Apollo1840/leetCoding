@@ -1,0 +1,34 @@
+{% from "problem.html" import problem, solution, review %}
+{% set summary %}<p>两个有序序列各有一个指针。每轮比较两边尚未处理的第一项，先处理时间更早的事件，只移动对应的指针。</p>{% endset %}
+<section class="lesson-section" id="pointer-253" data-toc>
+          {% call problem('253', 'pointer-253-card', title_id='pointer-253-title', level=2) %}
+            <p class="problem-prompt">一场刚结束，另一场同时开始，要多开一间房吗？</p>
+            <p class="problem-example">给定会议区间 <code>[[0, 3], [1, 5], [3, 6], [4, 7], [8, 10]]</code>，求最少会议室数量。时刻 4 有三场会议同时进行，答案为 <code>3</code>。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout">把开始时间和结束时间分别排序。<code>i</code> 指向下一场开始，<code>j</code> 指向下一场结束。已开始的场数减去已结束的场数，恰好是当前占用的房间数 <code>i - j</code>。</p>
+            <h4>为什么可以移动</h4>
+            <p>若 <code>starts[i] &lt; ends[j]</code>，下一场开始前没有房间释放，推进 <code>i</code> 并更新峰值。否则先推进 <code>j</code>。会议占用区间为 <code>[start, end)</code>，所以时刻 3 先结束旧会议，再开始新会议，房间数从 2 降到 1 又回到 2。</p>
+            <figure class="problem-visual" data-pointer-demo="pointer-253">
+              <figcaption>两列时间同步扫描 · 看时刻 3 如何交接</figcaption>
+              <p class="problem-visual-note" data-pointer-fallback>开始时间为 0、1、3、4、8，结束时间为 3、5、6、7、10。时刻 4 达到峰值 3。时刻 8 只剩一场会议。</p>
+            </figure>
+            {% call solution() %}
+              <pre><code>def min_meeting_rooms(intervals):
+    starts = sorted(start for start, end in intervals)
+    ends = sorted(end for start, end in intervals)
+    i = j = peak = 0
+    while i &lt; len(starts):
+        if starts[i] &lt; ends[j]:
+            i += 1
+            peak = max(peak, i - j)
+        else:
+            j += 1
+    return peak</code></pre>
+            {% endcall %}
+            {% call review() %}
+              <p>最后一场开始后，只会有会议结束，峰值不会再增加。两个指针各走至多 n 步，扫描用时 O(n)。排序使总时间为 O(n log n)，两个时间数组占用 O(n) 额外空间。</p>
+              <p>优先队列解法按开始时间安排会议，用最小堆保存每间房的可用时刻。若堆顶不晚于新会议的开始时间，就复用那间房并更新堆顶，否则新增一间房。最终堆大小等于这里的占用峰值。<a href="ds.html#heap-problem-253">查看会议室 II 的最小堆演示与代码</a></p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+        <footer class="source"><a href="#overview">回到综述</a></footer>

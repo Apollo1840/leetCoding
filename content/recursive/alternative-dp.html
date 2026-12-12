@@ -1,0 +1,104 @@
+{% from "problem.html" import problem, review, solution, example %}
+{% set summary %}<p>从前一位置的结果和随扫描维护的边界推导当前结果。跳跃游戏可以用 DP 的语言解释这种贪心扫描。</p>{% endset %}
+<section id="alternative-reach" class="lesson-section" data-toc>
+          <h2>跳跃可达性</h2>
+
+          {% call problem('55', 'method-problem-55') %}
+            <p>每一格给出最大跳跃长度，判断从起点能否跳到最后一格。</p>
+            {% call example() %}
+              <p>示例输入 <code>nums = [2, 3, 0, 1, 4]</code>，输出 <code>True</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong><code>farthest</code> 是已经扫描的可达位置所能覆盖的最远下标。</strong></p>
+            <p>若扫描下标超过 farthest，说明到不了这格。否则把现有边界与 i+nums[i] 比较，保留较远的边界。</p>
+
+            <figure class="problem-visual" data-grid-demo="55">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>扫过起点</small><strong>最远到 2</strong></li>
+                <li><small>扫到下标 1</small><strong>最远从 2 推到 4</strong></li>
+                <li><small>检查终点</small><strong>下标 4 已覆盖</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i, distance in enumerate(nums):
+    if i &gt; farthest:
+        return False
+    farthest = max(farthest, i + distance)</code></pre>
+            {% call solution() %}
+              <pre><code>def can_jump(nums):
+    if not nums:
+        return False
+    farthest = 0
+    for i, distance in enumerate(nums):
+        if i &gt; farthest:
+            return False
+        farthest = max(farthest, i + distance)
+    return True</code></pre>
+            {% endcall %}
+
+            {% call review('method-problem-55-review') %}
+              <p>farthest 可以视作由上一项滚动更新的 DP 状态。一次扫描，时间 O(n)，空间 O(1)。</p>
+              <p><a href="#jump-reachability">查看 Classic 的覆盖范围图解</a></p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+        <section id="alternative-minimum" class="lesson-section" data-toc>
+          <h2>最少跳跃次数</h2>
+
+          {% call problem('45', 'method-problem-45') %}
+            <p>已知能跳到最后一格，求最少需要几次跳跃。</p>
+            {% call example() %}
+              <p>示例输入 <code>nums = [2, 3, 0, 1, 4]</code>，输出 <code>2</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong><code>end</code> 是当前跳数覆盖的右边界，<code>farthest</code> 是再跳一次能覆盖的最远下标。</strong></p>
+            <p>扫描当前层可达下标，不断更新 farthest。到达当前层右边界才增加跳数并进入下一层。</p>
+
+            <figure class="problem-visual" data-grid-demo="45">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>跳 0 次</small><strong>覆盖下标 0</strong></li>
+                <li><small>跳 1 次</small><strong>覆盖下标 0–2</strong></li>
+                <li><small>跳 2 次</small><strong>下标 1 可把边界推到 4</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i in range(len(nums) - 1):
+    farthest = max(farthest, i + nums[i])
+    if i == end:
+        jumps += 1
+        end = farthest</code></pre>
+            {% call solution() %}
+              <pre><code>def min_jumps(nums):
+    jumps = end = farthest = 0
+    for i in range(len(nums) - 1):
+        farthest = max(farthest, i + nums[i])
+        if i == end:
+            jumps += 1
+            end = farthest
+    return jumps</code></pre>
+            {% endcall %}
+
+            {% call review('method-problem-45-review') %}
+              <p>循环只扫描到倒数第二格，避免到终点后额外增加一次跳数。时间 O(n)，空间 O(1)。</p>
+              <p><a href="#jump-minimum">查看 Classic 的分层图解</a></p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+        <section id="alternative-practice" class="lesson-section" data-toc>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 用滚动边界判断跳跃可达性。若扫到 <code>i</code> 时满足<span class="exercise-fill"><strong><code>i &gt; farthest</code></strong></span>，就能判定终点不可达。当前位置可达时，用<span class="exercise-fill"><strong><code>i + nums[i]</code></strong></span>尝试推远边界。</summary>
+            <p>如果当前格在已覆盖范围外，就不能借它的跳跃距离继续向前。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 用 <code>end</code> 记录当前层的跳跃边界。扫到<span class="exercise-fill"><strong><code>i == end</code></strong></span>并处理完这一格后，跳数加一，同时把 <code>end</code> 更新成<span class="exercise-fill"><strong><code>farthest</code></strong></span>。</summary>
+            <p>这时当前层已完整扫描，<code>farthest</code> 累计了再跳一次可以覆盖的最远下标。循环只需处理到倒数第二格。</p>
+          </details>
+        </section>
+        <footer class="source"><a href="../markdown/recursive_DP.md#extra-1-alternative-dp">查看 Markdown 原笔记</a></footer>

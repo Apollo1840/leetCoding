@@ -1,0 +1,23 @@
+{% set summary %}<p>一颗种子占领整个连通区域。外层扫描只在仍没访问的格子上启动下一次搜索。</p>{% endset %}
+<section id="bfs-components-rule" class="lesson-section" data-toc>
+          <h2>入队规则</h2>
+          <p class="lesson-panel">以起点原色作为邻居条件。染色把格子从待发现改成已发现；新旧色相同时应直接返回。</p>
+          <p>200 数启动次数，695 数单次搜索的格子数，463 量外露边。</p>
+        </section>
+
+        <section id="bfs-components-practice" class="lesson-section" data-toc>
+          <h2>用图看状态变化</h2>
+          <figure class="bfs-demo" data-bfs-demo="fill">
+            <figcaption>向四个方向染色</figcaption>
+            <noscript><p>对角的同色格保持原样。</p></noscript>
+          </figure>
+          <nav class="standard-map" aria-label="BFS 学习路线">
+            <a href="#bfs-200"><strong>主例题</strong><span>观察状态何时写入队列。</span><code>打开图解与代码</code></a>
+            <a href="#bfs-733"><strong>对照练习</strong><span>对比其中的起点、边和停止条件。</span><code>打开课内链接</code></a>
+          </nav>
+        </section>
+
+        <footer class="source bfs-sources">
+          <a href="../markdown/TS_bfs.md">查看 Markdown 原笔记</a>
+          <a href="https://chatgpt.com/share/6b196de4-406c-83ed-975f-80eee2272c85">查看共享讲解</a>
+        </footer>

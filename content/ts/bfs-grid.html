@@ -1,0 +1,356 @@
+{% from "problem.html" import problem, solution, review %}
+{% set summary %}<p>把网格视为四邻接图。先判断要统计整座岛、从边界排除陆地，还是计算跨海距离。</p>{% endset %}
+<section id="bfs-grid-neighbors" class="lesson-section" data-toc>
+          <h2>工具代码：四邻接</h2>
+          <p>在一个 <code>m</code> 行 <code>n</code> 列的网格里，<code>(x, y)</code> 表示行、列。将 <code>DIRECTIONS</code> 中的四个偏移量逐个加到当前位置，就得到下、上、右、左四个候选邻格。<code>children</code> 用 <code>yield</code> 逐个返回没有越界的坐标。</p>
+          <pre><code>class Solution:
+    DIRECTIONS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+
+    def children(self, x, y, m, n):
+        for dx, dy in self.DIRECTIONS:
+            xn, yn = x + dx, y + dy
+            if 0 &lt;= xn &lt; m and 0 &lt;= yn &lt; n:
+                yield xn, yn</code></pre>
+          <p>例如，<code>3 × 3</code> 网格左上角 <code>(0, 0)</code> 只会返回 <code>(1, 0)</code> 和 <code>(0, 1)</code>。DFS 和 BFS 都可以写成 <code>for ni, nj in self.children(i, j, m, n):</code>，再在循环里按题意判断邻格是陆地还是水、是否已访问。</p>
+          <p>下面每道题的完整代码都包含这个方法，可以单独复制运行。</p>
+        </section>
+
+        <section class="lesson-section">
+          <h2>识别岛屿与边界</h2>
+          {% call problem('200', 'bfs-200', toc=True) %}
+            <p>数出由上下左右相连的陆地组成的岛屿。输入字符 <code>"1"</code> 表示陆地。</p>
+            <p class="problem-example">两行网格 "10"、"01" 的陆地仅对角相邻，共 2 座岛。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>外层扫描找到新岛就加一。一次 BFS 将整座岛的陆地在入队时置为 "0"。</strong></p>
+            <figure class="bfs-demo" data-bfs-demo="islands">
+              <figcaption>一张海图，两种读法 · 数启动次数或量岛屿面积</figcaption>
+              <noscript><p>外层只在第一次发现某座岛时计数，内层队列覆盖全部连通陆地。</p></noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>if grid[r][c] == "1":
+    count += 1
+    erase_island(r, c)</code></pre>
+            {% call solution() %}
+              <pre><code>from collections import deque
+
+class Solution:
+    DIRECTIONS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+
+    def children(self, x, y, m, n):
+        for dx, dy in self.DIRECTIONS:
+            xn, yn = x + dx, y + dy
+            if 0 &lt;= xn &lt; m and 0 &lt;= yn &lt; n:
+                yield xn, yn
+
+    def numIslands(self, grid):
+        if not grid or not grid[0]:
+            return 0
+        rows, cols = len(grid), len(grid[0])
+
+        def erase_island(sr, sc):
+            grid[sr][sc] = "0"
+            queue = deque([(sr, sc)])
+            while queue:
+                r, c = queue.popleft()
+                for nr, nc in self.children(r, c, rows, cols):
+                    if grid[nr][nc] == "1":
+                        grid[nr][nc] = "0"
+                        queue.append((nr, nc))
+
+        count = 0
+        for r in range(rows):
+            for c in range(cols):
+                if grid[r][c] == "1":
+                    count += 1
+                    erase_island(r, c)
+        return count</code></pre>
+            {% endcall %}
+            {% call review() %}
+              <p>修改输入后无需额外 visited。若调用者还需要原图，应改为用集合登记或先复制网格。</p>
+            {% endcall %}
+          {% endcall %}
+          {% call problem('695', 'bfs-695', toc=True) %}
+            <p>找由整数 1 表示的最大四连通陆地块，返回它的格数。</p>
+            <p class="problem-example">[[1, 1], [0, 1]] 的 3 个陆地格相连，最大面积为 3。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>和 200 共用同一套扫描思路。每次 BFS 单独记面积，结束后刷新最大值。</strong></p>
+
+            <h4>核心代码</h4>
+            <pre><code>for nr, nc in self.children(r, c, rows, cols):
+    if grid[nr][nc] == 1:
+        grid[nr][nc] = 0
+        area += 1
+        queue.append((nr, nc))</code></pre>
+            {% call solution() %}
+              <pre><code>from collections import deque
+
+class Solution:
+    DIRECTIONS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+
+    def children(self, x, y, m, n):
+        for dx, dy in self.DIRECTIONS:
+            xn, yn = x + dx, y + dy
+            if 0 &lt;= xn &lt; m and 0 &lt;= yn &lt; n:
+                yield xn, yn
+
+    def maxAreaOfIsland(self, grid):
+        if not grid or not grid[0]:
+            return 0
+        rows, cols = len(grid), len(grid[0])
+        best = 0
+        for sr in range(rows):
+            for sc in range(cols):
+                if grid[sr][sc] != 1:
+                    continue
+                grid[sr][sc] = 0
+                queue = deque([(sr, sc)])
+                area = 1
+                while queue:
+                    r, c = queue.popleft()
+                    for nr, nc in self.children(r, c, rows, cols):
+                        if grid[nr][nc] == 1:
+                            grid[nr][nc] = 0
+                            area += 1
+                            queue.append((nr, nc))
+                best = max(best, area)
+        return best</code></pre>
+            {% endcall %}
+            {% call review() %}
+              <p>起点的面积为 1。只要入队去重，也可以在每次出队时把面积加一。<a href="#bfs-200">回到同图对照</a>。</p>
+            {% endcall %}
+          {% endcall %}
+          {% call problem('463', 'bfs-463', toc=True) %}
+            <p>题目只有一座岛，求陆地与海水或地图外部相接的边数。</p>
+            <p class="problem-example">两个相邻陆地格共用一条边，周长为 4 + 4 − 2 = 6。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>每处理一格陆地，先加上它的四条边，再为每个陆地邻格减去一条共边。访问过的陆地用 −1 标记，仍然会盖住共边。</strong></p>
+            <figure class="bfs-demo" data-bfs-demo="perimeter">
+              <figcaption>沿海岸描边 · 只点亮陆地朝水或越界的一侧</figcaption>
+              <noscript><p>共边留在陆地内部。访问过的陆地记为 −1，继续遮住对应的内部边。</p></noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>perimeter += 4
+for nr, nc in self.children(r, c, rows, cols):
+    if grid[nr][nc] != 0:
+        perimeter -= 1
+    if grid[nr][nc] == 1:
+        grid[nr][nc] = -1
+        queue.append((nr, nc))</code></pre>
+            {% call solution() %}
+              <pre><code>from collections import deque
+
+class Solution:
+    DIRECTIONS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+
+    def children(self, x, y, m, n):
+        for dx, dy in self.DIRECTIONS:
+            xn, yn = x + dx, y + dy
+            if 0 &lt;= xn &lt; m and 0 &lt;= yn &lt; n:
+                yield xn, yn
+
+    def islandPerimeter(self, grid):
+        if not grid or not grid[0]:
+            return 0
+        rows, cols = len(grid), len(grid[0])
+        start = next(((r, c) for r in range(rows) for c in range(cols)
+                      if grid[r][c] == 1), None)
+        if start is None:
+            return 0
+        r, c = start
+        grid[r][c] = -1
+        queue = deque([start])
+        perimeter = 0
+        while queue:
+            r, c = queue.popleft()
+            perimeter += 4
+            for nr, nc in self.children(r, c, rows, cols):
+                if grid[nr][nc] != 0:
+                    perimeter -= 1
+                if grid[nr][nc] == 1:
+                    grid[nr][nc] = -1
+                    queue.append((nr, nc))
+        return perimeter</code></pre>
+            {% endcall %}
+            {% call review() %}
+              <p>先计入四条边，网格外侧的边便已包含在内。<code>children</code> 只枚举网格内的邻格，每对相邻陆地会各自扣掉自己那一侧的共边。</p>
+            {% endcall %}
+          {% endcall %}
+          {% call problem('1020', 'bfs-1020', toc=True) %}
+            <p>数出无法沿四邻接陆地走出矩阵的格子。</p>
+            <p class="problem-example">3 × 3 网格中只有中心是陆地，飞地数量为 1。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>从所有边界陆地同步出发，把能走到边界的陆地清掉。剩下的陆地格数就是答案。</strong></p>
+            <figure class="bfs-demo" data-bfs-demo="enclaves">
+              <figcaption>从地图出口向内退潮 · 最后浮出的陆地是飞地</figcaption>
+              <noscript><p>边界格先亮起，颜色沿陆地向内传。传播停下后，剩下的是无法走出边界的陆地。</p></noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>if boundary and grid[r][c] == 1:
+    grid[r][c] = 0
+    queue.append((r, c))</code></pre>
+            {% call solution() %}
+              <pre><code>from collections import deque
+
+class Solution:
+    DIRECTIONS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+
+    def children(self, x, y, m, n):
+        for dx, dy in self.DIRECTIONS:
+            xn, yn = x + dx, y + dy
+            if 0 &lt;= xn &lt; m and 0 &lt;= yn &lt; n:
+                yield xn, yn
+
+    def numEnclaves(self, grid):
+        rows, cols = len(grid), len(grid[0])
+        queue = deque()
+        for r in range(rows):
+            for c in range(cols):
+                boundary = r in (0, rows - 1) or c in (0, cols - 1)
+                if boundary and grid[r][c] == 1:
+                    grid[r][c] = 0
+                    queue.append((r, c))
+        while queue:
+            r, c = queue.popleft()
+            for nr, nc in self.children(r, c, rows, cols):
+                if grid[nr][nc] == 1:
+                    grid[nr][nc] = 0
+                    queue.append((nr, nc))
+        return sum(map(sum, grid))</code></pre>
+            {% endcall %}
+            {% call review() %}
+              <p>边界在单行或单列时覆盖所有格子，最终计数为 0。题目求格子数，所以一个封闭岛可能贡献多格。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+
+        <section class="lesson-section">
+          <h2>计算跨海距离</h2>
+          {% call problem('1162', 'bfs-1162', toc=True) %}
+            <p>对每格海水求它到最近陆地的曼哈顿距离，返回这些最短距离中的最大值。</p>
+            <p class="problem-example">3 × 3 网格仅左上角是陆地，右下角距离最远，答案为 4。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>所有陆地同时入队，距离都是 0。最后被波前触及的海格距离最大。</strong></p>
+            <figure class="bfs-demo" data-bfs-demo="distance">
+              <figcaption>同一时钟启动灯塔 · 海格只记录第一束到达的光</figcaption>
+              <noscript><p>每个海格上的数字表示它到最近陆地的步数。多个波前会合时不用重写已登记的距离。</p></noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>for _ in range(len(queue)):
+    r, c = queue.popleft()
+    for nr, nc in self.children(r, c, rows, cols):
+        if grid[nr][nc] == 0:
+            grid[nr][nc] = 1
+            queue.append((nr, nc))
+distance += 1</code></pre>
+            {% call solution() %}
+              <pre><code>from collections import deque
+
+class Solution:
+    DIRECTIONS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+
+    def children(self, x, y, m, n):
+        for dx, dy in self.DIRECTIONS:
+            xn, yn = x + dx, y + dy
+            if 0 &lt;= xn &lt; m and 0 &lt;= yn &lt; n:
+                yield xn, yn
+
+    def maxDistance(self, grid):
+        rows, cols = len(grid), len(grid[0])
+        queue = deque((r, c) for r in range(rows) for c in range(cols)
+                      if grid[r][c] == 1)
+        if not queue or len(queue) == rows * cols:
+            return -1
+
+        distance = -1
+        while queue:
+            for _ in range(len(queue)):
+                r, c = queue.popleft()
+                for nr, nc in self.children(r, c, rows, cols):
+                    if grid[nr][nc] == 0:
+                        grid[nr][nc] = 1
+                        queue.append((nr, nc))
+            distance += 1
+        return distance</code></pre>
+            {% endcall %}
+            {% call review() %}
+              <p>以 −1 开始是因为第一个被整层弹出的是距离 0 的陆地。全陆或全海时返回 −1。</p>
+            {% endcall %}
+          {% endcall %}
+          {% call problem('934', 'bfs-934', toc=True) %}
+            <p>已知恰好两座岛，求至少翻转多少个水格，才能用四邻接连通它们。</p>
+            <p class="problem-example">[[0, 1], [1, 0]] 中翻转任一水格就能连通两座岛，答案为 1。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>先用 DFS 把第一座岛的所有格子加入 <code>visited</code>，再把它们作为多源 BFS 的第 0 层。第一次遇到未访问的陆地时，当前层数就是最少翻转的水格数。</strong></p>
+            <figure class="bfs-demo" data-bfs-demo="bridge">
+              <figcaption>整座岛同时铺桥 · 最先触岸后回放真正需要翻的格</figcaption>
+              <noscript><p>先识别第一座岛，再将这些格子同时设为第 0 层，波前触岸后沿前驱找出一条最短桥。</p></noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>for ni, nj in self.children(i, j, m, n):
+    if (ni, nj) in self.visited:
+        continue
+    elif grid[ni][nj] == 1:
+        return height
+    self.visited.add((ni, nj))
+    queue.append((ni, nj))</code></pre>
+            {% call solution() %}
+              <pre><code>from collections import deque
+
+class Solution:
+    DIRECTIONS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+
+    def children(self, x, y, m, n):
+        for dx, dy in self.DIRECTIONS:
+            xn, yn = x + dx, y + dy
+            if 0 &lt;= xn &lt; m and 0 &lt;= yn &lt; n:
+                yield xn, yn
+
+    def findStart(self, grid, m, n):
+        return next((x, y) for x in range(m) for y in range(n) if grid[x][y] == 1)
+
+    def dfs(self, i, j, grid, m, n):
+        self.visited.add((i, j))
+        for ni, nj in self.children(i, j, m, n):
+            if grid[ni][nj] == 1 and (ni, nj) not in self.visited:
+                self.dfs(ni, nj, grid, m, n)
+
+    def bfs_return_height(self, grid, m, n):
+        queue = deque(self.visited)
+        height = 0
+        while queue:
+            lq = len(queue)
+            for _ in range(lq):
+                i, j = queue.popleft()
+                for ni, nj in self.children(i, j, m, n):
+                    if (ni, nj) in self.visited:
+                        continue
+                    elif grid[ni][nj] == 1:
+                        return height
+                    self.visited.add((ni, nj))
+                    queue.append((ni, nj))
+            height += 1
+        return height
+
+    def shortestBridge(self, grid):
+        m, n = len(grid), len(grid[0])
+        start_i, start_j = self.findStart(grid, m, n)
+
+        self.visited = set()
+        self.dfs(start_i, start_j, grid, m, n)
+
+        return self.bfs_return_height(grid, m, n)</code></pre>
+            {% endcall %}
+            {% call review() %}
+              <p>这道题可以同时练习 DFS 和 BFS。先用 DFS 找齐第一座岛，再用多源 BFS 找到通往第二座岛的最短路径。</p>
+              <p><strong>找第一座岛</strong>和 <a href="#bfs-200">200 · 岛屿数量</a> 中遍历一座岛的做法一样。从一个陆地格出发，沿四邻接标记整片连通陆地。这一步可以用 DFS，也可以用 BFS。</p>
+              <p><strong>找最短的桥</strong>用的是 <a href="#bfs-1162">1162 · 地图分析</a> 的多源 BFS。1162 把所有陆地同时放进第 0 层，求每个水格到最近陆地的距离。934 把第一座岛的所有格子放进第 0 层，逐层向海里扩展，第一次碰到第二座岛时，当前层数就是最少需要翻转的水格数。</p>
+              <p>参考代码用 <code>visited</code> 记录第一座岛和已入队的水格，保留原网格。时间和额外空间均为 O(mn)。大岛可能使递归 DFS 达到 Python 的递归深度上限。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+
+        <footer class="source bfs-sources">
+          <a href="../markdown/special_topics/input_island.md">查看岛屿专题原笔记</a>
+          <a href="../markdown/TS_bfs.md">查看 Markdown 原笔记</a>
+          <a href="https://chatgpt.com/share/6b196de4-406c-83ed-975f-80eee2272c85">查看共享讲解</a>
+        </footer>

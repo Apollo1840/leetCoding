@@ -1,0 +1,72 @@
+{% from "problem.html" import problem, solution, review %}
+{% set summary %}<p>快指针负责逐格读输入。慢指针可以是下一个写入位置，也可以是连续窗口的左边界。</p>{% endset %}
+<section class="lesson-section" id="pointer-26" data-toc>
+          {% call problem('26', 'pointer-26-card', title_id='pointer-26-title', level=2) %}
+            <p class="problem-prompt">哪些值值得写进数组前缀？</p>
+            <p class="problem-example"><code>nums = [1, 1, 2, 2, 3]</code>。返回长度 <code>3</code>，前 3 格变成 <code>[1, 2, 3]</code>。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><code>fast</code> 指向当前读到的元素，<code>slow</code> 指向下一次写入的位置。<code>nums[:slow]</code> 始终是已去重的有效前缀。</p>
+            <h4>为什么可以移动</h4>
+            <p>有序数组的重复项相邻。当前值等于有效前缀的最后一项时，只推进 fast。否则写到 slow，再推进两个指针。</p>
+            <figure class="problem-visual" data-pointer-demo="pointer-26">
+              <figcaption>指针移动演示</figcaption>
+              <p class="problem-visual-note" data-pointer-fallback>读到第二个 1 时跳过。读到 2 时覆盖下标 1，随后把慢指针移到下标 2。</p>
+            </figure>
+            {% call solution() %}
+              <pre><code>def remove_duplicates(nums):
+    slow = 0
+    for fast, value in enumerate(nums):
+        if slow == 0 or value != nums[slow - 1]:
+            nums[slow] = nums[fast]
+            slow += 1
+    return slow</code></pre>
+            {% endcall %}
+            {% call review() %}<p>返回的是有效前缀的长度。尾部的值无关紧要。一次扫描，时间 O(n)，额外空间 O(1)。</p>{% endcall %}
+          {% endcall %}
+        </section>
+        <section class="lesson-section" id="pointer-3" data-toc>
+          {% call problem('3', 'pointer-3-card', title_id='pointer-3-title', level=2) %}
+            <p class="problem-prompt">右边来了一个重复字符，左边要退掉哪些字符？</p>
+            <p class="problem-example"><code>s = "abcb"</code>。最长的无重复子串长度为 <code>3</code>。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><code>l</code> 和 <code>r</code> 是连续窗口的左右边界。处理完当前字符后，<code>subs</code> 保存窗口里的所有字符，每个字符各出现一次。</p>
+            <h4>为什么可以移动</h4>
+            <p>右指针每步读一个字符。只要这个字符还在窗口里，就从左侧移除字符，直到旧的重复字符也被移走。再加入新字符，并更新最长长度。</p>
+            <figure class="problem-visual" data-pointer-demo="pointer-3">
+              <figcaption>左针连续右移与 <code>subs</code> 的变化</figcaption>
+              <p class="problem-visual-note" data-pointer-fallback>读到第二个 b 时，右针停住。左针先移出 a，再移出旧的 b，最后收进新的 b。<code>subs</code> 依次为 <code>{"a", "b", "c"}</code>、<code>{"b", "c"}</code>、<code>{"c"}</code>、<code>{"c", "b"}</code>。</p>
+              <p data-pointer-subs hidden><code></code></p>
+            </figure>
+            {% call solution() %}
+              <pre><code>class Solution:
+    def lengthOfLongestSubstring2(self, s: str) -&gt; int:
+        l = 0
+        subs = set()
+        maxlen = 0
+        for r in range(len(s)):
+            while s[r] in subs:
+                subs.remove(s[l])
+                l += 1
+            subs.add(s[r])
+            maxlen = max(maxlen, r - l + 1)
+        return maxlen</code></pre>
+            {% endcall %}
+            <details class="problem-card-details">
+              <summary>用上次出现的位置直接跳过重复字符</summary>
+              <p>记住每个字符上次出现的下标。重复字符仍在窗口内时，左边界直接跳到那个下标之后。取 <code>max</code> 保证左边界不会退回去。</p>
+              <pre><code>def longest_substring_jumping(s):
+    left = best = 0
+    last = {}
+    for right, char in enumerate(s):
+        left = max(left, last.get(char, -1) + 1)
+        last[char] = right
+        best = max(best, right - left + 1)
+    return best</code></pre>
+            </details>
+            {% call review() %}
+              <p>每个字符最多进窗和出窗各一次，时间 O(n)，额外空间取决于窗口内不同字符的数量。</p>
+              <p>也可以用 Locator 记录每个字符最近一次出现的下标。如果旧位置还在窗口内，左针就直接跳到旧位置的下一格。如果旧位置已在窗口外，左针留在原位。例如读到 <code>abcb</code> 的第二个 <code>b</code> 时，左针可以从下标 0 直接跳到下标 2。<a href="ds.html#hash-longest-substring">查看 DS 里的 Locator 解法</a></p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+        <footer class="source"><a href="../markdown/2pointers_slowFast.md">快慢指针原笔记</a> · <a href="#binary-search">下一篇：BS · 二分</a></footer>

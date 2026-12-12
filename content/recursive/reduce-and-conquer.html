@@ -1,0 +1,225 @@
+{% from "problem.html" import problem, review, solution, example %}
+{% set summary %}<p lang="en">Reduce and Conquer</p>
+          <p>每一步只求解一个规模更小的同类问题，再用这一步的信息更新结果。减一常见于前缀与逐行构造。折半也只保留一个子问题，快速幂和二分查找都能用这条思路解释。</p>{% endset %}
+<section id="rc-principles" class="lesson-section" data-toc>
+          <h2>原理与模板</h2>
+          <ol>
+            <li>说明子问题的输入和结果，例如「剩下尚未处理的数字」或「前 <code>r</code> 行」。</li>
+            <li>选定<strong>缩小方式</strong>。每次去掉一个元素可形成长度为 <code>n − 1</code> 的问题。每次折半可形成长度约为 <code>n / 2</code> 的问题。</li>
+            <li>写出最小输入的答案，或找到能提前停止的条件。</li>
+            <li>确定从子问题回到当前答案的更新规则。只依赖前一步时，可以将递归改成迭代，仅保留后续仍需访问的信息。</li>
+          </ol>
+          <pre><code class="language-text">solve(size):
+    if size == 0:
+        return 初始结果
+    smaller = solve(size - 1)
+    return extend(smaller, size)
+</code></pre>
+          <table>
+            <thead>
+            <tr>
+            <th>缩小方式</th>
+            <th>调用链长度</th>
+            <th>例子</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>每次减少 1</td>
+            <td>最坏 O(n)</td>
+            <td>数组加一、构造杨辉三角</td>
+            </tr>
+            <tr>
+            <td>每次缩成约一半</td>
+            <td>O(log n)</td>
+            <td>快速幂、二分查找</td>
+            </tr>
+            </tbody>
+          </table>
+          <p>调用链长度衡量问题缩小的次数。杨辉三角每次生成一行，第 <code>r</code> 次需要写入 <code>r</code> 个值，总时间为二次量级。可以对照 <a href="#dc-principles">1.1 分治</a> 的多分支调用树，以及 <a href="#dp-reuse">1.3 动态规划</a> 中不同状态之间的复用。杨辉三角整体可以按行减治，逐格观察时，同一个上一行单元也会被两个相邻位置复用。</p>
+        </section>
+        <section id="rc-carry" class="lesson-section" data-toc>
+          <h2>进位与提前结束</h2>
+          {% call problem('66', 'rc-problem-66') %}
+            <p>十进制数字数组最高位在左，求加一后的数组。</p>
+            {% call example() %}
+              <p>示例 <code>[1, 2, 9]</code> 变成 <code>[1, 3, 0]</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout">从个位开始处理进位。当前位小于 9 时加一并返回。当前位等于 9 时改为 0，将进位交给左边更短的前缀。所有位都处理完仍有进位时，在最前面补 1。</p>
+            <figure class="problem-visual" data-recursive-trace>
+              <figcaption>示例推演</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>个位是 9，写入 0</small><strong><code>[1, 2, 0]</code><br>继续向左</strong></li>
+                <li><small>十位从 2 加到 3</small><strong><code>[1, 3, 0]</code><br>消失，返回</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i in range(len(digits) - 1, -1, -1):
+    if digits[i] &lt; 9:
+        digits[i] += 1
+        return digits
+    digits[i] = 0
+
+return [1] + digits</code></pre>
+            {% call solution() %}
+              <pre><code>def plus_one(digits):
+    for i in range(len(digits) - 1, -1, -1):
+        if digits[i] &lt; 9:
+            digits[i] += 1
+            return digits
+        digits[i] = 0
+
+    return [1] + digits</code></pre>
+            {% endcall %}
+
+            {% call review('rc-problem-66-review') %}
+              <p>循环会修改输入数组。最坏时间 O(n)，循环本身使用 O(1) 工作空间。全为 9 时返回一个长一位的新数组，结果数组占 O(n) 空间。末位小于 9 时只处理一位。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+        <section id="rc-pascal" class="lesson-section" data-toc>
+          <h2>杨辉三角与单行维护</h2>
+          {% call problem('118', 'rc-problem-118') %}
+            <p>生成前 <code>num_rows</code> 行。行下标从 0 开始。</p>
+            {% call example() %}
+              <p>给定 <code>num_rows = 4</code>，结果为 <code>[[1], [1, 1], [1, 2, 1], [1, 3, 3, 1]]</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout">前 <code>r − 1</code> 行能直接扩展出前 <code>r</code> 行。新行两端都是 1，内部第 <code>j</code> 项等于上一行第 <code>j − 1</code> 和第 <code>j</code> 项之和。零行的结果是空列表。</p>
+            <figure class="problem-visual">
+              <figcaption>计算杨辉三角中的一个内部元素</figcaption>
+              <div class="dp-state-diagram">
+                <ul class="dp-state-branches">
+                  <li class="dp-state-branch"><div class="dp-state-node" data-tone="source"><small>上一行 j−1</small><strong>1</strong></div><span class="dp-state-arrow" aria-hidden="true"></span></li>
+                  <li class="dp-state-branch"><div class="dp-state-node" data-tone="source"><small>上一行 j</small><strong>2</strong></div><span class="dp-state-arrow" aria-hidden="true"></span></li>
+                </ul>
+                <div class="dp-state-node" data-tone="current"><small class="dp-state-operation">相邻两项相加</small><strong>新行 j = 3</strong></div>
+              </div>
+            </figure>
+            <figure class="problem-visual" data-recursive-trace>
+              <figcaption>示例推演</figcaption>
+              <ol class="dp-example-steps">
+                <li><small><code>[1]</code></small><strong>两个端点<br><code>[1, 1]</code></strong></li>
+                <li><small><code>[1, 1]</code></small><strong><code>1 + 1</code><br><code>[1, 2, 1]</code></strong></li>
+                <li><small><code>[1, 2, 1]</code></small><strong><code>1 + 2</code> 和 <code>2 + 1</code><br><code>[1, 3, 3, 1]</code></strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for j in range(1, width - 1):
+    row[j] = previous[j - 1] + previous[j]</code></pre>
+            {% call solution() %}
+              <pre><code>def generate(num_rows):
+    triangle = []
+    for width in range(1, num_rows + 1):
+        row = [1] * width
+        if triangle:
+            previous = triangle[-1]
+            for j in range(1, width - 1):
+                row[j] = previous[j - 1] + previous[j]
+        triangle.append(row)
+    return triangle</code></pre>
+            {% endcall %}
+
+            <details class="problem-card-details">
+              <summary>递归写法</summary>
+              <p>让子调用返回前 <code>num_rows - 1</code> 行，追加新行后把同一个列表交给上一层。</p>
+              <pre><code>def generate_recursive(num_rows):
+    if num_rows == 0:
+        return []
+    triangle = generate_recursive(num_rows - 1)
+    previous = triangle[-1] if triangle else []
+    middle = [left + right for left, right in zip(previous, previous[1:])]
+    row = [1, *middle, 1] if previous else [1]
+    triangle.append(row)
+    return triangle</code></pre>
+            </details>
+            {% call review('rc-problem-118-review') %}
+              <p>原递归写法先求 <code>generate(num_rows - 1)</code>，再追加新行。迭代版按相同顺序构造，省掉递归栈和外层列表的反复拼接。按单次整数运算 O(1) 计，生成 <code>n</code> 行需 O(n²) 时间和 O(n²) 输出空间，除此之外使用 O(1) 辅助空间。</p>
+            {% endcall %}
+          {% endcall %}
+          {% call problem('119', 'rc-problem-119') %}
+            <p>只返回下标为 <code>row_index</code> 的一行。</p>
+            {% call example() %}
+              <p>示例 <code>row_index = 4</code>，返回 <code>[1, 4, 6, 4, 1]</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout">同一个数组反复承载当前行。先在末尾补 1，再从右向左更新内部元素。更新 <code>row[j]</code> 时，旧的 <code>row[j - 1]</code> 仍在，旧的 <code>row[j]</code> 也尚未覆盖。</p>
+            <figure class="problem-visual" data-recursive-trace>
+              <figcaption>示例推演</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>追加末端 1</small><strong><code>[1, 2, 1, 1]</code></strong></li>
+                <li><small><code>j = 2</code>，读旧值 <code>2 + 1</code></small><strong><code>[1, 2, 3, 1]</code></strong></li>
+                <li><small><code>j = 1</code>，读旧值 <code>1 + 2</code></small><strong><code>[1, 3, 3, 1]</code></strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for j in range(width - 2, 0, -1):
+    row[j] += row[j - 1]</code></pre>
+            {% call solution() %}
+              <pre><code>def get_row(row_index):
+    row = [1]
+    for width in range(2, row_index + 2):
+        row.append(1)
+        for j in range(width - 2, 0, -1):
+            row[j] += row[j - 1]
+    return row</code></pre>
+            {% endcall %}
+
+            {% call review('rc-problem-119-review') %}
+              <p>左到右会提前覆盖尚需使用的旧值，从 <code>[1, 2, 1]</code> 会错误得到 <code>[1, 3, 4, 1]</code>。设输出长度为 <code>n = row_index + 1</code>，按单次整数运算 O(1) 计，时间 O(n²)，结果数组占 O(n) 空间，额外只用常数个变量。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+        <section id="rc-practice" class="lesson-section" data-toc>
+          <h2>总结与练习</h2>
+          <table>
+            <thead>
+            <tr>
+            <th>问题</th>
+            <th>规模怎样缩小</th>
+            <th>下一步需要什么</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>加一</td>
+            <td>进位时去掉已处理的末位</td>
+            <td>更短的前缀和一个进位</td>
+            </tr>
+            <tr>
+            <td>生成整张杨辉三角</td>
+            <td>先求前一行及之前的结果</td>
+            <td>上一行用于计算，历史行留作输出</td>
+            </tr>
+            <tr>
+            <td>只求指定的一行</td>
+            <td>从上一行推出当前行</td>
+            <td>单行数组，从右向左更新</td>
+            </tr>
+            </tbody>
+          </table>
+          <details class="exercise">
+            <summary>1. 给十进制数字数组加一时，从<span class="exercise-fill"><strong>右</strong></span>向左扫描。若某一位加一后小于 10，更新该位后可以<span class="exercise-fill"><strong>立即结束</strong></span>。</summary>
+            <p>只有原本为 9 的位需要写成 0 并继续进位。每一位都是 9 时才需要在首位前加 1。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 生成整张杨辉三角时，若上一行是 <code>[1, 3, 3, 1]</code>，下一行的两端都是<span class="exercise-fill"><strong>1</strong></span>，中间三项是<span class="exercise-fill"><strong><code>4、6、4</code></strong></span>。</summary>
+            <p>中间三项由上一行相邻两项求和得到。求 0 行时返回空列表，求 1 行时只有 <code>[1]</code>。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 用同一个数组生成杨辉三角的指定行时，内层必须从<span class="exercise-fill"><strong>右向左</strong></span>更新。若反过来更新，算第二个内部位置时，左侧读到的是<span class="exercise-fill"><strong>本轮</strong></span>刚改过的值。</summary>
+            <p>更新 <code>row[j]</code> 要读上一行的 <code>row[j - 1]</code> 和 <code>row[j]</code>。从右向左时，更靠左的旧值还在。</p>
+          </details>
+          <details class="exercise">
+            <summary>4. 一个问题每次只继续求解<span class="exercise-fill"><strong>一个</strong></span>更小的子问题。若每步规模折半，到达基础情形需要的步数是<span class="exercise-fill"><strong><code>O(log n)</code></strong></span>。</summary>
+            <p>每次减一要走线性步数。快速幂的递归只求一次半幂，合并时复用这个结果。</p>
+          </details>
+        </section>
+        <footer class="source"><a href="../markdown/recursive_RC.md">查看 Markdown 原笔记</a></footer>

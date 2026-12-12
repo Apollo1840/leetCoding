@@ -365,29 +365,38 @@
     { label: "覆盖 AABC", frames: windowDemo("AXBAAC", "AABC", false) }
   ]);
 
-  demos.set("unique", ["abcabcbb", "abba"].map((input) => {
-    const last = new Map();
+  {
+    const input = "abcba";
+    const locator = new Map();
     let left = 0;
     let best;
-    return {
-      label: input,
-      frames: [...input].map((char, right) => {
-        const old = last.get(char);
-        const before = left;
-        left = Math.max(left, (old ?? -1) + 1);
-        const jump = left !== before;
-        if (!best || right - left > best[1] - best[0]) best = [left, right];
-        const step = windowScene(input, left, right, "无重复", "is-hit", jump ? [right, old] : [right], best)
-          + flow(flowCard("当前字符", char, "is-current"), arrow("查最近位置"),
-            flowCard("旧位置", old ?? "未出现", jump ? "is-miss" : ""),
-            arrow(), flowCard("左端", `${before} → ${left}`, jump ? "is-hit" : ""))
-          + indexPanel("更新前 · 字符 → 上次下标", last, char);
-        last.set(char, right);
-        return frame(step, jump ? `下标 ${old} 的旧 ${char} 在窗内，左端直接跳到 ${left}。`
-          : old === undefined ? `首次见到 ${char}，窗口向右长一格。` : `旧 ${char} 在窗外，左端继续停在 ${left}。`);
-      })
-    };
-  }));
+    register("unique", [...input].map((char, right) => {
+      const old = locator.get(char);
+      const before = left;
+      if (old !== undefined) left = Math.max(left, old + 1);
+      const jump = left > before;
+      if (!best || right - left > best[1] - best[0]) best = [left, right];
+
+      const pointers = `<div class="hash-rack hash-locator-pointers" style="--n:${input.length}">
+        <span class="hash-locator-left" style="grid-column:${before + 1}">当前 l<span aria-hidden="true">↓</span></span>
+        ${old === undefined ? "" : `<span class="hash-locator-old" style="grid-column:${old + 1}">旧位置<span aria-hidden="true">↓</span></span>`}
+      </div>`;
+      const tape = `<div class="hash-sequence">${label(`正读 s[${right}] = ${char}`)}${pointers}
+        ${rack([...input], (i) => i === right ? "is-current" : i === old ? "is-miss"
+          : i >= left && i < right ? "is-hit" : i < left ? "is-past" : "")}
+        ${bracket(input.length, left, right, `更新后 · l = ${left}`, "is-hit")}
+        ${bracket(input.length, best[0], best[1], `目前最长 · ${input.slice(best[0], best[1] + 1)}`, "is-best")}
+      </div>`;
+      const decision = old === undefined ? `首次出现，保留 l = ${left}` : `max(${before}, ${old} + 1) = ${left}`;
+      const step = tape + panels(indexPanel("查找时的 locator · 字符 → 上次下标", locator, char),
+        flowCard(jump ? "左端跳跃" : "左端留在原位", decision, "is-hit"));
+      locator.set(char, right);
+      const explanation = jump ? `旧 ${char} 在窗内，l 从 ${before} 跳到 ${old} + 1 = ${left}。`
+        : old === undefined ? `首次读到 ${char}，l 保持 ${left}。`
+          : `旧 ${char} 在窗外，${old} + 1 小于当前 l，保留 l = ${left}。`;
+      return frame(step, `${explanation} 接着写入 locator["${char}"] = ${right}。`);
+    }));
+  }
 
   function prefixPlot(prefix, right, hits) {
     const levels = [...new Set(prefix.slice(0, right + 1))].sort((a, b) => b - a);

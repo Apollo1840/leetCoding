@@ -1,0 +1,379 @@
+{% from "problem.html" import problem, review, solution, example %}
+{% set summary %}<p>按轮扩展或合并子问题。写清每轮处理什么，再判断转移应读上一轮、当前轮，还是另一个方向的结果。</p>{% endset %}
+<section id="dp-two-passes" class="lesson-section" data-toc>
+          <h2>Two rounds DP</h2>
+          <p>从不同方向扫描，合并各趟算出的状态。</p>
+
+          {% call problem('821', 'method-problem-821') %}
+            <p>对字符串中的每个位置，求到最近目标字符的距离。</p>
+            {% call example() %}
+              <p>示例输入 <code>s = 'axaax', target = 'x'</code>，输出 <code>[1, 0, 1, 1, 0]</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong><code>dist[i]</code> 先记录到左侧最近目标的距离，第二趟再与右侧距离取最小值。</strong></p>
+            <p>第一趟遇到目标就更新最近的左侧下标。第二趟反向维护右侧下标，尚无目标的一侧按无穷远处理。</p>
+
+            <figure class="problem-visual" data-grid-demo="821">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>从左看下标 3</small><strong>离下标 1 的 x 有 2 格</strong></li>
+                <li><small>从右看下标 3</small><strong>离下标 4 的 x 有 1 格</strong></li>
+                <li><small>两趟合并</small><strong>dist[3] = 1</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i, ch in enumerate(s):
+    if ch == target:
+        nearest = i
+    if nearest is not None:
+        dist[i] = i - nearest
+
+nearest = None
+for i in range(n - 1, -1, -1):
+    if s[i] == target:
+        nearest = i
+    if nearest is not None:
+        dist[i] = min(dist[i], nearest - i)</code></pre>
+            {% call solution() %}
+              <pre><code>def shortest_to_char(s, target):
+    n = len(s)
+    dist = [n] * n
+    nearest = None
+    for i, ch in enumerate(s):
+        if ch == target:
+            nearest = i
+        if nearest is not None:
+            dist[i] = i - nearest
+
+    nearest = None
+    for i in range(n - 1, -1, -1):
+        if s[i] == target:
+            nearest = i
+        if nearest is not None:
+            dist[i] = min(dist[i], nearest - i)
+    return dist</code></pre>
+            {% endcall %}
+
+            {% call review('method-problem-821-review') %}
+              <p>每趟扫描只维护一个最近下标。时间 O(n)，返回数组占 O(n) 空间。</p>
+            {% endcall %}
+          {% endcall %}
+
+          {% call problem('542', 'method-problem-542') %}
+            <p>对 0/1 网格的每一格，求它到最近 0 的四邻域距离。</p>
+            {% call example() %}
+              <p>示例输入 <code>matrix = [[0, 1, 1], [1, 1, 0]]</code>，输出 <code>[[0, 1, 1], [1, 1, 0]]</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong><code>dist[row][col]</code> 是当前找到的到 0 的最短距离。</strong></p>
+            <p>0 格已经确定为 0，其余先视作无穷远。正向读上和左，反向读下和右。每次把邻格距离加 1，与原值取最小。</p>
+
+            <figure class="problem-visual" data-grid-demo="542">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>正扫右上格</small><strong>离左上 0 有 2 步</strong></li>
+                <li><small>逆扫同一格</small><strong>下方就是 0</strong></li>
+                <li><small>更新</small><strong>min(2, 1) = 1</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i in range(rows):
+    for j in range(cols):
+        if i &gt; 0:
+            dist[i][j] = min(dist[i][j], dist[i - 1][j] + 1)
+        if j &gt; 0:
+            dist[i][j] = min(dist[i][j], dist[i][j - 1] + 1)
+
+for i in range(rows - 1, -1, -1):
+    for j in range(cols - 1, -1, -1):
+        if i + 1 &lt; rows:
+            dist[i][j] = min(dist[i][j], dist[i + 1][j] + 1)
+        if j + 1 &lt; cols:
+            dist[i][j] = min(dist[i][j], dist[i][j + 1] + 1)</code></pre>
+            {% call solution() %}
+              <pre><code>def update_matrix(matrix):
+    rows, cols = len(matrix), len(matrix[0])
+    unreachable = rows + cols
+    dist = [[0 if value == 0 else unreachable for value in row] for row in matrix]
+    for i in range(rows):
+        for j in range(cols):
+            if i &gt; 0:
+                dist[i][j] = min(dist[i][j], dist[i - 1][j] + 1)
+            if j &gt; 0:
+                dist[i][j] = min(dist[i][j], dist[i][j - 1] + 1)
+
+    for i in range(rows - 1, -1, -1):
+        for j in range(cols - 1, -1, -1):
+            if i + 1 &lt; rows:
+                dist[i][j] = min(dist[i][j], dist[i + 1][j] + 1)
+            if j + 1 &lt; cols:
+                dist[i][j] = min(dist[i][j], dist[i][j + 1] + 1)
+    return dist</code></pre>
+            {% endcall %}
+
+            {% call review('method-problem-542-review') %}
+              <p>最短路可选为单调行列路径，每趟传递两个方向。时间 O(rows × cols)，返回矩阵占同阶空间。</p>
+              <p><a href="#dp-grid">回看二维网格状态</a></p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+        <section id="dp-item-rounds" class="lesson-section" data-toc>
+          <h2>Multi-rounds DP</h2>
+          <p>每轮引入一个面额或一件物品，基于已处理对象的结果，生成加入当前对象后的状态。</p>
+          <p>以 <a href="#method-problem-knapsack">0/1 背包</a>为例，二维表的每一行只从上一行转移。若压成一行，容量的处理顺序必须保留这种依赖。</p>
+        </section>
+        <section id="dp-round-order" class="lesson-section" data-toc>
+          <h2>背包与遍历方向</h2>
+          <p>压缩成一行后，容量的遍历方向决定了读到的是上一轮还是当前轮的状态。</p>
+
+          {% call problem('method-problem-knapsack', 'method-problem-knapsack') %}
+            <p>每件物品最多选一次。给定容量上限，求装入物品的最大总价值。</p>
+            {% call example() %}
+              <p>示例输入 <code>items = [(2, 3), (3, 5)], capacity = 5</code>，输出 <code>8</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong><code>dp[cap]</code> 是当前已处理物品在容量上限 cap 下的最大价值。</strong></p>
+            <p>每轮加入一个物品。跳过时沿用原值，选中时读取旧的 dp[cap−weight] 再加当前价值。容量倒序保证较小位置仍是上一轮。</p>
+
+            <figure class="problem-visual" data-grid-demo="knapsack">
+              <figcaption>状态依赖图</figcaption>
+              <div class="dp-state-diagram">
+                <ul class="dp-state-branches">
+                  <li class="dp-state-branch">
+                    <div class="dp-state-node" data-tone="source"><small>跳过重量为 3 的物品</small><strong>旧 dp[5] = 3</strong></div>
+                    <span class="dp-state-arrow" aria-hidden="true"></span>
+                  </li>
+                  <li class="dp-state-branch">
+                    <div class="dp-state-node" data-tone="source"><small>选重量为 3 的物品</small><strong>旧 dp[2] + 5 = 8</strong></div>
+                    <span class="dp-state-arrow" aria-hidden="true"></span>
+                  </li>
+                </ul>
+                <div class="dp-state-node" data-tone="current">
+                  <small class="dp-state-operation">取较大价值</small>
+                  <small>新 dp[5]</small><strong>max(3, 8) = 8</strong>
+                </div>
+              </div>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for weight, value in items:
+    for cap in range(capacity, weight - 1, -1):
+        dp[cap] = max(dp[cap], dp[cap - weight] + value)</code></pre>
+            {% call solution() %}
+              <pre><code>def knapsack(items, capacity):
+    dp = [0] * (capacity + 1)
+    for weight, value in items:
+        for cap in range(capacity, weight - 1, -1):
+            dp[cap] = max(dp[cap], dp[cap - weight] + value)
+    return dp[capacity]</code></pre>
+            {% endcall %}
+
+            {% call review('method-problem-knapsack-review') %}
+              <p>表里记录容量上限内的最优值，未选物品时初始值为 0。时间 O(物品数 × capacity)，空间 O(capacity)。</p>
+              <p><a href="#finite-descending">查看 Classic 的倒序更新演示</a></p>
+            {% endcall %}
+          {% endcall %}
+
+          {% call problem('518', 'method-problem-518') %}
+            <p>每种面额可用任意枚，统计凑出指定金额的不计顺序组合数。</p>
+            {% call example() %}
+              <p>示例输入 <code>coins = [1, 2], amount = 4</code>，输出 <code>3</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong><code>dp[total]</code> 是用已处理的面额凑出 total 的组合数。</strong></p>
+            <p>面额在外层，每轮允许加入一种面额。金额从小到大，读取当前轮较小金额的值，以允许再次使用当前面额。</p>
+
+            <figure class="problem-visual" data-grid-demo="518">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>只用面额 1</small><strong>1+1+1+1</strong></li>
+                <li><small>加入面额 2</small><strong>多出 2+1+1</strong></li>
+                <li><small>复用面额 2</small><strong>多出 2+2，合计 3 种</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for coin in coins:
+    for total in range(coin, amount + 1):
+        dp[total] += dp[total - coin]</code></pre>
+            {% call solution() %}
+              <pre><code>def change_combinations(coins, amount):
+    dp = [1] + [0] * amount
+    for coin in coins:
+        for total in range(coin, amount + 1):
+            dp[total] += dp[total - coin]
+    return dp[amount]</code></pre>
+            {% endcall %}
+
+            {% call review('method-problem-518-review') %}
+              <p>面额的处理次序为组合规定了唯一的增加顺序。时间 O(amount × 面额数)，空间 O(amount)。</p>
+              <p><a href="#counting">查看 Classic 的组合计数演示</a></p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+        <section id="dp-knapsack-variants" class="lesson-section" data-toc>
+          <h2>背包变体</h2>
+
+          {% call problem('474', 'method-problem-474') %}
+            <p>在 0 和 1 的数量上限内，选尽量多的二进制字符串。</p>
+            {% call example() %}
+              <p>示例输入 <code>strs = ['10', '0', '1'], m = 1, n = 1</code>，输出 <code>2</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong><code>dp[i][j]</code> 是在两个容量上限 i、j 下最多能选的字符串数。</strong></p>
+            <p>每轮计算当前字符串消耗的零和一。选择它就从两个容量都扣除相应数量，再加 1。两个容量都倒序更新。</p>
+
+            <figure class="problem-visual" data-grid-demo="474">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>选 10</small><strong>两类容量都用完，选 1 个</strong></li>
+                <li><small>选 0</small><strong>还可用一个 1</strong></li>
+                <li><small>再选 1</small><strong>合计 2 个</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i in range(m, zeros - 1, -1):
+    for j in range(n, ones - 1, -1):
+        dp[i][j] = max(dp[i][j], dp[i - zeros][j - ones] + 1)</code></pre>
+            {% call solution() %}
+              <pre><code>def find_max_form(strs, m, n):
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+    for word in strs:
+        zeros = word.count("0")
+        ones = len(word) - zeros
+        for i in range(m, zeros - 1, -1):
+            for j in range(n, ones - 1, -1):
+                dp[i][j] = max(dp[i][j], dp[i - zeros][j - ones] + 1)
+    return dp[m][n]</code></pre>
+            {% endcall %}
+
+            {% call review('method-problem-474-review') %}
+              <p>两维同时倒序使每个字符串只会计一次。总时间 O(字符总数 + 字符串数 × (m+1) × (n+1))，空间 O((m+1)(n+1))。</p>
+            {% endcall %}
+          {% endcall %}
+
+          {% call problem('416', 'method-problem-416') %}
+            <p>判断数组能否分成总和相等的两个子集。</p>
+            {% call example() %}
+              <p>示例输入 <code>nums = [1, 2, 3, 4]</code>，输出 <code>True</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong><code>dp[total]</code> 表示已处理数字中能否选出和为 total 的子集。</strong></p>
+            <p>总和为奇数时无法平分。否则目标是总和的一半。每轮加入一个数字，从大到小合并选与不选两种可达性。</p>
+
+            <figure class="problem-visual" data-grid-demo="416">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>目标</small><strong>总和 10 的一半是 5</strong></li>
+                <li><small>选出一个子集</small><strong>1 + 4 = 5</strong></li>
+                <li><small>剩余数字</small><strong>2 + 3 = 5</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for num in nums:
+    for value in range(goal, num - 1, -1):
+        dp[value] = dp[value] or dp[value - num]</code></pre>
+            {% call solution() %}
+              <pre><code>def can_partition(nums):
+    total = sum(nums)
+    if total % 2:
+        return False
+    goal = total // 2
+    dp = [True] + [False] * goal
+    for num in nums:
+        for value in range(goal, num - 1, -1):
+            dp[value] = dp[value] or dp[value - num]
+    return dp[goal]</code></pre>
+            {% endcall %}
+
+            {% call review('method-problem-416-review') %}
+              <p>每个数字最多选一次。设目标为 goal，时间 O(n × goal)，空间 O(goal)。</p>
+            {% endcall %}
+          {% endcall %}
+
+          {% call problem('494', 'method-problem-494') %}
+            <p>给每个数加正号或负号，统计表达式求值等于目标的方案。</p>
+            {% call example() %}
+              <p>示例输入 <code>nums = [1, 2, 2], target = 3</code>，输出 <code>1</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong><code>dp[i]</code> 是相对于全取负号的基准和，恰好增加 i 的方案数。</strong></p>
+            <p>基准和为 −total。把一个 num 从负改正会增加 2×num。每轮选不选一个改号数字，倒序统计，答案下标是 target + total。</p>
+
+            <figure class="problem-visual" data-grid-demo="494">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>初始</small><strong>−1−2−2 = −5</strong></li>
+                <li><small>目标</small><strong>增量需为 8</strong></li>
+                <li><small>改正两个 2</small><strong>−1+2+2 = 3</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for num in nums:
+    delta = 2 * num
+    for i in range(goal, delta - 1, -1):
+        dp[i] += dp[i - delta]</code></pre>
+            {% call solution() %}
+              <pre><code>def count_target_sum(nums, target):
+    total = sum(nums)
+    if abs(target) &gt; total:
+        return 0
+    goal = target + total
+    dp = [1] + [0] * goal
+    for num in nums:
+        delta = 2 * num
+        for i in range(goal, delta - 1, -1):
+            dp[i] += dp[i - delta]
+    return dp[goal]</code></pre>
+            {% endcall %}
+
+            {% call review('method-problem-494-review') %}
+              <p>值为 0 的正负号仍是两种选择，转移会把该格方案数翻倍。以 goal 为增量目标，时间 O(n × (goal+1))，空间 O(goal+1)。</p>
+              <p><a href="#finite-counting">查看 Classic 的有限硬币计数</a></p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+        <section id="multiple-rounds-practice" class="lesson-section" data-toc>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 求每个位置到目标字符的最短距离时，第一趟从左向右记录<span class="exercise-fill"><strong>左侧</strong></span>最近距离，第二趟补上另一侧，两个方向取<span class="exercise-fill"><strong>较小值</strong></span>。</summary>
+            <p>只做第一趟会漏掉右侧更近的目标字符。两趟都遇到目标字符时将其距离置为 0。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 两趟扫描求每格到最近 0 的距离。正向扫描读上、左邻居，反向扫描读<span class="exercise-fill"><strong>下、右</strong></span>邻居。经某个邻居到 0 的候选距离要在邻居距离上加<span class="exercise-fill"><strong>1</strong></span>。</summary>
+            <p>0 格初始化为 0。其它格用四方向相邻移动的代价更新，每步的代价是 1。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 0/1 背包压成一行后，容量应<span class="exercise-fill"><strong>倒序</strong></span>遍历，以保证 <code>dp[w - weight]</code> 仍是<span class="exercise-fill"><strong>上一轮</strong></span>的状态。</summary>
+            <p>正序可能使用刚加入当前物品的收益，将同一件物品再加一次。</p>
+          </details>
+          <details class="exercise">
+            <summary>4. 无限硬币数不区分顺序的组合时，外层遍历<span class="exercise-fill"><strong>面额</strong></span>，内层按总额<span class="exercise-fill"><strong>正序</strong></span>更新。</summary>
+            <p>一轮只引入一个面额，使不同排列合为同一组合。正序允许在本轮继续使用当前面额。</p>
+          </details>
+          <details class="exercise">
+            <summary>5. 在 0 和 1 数量分别受限的背包里，若选择字符串 <code>"001"</code>，容量状态 <code>dp[i][j]</code> 要读取<span class="exercise-fill"><strong><code>dp[i - 2][j - 1]</code></strong></span>再加 1。为保证每个字符串最多选一次，两个容量都按<span class="exercise-fill"><strong>倒序</strong></span>更新。</summary>
+            <p><code>"001"</code> 消耗两个 0 和一个 1。倒序保证读取的位置还没有被当前字符串覆盖。</p>
+          </details>
+          <details class="exercise">
+            <summary>6. 判断能否把正整数数组分成两个等和子集。总和为奇数时直接判为<span class="exercise-fill"><strong>不可分</strong></span>，总和为偶数时找和恰好为<span class="exercise-fill"><strong>总和的一半</strong></span>的子集。</summary>
+            <p>选出一半后，其余元素的和也就是另一半。每个元素最多选一次。</p>
+          </details>
+          <details class="exercise">
+            <summary>7. 把正负号计数化为子集计数。若总和为 <code>S</code>、目标为 <code>T</code>，加号组的和必须为<span class="exercise-fill"><strong><code>(S + T) / 2</code></strong></span>。处理一个 0 时，已有可达总额的方案数会<span class="exercise-fill"><strong>翻倍</strong></span>。</summary>
+            <p>设加号组和为 <code>P</code>，则 <code>P - (S - P) = T</code>。0 取正或取负都不改总和，但计作不同方案。</p>
+          </details>
+        </section>
+        <footer class="source"><a href="../markdown/recursive_DP.md#3-multiple-rounds-dp">查看 Markdown 原笔记</a></footer>

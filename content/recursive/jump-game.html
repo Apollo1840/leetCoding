@@ -1,0 +1,185 @@
+{% from "problem.html" import problem, review, solution, example %}
+{% set summary %}<p>从下标 0 出发，每格给出向前跳的最大距离。用最远可达下标判断能否到终点，再按跳跃次数划分范围来求最少步数。</p>{% endset %}
+<section id="jump-reachability" class="lesson-section" data-toc>
+          <h2>跳跃可达性</h2>
+          {% call problem('55', 'jump-game-card') %}
+
+            <p>每格给出最多能往前跳几步，判断能不能跳到最后一格。</p>
+
+            <figure class="problem-visual">
+              <figcaption>弹簧板上的数字是最大跳距，可以选择跳得更近。</figcaption>
+              <div class="jump-visual">
+                <fieldset class="jump-cases">
+                  <legend class="visual-label">对照两组输入</legend>
+                  <label><input type="radio" name="jump-example" value="reachable" checked> 能到终点</label>
+                  <label><input type="radio" name="jump-example" value="blocked"> 中途卡住</label>
+                </fieldset>
+                <div class="jump-example" data-jump-example="reachable">
+                  <img class="jump-illustration" src="figures/jump-game/reachable.svg" width="380" height="203" alt="最大跳距依次是 2、3、1、1、4。从下标 0 只跳 1 格到下标 1，再跳 3 格到终点。">
+                  <div class="jump-coverage">
+                    <div><span style="--covered: 60%">扫过下标 0 · 最远到 2</span></div>
+                    <div><span class="jump-cover-goal" style="--covered: 100%">扫过下标 1 · 最远到 4</span></div>
+                  </div>
+                </div>
+                <div class="jump-example" data-jump-example="blocked">
+                  <img class="jump-illustration" src="figures/jump-game/blocked.svg" width="380" height="203" alt="最大跳距依次是 3、2、1、0、4。从下标 0、1、2 最远都只到下标 3，那里跳距为 0，无法到终点。">
+                  <div class="jump-coverage">
+                    <div><span style="--covered: 80%">扫过下标 0 · 最远到 3</span></div>
+                    <div><span class="jump-cover-stuck" style="--covered: 80%">扫过下标 1、2、3 · 边界仍在 3</span></div>
+                  </div>
+                </div>
+              </div>
+              <p class="problem-visual-note">横条是目前能到的范围。下标还在范围里，才能用这一格把边界往右推。</p>
+            </figure>
+
+            {% call example() %}
+              <p><code>[2, 3, 1, 1, 4]</code> 可以从下标 0 跳到 1，再跳到 4。<code>[3, 2, 1, 0, 4]</code> 最远只能到下标 3。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong><code>dp[i]</code> 是扫描完下标 <code>i</code> 后，从已经扫过的可达格能跳到的最远下标。</strong></p>
+            <p>起点可达，令 <code>dp[0] = nums[0]</code>。从下标 1 开始，若 <code>i &gt; dp[i - 1]</code>，就无法到达这一格及其右侧。否则用 <code>dp[i] = max(dp[i - 1], i + nums[i])</code> 更新最远可达下标。</p>
+
+            <h4>核心代码</h4>
+            <pre><code>for i in range(1, n):
+    if i &gt; dp[i - 1]:
+        return False
+    dp[i] = max(dp[i - 1], i + nums[i])</code></pre>
+
+            {% call solution() %}
+              <pre><code>def can_jump(nums: list[int]) -&gt; bool:
+    if not nums:
+        return False
+
+    n = len(nums)
+    dp = [0] * n
+    dp[0] = nums[0]
+
+    for i in range(1, n):
+        if i &gt; dp[i - 1]:
+            return False
+        dp[i] = max(dp[i - 1], i + nums[i])
+
+    return True</code></pre>
+            {% endcall %}
+
+            {% call review('jump-game-card-review') %}
+              <p>每格可以选择小于等于最大距离的跳法，所以扫描到 <code>i</code> 后，可达下标连续覆盖 <code>0</code> 到 <code>dp[i]</code>。循环能扫完，就说明终点可达。时间复杂度和额外空间复杂度均为 <code>O(n)</code>。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+
+        <section id="jump-minimum" class="lesson-section" data-toc>
+          <h2>最少跳跃次数</h2>
+          {% call problem('45', 'jump-minimum-card', title_id='jump-minimum-title') %}
+
+            <p>从下标 0 到最后一格，求最少跳几次。题目保证终点可达。</p>
+
+            <figure class="coin-figure">
+              <img src="figures/jump-game/reachable.svg" width="380" height="203" alt="起点弹簧板最多跳 2 格，终点在下标 4。先从下标 0 跳到 1，再从 1 跳到 4。">
+              <figcaption>第一跳最多到下标 2。沿 <code>0 → 1 → 4</code> 两跳就能到终点。</figcaption>
+            </figure>
+
+            {% call example() %}
+              <p><code>nums = [2, 3, 1, 1, 4]</code> 时，从下标 0 一跳最远到 2，随后可以从 1 跳到 4。最少跳 2 次。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>把最少跳同样次数才能到达的下标放在同一层。扫完当前层，再把跳数加一。</strong></p>
+            <p><code>dp[i]</code> 表示到下标 <code>i</code> 的最少跳数，起点的跳数是 <code>dp[0] = 0</code>。如果 <code>i</code> 还在当前层，<code>dp[i] = dp[i - 1]</code>。如果进入下一层，<code>dp[i] = dp[i - 1] + 1</code>。</p>
+            <p><code>end</code> 是当前层的右边界。进入下一层时，用此前扫到的 <code>farthest</code> 更新 <code>end</code>。确定 <code>dp[i]</code> 之后，再用 <code>i + nums[i]</code> 更新 <code>farthest</code>。</p>
+
+            <figure class="problem-visual">
+              <figcaption>图像演示 · 每多跳一次能覆盖多远</figcaption>
+              <p class="visual-label">输入 [2, 3, 1, 1, 4]</p>
+              <ol class="jump-cells" aria-label="下标 0 至 4 的最大跳跃距离">
+                <li><small>0</small><strong>2</strong></li>
+                <li><small>1</small><strong>3</strong></li>
+                <li><small>2</small><strong>1</strong></li>
+                <li><small>3</small><strong>1</strong></li>
+                <li class="jump-goal"><small>4</small><strong>4</strong></li>
+              </ol>
+              <div class="jump-coverage">
+                <div><span style="--covered: 20%">跳 0 次 · 只在下标 0</span></div>
+                <div><span style="--covered: 60%">至多跳 1 次 · 覆盖下标 0–2</span></div>
+                <div><span class="jump-cover-goal" style="--covered: 100%">至多跳 2 次 · 覆盖下标 0–4</span></div>
+              </div>
+              <p class="problem-visual-note">下标 1 和 2 都在第 1 层，分别能跳到下标 4 和 3。扫到下标 3 时进入第 2 层，将右边界更新为 4，并令 <code>dp[3] = dp[2] + 1</code>。</p>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i in range(1, n):
+    if i &gt; end:
+        dp[i] = dp[i - 1] + 1
+        end = farthest
+    else:
+        dp[i] = dp[i - 1]
+    farthest = max(farthest, i + nums[i])</code></pre>
+            {% call solution() %}
+              <pre><code>def min_jumps(nums: list[int]) -&gt; int:
+    n = len(nums)
+    if n &lt;= 1:
+        return 0
+
+    dp = [0] * n
+    end = 0
+    farthest = nums[0]
+
+    for i in range(1, n):
+        if i &gt; end:
+            dp[i] = dp[i - 1] + 1
+            end = farthest
+        else:
+            dp[i] = dp[i - 1]
+        farthest = max(farthest, i + nums[i])
+
+    return dp[-1]</code></pre>
+            {% endcall %}
+            {% call review('jump-minimum-review') %}
+              <p>终点的最少跳数保存在 <code>dp[-1]</code>。每格只处理一次，时间复杂度和额外空间复杂度均为 <code>O(n)</code>。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+
+        <section id="jump-summary" class="lesson-section lesson-panel closing" data-toc>
+          <h2>总结</h2>
+          <ul>
+            <li><strong>判断可达性时，<code>dp[i]</code> 记录最远可达下标。</strong> 先用 <code>dp[i - 1]</code> 检查 <code>i</code> 是否可达，再算新的最远下标。</li>
+            <li><strong>求最少跳数时，<code>dp[i]</code> 记录到达当前下标所需的最少跳数。</strong> 同一层沿用上一格的跳数，进入下一层时跳数加一。</li>
+          </ul>
+        </section>
+        <section id="jump-practice" class="lesson-section" data-toc>
+          <h2>练习</h2>
+          <section class="lesson-panel">
+            <h3>LeetCode 题单</h3>
+            <ul>
+              <li><a href="https://leetcode.com/problems/jump-game/">55 · 跳跃游戏</a></li>
+              <li><a href="https://leetcode.com/problems/jump-game-ii/">45 · 跳跃游戏 II</a></li>
+            </ul>
+          </section>
+          <details class="exercise">
+            <summary>1. 判断可达性时，<code>dp[i]</code> 记录扫完下标 <code>i</code> 后的<span class="exercise-fill"><strong>最远可达下标</strong></span>，初始值 <code>dp[0]</code> 是<span class="exercise-fill"><strong><code>nums[0]</code></strong></span>。</summary>
+            <p>扫描从下标 0 开始，处理第一格后，向右最远可以跳到 <code>0 + nums[0]</code>。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 若 <code>i</code> <span class="exercise-fill"><strong>大于</strong></span> <code>dp[i - 1]</code>，下标 <code>i</code> 不可达。若它可达，就用旧边界和<span class="exercise-fill"><strong><code>i + nums[i]</code></strong></span>的较大值更新边界。</summary>
+            <p>先确认当前格在已覆盖的范围内，才能用这一格的跳跃距离把边界推远。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 对于 <code>[1, 0, 2]</code>，从下标 0 出发最远到下标<span class="exercise-fill"><strong>1</strong></span>，所以终点<span class="exercise-fill"><strong>不可达</strong></span>。</summary>
+            <p>从下标 0 只能跳到 1，而下标 1 的跳跃距离为 0。</p>
+          </details>
+          <details class="exercise">
+            <summary>4. 求最少跳数时，同一层的下标具有相同的<span class="exercise-fill"><strong>最少跳数</strong></span>。起点的 <code>dp[0]</code> 初始化为<span class="exercise-fill"><strong>0</strong></span>。</summary>
+            <p>起点在第 0 层。每多跳一次，就能覆盖下一层的下标。</p>
+          </details>
+          <details class="exercise">
+            <summary>5. 扫到 <code>i &gt; end</code> 时进入下一层，最少跳数加<span class="exercise-fill"><strong>1</strong></span>，并把 <code>end</code> 更新为<span class="exercise-fill"><strong><code>farthest</code></strong></span>。</summary>
+            <p>扫完当前层时，<code>farthest</code> 已累计了从该层再跳一次所能到达的最远下标。</p>
+          </details>
+          <details class="exercise">
+            <summary>6. 对于 <code>[2, 3, 0, 1, 4]</code>，从下标 0 出发，第一层的右边界是下标<span class="exercise-fill"><strong>2</strong></span>。要在第二跳到达终点，应从下标<span class="exercise-fill"><strong>1</strong></span>起跳。</summary>
+            <p>第一跳可以落在下标 1 或 2。下标 1 最远能跳到 <code>1 + 3 = 4</code>，下标 2 的跳跃距离为 0。两跳到终点的路线是 <code>0 → 1 → 4</code>。</p>
+          </details>
+        </section>
+        <footer class="source"><a href="../markdown/recursive_DP.md#jump-game">查看 Markdown 原笔记</a></footer>

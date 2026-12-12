@@ -1,0 +1,686 @@
+{% from "problem.html" import problem, review, solution, example %}
+{% set summary %}<p>原笔记在这个主题下讨论两种情况。可以在同一位置维护多个状态或统计量，也可以用两个下标定位一个子问题。</p>{% endset %}
+<section id="dp-channels" class="lesson-section" data-toc>
+          <h2>Multi-channel DP</h2>
+          <p>同一位置需要记录多个状态时，可以用含义明确的通道名，也可以用第二个下标区分通道。</p>
+
+          {% call problem('256', 'method-problem-256') %}
+            <p>相邻房间要刷不同颜色，求把所有房间刷完的最小总费用。</p>
+            {% call example() %}
+              <p>示例输入 <code>costs = [[2, 5, 7], [3, 1, 4]]</code>，输出 <code>3</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>用三个通道分别记录末间刷红、绿、蓝时的最小前缀总费用。</strong></p>
+            <p>首间房直接用各颜色原价。之后每种颜色从上一间的另两种颜色中取费用较小的，再加当前费用。</p>
+
+            <figure class="problem-visual" data-grid-demo="256">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>上一间</small><strong>红 2、绿 5、蓝 7</strong></li>
+                <li><small>更新绿通道</small><strong>min(2, 7) + 1 = 3</strong></li>
+                <li><small>三个末态</small><strong>红 8、绿 3、蓝 6</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for red_cost, green_cost, blue_cost in costs:
+    red, green, blue = (
+        red_cost + min(green, blue),
+        green_cost + min(red, blue),
+        blue_cost + min(red, green),
+    )</code></pre>
+            {% call solution() %}
+              <pre><code>def min_paint_cost(costs):
+    red = green = blue = 0
+    for red_cost, green_cost, blue_cost in costs:
+        red, green, blue = (
+            red_cost + min(green, blue),
+            green_cost + min(red, blue),
+            blue_cost + min(red, green),
+        )
+    return min(red, green, blue)</code></pre>
+            {% endcall %}
+
+            {% call review('method-problem-256-review') %}
+              <p>三个通道必须读取同一轮的旧值。元组赋值先计算右侧，再一次性更新。时间 O(n)，空间 O(1)。</p>
+            {% endcall %}
+          {% endcall %}
+
+          {% call problem('673', 'method-problem-673') %}
+            <p>统计达到全局最大长度的严格递增子序列个数。</p>
+            {% call example() %}
+              <p>示例输入 <code>nums = [1, 3, 2, 4]</code>，输出 <code>2</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong><code>length[i]</code> 记录以 i 结尾的最长长度，<code>count[i]</code> 记录达到该长度的方案数。</strong></p>
+            <p>每项从长度 1、个数 1 起步。合法前驱带来更长序列时更新两个通道，长度相同时只累加计数。</p>
+
+            <figure class="problem-visual" data-standard-demo="lisCount">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>经由 3</small><strong>1 → 3 → 4</strong></li>
+                <li><small>经由 2</small><strong>1 → 2 → 4</strong></li>
+                <li><small>到达 4</small><strong>最长为 3，共 2 种</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for j in range(i):
+    if nums[j] &gt;= end:
+        continue
+    candidate = length[j] + 1
+    if candidate &gt; length[i]:
+        length[i], count[i] = candidate, count[j]
+    elif candidate == length[i]:
+        count[i] += count[j]</code></pre>
+            {% call solution() %}
+              <pre><code>def number_of_lis(nums):
+    length = [1] * len(nums)
+    count = [1] * len(nums)
+    for i, end in enumerate(nums):
+        for j in range(i):
+            if nums[j] &gt;= end:
+                continue
+            candidate = length[j] + 1
+            if candidate &gt; length[i]:
+                length[i], count[i] = candidate, count[j]
+            elif candidate == length[i]:
+                count[i] += count[j]
+    longest = max(length, default=0)
+    return sum(ways for size, ways in zip(length, count) if size == longest)</code></pre>
+            {% endcall %}
+
+            {% call review('method-problem-673-review') %}
+              <p>最后只汇总长度等于全局最大值的结尾。时间 O(n²)，空间 O(n)。</p>
+              <p><a href="#standard-unbounded">回看按前缀筛选前驱的方法</a></p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+        <section id="dp-grid" class="lesson-section" data-toc>
+          <h2>2D DP · Matrix / Board</h2>
+          <p>用行列坐标定位子问题。<a href="#method-problem-542">01 Matrix（542）</a>也用行列状态，通过两趟扫描完成转移。</p>
+
+          {% call problem('62', 'method-problem-62') %}
+            <p>从空网格左上走到右下，只能向下或向右，求路径数。</p>
+            {% call example() %}
+              <p>示例输入 <code>rows = 2, cols = 3</code>，输出 <code>3</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong><code>dp[row][col]</code> 是到达这一格的路径数。</strong></p>
+            <p>首行首列各只有一种走法。内部的路径要么由上到达，要么由左到达，把两个互斥来路相加。</p>
+
+            <figure class="problem-visual" data-grid-demo="62">
+              <figcaption>状态依赖图</figcaption>
+              <div class="dp-state-diagram">
+                <ul class="dp-state-branches">
+                  <li class="dp-state-branch">
+                    <div class="dp-state-node" data-tone="source"><small>来自上方</small><strong>dp[0][2] = 1</strong></div>
+                    <span class="dp-state-arrow" aria-hidden="true"></span>
+                  </li>
+                  <li class="dp-state-branch">
+                    <div class="dp-state-node" data-tone="source"><small>来自左方</small><strong>dp[1][1] = 2</strong></div>
+                    <span class="dp-state-arrow" aria-hidden="true"></span>
+                  </li>
+                </ul>
+                <div class="dp-state-node" data-tone="current">
+                  <small class="dp-state-operation">两条来路相加</small>
+                  <small>dp[1][2]</small><strong>1 + 2 = 3</strong>
+                </div>
+              </div>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for row in range(1, rows):
+    for col in range(1, cols):
+        dp[row][col] = dp[row - 1][col] + dp[row][col - 1]</code></pre>
+            {% call solution() %}
+              <pre><code>def unique_paths(rows, cols):
+    dp = [[1] * cols for _ in range(rows)]
+    for row in range(1, rows):
+        for col in range(1, cols):
+            dp[row][col] = dp[row - 1][col] + dp[row][col - 1]
+    return dp[-1][-1]</code></pre>
+            {% endcall %}
+
+            {% call review('method-problem-62-review') %}
+              <p>逐行从左到右时依赖已经就绪。时间和空间均为 O(rows × cols)，可滚到一行。</p>
+            {% endcall %}
+          {% endcall %}
+
+          {% call problem('63', 'method-problem-63') %}
+            <p>网格里有障碍，统计只向右或向下走到终点的路径数。</p>
+            {% call example() %}
+              <p>示例输入 <code>grid = [[0, 1, 0], [0, 0, 0]]</code>，输出 <code>1</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>滚动数组 <code>dp[col]</code> 在更新前是上方路径数，更新后是当前格路径数。</strong></p>
+            <p>遇到障碍就清零，空格将左侧路径数加到上方路径数。令 dp[0] 初始为 1，统一处理起点被挡住的情况。</p>
+
+            <figure class="problem-visual" data-grid-demo="63">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>第一行</small><strong>1、0、0</strong></li>
+                <li><small>第二行</small><strong>1、1、1</strong></li>
+                <li><small>到终点</small><strong>1 条路径</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for row in grid:
+    for col, blocked in enumerate(row):
+        if blocked:
+            dp[col] = 0
+        elif col &gt; 0:
+            dp[col] += dp[col - 1]</code></pre>
+            {% call solution() %}
+              <pre><code>def paths_with_obstacles(grid):
+    dp = [1] + [0] * (len(grid[0]) - 1)
+    for row in grid:
+        for col, blocked in enumerate(row):
+            if blocked:
+                dp[col] = 0
+            elif col &gt; 0:
+                dp[col] += dp[col - 1]
+    return dp[-1]</code></pre>
+            {% endcall %}
+
+            {% call review('method-problem-63-review') %}
+              <p>首行和首列也要经过障碍判断。时间 O(rows × cols)，空间 O(cols)。</p>
+            {% endcall %}
+          {% endcall %}
+
+          {% call problem('221', 'method-problem-221') %}
+            <p>求 0/1 矩阵中全为 1 的最大正方形面积。</p>
+            {% call example() %}
+              <p>示例输入 <code>matrix = [['1', '1', '0'], ['1', '1', '1']]</code>，输出 <code>4</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong><code>dp[i][j]</code> 是以输入格 (i−1, j−1) 为右下角的最大边长。</strong></p>
+            <p>当前格是 0 时边长为 0。是 1 时，能够同时延伸的边长受上、左、左上三处中最短的边长限制。</p>
+
+            <figure class="problem-visual" data-grid-demo="221">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>右下角候选格</small><strong>(1, 1)</strong></li>
+                <li><small>上、左、左上</small><strong>边长都是 1</strong></li>
+                <li><small>新增一圈</small><strong>边长 2，面积 4</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>if value == "1":
+    dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])
+    longest = max(longest, dp[i][j])</code></pre>
+            {% call solution() %}
+              <pre><code>def maximal_square(matrix):
+    rows, cols = len(matrix), len(matrix[0])
+    dp = [[0] * (cols + 1) for _ in range(rows + 1)]
+    longest = 0
+    for i, row in enumerate(matrix, 1):
+        for j, value in enumerate(row, 1):
+            if value == "1":
+                dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])
+                longest = max(longest, dp[i][j])
+    return longest * longest</code></pre>
+            {% endcall %}
+
+            {% call review('method-problem-221-review') %}
+              <p>补一圈 0 作为边界，统一首行和首列转移。全表取最大边长再平方，时间和空间均为 O(rows × cols)。</p>
+            {% endcall %}
+          {% endcall %}
+
+          {% call problem('329', 'method-problem-329') %}
+            <p>在网格中每步移动到数值更大的上下左右邻格，求最长路径长度。</p>
+            {% call example() %}
+              <p>示例输入 <code>matrix = [[3, 4], [2, 5]]</code>，输出 <code>4</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong><code>dp[row][col]</code> 是从该格出发的最长递增路径长度。</strong></p>
+            <p>一条路径长度至少为 1。按格值降序处理，读取数值更大的邻格时，该邻格的答案已经就绪。</p>
+
+            <figure class="problem-visual" data-grid-demo="329">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>最大格 5</small><strong>长度 1</strong></li>
+                <li><small>从 3 出发</small><strong>3 → 4 → 5，长度 3</strong></li>
+                <li><small>从 2 出发</small><strong>2 → 3 → 4 → 5，长度 4</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+    r, c = row + dr, col + dc
+    if 0 &lt;= r &lt; rows and 0 &lt;= c &lt; cols and matrix[r][c] &gt; value:
+        dp[row][col] = max(dp[row][col], 1 + dp[r][c])</code></pre>
+            {% call solution() %}
+              <pre><code>def longest_increasing_path(matrix):
+    rows, cols = len(matrix), len(matrix[0])
+    cells = sorted(
+        ((matrix[r][c], r, c) for r in range(rows) for c in range(cols)),
+        reverse=True,
+    )
+    dp = [[1] * cols for _ in range(rows)]
+    for value, row, col in cells:
+        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            r, c = row + dr, col + dc
+            if 0 &lt;= r &lt; rows and 0 &lt;= c &lt; cols and matrix[r][c] &gt; value:
+                dp[row][col] = max(dp[row][col], 1 + dp[r][c])
+    return max(map(max, dp))</code></pre>
+            {% endcall %}
+
+            {% call review('method-problem-329-review') %}
+              <p>严格递增的依赖无环，也可用 DFS 记忆化。这里显式排序，K 为格子数，时间 O(K log K)，空间 O(K)。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+        <section id="dp-prefixes" class="lesson-section" data-toc>
+          <h2>2D DP · String / 双序列</h2>
+          <p>两个下标分别表示两个序列的前缀长度。要先说明表中记录的是长度、代价、可行性还是方案数。</p>
+
+          {% call problem('72', 'method-problem-72') %}
+            <p>求把一个字符串改成另一个所需的最少插入、删除、替换次数。</p>
+            {% call example() %}
+              <p>示例输入 <code>source = 'cat', target = 'cut'</code>，输出 <code>1</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong><code>dp[i][j]</code> 是把第一个串的前 i 个字符改成第二个串前 j 个字符的最少次数。</strong></p>
+            <p>一边为空时只能逐字插入或删除。末字符相同就沿用左上。末字符不同时，对应删除、插入和替换的上、左、左上各加一次，取最小。</p>
+
+            <figure class="problem-visual" data-grid-demo="72">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>匹配 c</small><strong>消耗 0 次</strong></li>
+                <li><small>a 改为 u</small><strong>替换 1 次</strong></li>
+                <li><small>匹配 t</small><strong>答案仍为 1</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>if a == b:
+    dp[i][j] = dp[i - 1][j - 1]
+else:
+    dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])</code></pre>
+            {% call solution() %}
+              <pre><code>def edit_distance(source, target):
+    m, n = len(source), len(target)
+    dp = [list(range(n + 1))] + [[i] + [0] * n for i in range(1, m + 1)]
+    for i, a in enumerate(source, 1):
+        for j, b in enumerate(target, 1):
+            if a == b:
+                dp[i][j] = dp[i - 1][j - 1]
+            else:
+                dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])
+    return dp[m][n]</code></pre>
+            {% endcall %}
+
+            {% call review('method-problem-72-review') %}
+              <p>三种操作对应三条不同来路。时间和空间均为 O(mn)。</p>
+            {% endcall %}
+          {% endcall %}
+
+          {% call problem('718', 'method-problem-718') %}
+            <p>求两个数组中最长的相同连续片段长度。</p>
+            {% call example() %}
+              <p>示例输入 <code>a = [1, 2, 3, 2], b = [3, 2, 4]</code>，输出 <code>2</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong><code>dp[i][j]</code> 是两个前缀结尾处的最长公共后缀长度。</strong></p>
+            <p>末项相同就把左上角的公共后缀长度加 1。末项不同就归零。扫描全表，保留任何位置出现过的最大长度。</p>
+
+            <figure class="problem-visual" data-grid-demo="718">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>对齐 3 与 3</small><strong>公共后缀 [3]</strong></li>
+                <li><small>再对齐 2 与 2</small><strong>公共后缀 [3, 2]</strong></li>
+                <li><small>记录全局最大</small><strong>长度 2</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>dp[i][j] = dp[i - 1][j - 1] + 1 if x == y else 0
+best = max(best, dp[i][j])</code></pre>
+            {% call solution() %}
+              <pre><code>def repeated_subarray(a, b):
+    dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+    best = 0
+    for i, x in enumerate(a, 1):
+        for j, y in enumerate(b, 1):
+            dp[i][j] = dp[i - 1][j - 1] + 1 if x == y else 0
+            best = max(best, dp[i][j])
+    return best</code></pre>
+            {% endcall %}
+
+            {% call review('method-problem-718-review') %}
+              <p>状态记录连续的公共后缀。时间和空间均为 O(mn)。</p>
+            {% endcall %}
+          {% endcall %}
+
+          {% call problem('1143', 'method-problem-1143') %}
+            <p>在两个字符串中各删去若干字符，求能保留的最长相同序列长度。</p>
+            {% call example() %}
+              <p>示例输入 <code>a = 'abdc', b = 'adc'</code>，输出 <code>3</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong><code>dp[i][j]</code> 是两个前缀的最长公共子序列长度。</strong></p>
+            <p>末字符相同就把左上角的答案加 1。否则至少要丢掉一侧末字符，取上方和左方的较大值。</p>
+
+            <figure class="problem-visual" data-grid-demo="1143">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>匹配 a</small><strong>长度 1</strong></li>
+                <li><small>跳过 b 后匹配 d</small><strong>长度 2</strong></li>
+                <li><small>匹配 c</small><strong>长度 3</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>if x == y:
+    dp[i][j] = 1 + dp[i - 1][j - 1]
+else:
+    dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])</code></pre>
+            {% call solution() %}
+              <pre><code>def lcs_length(a, b):
+    dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+    for i, x in enumerate(a, 1):
+        for j, y in enumerate(b, 1):
+            if x == y:
+                dp[i][j] = 1 + dp[i - 1][j - 1]
+            else:
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+    return dp[-1][-1]</code></pre>
+            {% endcall %}
+
+            {% call review('method-problem-1143-review') %}
+              <p>子序列允许跳过字符，答案在右下角。时间和空间均为 O(mn)。</p>
+            {% endcall %}
+          {% endcall %}
+
+          {% call problem('583', 'method-problem-583') %}
+            <p>只能删除字符，求让两个字符串相同的最少删除次数。</p>
+            {% call example() %}
+              <p>示例输入 <code>a = 'seat', b = 'heat'</code>，输出 <code>2</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>用最长公共子序列的长度 L 表示两串最多能共同保留的字符数。</strong></p>
+            <p>分别计算两个前缀的 LCS。若最大保留长度为 L，两个串分别要删除 m−L 和 n−L 个字符。</p>
+
+            <figure class="problem-visual" data-grid-demo="583">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>共同保留</small><strong>eat，长度 3</strong></li>
+                <li><small>从 seat 删除</small><strong>s</strong></li>
+                <li><small>从 heat 删除</small><strong>h，合计 2 次</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>kept = dp[m][n]
+return (m - kept) + (n - kept)</code></pre>
+            {% call solution() %}
+              <pre><code>def min_deletions(a, b):
+    m, n = len(a), len(b)
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+    for i, x in enumerate(a, 1):
+        for j, y in enumerate(b, 1):
+            dp[i][j] = (dp[i - 1][j - 1] + 1 if x == y
+                        else max(dp[i - 1][j], dp[i][j - 1]))
+    kept = dp[m][n]
+    return (m - kept) + (n - kept)
+</code></pre>
+            {% endcall %}
+
+            {% call review('method-problem-583-review') %}
+              <p>转移和最长公共子序列相同，最终把共同长度换算成删除次数。时间和空间均为 O(mn)。</p>
+              <p><a href="#method-problem-1143">查看 LCS 转移图解</a></p>
+            {% endcall %}
+          {% endcall %}
+
+          {% call problem('97', 'method-problem-97') %}
+            <p>判断目标串能否由两个源串交错组成，并保持各源串的字符顺序。</p>
+            {% call example() %}
+              <p>示例输入 <code>a = 'ac', b = 'bd', target = 'abcd'</code>，输出 <code>True</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong><code>dp[i][j]</code> 表示两源串的前 i、前 j 个字符能否交错成目标串的前 i+j 个字符。</strong></p>
+            <p>如果目标末字符来自第一个串，就检查上格和它的末字符。来自第二个串则检查左格。两条来路取逻辑或。</p>
+
+            <figure class="problem-visual" data-grid-demo="97">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>已拼 a、b</small><strong>dp[1][1] 为真</strong></li>
+                <li><small>接上源串 1 的 c</small><strong>dp[2][1] 为真</strong></li>
+                <li><small>接上源串 2 的 d</small><strong>dp[2][2] 为真</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>last = target[i + j - 1]
+from_a = i &gt; 0 and dp[i - 1][j] and a[i - 1] == last
+from_b = j &gt; 0 and dp[i][j - 1] and b[j - 1] == last
+dp[i][j] = from_a or from_b</code></pre>
+            {% call solution() %}
+              <pre><code>def is_interleave(a, b, target):
+    m, n = len(a), len(b)
+    if m + n != len(target):
+        return False
+    dp = [[False] * (n + 1) for _ in range(m + 1)]
+    dp[0][0] = True
+    for i in range(m + 1):
+        for j in range(n + 1):
+            if i == j == 0:
+                continue
+            last = target[i + j - 1]
+            from_a = i &gt; 0 and dp[i - 1][j] and a[i - 1] == last
+            from_b = j &gt; 0 and dp[i][j - 1] and b[j - 1] == last
+            dp[i][j] = from_a or from_b
+    return dp[m][n]</code></pre>
+            {% endcall %}
+
+            {% call review('method-problem-97-review') %}
+              <p>先检查目标长度是否等于源串长度之和。时间和空间均为 O((m+1)(n+1))。</p>
+            {% endcall %}
+          {% endcall %}
+
+          {% call problem('115', 'method-problem-115') %}
+            <p>统计从源串选取下标、拼出目标串的方案数。</p>
+            {% call example() %}
+              <p>示例输入 <code>source = 'aab', target = 'ab'</code>，输出 <code>2</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong><code>dp[i][j]</code> 是从源串前 i 个字符选出目标串前 j 个字符的方案数。</strong></p>
+            <p>永远可以跳过源串末字符，沿用上格。如果末字符和目标末字符相同，还可以选它，加上左上格。</p>
+
+            <figure class="problem-visual" data-grid-demo="115">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>用第 1 个 a</small><strong>下标 0、2</strong></li>
+                <li><small>用第 2 个 a</small><strong>下标 1、2</strong></li>
+                <li><small>合计</small><strong>2 种选法</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>dp[i][j] = dp[i - 1][j]
+if x == y:
+    dp[i][j] += dp[i - 1][j - 1]</code></pre>
+            {% call solution() %}
+              <pre><code>def num_distinct(source, target):
+    dp = [[1] + [0] * len(target) for _ in range(len(source) + 1)]
+    for i, x in enumerate(source, 1):
+        for j, y in enumerate(target, 1):
+            dp[i][j] = dp[i - 1][j]
+            if x == y:
+                dp[i][j] += dp[i - 1][j - 1]
+    return dp[-1][-1]</code></pre>
+            {% endcall %}
+
+            {% call review('method-problem-115-review') %}
+              <p>空目标有一种空选法。两条来路按是否选中源串的当前字符划分，互不重叠。时间和空间均为 O(mn)。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+        <section id="dp-other-dimensions" class="lesson-section" data-toc>
+          <h2>2D DP · String / 单序列</h2>
+
+          {% call problem('5', 'method-problem-5') %}
+            <p>在一个字符串里找最长的连续回文片段。</p>
+            {% call example() %}
+              <p>示例输入 <code>s = 'forgeeksskeegfor'</code>，输出 <code>'geeksskeeg'</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong><code>dp[left][right]</code> 表示该闭区间内的字符串是否为回文。</strong></p>
+            <p>两端相同，且长度不超过 2 或内部已判定为回文时，当前区间成立。区间按长度从小到大处理。</p>
+
+            <figure class="problem-visual" data-grid-demo="5">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>最内层</small><strong>ss 是回文</strong></li>
+                <li><small>向两侧扩展</small><strong>kssk → eksske</strong></li>
+                <li><small>继续扩展</small><strong>得到 geeksskeeg</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>dp[left][right] = s[left] == s[right] and (
+    length &lt;= 2 or dp[left + 1][right - 1]
+)
+if dp[left][right] and length &gt; best:
+    start, best = left, length</code></pre>
+            {% call solution() %}
+              <pre><code>def longest_palindrome(s):
+    n = len(s)
+    dp = [[False] * n for _ in range(n)]
+    start = best = 0
+    for length in range(1, n + 1):
+        for left in range(n - length + 1):
+            right = left + length - 1
+            dp[left][right] = s[left] == s[right] and (
+                length &lt;= 2 or dp[left + 1][right - 1]
+            )
+            if dp[left][right] and length &gt; best:
+                start, best = left, length
+    return s[start:start + best]</code></pre>
+            {% endcall %}
+
+            {% call review('method-problem-5-review') %}
+              <p>记录最优区间的起点和长度才能返回子串。时间和空间均为 O(n²)。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+        <section id="dp-dice" class="lesson-section" data-toc>
+          <h2>其他二维状态</h2>
+
+          {% call problem('1155', 'method-problem-1155') %}
+            <p>给定骰子数量和每枚的面数，统计点数和等于目标的掷法。</p>
+            {% call example() %}
+              <p>示例输入 <code>dice = 2, faces = 6, target = 4</code>，输出 <code>3</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong><code>dp[d][total]</code> 是掷 d 枚骰子得到 total 的方案数。</strong></p>
+            <p>第 0 轮只有总和 0 可达。枚举最后一枚骰子的点数 face，再加上上一轮得到 total−face 的方案数。</p>
+
+            <figure class="problem-visual" data-grid-demo="1155">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>最后掷出 1</small><strong>前一枚是 3</strong></li>
+                <li><small>最后掷出 2</small><strong>前一枚是 2</strong></li>
+                <li><small>最后掷出 3</small><strong>前一枚是 1，合计 3 种</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>dp[d][total] = sum(
+    dp[d - 1][total - face] for face in range(1, min(faces, total) + 1)
+) % modulus</code></pre>
+            {% call solution() %}
+              <pre><code>def dice_rolls(dice, faces, target):
+    modulus = 10**9 + 7
+    dp = [[0] * (target + 1) for _ in range(dice + 1)]
+    dp[0][0] = 1
+    for d in range(1, dice + 1):
+        for total in range(1, target + 1):
+            dp[d][total] = sum(
+                dp[d - 1][total - face] for face in range(1, min(faces, total) + 1)
+            ) % modulus
+    return dp[dice][target]</code></pre>
+            {% endcall %}
+
+            {% call review('method-problem-1155-review') %}
+              <p>每轮只依赖上一轮，可滚动保存。直接填表的时间 O(dice × target × faces)，空间 O(dice × target)。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+        <section id="two-dimensional-practice" class="lesson-section" data-toc>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 相邻房子必须涂不同颜色。当前房子要涂红色，前一间只考虑另外<span class="exercise-fill"><strong>两种</strong></span>颜色的状态，取费用<span class="exercise-fill"><strong>较小</strong></span>的一项。</summary>
+            <p>分别维护每种颜色的前缀最小费用，再加当前房子的红色费用。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 统计最长递增子序列的条数时，新前驱给出更长长度就<span class="exercise-fill"><strong>替换</strong></span>当前计数，给出相同最长长度就<span class="exercise-fill"><strong>累加</strong></span>计数。</summary>
+            <p>更长的候选使旧方案失去最优性。长度一样的候选按倒数第二个下标分组，可以相加。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 网格中只走向右或向下时，走到某格的路径数等于<span class="exercise-fill"><strong>上方</strong></span>和<span class="exercise-fill"><strong>左方</strong></span>两格的路径数之和。</summary>
+            <p>最后一步只可能来自这两个方向。起点有一种空路径。</p>
+          </details>
+          <details class="exercise">
+            <summary>4. 含障碍的网格用一行数组滚动计数。遇到障碍格时，把该列状态写成<span class="exercise-fill"><strong>0</strong></span>，后续向右更新时会读到这个<span class="exercise-fill"><strong>本行</strong></span>的值。</summary>
+            <p>障碍格上的路径无法再向右或向下。旧值若不清除，就会把来自上方的路径错误地传下去。</p>
+          </details>
+          <details class="exercise">
+            <summary>5. 求全 1 最大正方形时，若当前格为 1，以它为右下角的最大边长等于上、左、左上三格边长的<span class="exercise-fill"><strong>最小值</strong></span>再加<span class="exercise-fill"><strong>1</strong></span>。</summary>
+            <p>三个方向必须同时撑得起扩展后的正方形。最后用最大边长的平方得到面积。</p>
+          </details>
+          <details class="exercise">
+            <summary>6. 求矩阵最长递增路径时，从当前格只转向数值<span class="exercise-fill"><strong>严格更大</strong></span>的相邻格。已算过的路径长度可以用<span class="exercise-fill"><strong>坐标</strong></span>记忆化。</summary>
+            <p>严格递增使依赖无法回到原格。同一坐标的后续最优长度只需求一次。</p>
+          </details>
+          <details class="exercise">
+            <summary>7. 编辑距离中，删除源串末尾字符读<span class="exercise-fill"><strong><code>dp[i - 1][j]</code></strong></span>，替换源串末尾字符读<span class="exercise-fill"><strong><code>dp[i - 1][j - 1]</code></strong></span>。两种操作都在各自的前驱值上加 1。</summary>
+            <p>删除只缩短源前缀。替换对齐两个末尾字符，所以两个前缀都缩短一位。</p>
+          </details>
+          <details class="exercise">
+            <summary>8. 最长公共子数组的状态记录连续的公共后缀。两个末项不等时，当前状态归<span class="exercise-fill"><strong>0</strong></span>，最终答案取整张表的<span class="exercise-fill"><strong>最大值</strong></span>。</summary>
+            <p>不等就断开连续匹配。最长的公共后缀可能结束在任意一对下标。</p>
+          </details>
+          <details class="exercise">
+            <summary>9. 最长公共子序列中，两个末尾字符不等时，比较删掉任意一侧末尾字符后的两个状态，取<span class="exercise-fill"><strong>较大</strong></span>值。两个末尾字符相等时，在<span class="exercise-fill"><strong>左上</strong></span>状态的长度上加 1。</summary>
+            <p>子序列允许跳过字符。末尾匹配时可把这一对字符接到较短前缀的公共子序列上。</p>
+          </details>
+          <details class="exercise">
+            <summary>10. 只允许删除字符时，把 <code>"sea"</code> 和 <code>"eat"</code> 删成相同字符串，可以都保留<span class="exercise-fill"><strong><code>"ea"</code></strong></span>，一共最少删除<span class="exercise-fill"><strong>2</strong></span>次。</summary>
+            <p>保留下来的字符串必须是公共子序列。最大公共子序列长度为 2，因此要删除 <code>3 + 3 - 2 × 2</code> 个字符。</p>
+          </details>
+          <details class="exercise">
+            <summary>11. 判断两个前缀能否交错拼成目标时，已取 <code>i</code> 和 <code>j</code> 个字符，目标串最后一个待匹配字符的下标为<span class="exercise-fill"><strong><code>i + j - 1</code></strong></span>。若两路都可能，用逻辑<span class="exercise-fill"><strong>或</strong></span>合并。</summary>
+            <p>最后一个字符可能来自任一源串。对应前驱可行且末尾字符匹配，当前状态就成立。</p>
+          </details>
+          <details class="exercise">
+            <summary>12. 数源串中有多少子序列能拼出目标串时，空目标的计数恒为<span class="exercise-fill"><strong>1</strong></span>。两个末尾字符相等时，把「使用当前字符」和「跳过当前字符」的方案数<span class="exercise-fill"><strong>相加</strong></span>。</summary>
+            <p>空目标对应一组空选法。使用和跳过当前字符的选法互不重叠。</p>
+          </details>
+          <details class="exercise">
+            <summary>13. 判断区间 <code>s[i:j + 1]</code> 是否回文，长度至少为 3 时，两端要<span class="exercise-fill"><strong>相等</strong></span>，内部区间也要是<span class="exercise-fill"><strong>回文</strong></span>。</summary>
+            <p>内部区间更短，因此可以先处理短区间。长度为 1 时一定成立，长度为 2 时直接比较两端。</p>
+          </details>
+          <details class="exercise">
+            <summary>14. 掷骰子凑目标点数时，0 枚骰子凑出 0 点有<span class="exercise-fill"><strong>1</strong></span>种方案。最后一枚掷出 <code>f</code> 点时，从上一轮总和<span class="exercise-fill"><strong><code>sum - f</code></strong></span>的计数转移。</summary>
+            <p>枚举最后一枚骰子的合法点数，并把对应前驱的计数相加。</p>
+          </details>
+        </section>
+        <footer class="source"><a href="../markdown/recursive_DP.md#2-multi-channel-dp-2d-dp">查看 Markdown 原笔记</a></footer>

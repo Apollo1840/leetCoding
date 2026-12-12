@@ -1,0 +1,54 @@
+{% from "problem.html" import problem, solution, review %}
+{% set summary %}<p>当答案依赖某个对象的位置时，把对象当键，用字典直接取回下标。</p>{% endset %}
+<section id="hash-two-sum" class="lesson-section" data-toc>
+          <h2>从目标反推查询键</h2>
+          {% call problem('1', 'hash-locator-1') %}
+            <p>给定数组和目标值，返回两个不同元素的下标，使它们的和等于目标值。</p>
+            <p class="problem-example">[2, 7, 11, 15] 中目标和为 9，返回下标 [0, 1]。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>当前值为 x，只需查历史值 target − x 的下标。</strong></p>
+            <figure class="hash-demo" data-hash-demo="two-sum">
+              <figcaption>补数搜索 · 用历史下标把一对数字连起来</figcaption>
+              <noscript>开启 JavaScript 后可操作演示。</noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>need = target - x
+if need in index:
+    return [index[need], i]
+index[x] = i</code></pre>
+            {% call solution() %}
+              <pre><code>def two_sum(nums, target):
+    index = {}
+    for i, x in enumerate(nums):
+        need = target - x
+        if need in index:
+            return [index[need], i]
+        index[x] = i
+    return []</code></pre>
+            {% endcall %}
+            {% call review() %}
+              <p>先查后写。当 target = 6 且只有一个 3 时，当前的 3 不会和自己配对。平均时间和额外空间均为 O(n)。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+
+        <section id="hash-location-rules" class="lesson-section" data-toc>
+          <h2>该保存哪个位置</h2>
+          <div class="hash-table-scroll" role="region" aria-label="同样是下标，保留策略随题意改变" tabindex="0">
+            <table class="hash-table">
+              <caption>同样是下标，保留策略随题意改变</caption>
+              <thead><tr><th scope="col">需要回答的问题</th><th scope="col">字典记录</th><th scope="col">使用时机</th></tr></thead>
+              <tbody>
+                <tr><td>互补元素在哪里？</td><td><code>数值 → 历史下标</code></td><td><a href="#hash-two-sum">1 · 两数之和</a>，先查后写</td></tr>
+                <tr><td>哪里还有一个重复字符？</td><td><code>字符 → 最新下标</code></td><td><a href="#hash-longest-substring">Longest Substring 最长无重串</a>，用最近位置跳过冲突</td></tr>
+                <tr><td>区间最早能从哪里开始？</td><td><code>前缀和 → 最早下标</code></td><td><a href="#hash-prefix">525 · 连续数组</a>，同一个键只写一次</td></tr>
+                <tr><td>覆盖某个值的全部出现，需要哪两个端点？</td><td><code>元素 → (频次, 首次, 末次)</code></td><td><a href="#hash-boundaries">697 · 数组的度</a>，同时读取两端</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <footer class="source hash-sources">
+          <a href="../markdown/DS_hash.md">查看 Markdown 原笔记</a>
+          <a href="https://chatgpt.com/share/6b182947-cb8c-83eb-9bb5-efdcc47bd327">查看共享讲解</a>
+        </footer>

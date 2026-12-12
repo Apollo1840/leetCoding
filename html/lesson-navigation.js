@@ -6,7 +6,22 @@
   const contents = document.querySelectorAll("[data-lesson-toc]");
   const defaultChapter = chapters.find((link) => link.pathname === location.pathname);
   const defaultTarget = defaultChapter && document.getElementById(defaultChapter.hash.slice(1));
-  const titleCategory = lessons[0].closest("main").dataset.lessonTitle;
+  const { lessonTitle, siteTitle } = lessons[0].closest("main").dataset;
+  let pendingTopic;
+
+  // Remember the bar before native fragment navigation scrolls to the article.
+  for (const bar of topicBars) {
+    bar.addEventListener("click", (event) => {
+      const link = event.target.closest("a");
+      if (!link || event.defaultPrevented || event.button !== 0 ||
+          event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      if (link.hash === location.hash) {
+        event.preventDefault();
+        return;
+      }
+      pendingTopic = { bar, hash: link.hash, top: bar.getBoundingClientRect().top };
+    });
+  }
 
   function setCurrent(link, active, value = "location") {
     if (active) link.setAttribute("aria-current", value);
@@ -23,6 +38,8 @@
 
   function showLesson() {
     const target = document.getElementById(location.hash.slice(1));
+    const previous = pendingTopic;
+    pendingTopic = undefined;
     const lesson = lessonFor(target) ?? lessonFor(defaultTarget) ?? lessons[0];
     const chapter = lesson.dataset.lessonGroup ?? lesson.id;
     const currentChapter = chapters.find((link) =>
@@ -30,7 +47,9 @@
     const currentBranch = currentChapter?.closest("details.tree");
     const currentTopics = topicBars.find((bar) => bar.id === lesson.dataset.lessonGroup);
 
-    for (const candidate of lessons) candidate.hidden = candidate !== lesson;
+    for (const candidate of lessons) {
+      candidate.toggleAttribute("hidden", candidate !== lesson);
+    }
     for (const link of chapters) {
       const active = link === currentChapter;
       link.classList.toggle("tree-active", active);
@@ -49,15 +68,23 @@
     }
     for (const toc of contents) {
       toc.hidden = toc.dataset.lessonToc !== lesson.id;
-      const links = [...toc.querySelectorAll("a")];
-      const activeLink = !toc.hidden && target && links.findLast((link) =>
+      const links = [...toc.querySelectorAll("a")].reverse();
+      const activeLink = !toc.hidden && target && links.find((link) =>
         document.getElementById(link.hash.slice(1))?.contains(target));
       for (const link of links) setCurrent(link, link === activeLink);
     }
 
-    if (titleCategory !== undefined) {
-      const title = lesson.querySelector("h1").textContent;
-      document.title = [title, titleCategory, "观解", "Guanjie"].filter(Boolean).join(" · ");
+    const title = lesson.querySelector("h1").textContent;
+    document.title = [title, lessonTitle, siteTitle].filter(Boolean).join(" · ");
+    if (currentTopics) {
+      // The browser may scroll to the article again after deferred scripts finish.
+      const offset = lesson.getBoundingClientRect().top - currentTopics.getBoundingClientRect().top;
+      lesson.style.scrollMarginTop = offset + "px";
+    }
+    if (previous && previous.bar === currentTopics && previous.hash === location.hash) {
+      window.scrollBy(0, currentTopics.getBoundingClientRect().top - previous.top);
+      currentTopics.querySelector("[aria-current]").focus({ preventScroll: true });
+      return;
     }
     const scrollTarget = target === lesson ? currentTopics ?? lesson : target;
     scrollTarget?.scrollIntoView();

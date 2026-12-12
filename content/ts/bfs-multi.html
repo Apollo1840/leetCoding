@@ -1,0 +1,23 @@
+{% set summary %}<p>把所有起点一起标成第 0 层，波前在同一个时钟下向外扩张。</p>{% endset %}
+<section id="bfs-multi-rule" class="lesson-section" data-toc>
+          <h2>入队规则</h2>
+          <p class="lesson-panel">每格第一次被发现对应它到所有起点中的最短距离。多个波前相遇时，先入队的一侧已给出最小距离。</p>
+          <p>1162 取海域的最大层数；934 在第二座岛首次出现在波前时，只数翻过的水格。</p>
+        </section>
+
+        <section id="bfs-multi-practice" class="lesson-section" data-toc>
+          <h2>用图看状态变化</h2>
+          <figure class="bfs-demo" data-bfs-demo="distance">
+            <figcaption>同时点亮全部起点</figcaption>
+            <noscript><p>每个起点都标为 0，其他格的数字表示首次到达距离。</p></noscript>
+          </figure>
+          <nav class="standard-map" aria-label="BFS 学习路线">
+            <a href="#bfs-1162"><strong>主例题</strong><span>观察状态何时写入队列。</span><code>打开图解与代码</code></a>
+            <a href="#bfs-934"><strong>对照练习</strong><span>对比其中的起点、边和停止条件。</span><code>打开课内链接</code></a>
+          </nav>
+        </section>
+
+        <footer class="source bfs-sources">
+          <a href="../markdown/TS_bfs.md">查看 Markdown 原笔记</a>
+          <a href="https://chatgpt.com/share/6b196de4-406c-83ed-975f-80eee2272c85">查看共享讲解</a>
+        </footer>

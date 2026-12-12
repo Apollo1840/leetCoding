@@ -1,0 +1,87 @@
+{% from "problem.html" import problem, solution, review %}
+{% set summary %}<p>堆顶给出当前可用的优先项。刚用过的候选先在堆外等待，满足相邻约束或冷却时间才回堆。</p>{% endset %}
+<section id="heap-cooldown" class="lesson-section" data-toc>
+          <h2>选了谁，暂时把谁移出候选</h2>
+          {% call problem('767', 'heap-problem-767') %}
+            <p>重新排列字符，使相邻位置字符不同。无法实现时返回空串。</p>
+            <p class="problem-example">"aab" 可重排为 "aba"，相邻字符都不同。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>刚输出的字符在堆外等待一个位置，下一次从其余字符中取剩余最多的一种。</strong></p>
+            <figure class="pq-demo" data-pq-demo="reorganize">
+              <figcaption>隔一格再归队 · 等待区拦住刚拼上的字符</figcaption>
+              <noscript><p>选出下一位后，上一位的字符才可以重新入堆。</p></noscript>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>count, char = heappop(heap)
+answer.append(char)
+if hold and hold[0] &lt; 0:
+    heappush(heap, hold)
+hold = (count + 1, char)</code></pre>
+            {% call solution() %}
+              <pre><code>from collections import Counter
+from heapq import heapify, heappop, heappush
+
+def reorganize(s):
+    heap = [(-count, char) for char, count in Counter(s).items()]
+    heapify(heap)
+    answer, hold = [], None
+    while heap:
+        count, char = heappop(heap)
+        answer.append(char)
+        if hold and hold[0] &lt; 0:
+            heappush(heap, hold)
+        hold = (count + 1, char)
+    return "".join(answer) if len(answer) == len(s) else ""</code></pre>
+            {% endcall %}
+
+            {% call review() %}
+              <p>等待位的字符要等本轮选完才回填，因此不会选到连续两个相同字符。时间 O(n log(m+1))，m 是字符种类数。</p>
+            {% endcall %}
+          {% endcall %}
+          {% call problem('621', 'heap-problem-621') %}
+            <p>每次执行一个任务，同类型两次执行之间至少隔 cooldown 个时隙。求最短总时长。</p>
+            <p class="problem-example">任务 A、A、B，冷却时间 2，可按 A、B、空闲、A 排列，耗时 4。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>用最大堆管理可执行任务，用队列管理冷却中的任务。就绪时回堆；全在冷却时跳到下一次释放。</strong></p>
+          <figure class="pq-demo" data-pq-demo="cooldown">
+            <figcaption>任务运行与解锁 · 就绪堆、冷却轨、执行轨同时更新</figcaption>
+            <noscript><p>刚执行的任务进入冷却轨，达到解锁时刻时才重新成为堆候选。</p></noscript>
+          </figure>
+            <h4>核心代码</h4>
+            <pre><code>while waiting and waiting[0][0] &lt;= time:
+    _, entry = waiting.popleft()
+    heappush(ready, entry)
+count, task = heappop(ready)</code></pre>
+            {% call solution() %}
+              <pre><code>from collections import Counter, deque
+from heapq import heapify, heappop, heappush
+
+def least_interval(tasks, cooldown):
+    ready = [(-count, task) for task, count in Counter(tasks).items()]
+    heapify(ready)
+    waiting = deque()
+    time = 0
+    while ready or waiting:
+        if not ready:
+            time = waiting[0][0]
+        while waiting and waiting[0][0] &lt;= time:
+            _, entry = waiting.popleft()
+            heappush(ready, entry)
+        count, task = heappop(ready)
+        if count &lt; -1:
+            waiting.append((time + cooldown + 1, (count + 1, task)))
+        time += 1
+    return time</code></pre>
+            {% endcall %}
+
+            {% call review() %}
+              <p>第 t 格执行后，同类最早能在 t + cooldown + 1 执行。固定冷却使任务的解锁时刻随入队顺序递增。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+
+        <footer class="source hash-sources">
+          <a href="../markdown/DS_priority_queue.md">查看 Markdown 原笔记</a>
+
+        </footer>

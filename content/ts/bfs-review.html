@@ -1,0 +1,23 @@
+{% set summary %}<p>回顾 BFS 的入队条件、分层方式与停止时机，再用三道问题检查理解。</p>{% endset %}
+<section id="bfs-review-models" class="lesson-section" data-toc>
+          <h2>回顾方法</h2>
+          <div class="bfs-models">
+            <a href="#bfs-components"><strong>连通区域</strong><span>入队时标记，队空时得到整块。</span></a>
+            <a href="#bfs-level"><strong>显式分层</strong><span>本轮只处理一开始在队里的节点。</span></a>
+            <a href="#bfs-multi"><strong>多源距离</strong><span>所有起点共享第 0 层。</span></a>
+            <a href="#bfs-reverse"><strong>逆向可达</strong><span>从出口沿反向边向内走。</span></a>
+            <a href="#bfs-topology"><strong>拓扑排序</strong><span>入度归零才可以排队。</span></a>
+          </div>
+        </section>
+
+        <section id="bfs-review-questions" class="lesson-section" data-toc>
+          <h2>自测</h2>
+          <details class="exercise"><summary>只求最大岛屿面积，要在循环中固定 len(q) 吗？</summary><p>不用。面积取决于连通格子的总数，按 FIFO 弹到空即可。</p></details>
+          <details class="exercise"><summary>第一次碰到另一座岛时，为什么不把对岸格算入桥长？</summary><p>它本来就是陆地。只数从第一座岛出发后需要翻转的水格。</p></details>
+          <details class="exercise"><summary>图中有环，普通 BFS 和 Kahn 算法各会怎样？</summary><p>普通 BFS 用已发现标记避免重复，仍能找到分量。Kahn 可以处理环外已就绪的节点，但依赖环上的节点无法都变成零入度。</p></details>
+        </section>
+
+        <footer class="source bfs-sources">
+          <a href="../markdown/TS_bfs.md">查看 Markdown 原笔记</a>
+          <a href="https://chatgpt.com/share/6b196de4-406c-83ed-975f-80eee2272c85">查看共享讲解</a>
+        </footer>

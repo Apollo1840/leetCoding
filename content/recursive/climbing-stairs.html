@@ -1,0 +1,222 @@
+{% from "problem.html" import problem, review, solution, example %}
+{% set summary %}<p>每次走一级或两级，可以数走法，也可以求到楼顶的最低花费。打家劫舍也依赖前两个状态，但它按选不选当前房屋来转移。</p>{% endset %}
+<section id="stairs-count" class="lesson-section" data-toc>
+          <h2>爬楼梯计数</h2>
+          {% call problem('70', 'climbing-stairs-card') %}
+
+            <p>每次走一级或两级，数一数能用多少种走法到顶。</p>
+
+            <figure class="coin-figure">
+              <img src="figures/climbing-stairs/climb.svg" width="380" height="210" alt="从地面到第 4 级的楼梯。最后一步可从第 2 级跨两级，也可从第 3 级跨一级。">
+              <figcaption>以 4 级楼梯为例。到顶的最后一步，可以走一级或两级。</figcaption>
+            </figure>
+
+            {% call example() %}
+              <p><code>n = 4</code> 时一共有 5 种走法。最后一步从第 3 级走来有 3 种，从第 2 级走来有 2 种。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong><code>dp[i]</code> 记录从地面走到第 <code>i</code> 级的走法数。</strong></p>
+            <p>最后走一级，就从 <code>i - 1</code> 来。最后走两级，就从 <code>i - 2</code> 来。两组加起来就是 <code>dp[i]</code>。</p>
+
+            <figure class="problem-visual">
+              <figcaption>图像演示</figcaption>
+              <div class="stair-visual">
+                <div class="stair-jump" style="--from-level: 2; --arc-top: .35rem; --arc-left: 50%; --arc-right: 11%" aria-hidden="true"><span>走 2 级</span></div>
+                <div class="stair-jump" style="--from-level: 3; --arc-top: 1.65rem; --arc-left: 70%; --arc-right: 8%" aria-hidden="true"><span>走 1 级</span></div>
+                <ol class="stair-trace" aria-label="从地面到第 4 级的走法数">
+                  <li style="--level: 0"><small>地面</small><strong>1 种</strong></li>
+                  <li style="--level: 1"><small>第 1 级</small><strong>1 种</strong></li>
+                  <li class="stair-read" style="--level: 2"><small>第 2 级</small><strong>2 种</strong></li>
+                  <li class="stair-read" style="--level: 3"><small>第 3 级</small><strong>3 种</strong></li>
+                  <li class="stair-write" style="--level: 4"><small>第 4 级</small><strong>5 种</strong></li>
+                </ol>
+              </div>
+              <p class="problem-visual-note">走到第 4 级的最后一步只有两种来路，所以把 <code>dp[2]</code> 和 <code>dp[3]</code> 相加。</p>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i in range(2, n + 1):
+    dp[i] = dp[i - 1] + dp[i - 2]</code></pre>
+
+            {% call solution() %}
+              <pre><code>def climb_stairs(n: int) -&gt; int:
+    dp = [1] * (n + 1)
+
+    for i in range(2, n + 1):
+        dp[i] = dp[i - 1] + dp[i - 2]
+
+    return dp[n]</code></pre>
+            {% endcall %}
+
+            {% call review('climbing-stairs-card-review') %}
+              <p>站在地面有一种空走法，走到第 1 级也只有一种走法，所以 <code>dp[0] = dp[1] = 1</code>。</p>
+              <p>交换走 1 级和走 2 级的先后会得到不同的走法，例如到第 3 级的 <code>1 + 2</code> 和 <code>2 + 1</code>。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+
+        <section id="stairs-cost" class="lesson-section" data-toc>
+          <h2>最小花费</h2>
+          {% call problem('746', 'stairs-cost-card', title_id='stairs-cost-title') %}
+
+            <p>可以从下标 0 或 1 开始。每次离开一个台阶时支付该阶费用，再走一级或两级。求到达楼顶的最低总花费。</p>
+
+            <figure class="coin-figure">
+              <img src="figures/climbing-stairs/cost.svg" width="380" height="226" alt="下标 0 和 1 都可作为起点。各阶费用依次是 1、100、1、1。箭头从 0 跨到 2，再跨到楼顶 4。">
+              <figcaption>沿 <code>0 → 2 → 4</code> 上楼。离开下标 0 和 2 时各付 1，总共花 2。</figcaption>
+            </figure>
+
+            {% call example() %}
+              <p><code>cost = [1, 100, 1, 1]</code> 时，楼顶在下标 4。从下标 0 出发，走 <code>0 → 2 → 4</code>，在 0 和 2 各付 1，总花费是 2。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong><code>dp[i]</code> 记录到达下标 <code>i</code> 时已经支付的最低总花费。</strong></p>
+            <p>起点可以任选，所以 <code>dp[0] = dp[1] = 0</code>。最后从 <code>i - 1</code> 或 <code>i - 2</code> 跳来，给对应的状态加上出发台阶的费用，再取较小值。</p>
+
+            <figure class="problem-visual">
+              <figcaption>图像演示 · 到达楼顶的两条来路</figcaption>
+              <div class="dp-flow" style="--columns: 5; --destination: 90%; --output-cell: 5">
+                <p class="visual-label">费用 [1, 100, 1, 1]，楼顶下标 4</p>
+                <ul class="dp-cells" role="list" aria-label="到达各下标时已经支付的最低花费">
+                  <li><code>dp[0]</code><span>0</span></li>
+                  <li><code>dp[1]</code><span>0</span></li>
+                  <li class="dp-read"><code>dp[2]</code><span>1</span><small>再付 1</small></li>
+                  <li class="dp-read"><code>dp[3]</code><span>2</span><small>再付 1</small></li>
+                  <li><code>dp[4]</code><span>待算</span></li>
+                </ul>
+                <div class="dp-flow-lines" aria-hidden="true">
+                  <i style="--source: 50%; --left: 50%; --length: 0%"></i>
+                  <i style="--source: 70%; --left: 50%; --length: 20%"></i>
+                  <strong>取 MIN</strong>
+                </div>
+                <div class="dp-flow-result">
+                  <div class="dp-write"><code>dp[4]</code><span>2</span></div>
+                </div>
+              </div>
+              <p class="problem-visual-note">从下标 2 出发花 <code>1 + 1 = 2</code>，从下标 3 出发花 <code>2 + 1 = 3</code>，取 2。</p>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i in range(2, n + 1):
+    dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2])</code></pre>
+            {% call solution() %}
+              <pre><code>def min_cost_climbing_stairs(cost: list[int]) -&gt; int:
+    n = len(cost)
+    dp = [0] * (n + 1)
+
+    for i in range(2, n + 1):
+        dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2])
+
+    return dp[n]</code></pre>
+            {% endcall %}
+            {% call review('stairs-cost-review') %}
+              <p>楼顶在最后一个台阶之后，答案取 <code>dp[len(cost)]</code>。费用发生在出发的位置，因此转移读取 <code>cost[i - 1]</code> 或 <code>cost[i - 2]</code>。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+
+        <section id="stairs-robber" class="lesson-section" data-toc>
+          <h2>打家劫舍</h2>
+          {% call problem('198', 'stairs-robber-card', title_id='stairs-robber-title') %}
+
+            <p>每间房屋有一笔金额，选中的房屋不能相邻。求能拿到的最大金额。</p>
+            {% call example() %}
+              <p><code>nums = [2, 7, 9, 3]</code> 时，选第 1 和第 3 间，得到 <code>2 + 9 = 11</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong><code>dp[i]</code> 记录只考虑前 <code>i</code> 间房屋时能拿到的最大金额。</strong></p>
+            <p>跳过第 <code>i</code> 间，沿用 <code>dp[i - 1]</code>。选第 <code>i</code> 间，就跳过它左边相邻的一间，把当前金额加到 <code>dp[i - 2]</code> 上。</p>
+
+            <figure class="problem-visual">
+              <figcaption>图像演示 · 选或跳过第 4 间</figcaption>
+              <div class="dp-flow" style="--columns: 5; --destination: 90%; --output-cell: 5">
+                <p class="visual-label">房屋金额 [2, 7, 9, 3]</p>
+                <ul class="dp-cells" role="list" aria-label="前 i 间房屋可取的最大金额">
+                  <li><code>dp[0]</code><span>0</span></li>
+                  <li><code>dp[1]</code><span>2</span></li>
+                  <li class="dp-read"><code>dp[2]</code><span>7</span><small>再加 3</small></li>
+                  <li class="dp-read"><code>dp[3]</code><span>11</span><small>跳过第 4 间</small></li>
+                  <li><code>dp[4]</code><span>待算</span></li>
+                </ul>
+                <div class="dp-flow-lines" aria-hidden="true">
+                  <i style="--source: 50%; --left: 50%; --length: 0%"></i>
+                  <i style="--source: 70%; --left: 50%; --length: 20%"></i>
+                  <strong>取 MAX</strong>
+                </div>
+                <div class="dp-flow-result">
+                  <div class="dp-write"><code>dp[4]</code><span>11</span></div>
+                </div>
+              </div>
+              <p class="problem-visual-note">选第 4 间得到 <code>7 + 3 = 10</code>，跳过它保留 11，因此写入 11。</p>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for i in range(2, n + 1):
+    dp[i] = max(dp[i - 2] + nums[i - 1], dp[i - 1])</code></pre>
+            {% call solution() %}
+              <pre><code>def rob(nums: list[int]) -&gt; int:
+    n = len(nums)
+    if n == 0:
+        return 0
+
+    dp = [0] * (n + 1)
+    dp[1] = nums[0]
+
+    for i in range(2, n + 1):
+        dp[i] = max(dp[i - 2] + nums[i - 1], dp[i - 1])
+
+    return dp[n]</code></pre>
+            {% endcall %}
+            {% call review('stairs-robber-review') %}
+              <p>第 <code>i</code> 间房屋对应数组下标 <code>i - 1</code>。每轮只依赖前两个状态，也可以用两个滚动变量保存。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+
+        <section id="stairs-summary" class="lesson-section lesson-panel closing" data-toc>
+          <h2>总结</h2>
+          <ul>
+            <li><strong>数走法用加法。</strong> 最后一步走一级与走两级分别贡献 <code>dp[i - 1]</code> 和 <code>dp[i - 2]</code>。</li>
+            <li><strong>求最低花费取最小值。</strong> 两条来路各加上出发台阶的费用。</li>
+            <li><strong>求房屋最大金额取最大值。</strong> 比较选当前房屋与跳过当前房屋的收益。</li>
+          </ul>
+        </section>
+        <section id="stairs-practice" class="lesson-section" data-toc>
+          <h2>练习</h2>
+          <section class="lesson-panel">
+            <h3>LeetCode 题单</h3>
+            <ul>
+              <li><a href="https://leetcode.com/problems/climbing-stairs/">70 · 爬楼梯</a></li>
+              <li><a href="https://leetcode.com/problems/min-cost-climbing-stairs/">746 · 使用最小花费爬楼梯</a></li>
+              <li><a href="https://leetcode.com/problems/house-robber/">198 · 打家劫舍</a></li>
+            </ul>
+          </section>
+          <details class="exercise">
+            <summary>1. 每次走一级或两级，到第 <code>i</code> 级的走法数等于 <code>dp[i - 1]</code> 和 <code>dp[i - 2]</code> 的<span class="exercise-fill"><strong>和</strong></span>。</summary>
+            <p>最后一步走一级或两级，两类走法各有一个出发台阶，可以直接相加。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 数爬楼梯的走法时，地面算第 0 级，<code>dp[0]</code> 初始化为<span class="exercise-fill"><strong>1</strong></span>，<code>dp[1]</code> 初始化为<span class="exercise-fill"><strong>1</strong></span>。</summary>
+            <p>留在地面有一种空走法，到第 1 级只有走一级这一种走法。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 求到达下标 <code>i</code> 的最低花费时，每条来路都加上<span class="exercise-fill"><strong>出发</strong></span>台阶的费用，再取两条来路中的<span class="exercise-fill"><strong>最小值</strong></span>。</summary>
+            <p>从 <code>i - 1</code> 走一级，就加 <code>cost[i - 1]</code>。从 <code>i - 2</code> 走两级，就加 <code>cost[i - 2]</code>。</p>
+          </details>
+          <details class="exercise">
+            <summary>4. 有 <code>n</code> 个收费台阶，下标从 0 开始，楼顶的下标是<span class="exercise-fill"><strong><code>n</code></strong></span>。若费用是 <code>[10, 15, 20]</code>，到楼顶的最低花费为<span class="exercise-fill"><strong>15</strong></span>。</summary>
+            <p>楼顶在最后一个收费台阶之后。从下标 1 起步，付 15 后直接跨两级到楼顶。</p>
+          </details>
+          <details class="exercise">
+            <summary>5. 若 <code>dp[i]</code> 表示前 <code>i</code> 间房屋能拿到的最大金额，跳过第 <code>i</code> 间时沿用<span class="exercise-fill"><strong><code>dp[i - 1]</code></strong></span>，选中时把这间房的金额加到<span class="exercise-fill"><strong><code>dp[i - 2]</code></strong></span>上。</summary>
+            <p>选中第 <code>i</code> 间时必须跳过相邻的第 <code>i - 1</code> 间。比较选中和跳过的收益，取较大值。</p>
+          </details>
+          <details class="exercise">
+            <summary>6. 房屋金额是 <code>[2, 1, 1, 2]</code>，相邻房屋不能同时选。选第 4 间时最多拿<span class="exercise-fill"><strong>4</strong></span>，跳过第 4 间时最多拿<span class="exercise-fill"><strong>3</strong></span>。</summary>
+            <p>选第 4 间，就跳过第 3 间，用前两间的最优收益加上第 4 间的金额，得 <code>dp[2] + 2 = 4</code>。跳过第 4 间，就沿用前三间的最优收益，选第 1 和第 3 间得 <code>dp[3] = 3</code>。</p>
+          </details>
+        </section>
+        <footer class="source"><a href="../markdown/recursive_DP.md#climbing-stairs">查看 Markdown 原笔记</a></footer>

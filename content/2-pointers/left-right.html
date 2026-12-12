@@ -1,0 +1,32 @@
+{% from "problem.html" import problem, solution, review %}
+{% set summary %}<p>把指针放在两端。每次用当前两端的信息排除一批候选，直到找到答案或没有可比的数对。</p>{% endset %}
+<section class="lesson-section" id="pointer-167" data-toc>
+          {% call problem('167', 'pointer-167-card', title_id='pointer-167-title', level=2) %}
+            <p>在非递减数组中找到两个不同位置，使对应元素之和等于目标值。</p>
+            <p class="problem-prompt">两端的和太大，该移动哪一边？</p>
+            <p class="problem-example"><code>nums = [2, 7, 11, 15]</code>，<code>target = 9</code>，返回从 1 开始的下标 <code>[1, 2]</code>。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><code>left</code> 和 <code>right</code> 夹住仍可能组成答案的下标。初始放在两端。</p>
+            <h4>为什么可以移动</h4>
+            <p>和太大时，右端已搭配区间里最小的数，换别的搭档只会更大，可以排除右端。同理，和太小时，左端就算搭配最大的数也不够，可以排除左端。</p>
+            <figure class="problem-visual" data-pointer-demo="pointer-167">
+              <figcaption>指针移动演示</figcaption>
+              <p class="problem-visual-note" data-pointer-fallback>右端从 15 移到 11，再移到 7。这时 2 + 7 = 9。</p>
+            </figure>
+            {% call solution() %}
+              <pre><code>def two_sum_sorted(nums, target):
+    left, right = 0, len(nums) - 1
+    while left &lt; right:
+        total = nums[left] + nums[right]
+        if total == target:
+            return [left + 1, right + 1]
+        if total &lt; target:
+            left += 1
+        else:
+            right -= 1
+    return []</code></pre>
+            {% endcall %}
+            {% call review() %}<p>每次移动前，先说明为什么整类候选都可以排除。两指针单向移动，时间 O(n)，额外空间 O(1)。</p>{% endcall %}
+          {% endcall %}
+        </section>
+        <footer class="source"><a href="../markdown/2pointers_leftRight.md">左右指针原笔记</a> · <a href="#slow-fast">下一篇：SF · 快慢指针</a></footer>

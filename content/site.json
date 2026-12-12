@@ -1,0 +1,347 @@
+{
+  "brand": "观解",
+  "subtitle": "Guanjie",
+  "language": "zh-CN",
+  "overview": "综述",
+  "toc": "本页目录",
+  "sections": [
+    {
+      "label": "Method",
+      "children": [
+        {
+          "label": "DS",
+          "page": "ds",
+          "children": [
+            {
+              "id": "hash-branch",
+              "label": "哈希集合和哈希表",
+              "children": [
+                {
+                  "article": "hash",
+                  "title": "概念"
+                },
+                {
+                  "id": "hash-methodology",
+                  "label": "Methodology",
+                  "children": [
+                    {
+                      "article": "hash-visited",
+                      "title": "Visited"
+                    },
+                    {
+                      "article": "hash-existence",
+                      "title": "Existence"
+                    },
+                    {
+                      "article": "hash-counter",
+                      "title": "Counter"
+                    },
+                    {
+                      "article": "hash-locator",
+                      "title": "Locator"
+                    }
+                  ]
+                },
+                {
+                  "article": "hash-classic",
+                  "title": "Classic"
+                }
+              ]
+            },
+            {
+              "id": "heap-branch",
+              "label": "优先队列",
+              "children": [
+                {
+                  "article": "heap",
+                  "title": "概念与基础代码"
+                },
+                {
+                  "id": "heap-methodology",
+                  "label": "Methodology",
+                  "children": [
+                    {
+                      "article": "heap-all-in",
+                      "title": "全量入堆"
+                    },
+                    {
+                      "article": "heap-replace",
+                      "title": "取出并回填"
+                    },
+                    {
+                      "article": "heap-deferred",
+                      "title": "延迟回填"
+                    },
+                    {
+                      "article": "heap-top-k",
+                      "title": "固定容量 Top K"
+                    },
+                    {
+                      "article": "heap-frontier",
+                      "title": "有序前沿"
+                    }
+                  ]
+                },
+                {
+                  "article": "heap-classic",
+                  "title": "Classic"
+                }
+              ]
+            },
+            {
+              "article": "others",
+              "title": "栈、并查集与 Trie"
+            }
+          ]
+        },
+        {
+          "label": "TS",
+          "page": "ts",
+          "children": [
+            {
+              "id": "bfs-branch",
+              "label": "BFS 广度优先搜索",
+              "children": [
+                {
+                  "article": "bfs",
+                  "title": "概念与基础代码"
+                },
+                {
+                  "id": "bfs-methodology",
+                  "label": "Methodology",
+                  "children": [
+                    {
+                      "article": "bfs-components",
+                      "title": "连通区域"
+                    },
+                    {
+                      "article": "bfs-level",
+                      "title": "显式分层"
+                    },
+                    {
+                      "article": "bfs-multi",
+                      "title": "多源距离"
+                    },
+                    {
+                      "article": "bfs-reverse",
+                      "title": "逆向可达"
+                    },
+                    {
+                      "article": "bfs-topology",
+                      "title": "拓扑排序"
+                    }
+                  ]
+                },
+                {
+                  "id": "bfs-classic",
+                  "label": "Classic",
+                  "children": [
+                    {
+                      "article": "bfs-grid",
+                      "title": "岛屿图"
+                    },
+                    {
+                      "article": "bfs-fill",
+                      "title": "图像染色"
+                    },
+                    {
+                      "article": "bfs-layers",
+                      "title": "树的层序遍历"
+                    },
+                    {
+                      "article": "bfs-graphs",
+                      "title": "图可达性与拓扑"
+                    },
+                    {
+                      "article": "bfs-water",
+                      "title": "逆向水流"
+                    },
+                    {
+                      "article": "bfs-review",
+                      "title": "总结与自测"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "article": "dfs",
+              "title": "深度优先搜索（DFS）",
+              "label": "深度优先搜索"
+            },
+            {
+              "id": "backtracking-branch",
+              "label": "DFS 回溯",
+              "children": [
+                {
+                  "article": "backtracking",
+                  "title": "综述",
+                  "label": "综述"
+                },
+                {
+                  "article": "backtracking-tutorial",
+                  "title": "互动教程",
+                  "label": "互动教程",
+                  "page": "dfs-backtracking",
+                  "style": "bt-lesson"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "2-pointers",
+          "page": "2-pointers",
+          "children": [
+            {
+              "article": "overview",
+              "title": "2-pointers 双指针",
+              "label": "综述"
+            },
+            {
+              "article": "left-right",
+              "title": "LR · 左右指针"
+            },
+            {
+              "article": "slow-fast",
+              "title": "SF · 快慢指针"
+            },
+            {
+              "article": "binary-search",
+              "title": "BS · 二分"
+            },
+            {
+              "article": "two-arrays",
+              "title": "双序列扫描"
+            }
+          ]
+        },
+        {
+          "label": "Recursive",
+          "page": "recursive",
+          "children": [
+            {
+              "article": "divide-and-conquer",
+              "title": "分治"
+            },
+            {
+              "article": "reduce-and-conquer",
+              "title": "减治"
+            },
+            {
+              "id": "prerequisites-branch",
+              "label": "DP",
+              "children": [
+                {
+                  "article": "prerequisites",
+                  "title": "Prerequisites & Ideology"
+                },
+                {
+                  "id": "methodology",
+                  "label": "Methodology",
+                  "children": [
+                    {
+                      "article": "standard-dp",
+                      "title": "Standard DP"
+                    },
+                    {
+                      "article": "2d-dp",
+                      "title": "2D DP"
+                    },
+                    {
+                      "article": "multiple-rounds-dp",
+                      "title": "Multiple-rounds DP"
+                    },
+                    {
+                      "article": "alternative-dp",
+                      "title": "Alternative DP"
+                    },
+                    {
+                      "article": "hashmap-dp",
+                      "title": "Hashmap DP"
+                    }
+                  ]
+                },
+                {
+                  "id": "classic",
+                  "label": "Classic",
+                  "children": [
+                    {
+                      "article": "coins-change",
+                      "title": "Coins Change"
+                    },
+                    {
+                      "article": "climbing-stairs",
+                      "title": "Climbing Stairs"
+                    },
+                    {
+                      "article": "jump-game",
+                      "title": "Jump Game"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "pages": {
+    "recursive": {
+      "styles": [
+        "recursive.css"
+      ],
+      "scripts": [
+        "recursive.js",
+        "standard-dp.js",
+        "dp-grids.js"
+      ],
+      "description": "观解算法知识库 · 分治、减治与动态规划的基本原理、解题方法和经典题型。",
+      "toc_id": "coins-toc"
+    },
+    "ts": {
+      "styles": [
+        "ts-bfs.css"
+      ],
+      "scripts": [
+        "ts-bfs.js"
+      ],
+      "description": "观解算法知识库 · BFS 队列、分层、多源距离、逆向搜索与拓扑排序。"
+    },
+    "ds": {
+      "styles": [
+        "ds-hash.css",
+        "ds-heap.css"
+      ],
+      "scripts": [
+        "ds-hash-demos.js",
+        "ds-heap.js"
+      ],
+      "description": "观解算法知识库 · 哈希集合、哈希表与优先队列的概念、方法和经典题型。"
+    },
+    "2-pointers": {
+      "styles": [
+        "two-pointers.css"
+      ],
+      "scripts": [
+        "two-pointers.js"
+      ]
+    },
+    "dfs-backtracking": {
+      "styles": [
+        "dfs-backtracking.css"
+      ],
+      "scripts": [
+        "dfs-backtracking.js"
+      ],
+      "description": "用决策树、动态路径和八道经典题学习 DFS 回溯。"
+    }
+  },
+  "data": {
+    "problems": "problems.json"
+  },
+  "styles": [
+    "problem-card.css"
+  ]
+}

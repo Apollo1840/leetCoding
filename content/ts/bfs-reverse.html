@@ -1,0 +1,23 @@
+{% set summary %}<p>已知出口或汇点时，可以沿反向边从目标出发，一次找齐所有能到它的位置。</p>{% endset %}
+<section id="bfs-reverse-rule" class="lesson-section" data-toc>
+          <h2>入队规则</h2>
+          <p class="lesson-panel">1020 的陆地连通无向，从边界陆地反向清除；417 的水流有方向，从海岸反推时只走到等高或更高处。</p>
+          <p>两片海分别得到一份逆向可达集合。格子要同时属于两份集合，才可以流向两片海。</p>
+        </section>
+
+        <section id="bfs-reverse-practice" class="lesson-section" data-toc>
+          <h2>用图看状态变化</h2>
+          <figure class="bfs-demo" data-bfs-demo="enclaves">
+            <figcaption>从出口向内标记</figcaption>
+            <noscript><p>最后剩下的是无法经由陆地到达外边的格子。</p></noscript>
+          </figure>
+          <nav class="standard-map" aria-label="BFS 学习路线">
+            <a href="#bfs-1020"><strong>主例题</strong><span>观察状态何时写入队列。</span><code>打开图解与代码</code></a>
+            <a href="#bfs-417"><strong>对照练习</strong><span>对比其中的起点、边和停止条件。</span><code>打开课内链接</code></a>
+          </nav>
+        </section>
+
+        <footer class="source bfs-sources">
+          <a href="../markdown/TS_bfs.md">查看 Markdown 原笔记</a>
+          <a href="https://chatgpt.com/share/6b196de4-406c-83ed-975f-80eee2272c85">查看共享讲解</a>
+        </footer>

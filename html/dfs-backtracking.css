@@ -1,7 +1,5 @@
 .bt-method { padding-inline-start: 1.4rem; }
 .bt-method li + li { margin-top: .45rem; }
-.bt-case + .bt-case { margin-top: 1rem; }
-.bt-case .problem-card-header span { color: var(--muted); font-size: .86rem; }
 .bt-sources { margin-top: 1.25rem; }
 
 .bt-player {

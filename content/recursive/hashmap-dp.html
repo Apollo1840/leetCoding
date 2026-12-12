@@ -1,0 +1,81 @@
+{% from "problem.html" import problem, review, solution, example %}
+{% set summary %}<p>递归遇到同一个子问题时，用状态作键查询缓存，按需保存实际求值的状态。</p>{% endset %}
+<section id="hashmap-cache" class="lesson-section" data-toc>
+          <h2>哈希表记忆化</h2>
+          <p>先确定哪些信息能唯一决定子问题，把它们编码成字典键，例如元组或位掩码。进入递归时先查缓存，未命中时根据边界和子问题求值，返回前存入字典。用 <code>key in memo</code> 检查是否已算过，可以正确取回 <code>False</code> 或 <code>0</code>。</p>
+        </section>
+        <section id="hashmap-can-i-win" class="lesson-section" data-toc>
+          <h2>位掩码与缓存</h2>
+
+          {% call problem('464', 'method-problem-464') %}
+            <p>两人轮流选互不重复的整数，先使累计和达到或超过目标的人赢。判断先手能否保证获胜。</p>
+            {% call example() %}
+              <p>示例输入 <code>max_number = 3, target = 4</code>，输出 <code>False</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>位掩码 <code>used</code> 标识已用数字集合，<code>memo[used]</code> 记录轮到当前玩家时能否赢。</strong></p>
+            <p>同一集合决定相同的累计和与剩余候选。若一个选项可以立即达标，或让对手进入必败态，当前状态就为真。</p>
+
+            <figure class="problem-visual" data-grid-demo="464">
+              <figcaption>状态依赖图</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>先选 1</small><strong>对手选 3 达标</strong></li>
+                <li><small>先选 2</small><strong>对手选 3 达标</strong></li>
+                <li><small>先选 3</small><strong>对手选 1 达标</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>if used in memo:
+    return memo[used]
+for choice in range(1, max_number + 1):
+    bit = 1 &lt;&lt; (choice - 1)
+    if used &amp; bit:
+        continue
+    if choice &gt;= remaining or not wins(used | bit, remaining - choice):
+        memo[used] = True
+        return True
+memo[used] = False
+return False</code></pre>
+            {% call solution() %}
+              <pre><code>def can_i_win(max_number, target):
+    if target &lt;= 0:
+        return True
+    if max_number * (max_number + 1) // 2 &lt; target:
+        return False
+    memo = {}
+
+    def wins(used, remaining):
+        if used in memo:
+            return memo[used]
+        for choice in range(1, max_number + 1):
+            bit = 1 &lt;&lt; (choice - 1)
+            if used &amp; bit:
+                continue
+            if choice &gt;= remaining or not wins(used | bit, remaining - choice):
+                memo[used] = True
+                return True
+        memo[used] = False
+        return False
+
+    return wins(0, target)</code></pre>
+            {% endcall %}
+
+            {% call review('method-problem-464-review') %}
+              <p>先排除所有数字加起来仍不够的情况。设最大可选数为 m，最坏时间 O(m × 2^m)，空间 O(2^m)。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+        <section id="hashmap-practice" class="lesson-section" data-toc>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 记忆化搜索中，不同调用若具有相同的<span class="exercise-fill"><strong>状态键</strong></span>，就应复用结果。缓存里也应保存已经算出的<span class="exercise-fill"><strong>失败</strong></span>结果。</summary>
+            <p>状态键必须包含决定后续结果的信息。若漏存失败结果，同一个失败分支可能反复搜索。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 在两人轮流选数、每个数只能用一次的游戏中，目标固定后，可用<span class="exercise-fill"><strong>已选数字的位掩码</strong></span>作缓存键。若存在一步让对手处于<span class="exercise-fill"><strong>必败</strong></span>状态，当前玩家可以获胜。</summary>
+            <p>已选数字决定了累计和与剩余目标，同一掩码也确定了剩余可选数字。若某一步直接达到目标，当前玩家同样获胜。</p>
+          </details>
+        </section>
+        <footer class="source"><a href="../markdown/recursive_DP.md#extra-2-hashmap-dp">查看 Markdown 原笔记</a></footer>

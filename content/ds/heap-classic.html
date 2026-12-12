@@ -1,0 +1,417 @@
+{% from "problem.html" import problem, solution, review %}
+{% set summary %}<p>堆顶可以是最早释放的资源、最早到达的路径候选，也可以是当前最高的建筑。先明确根表示什么，再确定何时写入、何时丢弃。</p>{% endset %}
+<section id="heap-sections" class="lesson-section" data-toc>
+          <h2>Sections · 先释放，再占用</h2>
+          <p>把区间看成半开区间 <code>[start, end)</code>。按 <code>start</code> 排序，堆用 <code>end</code> 决定最先释放谁。会议的权重是 1 间房，拼车的权重是一组人的人数。<a href="../markdown/special_topics/sections.md">更多区间题型</a></p>
+          {% call problem('253', 'heap-problem-253') %}
+            <p>给定会议区间，计算安排全部会议所需的最少房间数。</p>
+            <p class="problem-example">[0, 3) 和 [3, 6) 首尾相接，只需 1 间会议室。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>按开始时间扫描。最早能空出的房间在堆顶，结束时间不晚于当前开始时间时可以复用。</strong></p>
+          <figure class="pq-demo" data-pq-demo="rooms">
+            <figcaption>同一条时间线 · 对照已分配房间和正在开的会议</figcaption>
+            <noscript><p>一条轨道代表一间房。会议结束时刻等于下一场开始时刻时，房间可以复用。</p></noscript>
+          </figure>
+            <h4>核心代码</h4>
+            <pre><code>if release and release[0] &lt;= start:
+    heapreplace(release, end)
+else:
+    heappush(release, end)</code></pre>
+            {% call solution() %}
+              <pre><code>from heapq import heappush, heapreplace
+
+def min_meeting_rooms(intervals):
+    release = []
+    for start, end in sorted(intervals):
+        if release and release[0] &lt;= start:
+            heapreplace(release, end)
+        else:
+            heappush(release, end)
+    return len(release)</code></pre>
+            {% endcall %}
+
+            {% call review() %}
+              <p>堆里每个条目代表一间已分配房间的可用时刻。此法每次只复用一间，保留别的已空房间仍正确。如果改成清空所有结束的会议，堆的语义是活跃会议，答案须取历史最大堆大小。时间 O(n log n)。</p>
+              <p>也可以把开始和结束时间分别排序，用双指针按时间扫描。开始一场加 1，结束一场减 1，同一时刻先减后加。计数的峰值就是最少房间数。<a href="2-pointers.html#pointer-253">查看会议室 II 的双指针演示与代码</a></p>
+            {% endcall %}
+          {% endcall %}
+          {% call problem('1094', 'heap-problem-1094') %}
+            <p>每组 passengers 人从 start 上车、在 end 下车，判断是否超过容量。</p>
+            <p class="problem-example">两名乘客从 1 坐到 5，另三名从 3 坐到 7，容量 4 无法满足。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>堆存 (下车点, 人数)。来到上车点，先释放所有已结束的行程，再把这一组加进去。</strong></p>
+          <figure class="pq-demo" data-pq-demo="carpool">
+            <figcaption>车辆容量 · 一整组人先下车，车座再接下一组</figcaption>
+            <noscript><p>同站下车的人先离开。车内人数是当前活动区间的权重之和。</p></noscript>
+          </figure>
+            <h4>核心代码</h4>
+            <pre><code>while dropoffs and dropoffs[0][0] &lt;= start:
+    _, leaving = heappop(dropoffs)
+    onboard -= leaving
+heappush(dropoffs, (end, passengers))
+onboard += passengers</code></pre>
+            {% call solution() %}
+              <pre><code>from heapq import heappop, heappush
+
+def car_pooling(trips, capacity):
+    dropoffs, onboard = [], 0
+    for passengers, start, end in sorted(trips, key=lambda trip: trip[1]):
+        while dropoffs and dropoffs[0][0] &lt;= start:
+            _, leaving = heappop(dropoffs)
+            onboard -= leaving
+        heappush(dropoffs, (end, passengers))
+        onboard += passengers
+        if onboard &gt; capacity:
+            return False
+    return True</code></pre>
+            {% endcall %}
+
+            {% call review() %}
+              <p>每段是带权区间 [start, end)，同位置先下后上。把 p 人拆成 p 段等价于会议室问题，但一张 (end, p) 就能保存全部权重，避免按乘客数扩张。时间 O(n log n)。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+
+        <section id="heap-network" class="lesson-section" data-toc>
+          <h2>Dijkstra · 按累计到达时间扩展</h2>
+          <div class="pq-contrast" aria-label="最少边数和最短旅行时间">
+            <div><small>一跳直达</small><strong>A → C</strong><span>1 条边 · 时间 6</span></div>
+            <div><small>两跳绕行</small><strong>A → B → C</strong><span>2 条边 · 时间 3</span></div>
+          </div>
+          <p>普通 BFS 按走过的边数分层。边权不同时，边少的路线可能更慢。Dijkstra 把“已经走了多久”当优先级，因此图上的 <code>B → C</code> 边权 1 要加上到 B 的时间 2，得到候选 <code>(3, C)</code>。</p>
+          {% call problem('743', 'heap-classic-743') %}
+            <p>给定带非负权重的有向图，从源点 k 发信号。求所有节点收到信号的最早时刻，有节点不可达时返回 −1。</p>
+            <p class="problem-example">边 1 → 2 耗时 2，2 → 3 耗时 1，从 1 发出信号，3 个单位时间后全部收到。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>每张票是 (累计到达时间, 节点)。节点第一次出堆时锁定最短距离。最后收到信号的节点决定答案。</strong></p>
+          <figure id="heap-743-demo" class="pq-demo" data-pq-demo="network">
+            <figcaption>同步对照 · 信号如何沿边传播，两种 Dijkstra 在哪一刻筛掉候选</figcaption>
+            <noscript><p>比较 dist 与 visited 的写入时机。绕道可能让同一节点更早收到信号，旧候选留在堆中直到弹出时跳过。</p></noscript>
+          </figure>
+            <h4>核心代码</h4>
+            <pre><code>time, node = heappop(heap)
+if node in visited:
+    continue
+visited[node] = time
+for neighbor, weight in graph[node]:
+    if neighbor not in visited:
+        heappush(heap, (time + weight, neighbor))</code></pre>
+            {% call solution() %}
+              <pre><code>from collections import defaultdict
+from heapq import heappop, heappush
+
+def network_delay(times, n, source):
+    graph = defaultdict(list)
+    for u, v, weight in times:
+        graph[u].append((v, weight))
+    heap = [(0, source)]
+    visited = {}
+
+    while heap:
+        time, node = heappop(heap)
+        if node in visited:
+            continue
+        visited[node] = time
+        for neighbor, weight in graph[node]:
+            if neighbor not in visited:
+                heappush(heap, (time + weight, neighbor))
+
+    return max(visited.values()) if len(visited) == n else -1</code></pre>
+            {% endcall %}
+          <details class="problem-card-details">
+             <summary>对照代码 · 标准 dist 松弛版</summary>
+             <pre><code>from collections import defaultdict
+from heapq import heappop, heappush
+
+def network_delay_relaxation(times, n, source):
+    graph = defaultdict(list)
+    for u, v, weight in times:
+        graph[u].append((v, weight))
+    heap = [(0, source)]
+    dist = {source: 0}
+
+    while heap:
+        time, node = heappop(heap)
+        if time &gt; dist[node]:
+            continue
+        for neighbor, weight in graph[node]:
+            arrive = time + weight
+            if arrive &lt; dist.get(neighbor, float("inf")):
+                dist[neighbor] = arrive
+                heappush(heap, (arrive, neighbor))
+
+    return max(dist.values()) if len(dist) == n else -1</code></pre>
+           </details>
+            {% call review() %}
+              <p>边权非负，所以仍在路上的候选继续前进时，累计代价只会持平或增加。若有更短路径，它跨出已确定集合的第一个候选会更早出堆。每条边最多提供一次新候选，时间 O(V + E log(E+1))，空间 O(V + E)。</p>
+            {% endcall %}
+          {% endcall %}
+          <div class="pq-table-wrap" role="region" aria-label="两种实现记录距离的时机" tabindex="0">
+            <table class="pq-table">
+              <caption>两种实现记录距离的时机</caption>
+              <thead><tr><th scope="col">动作</th><th scope="col">标准版 dist</th><th scope="col">简化版 visited</th></tr></thead>
+              <tbody>
+                <tr><td>发现更短路线</td><td>立即改写暂定距离并入堆</td><td>目标节点未确定就先入堆</td></tr>
+                <tr><td>弹出旧路线</td><td>若比 dist 中的记录更长则跳过</td><td>若节点已经确定则跳过</td></tr>
+                <tr><td>字典值的语义</td><td>目前发现的最短值，可降低</td><td>最短值已经确定，写入一次</td></tr>
+                <tr><td>743 的最终答案</td><td><code>max(dist.values())</code></td><td><code>max(visited.values())</code></td></tr>
+              </tbody>
+            </table>
+          </div><p>可以在发现路线时更新 <code>dist</code>。用简化版时，只有出堆才能写 <code>visited</code>，否则第一次发现 C 的距离 6 会阻止它被距离 3 的路线改进。图中的字母对应示例节点编号 A=1、B=2、C=3、D=4、E=5。</p>
+        </section>
+
+        <section id="heap-state-graphs" class="lesson-section" data-toc>
+          <h2>图搜索变式 · 状态与代价一起改</h2>
+          {% call problem('787', 'heap-problem-787') %}
+            <p>至多中转 K 次，从 src 飞到 dst，求最低费用。</p>
+            <p class="problem-example">直飞费用 9，经一次中转费用 3 + 4。允许一次中转时最低费用为 7。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>同城而已用航班数不同，是不同状态。堆票为 (费用, 城市, 已用航班数)，预算上限是 k + 1 条边。</strong></p>
+          <figure class="pq-demo" data-pq-demo="flights">
+            <figcaption>分层航线 · 同一个城市出现于不同航班预算层</figcaption>
+            <noscript><p>廉价路线可能已经用完航班预算；保留不同的 (城市, 已用航班数) 才能到达终点。</p></noscript>
+          </figure>
+            <h4>核心代码</h4>
+            <pre><code>if (node, used) in visited:
+    continue
+if node == dst:
+    return cost
+visited.add((node, used))
+if used &lt; k + 1:
+    for neighbor, price in graph[node]:
+        heappush(heap, (cost + price, neighbor, used + 1))</code></pre>
+            {% call solution() %}
+              <pre><code>from collections import defaultdict
+from heapq import heappop, heappush
+
+def cheapest_flight(n, flights, src, dst, k):
+    graph = defaultdict(list)
+    for u, v, price in flights:
+        graph[u].append((v, price))
+    heap = [(0, src, 0)]
+    visited = set()
+    while heap:
+        cost, node, used = heappop(heap)
+        if (node, used) in visited:
+            continue
+        if node == dst:
+            return cost
+        visited.add((node, used))
+        if used &lt; k + 1:
+            for neighbor, price in graph[node]:
+                heappush(heap, (cost + price, neighbor, used + 1))
+    return -1</code></pre>
+            {% endcall %}
+
+            {% call review() %}
+              <p>先检查是否到终点，再检查能否继续扩展。刚好用完航班预算到达终点仍合法。每个城市最多分成 k+2 个状态层。</p>
+            {% endcall %}
+          {% endcall %}
+          {% call problem('847', 'heap-problem-847') %}
+            <p>可从任意节点开始，允许重复经过节点，求访问所有节点的最少步数。</p>
+            <p class="problem-example">链 0 — 1 — 2 从一端走到另一端，最少走 2 条边。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>搜索状态是 (当前节点, 已访问集合)，用 bitmask 表示集合。边每条耗时一，多个起点同时进入 BFS。</strong></p>
+            <figure class="pq-demo" data-pq-demo="visit-all">
+              <figcaption>点亮整张地图 · 同一个位置可以带着不同的访问记录</figcaption>
+              <noscript><p>从星形图不同叶子回到中心时，位置相同，已经访问的叶子不同。</p></noscript>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>next_mask = mask | (1 &lt;&lt; neighbor)
+state = (neighbor, next_mask)
+if state not in seen:
+    seen.add(state)
+    queue.append((neighbor, next_mask, steps + 1))</code></pre>
+            {% call solution() %}
+              <pre><code>from collections import deque
+
+def shortest_visit_all(graph):
+    n = len(graph)
+    if n &lt;= 1:
+        return 0
+    target = (1 &lt;&lt; n) - 1
+    queue = deque((node, 1 &lt;&lt; node, 0) for node in range(n))
+    seen = {(node, mask) for node, mask, _ in queue}
+    while queue:
+        node, mask, steps = queue.popleft()
+        if mask == target:
+            return steps
+        for neighbor in graph[node]:
+            next_mask = mask | (1 &lt;&lt; neighbor)
+            state = (neighbor, next_mask)
+            if state not in seen:
+                seen.add(state)
+                queue.append((neighbor, next_mask, steps + 1))
+    return -1</code></pre>
+            {% endcall %}
+
+            {% call review() %}
+              <p>PQ-guided BFS 也可以把 (步数, 节点, 状态掩码) 放入最小堆。这里单位边权使 FIFO 就能按步数展开，省掉堆的对数开销。共有 O(V · 2^V) 个状态，时间 O((V+E) · 2^V)。</p>
+            {% endcall %}
+          {% endcall %}
+          {% call problem('778', 'heap-problem-778') %}
+            <p>从左上游到右下，水位至少覆盖路径上的所有格子。求最早可以到达的水位。</p>
+            <p class="problem-example">高度网格 [[0, 2], [1, 3]] 在水位 3 时首次连通两个对角端点。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>路径优先级是沿途最高海拔。到邻格时用 max(水位, 邻格海拔) 更新代价。</strong></p>
+          <figure class="pq-demo" data-pq-demo="swim">
+            <figcaption>涨水地形 · 低地先连通，绕过代价高的山脊</figcaption>
+            <noscript><p>当前水位允许通过已淹没地势。堆把所需水位最低的候选格放在前面。</p></noscript>
+          </figure>
+            <h4>核心代码</h4>
+            <pre><code>candidate = max(level, grid[nr][nc])
+if candidate &lt; dist.get((nr, nc), float("inf")):
+    dist[nr, nc] = candidate
+    heappush(heap, (candidate, nr, nc))</code></pre>
+            {% call solution() %}
+              <pre><code>from heapq import heappop, heappush
+
+def swim_in_water(grid):
+    n = len(grid)
+    heap = [(grid[0][0], 0, 0)]
+    dist = {(0, 0): grid[0][0]}
+    while heap:
+        level, r, c = heappop(heap)
+        if level &gt; dist[r, c]:
+            continue
+        if (r, c) == (n - 1, n - 1):
+            return level
+        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nr, nc = r + dr, c + dc
+            if 0 &lt;= nr &lt; n and 0 &lt;= nc &lt; n:
+                candidate = max(level, grid[nr][nc])
+                if candidate &lt; dist.get((nr, nc), float("inf")):
+                    dist[nr, nc] = candidate
+                    heappush(heap, (candidate, nr, nc))</code></pre>
+            {% endcall %}
+
+            {% call review() %}
+              <p>和 743 一样，扩展路径不会让优先级变小。这里用 max 代替加法，最先确定的终点即答案。n×n 网格的复杂度为 O(n² log(n+1)) 时间、O(n²) 空间。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+
+        <section id="heap-other-classics" class="lesson-section" data-toc>
+          <h2>其他经典 · 解锁、归并与扫线</h2>
+          {% call problem('502', 'heap-problem-502') %}
+            <p>初始资本为 w，最多选 k 个项目，每个项目有最低启动资本和利润。求最大最终资本。</p>
+            <p class="problem-example">初始资金 0，两个项目门槛 0、1，利润 1、2。依次完成后资金为 3。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>先按门槛排序，把当前负担得起的项目全部送入利润大顶堆，每轮只做利润最高的。</strong></p>
+          <figure class="pq-demo" data-pq-demo="ipo">
+            <figcaption>资本门槛 · 拉高资本线，解锁利润堆中的新选项</figcaption>
+            <noscript><p>资本够用后项目才进入利润堆，每轮取利润最高者。</p></noscript>
+          </figure>
+            <h4>核心代码</h4>
+            <pre><code>while i &lt; len(projects) and projects[i][0] &lt;= capital:
+    heappush(ready, -projects[i][1])
+    i += 1
+if not ready:
+    break
+capital -= heappop(ready)</code></pre>
+            {% call solution() %}
+              <pre><code>from heapq import heappop, heappush
+
+def maximize_capital(k, capital, profits, costs):
+    projects = sorted(zip(costs, profits))
+    ready = []
+    i = 0
+    for _ in range(k):
+        while i &lt; len(projects) and projects[i][0] &lt;= capital:
+            heappush(ready, -projects[i][1])
+            i += 1
+        if not ready:
+            break
+        capital -= heappop(ready)
+    return capital</code></pre>
+            {% endcall %}
+
+            {% call review() %}
+              <p>资本门槛控制何时入堆，利润控制何时出堆。非负利润使选最高利润永远不会减少下一轮的可选集合。</p>
+            {% endcall %}
+          {% endcall %}
+          {% call problem('378', 'heap-problem-378') %}
+            <p>行和列都已排序，找矩阵第 K 小的元素，重复值也占名次。</p>
+            <p class="problem-example">有序矩阵 [[1, 3], [2, 4]] 的第 3 小元素是 3。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>复用 373 的有序前沿。堆保存每行还未取出的最小格，弹出后推进该行。</strong></p>
+
+            <h4>核心代码</h4>
+            <pre><code>value, r, c = heappop(heap)
+if c + 1 &lt; len(matrix[r]):
+    heappush(heap, (matrix[r][c + 1], r, c + 1))</code></pre>
+            {% call solution() %}
+              <pre><code>from heapq import heapify, heappop, heappush
+
+def kth_smallest(matrix, k):
+    heap = [(row[0], r, 0) for r, row in enumerate(matrix[:k])]
+    heapify(heap)
+    for _ in range(k):
+        value, r, c = heappop(heap)
+        if c + 1 &lt; len(matrix[r]):
+            heappush(heap, (matrix[r][c + 1], r, c + 1))
+    return value</code></pre>
+            {% endcall %}
+
+            {% call review() %}
+              <p>左列升序，因此只需打开前 min(k, 行数) 行。堆的大小最多为打开的行数；也可对值域二分，按不大于中值的格数定位。</p>
+            {% endcall %}
+          {% endcall %}
+          {% call problem('218', 'heap-problem-218') %}
+            <p>给定建筑的左右边界和高度，输出从左到右的天际线转折点。</p>
+            <p class="problem-example">一栋楼从 2 到 5，高度为 3，天际线关键点为 [[2, 3], [5, 0]]。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>扫描所有建筑端点。堆存 (-高度, 右端点)，弹掉堆顶已到期的建筑，只在最高高度变化时记录。</strong></p>
+          <figure class="pq-demo" data-pq-demo="skyline">
+            <figcaption>一束光扫过建筑群 · 从屋顶轮廓读转折点</figcaption>
+            <noscript><p>扫描线处只读取仍覆盖当前位置的最高楼，最高楼变化才画一个轮廓转折。</p></noscript>
+          </figure>
+            <h4>核心代码</h4>
+            <pre><code>while heap[0][1] &lt;= x:
+    heappop(heap)
+height = -heap[0][0]
+if not answer or height != answer[-1][1]:
+    answer.append([x, height])</code></pre>
+            {% call solution() %}
+              <pre><code>from heapq import heappop, heappush
+
+def skyline(buildings):
+    events = [(left, -height, right) for left, right, height in buildings]
+    events.extend((right, 0, 0) for _, right, _ in buildings)
+    events.sort()
+    heap = [(0, float("inf"))]
+    answer = []
+    i = 0
+    while i &lt; len(events):
+        x = events[i][0]
+        while i &lt; len(events) and events[i][0] == x:
+            _, neg_height, right = events[i]
+            if neg_height:
+                heappush(heap, (neg_height, right))
+            i += 1
+        while heap[0][1] &lt;= x:
+            heappop(heap)
+        height = -heap[0][0]
+        if not answer or height != answer[-1][1]:
+            answer.append([x, height])
+    return answer</code></pre>
+            {% endcall %}
+
+            {% call review() %}
+              <p>区间由右端决定是否过期，堆由高度决定谁遮住谁。过期建筑埋在堆内时可以暂留，浮到堆顶才需要删除。同一 x 的事件合并，避免中间高度。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+
+        <section id="heap-practice" class="lesson-section" data-toc>
+          <h2>练习</h2>
+          <details class="exercise"><summary>要保留最大的 3 个元素，为什么用最小堆？</summary><p>堆顶正好是三个入围者里最小的一个。新值超过它才替换，其他两个入围者无须重查。</p></details>
+          <details class="exercise"><summary>最小堆中有 (3,B)、(5,C)、(8,B)。B → C 的边权是 1。弹出 (3,B) 后会发生什么？</summary><p>新路线的累计距离是 4。若 C 尚未确定，简化版加入 (4,C)。标准版也会用 4 松弛 C 的暂定距离 5。旧票随后出堆时被跳过。</p></details>
+          <details class="exercise"><summary>一组乘客在第 5 站下车，另一组也在第 5 站上车。应该先做什么？</summary><p>先下车再上车，因为区间右端不包含在占用时段内。代码里用 &lt;= 回收。</p></details>
+          <details class="exercise"><summary>到 C 花费 2 用了两班航班，花费 5 只用了一班。总预算两班，能否只记 2？</summary><p>不能。如果还需飞一班到终点，只有花费 5 的状态能继续。</p></details>
+        </section>
+
+        <footer class="source hash-sources">
+          <a href="../markdown/DS_priority_queue.md">查看 Markdown 原笔记</a>
+        </footer>

@@ -1,0 +1,394 @@
+{% from "problem.html" import problem, review, solution, example %}
+{% set summary %}<p lang="en">Divide and Conquer</p>
+          <p>把问题拆成规模更小、定义相同的子问题。先递归解决子问题，再用它们的返回值构造当前答案。</p>{% endset %}
+<section id="dc-principles" class="lesson-section" data-toc>
+          <h2>原理与模板</h2>
+          <ol>
+            <li>定义 <code>solve(lo, hi)</code> 的返回值。本章统一用左闭右开区间 <code>[lo, hi)</code>。</li>
+            <li><strong>划分</strong>。取中点 <code>mid</code>，让 <code>[lo, mid)</code> 和 <code>[mid, hi)</code> 覆盖原区间。</li>
+            <li><strong>求解</strong>。最小规模直接返回。其余子问题的规模必须严格变小。</li>
+            <li><strong>合并</strong>。假设子调用都满足返回值定义，说明怎样由它们得到当前答案。</li>
+          </ol>
+          <pre><code class="language-text">solve(lo, hi):
+    if hi - lo &lt;= 1:
+        return 最小区间的答案
+    mid = (lo + hi) // 2
+    left = solve(lo, mid)
+    right = solve(mid, hi)
+    return combine(left, right)
+</code></pre>
+          <p>平衡拆分的递归深度是 O(log n)。归并排序每层合计扫描 O(n) 个元素，总时间为 O(n log n)。建平衡树时每次调用只花常数时间创建和连接一个节点，总时间为 O(n)。</p>
+          <figure class="problem-visual">
+            <figcaption>拆分 [5, 2, 3, 1] 后的两条分支</figcaption>
+            <div class="dp-state-diagram">
+              <ul class="dp-state-branches">
+                <li class="dp-state-branch"><div class="dp-state-node" data-tone="source"><small>递归排序左半 [5, 2]</small><strong>[2, 5]</strong></div><span aria-hidden="true" class="dp-state-arrow"></span></li>
+                <li class="dp-state-branch"><div class="dp-state-node" data-tone="source"><small>递归排序右半 [3, 1]</small><strong>[1, 3]</strong></div><span aria-hidden="true" class="dp-state-arrow"></span></li>
+              </ul>
+              <div class="dp-state-node" data-tone="current"><small class="dp-state-operation">归并左右返回值</small><strong>[1, 2, 3, 5]</strong></div>
+            </div>
+          </figure>
+          <p>图中画出归并排序的顶层拆分。两个长度为 2 的子区间会再拆到单元素，各自归并后才向上返回。</p>
+        </section>
+        <section id="dc-power" class="lesson-section" data-toc>
+          <h2>幂运算</h2>
+          {% call problem('50', 'dc-problem-50') %}
+            <p>给定底数和整数指数，求 <code>xⁿ</code>。</p>
+            {% call example() %}
+              <p>示例 <code>x = 2, n = 5</code>，返回 <code>32</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout">令 <code>half = power(x, n // 2)</code>。偶次幂等于 <code>half * half</code>，奇次幂再乘一个 <code>x</code>。指数为零时返回 1。负指数先把底数取倒数、指数取正。</p>
+            <figure class="problem-visual" data-recursive-trace>
+              <figcaption>示例推演</figcaption>
+              <ol class="dp-example-steps">
+                <li><small><code>n = 0</code></small><strong><code>1</code></strong></li>
+                <li><small><code>n = 1</code></small><strong><code>1 × 1 × 2 = 2</code></strong></li>
+                <li><small><code>n = 2</code></small><strong><code>2 × 2 = 4</code></strong></li>
+                <li><small><code>n = 5</code></small><strong><code>4 × 4 × 2 = 32</code></strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>half = power(base, exponent // 2)
+square = half * half
+return square * base if exponent % 2 else square</code></pre>
+            {% call solution() %}
+              <pre><code>def my_pow(x, n):
+    def power(base, exponent):
+        if exponent == 0:
+            return 1.0
+        half = power(base, exponent // 2)
+        square = half * half
+        return square * base if exponent % 2 else square
+
+    if n &lt; 0:
+        x, n = 1 / x, -n
+    return power(x, n)</code></pre>
+            {% endcall %}
+
+            {% call review('dc-problem-50-review') %}
+              <p>指数对半分解后，两半的幂值相同，只需递归一次。按调用次数看，这也是 <a href="#rc-principles">按常数因子缩小的减治</a>。时间与栈空间均为 O(1 + log(|n| + 1))。</p>
+            {% endcall %}
+          {% endcall %}
+          {% call problem('372', 'dc-problem-372') %}
+            <p>指数由十进制数字数组给出，求 <code>aⁿ mod 1337</code>。</p>
+            {% call example() %}
+              <p>示例 <code>a = 2, digits = [1, 2]</code>，指数是 12，结果是 <code>85</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout">已读前缀表示指数 <code>p</code>，读入下一位 <code>d</code> 后变成 <code>10p + d</code>。设 <code>result = aᵖ mod 1337</code>，新余数就是 <code>result¹⁰ × aᵈ mod 1337</code>。两个小幂用模快速幂求出。</p>
+            <figure class="problem-visual" data-recursive-trace>
+              <figcaption>示例推演</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>空前缀</small><strong><code>1</code></strong></li>
+                <li><small><code>[1]</code></small><strong><code>1¹⁰ × 2 mod 1337 = 2</code></strong></li>
+                <li><small><code>[1, 2]</code></small><strong><code>2¹⁰ × 4 mod 1337 = 85</code></strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>for digit in digits:
+    result = mod_power(result, 10) * mod_power(a, digit) % modulus</code></pre>
+            {% call solution() %}
+              <pre><code>def super_pow(a, digits):
+    modulus = 1337
+
+    def mod_power(base, exponent):
+        base %= modulus
+        result = 1
+        while exponent:
+            if exponent % 2:
+                result = result * base % modulus
+            base = base * base % modulus
+            exponent //= 2
+        return result
+
+    result = 1
+    for digit in digits:
+        result = mod_power(result, 10) * mod_power(a, digit) % modulus
+    return result</code></pre>
+            {% endcall %}
+
+            {% call review('dc-problem-372-review') %}
+              <p>外层每次扩展一位，内层反复折半。指数的进制和模数固定时，扫描 <code>m</code> 位需 O(m) 时间、O(1) 辅助空间。乘积可以逐步取模，余数保持正确。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+        <section id="dc-merge" class="lesson-section" data-toc>
+          <h2>序列的拆分与合并</h2>
+          {% call problem('14', 'dc-problem-14') %}
+            <p>求一组字符串的最长公共前缀。</p>
+            {% call example() %}
+              <p>示例 <code>["flower", "flow", "flower", "flute"]</code> 返回 <code>"fl"</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><code>solve(lo, hi)</code> 返回该组字符串的最长公共前缀。一个前缀要被两组共享，它必须同时是左右两组结果的前缀。比较两个结果直到首次不同的位置。</p>
+            <figure class="problem-visual" data-recursive-trace>
+              <figcaption>示例推演</figcaption>
+              <ol class="dp-example-steps">
+                <li><small><code>["flower", "flow"]</code></small><strong><code>"flow"</code></strong></li>
+                <li><small><code>["flower", "flute"]</code></small><strong><code>"fl"</code></strong></li>
+                <li><small>合并左右前缀</small><strong><code>"fl"</code></strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>i = 0
+limit = min(len(left), len(right))
+while i &lt; limit and left[i] == right[i]:
+    i += 1
+return left[:i]</code></pre>
+            {% call solution() %}
+              <pre><code>def longest_common_prefix(strings):
+    def solve(lo, hi):
+        if hi - lo == 1:
+            return strings[lo]
+        mid = (lo + hi) // 2
+        left = solve(lo, mid)
+        right = solve(mid, hi)
+
+        i = 0
+        limit = min(len(left), len(right))
+        while i &lt; limit and left[i] == right[i]:
+            i += 1
+        return left[:i]
+
+    return solve(0, len(strings)) if strings else ""</code></pre>
+            {% endcall %}
+
+            {% call review('dc-problem-14-review') %}
+              <p>单元素返回该字符串，空输入返回空串。设有 <code>n</code> 个字符串，最长长度为 <code>L</code>，时间上界 O(n(L + 1))。每层可能保留 O(L) 个临时前缀字符，含递归栈的辅助空间上界为 O((L + 1) log(n + 1))。</p>
+            {% endcall %}
+          {% endcall %}
+          {% call problem('912', 'dc-problem-912') %}
+            <p>用归并排序把数组按升序排列。</p>
+            {% call example() %}
+              <p>示例 <code>[5, 2, 3, 1]</code> 返回 <code>[1, 2, 3, 5]</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><code>sort(lo, hi)</code> 将区间 <code>[lo, hi)</code> 排好。两段递归返回后，反复取两侧尚未消费的首项中较小者，写入缓冲区。区间处理完后，再写回原数组。</p>
+            <figure class="problem-visual" data-recursive-trace>
+              <figcaption>示例推演</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>拆分</small><strong><code>[5, 2] ｜ [3, 1]</code></strong></li>
+                <li><small>子区间各自排好</small><strong><code>[2, 5] ｜ [1, 3]</code></strong></li>
+                <li><small>合并顺序</small><strong>右侧的 1 → 左侧的 2 → 右侧的 3 → 左侧的 5</strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>left, right = lo, mid
+for write in range(lo, hi):
+    if left &lt; mid and (right == hi or nums[left] &lt;= nums[right]):
+        buffer[write] = nums[left]
+        left += 1
+    else:
+        buffer[write] = nums[right]
+        right += 1</code></pre>
+            {% call solution() %}
+              <pre><code>def merge_sort(nums):
+    buffer = [0] * len(nums)
+
+    def sort(lo, hi):
+        if hi - lo &lt;= 1:
+            return
+        mid = (lo + hi) // 2
+        sort(lo, mid)
+        sort(mid, hi)
+
+        left, right = lo, mid
+        for write in range(lo, hi):
+            if left &lt; mid and (right == hi or nums[left] &lt;= nums[right]):
+                buffer[write] = nums[left]
+                left += 1
+            else:
+                buffer[write] = nums[right]
+                right += 1
+
+        for i in range(lo, hi):
+            nums[i] = buffer[i]
+
+    sort(0, len(nums))
+    return nums</code></pre>
+            {% endcall %}
+
+            {% call review('dc-problem-912-review') %}
+              <p>用 <code>&lt;=</code> 在值相等时优先取左侧，保持排序的稳定性。时间 O(n log n)，辅助空间 O(n)，包括共用的缓冲区和递归栈。</p>
+            {% endcall %}
+          {% endcall %}
+          {% call problem('23', 'dc-problem-23') %}
+            <p>将 <code>k</code> 条升序链表合并成一条升序链表。</p>
+            {% call example() %}
+              <p>示例 <code>[1 → 4]</code>、<code>[2 → 5]</code>、<code>[3]</code> 合并为 <code>1 → 2 → 3 → 4 → 5</code>。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout">切分链表头节点的数组。每个子调用返回一条有序链表。合并两个返回值时，反复将较小的头节点接到结果末尾。一侧耗尽后，直接接上另一侧的剩余链条。</p>
+            <figure class="problem-visual" data-recursive-trace>
+              <figcaption>示例推演</figcaption>
+              <ol class="dp-example-steps">
+                <li><small>左组一条</small><strong><code>1 → 4</code></strong></li>
+                <li><small>右组两条</small><strong><code>2 → 3 → 5</code></strong></li>
+                <li><small>合并两组</small><strong><code>1 → 2 → 3 → 4 → 5</code></strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>while left and right:
+    if left.val &lt;= right.val:
+        tail.next = left
+        left = left.next
+    else:
+        tail.next = right
+        right = right.next
+    tail = tail.next
+tail.next = left if left else right</code></pre>
+            {% call solution() %}
+              <pre><code>class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+
+def merge_k_lists(lists):
+    def merge(left, right):
+        head = tail = ListNode()
+        while left and right:
+            if left.val &lt;= right.val:
+                tail.next = left
+                left = left.next
+            else:
+                tail.next = right
+                right = right.next
+            tail = tail.next
+        tail.next = left if left else right
+        return head.next
+
+    def solve(lo, hi):
+        if lo == hi:
+            return None
+        if hi - lo == 1:
+            return lists[lo]
+        mid = (lo + hi) // 2
+        return merge(solve(lo, mid), solve(mid, hi))
+
+    return solve(0, len(lists))</code></pre>
+            {% endcall %}
+
+            {% call review('dc-problem-23-review') %}
+              <p>代码重连已有节点，输入链表的节点须互不共享。总节点数为 <code>N</code> 时，时间上界 O(k + N log(k + 1))，递归辅助空间 O(log(k + 1))。访问空链表的头也要计入时间。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+        <section id="dc-tree" class="lesson-section" data-toc>
+          <h2>有序数组构造平衡树</h2>
+          {% call problem('108', 'dc-problem-108') %}
+            <p>把严格递增的数组转成高度平衡的二叉搜索树。</p>
+            {% call example() %}
+              <p>示例 <code>[-3, -1, 0, 2, 4]</code> 可以用 0 作根。</p>
+            {% endcall %}
+
+            <h4>核心思路</h4>
+            <p class="problem-callout"><code>build(lo, hi)</code> 返回该区间构造出的树根。中点作为根，左区间 <code>[lo, mid)</code> 的元素都比它小，右区间 <code>[mid + 1, hi)</code> 的元素都比它大。两个区间大小最多相差一，递归地取中点使两棵子树的高度也最多相差一。</p>
+            <figure class="problem-visual" data-recursive-trace>
+              <figcaption>示例推演</figcaption>
+              <ol class="dp-example-steps">
+                <li><small><code>[0, 5)</code></small><strong>根为 0，余下元素分给左右子树</strong></li>
+                <li><small><code>[0, 2)</code> 与 <code>[3, 5)</code></small><strong>分别以 −1 和 4 为根</strong></li>
+                <li><small>空区间</small><strong>返回 <code>None</code></strong></li>
+              </ol>
+            </figure>
+
+            <h4>核心代码</h4>
+            <pre><code>if lo == hi:
+    return None
+mid = (lo + hi) // 2
+return TreeNode(nums[mid], build(lo, mid), build(mid + 1, hi))</code></pre>
+            {% call solution() %}
+              <pre><code>class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+
+def sorted_array_to_bst(nums):
+    def build(lo, hi):
+        if lo == hi:
+            return None
+        mid = (lo + hi) // 2
+        return TreeNode(nums[mid], build(lo, mid), build(mid + 1, hi))
+
+    return build(0, len(nums))</code></pre>
+            {% endcall %}
+
+            {% call review('dc-problem-108-review') %}
+              <p>长度为偶数时两个中间位置都可作为根，可能得到不同的树。时间 O(n)，递归栈 O(log n)，返回的树占 O(n) 空间。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+        <section id="dc-practice" class="lesson-section" data-toc>
+          <h2>总结与练习</h2>
+          <table>
+            <thead>
+            <tr>
+            <th>问题</th>
+            <th>子问题返回值</th>
+            <th>组合方式</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>快速幂</td>
+            <td>一半指数对应的幂</td>
+            <td>平方，奇数指数补乘底数</td>
+            </tr>
+            <tr>
+            <td>公共前缀</td>
+            <td>当前组的公共前缀</td>
+            <td>比较左右结果的共同前缀</td>
+            </tr>
+            <tr>
+            <td>数组或链表归并</td>
+            <td>已排序的子区间或链表</td>
+            <td>比较两侧首项，依次写入或接链</td>
+            </tr>
+            <tr>
+            <td>有序数组建树</td>
+            <td>当前区间的树根</td>
+            <td>连接根和两棵子树</td>
+            </tr>
+            </tbody>
+          </table>
+          <details class="exercise">
+            <summary>1. 快速幂算 <code>2⁻³</code> 时，先用正指数算出 <code>2³</code>，再取<span class="exercise-fill"><strong>倒数</strong></span>。递归合并时，奇数指数要在半幂平方后再乘一次<span class="exercise-fill"><strong>底数</strong></span>。</summary>
+            <p><code>2³ = (2¹)² × 2 = 8</code>，所以 <code>2⁻³ = 1/8</code>。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 模幂逐位读十进制指数。已读前缀的数值为 <code>p</code>，读到下一位 <code>d</code> 后，指数变成<span class="exercise-fill"><strong><code>10p + d</code></strong></span>，所以先把旧余数升到<span class="exercise-fill"><strong>10</strong></span>次幂。</summary>
+            <p>如果旧余数是 <code>r</code>，新余数就是 <code>r¹⁰ × aᵈ mod m</code>。每一步都可以对模数 <code>m</code> 取余。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 分治求最长公共前缀。若左半组返回 <code>"flower"</code>，右半组返回 <code>"flow"</code>，合并结果是<span class="exercise-fill"><strong><code>"flow"</code></strong></span>，比较最多进行<span class="exercise-fill"><strong>4</strong></span>个字符。</summary>
+            <p>两组共同的前缀必须是两边返回值的公共前缀。较短的 <code>"flow"</code> 用完后就停止。</p>
+          </details>
+          <details class="exercise">
+            <summary>4. 归并排序比较到相等元素时，应先取<span class="exercise-fill"><strong>左</strong></span>半区的元素，才能保留它们在输入中的<span class="exercise-fill"><strong>相对顺序</strong></span>。</summary>
+            <p>左半区在原数组中更靠前。相等时用 <code>left ≤ right</code> 优先取左侧，合并才是稳定的。</p>
+          </details>
+          <details class="exercise">
+            <summary>5. 分治合并多条有序链表时，每个子问题返回一条<span class="exercise-fill"><strong>有序链表</strong></span>。合并两条链表，其中一条耗尽后，可以直接接上另一条的<span class="exercise-fill"><strong>剩余链段</strong></span>。</summary>
+            <p>合并时逐步比较两个头节点。只剩一条链表时，余下的节点已经有序，接上它的头节点即可。</p>
+          </details>
+          <details class="exercise">
+            <summary>6. 把 <code>[1, 2, 3, 4]</code> 转成平衡二叉搜索树。若选左中点 <code>2</code> 为根，左子树使用<span class="exercise-fill"><strong><code>[1]</code></strong></span>，右子树使用<span class="exercise-fill"><strong><code>[3, 4]</code></strong></span>。</summary>
+            <p>中点左边都比根小，右边都比根大。递归取中点让两侧规模接近，也保留了中序遍历的升序。</p>
+          </details>
+          <p>只有一个更小的子问题时，可以沿 <a href="#reduce-and-conquer">1.2 减治</a> 的单条处理链推导。多个分支反复求同一个状态时，可以参考 <a href="#dp-reuse">1.3 动态规划</a> 保存中间结果。</p>
+        </section>
+        <footer class="source"><a href="../markdown/recursive_DC.md">查看 Markdown 原笔记</a></footer>

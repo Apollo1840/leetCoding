@@ -1,0 +1,49 @@
+{% from "problem.html" import problem, solution, review %}
+{% set summary %}<p>从两片海岸分别逆推哪些格子可以流到那里，再找同时属于两组的格子。</p>{% endset %}
+<section class="lesson-section">
+          <h2>反向搜索与交集</h2>
+          {% call problem('417', 'bfs-417', toc=True) %}
+            <p>雨水沿四邻接只能往等高或更低处流。求既能流入左、上侧太平洋，又能流入右、下侧大西洋的格子。</p>
+            <p class="problem-example">单格地图同时接触两片海，返回 [[0, 0]]。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>沿水流反方向从两片海分别搜索，只能踏上等高或更高的邻格。两次可达集合取交集。</strong></p>
+            <figure class="bfs-demo" data-bfs-demo="oceans">
+              <figcaption>两股潮从海岸向高处推 · 双色交汇处都能流到两片海</figcaption>
+              <noscript><p>上边、左边和下边、右边各自作为多源起点。只从低处向等高或更高处反推。</p></noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>if (0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols
+        and (nr, nc) not in seen and heights[nr][nc] &gt;= heights[r][c]):
+    seen.add((nr, nc))
+    queue.append((nr, nc))</code></pre>
+            {% call solution() %}
+              <pre><code>from collections import deque
+
+DIRS = ((1, 0), (-1, 0), (0, 1), (0, -1))
+
+def pacific_atlantic(heights):
+    rows, cols = len(heights), len(heights[0])
+
+    def climb(seeds):
+        seen = set(seeds)
+        queue = deque(seen)
+        while queue:
+            r, c = queue.popleft()
+            for dr, dc in DIRS:
+                nr, nc = r + dr, c + dc
+                if (0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols
+                        and (nr, nc) not in seen
+                        and heights[nr][nc] &gt;= heights[r][c]):
+                    seen.add((nr, nc))
+                    queue.append((nr, nc))
+        return seen
+
+    pacific = [(0, c) for c in range(cols)] + [(r, 0) for r in range(rows)]
+    atlantic = [(rows - 1, c) for c in range(cols)] + [(r, cols - 1) for r in range(rows)]
+    return [list(cell) for cell in climb(pacific) &amp; climb(atlantic)]</code></pre>
+            {% endcall %}
+            {% call review() %}
+              <p>交集表示从该格分别存在一条正向路径到两片海，两条路径可以不同。逆向 BFS 每片海各做一次，总时间与空间均为 O(mn)。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>

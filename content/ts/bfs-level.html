@@ -1,0 +1,23 @@
+{% set summary %}<p>需要比较同一深度、或用步数解释队列进度时，固定当前层宽，再批量出队。</p>{% endset %}
+<section id="bfs-level-rule" class="lesson-section" data-toc>
+          <h2>入队规则</h2>
+          <p class="lesson-panel">先把本轮的 len(q) 保存下来。新加入的子节点在队尾等待下一轮。</p>
+          <p>993 应在同一层结束后比较两个父节点。只看到其中一个就意味着另一个位于不同层。</p>
+        </section>
+
+        <section id="bfs-level-practice" class="lesson-section" data-toc>
+          <h2>用图看状态变化</h2>
+          <figure class="bfs-demo" data-bfs-demo="cousins">
+            <figcaption>看蓝色层窗如何向下移</figcaption>
+            <noscript><p>当队列切换到下一层，才处理这一批的孩子。</p></noscript>
+          </figure>
+          <nav class="standard-map" aria-label="BFS 学习路线">
+            <a href="#bfs-993"><strong>主例题</strong><span>观察状态何时写入队列。</span><code>打开图解与代码</code></a>
+            <a href="#bfs-queue"><strong>对照练习</strong><span>对比其中的起点、边和停止条件。</span><code>打开课内链接</code></a>
+          </nav>
+        </section>
+
+        <footer class="source bfs-sources">
+          <a href="../markdown/TS_bfs.md">查看 Markdown 原笔记</a>
+          <a href="https://chatgpt.com/share/6b196de4-406c-83ed-975f-80eee2272c85">查看共享讲解</a>
+        </footer>

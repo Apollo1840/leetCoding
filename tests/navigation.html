@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>兰台导航回归检查</title>
+<pre id="report">检查中…</pre>
+<iframe title="页面预览" height="820"></iframe>
+<script type="module">
+const frame = document.querySelector("iframe");
+const report = document.querySelector("#report");
+const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
+const check = (ok, message) => {
+  if (!ok) throw new Error(message);
+};
+
+async function visit(path) {
+  const loaded = new Promise(resolve => frame.onload = resolve);
+  frame.src = "../html/" + path;
+  await loaded;
+  await nextFrame();
+  return frame.contentDocument;
+}
+
+async function navigate(callback) {
+  const changed = new Promise(resolve =>
+    frame.contentWindow.addEventListener("hashchange", resolve, { once: true }));
+  callback();
+  await changed;
+  await nextFrame();
+}
+
+async function run() {
+  frame.width = 1280;
+  for (const file of ["ds", "ts", "dfs-backtracking", "2-pointers", "recursive"]) {
+    const doc = await visit(file + ".html");
+    for (const article of doc.querySelectorAll("[data-lesson]")) {
+      const id = article.id;
+      const link = [...doc.querySelectorAll("[data-lesson-topics] a, [data-chapter-link]")]
+        .find(item => item.hash === "#" + id && item.pathname === doc.location.pathname);
+      check(link, file + " 缺少正文入口 " + id);
+      await navigate(() => link.click());
+      check(!article.hidden && doc.querySelectorAll("[data-lesson]:not([hidden])").length === 1,
+        file + " 正文显隐 " + id);
+      check(doc.querySelector("[data-lesson-toc]:not([hidden])")?.dataset.lessonToc === id,
+        file + " 目录归属 " + id);
+      check(link.hasAttribute("aria-current"), file + " 当前入口 " + id);
+    }
+    for (const card of doc.querySelectorAll(".problem-card")) {
+      check(card.querySelector(".problem-card-header [lang=en]") &&
+        card.querySelector(".problem-example") && card.querySelector(".problem-callout") &&
+        card.querySelector(".problem-card-review"), file + " 题卡结构 " + card.id);
+    }
+  }
+  report.textContent += "\n正文、目录与题卡通过";
+  for (const width of [1280, 820, 390]) {
+    frame.width = width;
+    for (const [path, id] of [["ts.html#bfs-grid", "bfs-classic"], ["recursive.html#coins-change", "classic"]]) {
+      const doc = await visit(path);
+      const bar = doc.getElementById(id);
+      const top = () => bar.getBoundingClientRect().top;
+      check(top() >= doc.querySelector(".masthead").getBoundingClientRect().bottom, path + " 遮挡");
+      const before = top();
+      const second = bar.querySelectorAll("a")[1];
+      await navigate(() => second.click());
+      check(Math.abs(top() - before) < 2, path + " 切换跳动");
+      check(doc.querySelector("article:not([hidden])").id === second.hash.slice(1), path + " 正文");
+      check(doc.querySelectorAll("[data-lesson-toc]:not([hidden])").length === 1, path + " 目录");
+      check(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, path + " 横向溢出");
+    }
+    const pointers = await visit("2-pointers.html#pointer-35");
+    check(pointers.querySelector(".tree-active").hash === "#binary-search", "双指针定位");
+    check(pointers.querySelector("#pointer-35 .problem-card-header").getBoundingClientRect().width > 0, "题卡");
+    check(pointers.documentElement.scrollWidth <= pointers.documentElement.clientWidth, "双指针横向溢出");
+    report.textContent += "\n" + width + " px 通过";
+  }
+  report.dataset.result = "passed";
+  report.textContent += "\n全部通过";
+}
+run().catch(error => {
+  report.dataset.result = "failed";
+  report.textContent += "\n" + error.message;
+});
+</script>
+</html>

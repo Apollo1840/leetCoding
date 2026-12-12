@@ -1,0 +1,49 @@
+{% set summary %}<p>从起点向外一圈一圈搜索。先发现的节点先扩展，后来发现的邻居排到队尾。</p>{% endset %}
+<section id="bfs-queue" class="lesson-section" data-toc>
+          <h2>队列像一道可移动的层边界</h2>
+          <p>FIFO 意味着先入队的先出队。从一个起点出发时，起点在第 0 层。每条边耗费一步，距离为 <code>d</code> 的节点只会首次发现下一层的节点。固定本轮开始时的 <code>len(q)</code>，就能把本层与新加入的下一层分开。</p>
+          <figure class="bfs-demo" data-bfs-demo="queue">
+            <figcaption>两条路汇到同一格 · 观察 D 在什么时候被标记</figcaption>
+            <noscript><p>B 与 C 都会检查 D。入队前标记只产生一张 D 票；出队时才标记可能临时出现两张。</p></noscript>
+          </figure>
+          <p>只问可达性、面积或总数时，队列弹到空即可。需要比较同层节点或数步数时，保存层长，或在入队时附上距离。不等权的最短路则看 <a href="ds.html#heap-network">Dijkstra</a>。</p>
+        </section>
+
+        <section id="bfs-template" class="lesson-section" data-toc>
+          <h2>Hard-in / Easy-out</h2>
+          <p><strong>入队关口</strong>检查邻居是否合法，发现时就登记访问状态、染色或计数，再入队。<strong>出队</strong>后可以直接扩展邻居。模型允许在出队时计算某些结果，例如统计面积；只要每格只入队一次，就只会出队一次。</p>
+          <pre><code>from collections import deque
+
+def bfs_distances(graph, start):
+    distance = {start: 0}       # 距离表也记录已发现的节点
+    queue = deque([start])
+    depth = 0
+    while queue:
+        width = len(queue)      # 这一轮固定，只处理当前层
+        for _ in range(width):
+            node = queue.popleft()
+            for neighbor in graph.get(node, ()):
+                if neighbor not in distance:
+                    distance[neighbor] = depth + 1
+                    queue.append(neighbor)
+        depth += 1
+    return distance</code></pre>
+          <p>邻接表上的时间复杂度为 <code>O(V + E)</code>，队列和登记表共 <code>O(V)</code> 额外空间。四邻接网格最多检查每格四次邻接关系，时间为 <code>O(mn)</code>。</p>
+        </section>
+
+        <section id="bfs-roadmap" class="lesson-section" data-toc>
+          <h2>题目在问哪一种扩展</h2>
+          <nav class="standard-map" aria-label="BFS 学习路线">
+            <a href="#bfs-components"><strong>连通区域</strong><span>找到整个色块或连通分量。</span><code>资格：同色或未访问陆地</code></a>
+            <a href="#bfs-level"><strong>显式分层</strong><span>比较同一深度，或读取最少步数。</span><code>边界：本轮起始队长</code></a>
+            <a href="#bfs-multi"><strong>多源距离</strong><span>求它到最近的一块陆地或区域。</span><code>起点：所有来源同在第 0 层</code></a>
+            <a href="#bfs-reverse"><strong>逆向可达</strong><span>目标已知，反过来找所有能到它的位置。</span><code>邻居：沿反向边扩展</code></a>
+            <a href="#bfs-topology"><strong>拓扑排序</strong><span>只有先修条件全部满足才能进入队列。</span><code>资格：入度减到 0</code></a>
+            <a href="#bfs-classic"><strong>Classic</strong><span>把同一套队列结构放回题目。</span><code>12 道题 · 树、网格、图</code></a>
+          </nav>
+        </section>
+
+        <footer class="source bfs-sources">
+          <a href="../markdown/TS_bfs.md">查看 Markdown 原笔记</a>
+          <a href="https://chatgpt.com/share/6b196de4-406c-83ed-975f-80eee2272c85">查看共享讲解</a>
+        </footer>

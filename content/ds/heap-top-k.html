@@ -1,0 +1,90 @@
+{% from "problem.html" import problem, solution, review %}
+{% set summary %}<p>Gradually-in & Out。堆只保留目前最好的 K 个，根保存其中最差的那个。</p>{% endset %}
+<section id="heap-gate" class="lesson-section" data-toc>
+          <h2>让最差的入围者守门</h2>
+          <p>保留最大的 K 个时，用最小堆让最小的入围者站在根。保留最小的 K 个时，用负值把最大的入围者放在根。没填满就加入；填满后只有更优者才能替换根。</p>
+          <figure class="pq-demo" data-pq-demo="topk">
+            <figcaption>分数轴上的闸门 · 切换最大 K 和最小 K，比较入围区在哪一侧</figcaption>
+            <noscript><p>K 个位置排满后，新候选先和堆顶比。只有优于堆顶才入围。</p></noscript>
+          </figure>
+        </section>
+
+        <section id="heap-bounded-examples" class="lesson-section" data-toc>
+          <h2>同一道题，压缩候选空间</h2>
+          {% call problem('heap-bounded-top-347', 'heap-bounded-top-347') %}
+            <p>计数后只保留 K 张高频票。</p>
+            <p class="problem-example">[1, 1, 1, 2, 2, 3] 中频次最高的两项是 1 和 2。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>最小堆按 (频次, 值) 比较，堆顶是频次最低的入围者。</strong></p>
+
+            <h4>核心代码</h4>
+            <pre><code>if len(heap) &lt; k:
+    heappush(heap, (count, value))
+elif count &gt; heap[0][0]:
+    heapreplace(heap, (count, value))</code></pre>
+            {% call solution() %}
+              <pre><code>from collections import Counter
+from heapq import heappush, heapreplace
+
+def top_k_bounded(nums, k):
+    if k &lt;= 0:
+        return []
+    heap = []
+    for value, count in Counter(nums).items():
+        if len(heap) &lt; k:
+            heappush(heap, (count, value))
+        elif count &gt; heap[0][0]:
+            heapreplace(heap, (count, value))
+    return [value for _, value in heap]</code></pre>
+            {% endcall %}
+
+            {% call review() %}
+              <p>堆的额外空间 O(k)，频次表仍需 O(m)。总时间 O(n + m log(k+1))，答案允许任意顺序。相较全量建堆的时间优势要看 K 的大小与实际替换次数。</p>
+            {% endcall %}
+          {% endcall %}
+          {% call problem('heap-bounded-top-1337', 'heap-bounded-top-1337') %}
+            <p>保留最弱的 K 行，并按题意从弱到强输出。</p>
+            <p class="problem-example">三行士兵数依次为 2、0、1，最弱两行的下标为 [1, 2]。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>对士兵数和行号都取负。堆顶是保留行中最强或同行强度下行号最大的行。</strong></p>
+
+            <h4>核心代码</h4>
+            <pre><code>entry = (-soldiers, -i)
+if len(heap) &lt; k:
+    heappush(heap, entry)
+elif entry &gt; heap[0]:
+    heapreplace(heap, entry)</code></pre>
+            {% call solution() %}
+              <pre><code>from heapq import heappop, heappush, heapreplace
+
+def weakest_rows_bounded(mat, k):
+    if k &lt;= 0:
+        return []
+    heap = []
+    for i, row in enumerate(mat):
+        lo, hi = 0, len(row)
+        while lo &lt; hi:
+            mid = (lo + hi) // 2
+            if row[mid] == 1:
+                lo = mid + 1
+            else:
+                hi = mid
+        soldiers = lo
+        entry = (-soldiers, -i)
+        if len(heap) &lt; k:
+            heappush(heap, entry)
+        elif entry &gt; heap[0]:
+            heapreplace(heap, entry)
+    return [-heappop(heap)[1] for _ in range(len(heap))][::-1]</code></pre>
+            {% endcall %}
+
+            {% call review() %}
+              <p>两个字段一起比较。按行号正序扫描时，同士兵数的后来行本来就更差。用二分求士兵数后，总时间 O(m log(c+1) + m log(k+1))，堆空间 O(k)。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+
+        <footer class="source hash-sources">
+          <a href="../markdown/DS_priority_queue.md">查看 Markdown 原笔记</a>
+
+        </footer>

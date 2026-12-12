@@ -1,0 +1,148 @@
+{% from "problem.html" import problem, solution, review %}
+{% set summary %}<p>先确定计数的对象，再决定何时增减。字典里可以放元素频次、剩余库存、节点度数和中间状态的出现次数。</p>{% endset %}
+<section id="hash-frequency" class="lesson-section" data-toc>
+          <h2>从频次表开始</h2>
+          <figure class="hash-demo" data-hash-demo="frequency">
+            <figcaption>一个元素进入，只推动对应的计数柱</figcaption>
+            <noscript>开启 JavaScript 后可操作演示。</noscript>
+          </figure>
+          <pre><code>from collections import Counter
+
+counts = Counter(nums)             # 对现有数据一次计数
+counts[x] += 1                     # 也可以在扫描时更新
+counts[x] -= 1                     # 用完一份就减一</code></pre>
+        </section>
+
+        <section id="hash-inventory" class="lesson-section" data-toc>
+          <h2>剩余库存与顺序出库</h2>
+          {% call problem('350', 'hash-counter-350') %}
+            <p>交集要保留重复值，每个值最多输出它在两个数组中的较小出现次数。</p>
+            <p class="problem-example">[1, 2, 2] 与 [2, 2, 3] 的交集是 [2, 2]。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>先建立库存。匹配一次就消耗一个，库存归零后跳过该元素。</strong></p>
+            <figure class="hash-demo" data-hash-demo="intersection">
+              <figcaption>库存与传送带 · 第三个 2 没有货可取</figcaption>
+              <noscript>开启 JavaScript 后可操作演示。</noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>if stock[x] &gt; 0:
+    stock[x] -= 1
+    result.append(x)</code></pre>
+            {% call solution() %}
+              <pre><code>from collections import Counter
+
+def intersect(nums1, nums2):
+    stock = Counter(nums1)
+    result = []
+    for x in nums2:
+        if stock[x] &gt; 0:
+            stock[x] -= 1
+            result.append(x)
+    return result</code></pre>
+            {% endcall %}
+            {% call review() %}
+              <p>可优先统计较短的数组。两次扫描的平均时间为 O(n + m)。</p>
+            {% endcall %}
+          {% endcall %}
+          {% call problem('791', 'hash-counter-791') %}
+            <p>让出现在 order 中的字符按指定相对顺序排列，其他字符可放到后面。</p>
+            <p class="problem-example">order = "cba"，s = "abcd"，一种结果是 "cbad"。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>先计数，再按 order 的出场顺序整组输出。</strong></p>
+            <figure class="hash-demo" data-hash-demo="custom-sort">
+              <figcaption>按发货单出库 · 一个键同时取走全部同类字符</figcaption>
+              <noscript>开启 JavaScript 后可操作演示。</noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>for char in order:
+    parts.append(char * stock.pop(char, 0))</code></pre>
+            {% call solution() %}
+              <pre><code>from collections import Counter
+
+def custom_sort(order, s):
+    stock = Counter(s)
+    parts = []
+    for char in order:
+        parts.append(char * stock.pop(char, 0))
+    parts.extend(char * count for char, count in stock.items())
+    return &quot;&quot;.join(parts)</code></pre>
+            {% endcall %}
+            {% call review() %}
+              <p>相同字符一次输出完，再输出字典中的其余字符。平均时间为 O(len(order) + len(s))。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+
+        <section id="hash-degree" class="lesson-section" data-toc>
+          <h2>给图的节点计数</h2>
+          {% call problem('997', 'hash-counter-997') %}
+            <p>法官被其他 n − 1 人信任，并且自己不信任任何人。</p>
+            <p class="problem-example">3 人中 1 和 2 都只信任 3，3 不信任任何人，返回 3。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>对每条 a → b，给 a 的净入度减一，给 b 加一。</strong></p>
+            <figure class="hash-demo" data-hash-demo="judge">
+              <figcaption>信任箭头 · 两端同时记账</figcaption>
+              <noscript>开启 JavaScript 后可操作演示。</noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>for a, b in trust:
+    degree[a] -= 1
+    degree[b] += 1</code></pre>
+            {% call solution() %}
+              <pre><code>from collections import Counter
+
+def find_judge(n, trust):
+    degree = Counter()
+    for a, b in trust:
+        degree[a] -= 1
+        degree[b] += 1
+    return next((p for p in range(1, n + 1) if degree[p] == n - 1), -1)</code></pre>
+            {% endcall %}
+            {% call review() %}
+              <p>信任关系无重复且没有自环，入度最多 n − 1。净入度达到 n − 1 时，出度只能是 0。平均时间 O(n + m)，m 为边数。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+
+        <section id="hash-pairs" class="lesson-section" data-toc>
+          <h2>给中间结果计数</h2>
+          {% call problem('1128', 'hash-counter-1128') %}
+            <p>例如 [1,2]、[2,1] 和 [1,2] 属于同一组，共有 3 对。</p>
+            <p class="problem-example">[1, 2]、[2, 1]、[1, 2] 两两等价，共 3 对。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>将骨牌两端排序得到统一键。已有 m 张同类骨牌时，新骨牌贡献 m 对。</strong></p>
+            <figure class="hash-demo" data-hash-demo="pairs">
+              <figcaption>翻转后归入同组 · 用连线数出新配对</figcaption>
+              <noscript>开启 JavaScript 后可操作演示。</noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>key = (min(a, b), max(a, b))
+total += count[key]
+count[key] += 1</code></pre>
+            {% call solution() %}
+              <pre><code>from collections import Counter
+
+def equivalent_domino_pairs(dominoes):
+    count = Counter()
+    total = 0
+    for a, b in dominoes:
+        key = (min(a, b), max(a, b))
+        total += count[key]
+        count[key] += 1
+    return total</code></pre>
+            {% endcall %}
+            {% call review() %}
+              <p>每一对只在后出现的骨牌入场时算一次。对同组 m 张骨牌统一计算，也可用 m(m−1)/2。</p>
+            {% endcall %}
+            <ul>
+              <li><a href="https://leetcode.com/problems/number-of-boomerangs/">447 · 回旋镖的数量</a>。逐个固定中心，以平方距离为键计数。同组 m 个点贡献 <code>m * (m - 1)</code> 个有序点对。</li>
+              <li>Perfect pairs。先由题目条件推导配对键或互补键，再统计历史频次。配对是否有序决定最终怎样累加。</li>
+            </ul>
+          {% endcall %}
+          <p>当配对双方是两个前缀状态时，同一种计数思路也能解 <a href="#hash-prefix">560 · 和为 K 的子数组</a>。</p>
+        </section>
+
+        <footer class="source hash-sources">
+          <a href="../markdown/DS_hash.md">查看 Markdown 原笔记</a>
+          <a href="https://chatgpt.com/share/6b182947-cb8c-83eb-9bb5-efdcc47bd327">查看共享讲解</a>
+        </footer>

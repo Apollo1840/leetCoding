@@ -1,0 +1,122 @@
+{% from "problem.html" import problem, solution, review %}
+{% set summary %}<p>All-in。候选已经全部知道，先一次建堆，再按优先级取出全部或前 K 个。</p>{% endset %}
+<section id="heap-all-demo" class="lesson-section" data-toc>
+          <h2>建一次堆，然后连续颁奖</h2>
+          <figure class="pq-demo" data-pq-demo="ranking">
+            <figcaption>颁奖台 · 比较键不变，堆顶依次变成下一名</figcaption>
+            <noscript><p>全量候选先建堆，再按高分优先逐一颁奖。</p></noscript>
+          </figure>
+          <p>全部取完需要 <code>O(m log m)</code>，只取前 K 个需要 <code>O(m + k log m)</code>，其中 <code>m</code> 是建堆候选数。一次性取完整有序结果时，直接排序也很自然。持续查询或只取少量候选时，堆更有用。</p>
+        </section>
+
+        <section id="heap-all-sort" class="lesson-section" data-toc>
+          <h2>全取 · 排名与按频次排序</h2>
+          {% call problem('506', 'heap-problem-506') %}
+            <p>给不同分数的运动员发奖牌或名次，并按原输入顺序输出。</p>
+            <p class="problem-example">得分 [10, 30, 20] 对应铜牌、金牌、银牌。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>用 (-score, index) 颁奖，原下标决定奖牌放回哪里。</strong></p>
+
+            <h4>核心代码</h4>
+            <pre><code>score, i = heappop(heap)
+answer[i] = medals[rank - 1] if rank &lt;= 3 else str(rank)</code></pre>
+            {% call solution() %}
+              <pre><code>from heapq import heapify, heappop
+
+def relative_ranks(scores):
+    heap = [(-score, i) for i, score in enumerate(scores)]
+    heapify(heap)
+    answer = [""] * len(scores)
+    medals = ["Gold Medal", "Silver Medal", "Bronze Medal"]
+    for rank in range(1, len(scores) + 1):
+        _, i = heappop(heap)
+        answer[i] = medals[rank - 1] if rank &lt;= 3 else str(rank)
+    return answer</code></pre>
+            {% endcall %}
+
+            {% call review() %}
+              <p>分数取负只影响优先顺序，原下标保留输出位置。时间 O(m log m)。</p>
+            {% endcall %}
+          {% endcall %}
+          {% call problem('451', 'heap-problem-451') %}
+            <p>把相同字符放在一起，频率较高的组在前。</p>
+            <p class="problem-example">"tree" 可以重排成 "eert"，频次最高的 e 排在前面。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>把 (-freq, char) 当成票。每弹出一张票，输出整组字符。</strong></p>
+
+            <h4>核心代码</h4>
+            <pre><code>freq, char = heappop(heap)
+parts.append(char * -freq)</code></pre>
+            {% call solution() %}
+              <pre><code>from collections import Counter
+from heapq import heapify, heappop
+
+def frequency_sort(s):
+    heap = [(-freq, char) for char, freq in Counter(s).items()]
+    heapify(heap)
+    parts = []
+    while heap:
+        freq, char = heappop(heap)
+        parts.append(char * -freq)
+    return "".join(parts)</code></pre>
+            {% endcall %}
+
+            {% call review() %}
+              <p>若字符串长 n、字符种类为 m，则耗时 O(n + m log m)。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+
+        <section id="heap-all-prefix" class="lesson-section" data-toc>
+          <h2>取前 K 个 · 两种排序键</h2>
+          {% call problem('347', 'heap-problem-347') %}
+            <p>找出现次数最多的 K 个不同值。</p>
+            <p class="problem-example">[1, 1, 1, 2, 2, 3] 中频次最高的两项是 1 和 2。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>先聚合频次，再把 (-频次, 值) 一次建堆。</strong></p>
+
+            <h4>核心代码</h4>
+            <pre><code>heapify(heap)
+return [heappop(heap)[1] for _ in range(k)]</code></pre>
+            {% call solution() %}
+              <pre><code>from collections import Counter
+from heapq import heapify, heappop
+
+def top_k_all(nums, k):
+    heap = [(-count, value) for value, count in Counter(nums).items()]
+    heapify(heap)
+    return [heappop(heap)[1] for _ in range(k)]</code></pre>
+            {% endcall %}
+
+            {% call review() %}
+              <p>先计数 O(n)，对 m 个不同值建堆并弹出 K 次的时间 O(m + k log m)。还可以改用 <a href="#heap-top-k">固定容量堆</a>。</p>
+            {% endcall %}
+          {% endcall %}
+          {% call problem('1337', 'heap-problem-1337') %}
+            <p>战斗力按士兵数排序，同数时行号较小者更弱。</p>
+            <p class="problem-example">三行士兵数依次为 2、0、1，最弱两行的下标为 [1, 2]。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>直接用 (士兵数, 行号) 当最小堆的比较键。</strong></p>
+
+            <h4>核心代码</h4>
+            <pre><code>heap = [(sum(row), i) for i, row in enumerate(mat)]
+heapify(heap)</code></pre>
+            {% call solution() %}
+              <pre><code>from heapq import heapify, heappop
+
+def weakest_rows_all(mat, k):
+    heap = [(sum(row), i) for i, row in enumerate(mat)]
+    heapify(heap)
+    return [heappop(heap)[1] for _ in range(k)]</code></pre>
+            {% endcall %}
+
+            {% call review() %}
+              <p>若共有 m 行 c 列，逐行求和 O(mc)，堆阶段 O(m + k log m)。利用行中 1 在 0 前的性质，可二分求士兵数。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+
+        <footer class="source hash-sources">
+          <a href="../markdown/DS_priority_queue.md">查看 Markdown 原笔记</a>
+
+        </footer>

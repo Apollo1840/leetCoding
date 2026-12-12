@@ -151,8 +151,6 @@
 .bfs-tags { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .3rem; font-size: .76rem; font-weight: 700; }
 .bfs-coast-p { color: #28598d; }
 .bfs-coast-a { color: #1b6655; }
-.bfs-card-links { display: flex; flex-wrap: wrap; gap: .35rem; margin: .8rem 0; }
-.bfs-card-links a { border: 1px solid #dddaec; border-radius: 999px; padding: .12rem .58rem; font-size: .81rem; }
 @media (prefers-reduced-motion: reduce) {
   .bfs-cell.is-wave, .bfs-edge-line.is-new { animation: none; }
 }

@@ -1,0 +1,73 @@
+{% from "problem.html" import problem, solution, review %}
+{% set summary %}<p>All-in & Out with Replacement。候选一开始就位，处理堆顶会消耗资源或产生新候选。</p>{% endset %}
+<section id="heap-take-two" class="lesson-section" data-toc>
+          <h2>同一轮取两个极值</h2>
+          {% call problem('1046', 'heap-problem-1046') %}
+            <p>每轮取最重的两块。相等则粉碎，否则留下重量差。</p>
+            <p class="problem-example">重量 [2, 7, 4, 1, 8, 1] 最终剩下一块重量为 1 的石头。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>用负重量模拟大顶堆。一次取两块，只把非零差值放回堆。</strong></p>
+          <figure class="pq-demo" data-pq-demo="stones">
+            <figcaption>双锤碰撞 · 两张重量牌合成一张差值牌</figcaption>
+            <noscript><p>抽出最重的两张石头牌。差值为 0 时两张牌都消失。</p></noscript>
+          </figure>
+            <h4>核心代码</h4>
+            <pre><code>a, b = -heappop(heap), -heappop(heap)
+if a != b:
+    heappush(heap, -(a - b))</code></pre>
+            {% call solution() %}
+              <pre><code>from heapq import heapify, heappop, heappush
+
+def last_stone_weight(stones):
+    heap = [-weight for weight in stones]
+    heapify(heap)
+    while len(heap) &gt; 1:
+        a, b = -heappop(heap), -heappop(heap)
+        if a != b:
+            heappush(heap, -(a - b))
+    return -heap[0] if heap else 0</code></pre>
+            {% endcall %}
+
+            {% call review() %}
+              <p>每轮石头数至少减少一，时间 O(n log n)。</p>
+            {% endcall %}
+          {% endcall %}
+          {% call problem('2335', 'heap-problem-2335') %}
+            <p>每秒可装满两杯不同类型的水，或者只装一杯。</p>
+            <p class="problem-example">三类水各需 [1, 2, 1] 杯，两秒即可装满。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>每秒优先处理剩余量最大的两种；先同时弹出，再把未完成的类型放回。</strong></p>
+          <figure class="pq-demo" data-pq-demo="cups">
+            <figcaption>双水口对照 · 第一秒选谁，决定哪条路线先装完</figcaption>
+            <noscript><p>两种需求可同时各减一，同一种在一秒里只处理一次。</p></noscript>
+          </figure>
+            <h4>核心代码</h4>
+            <pre><code>take = [heappop(heap) for _ in range(min(2, len(heap)))]
+for remaining in take:
+    if remaining &lt; -1:
+        heappush(heap, remaining + 1)</code></pre>
+            {% call solution() %}
+              <pre><code>from heapq import heapify, heappop, heappush
+
+def fill_cups(amount):
+    heap = [-need for need in amount if need]
+    heapify(heap)
+    seconds = 0
+    while heap:
+        take = [heappop(heap) for _ in range(min(2, len(heap)))]
+        for remaining in take:
+            if remaining &lt; -1:
+                heappush(heap, remaining + 1)
+        seconds += 1
+    return seconds</code></pre>
+            {% endcall %}
+
+            {% call review() %}
+              <p>每秒最多填两杯，每种每秒最多填一杯。三类需求也可以直接用 max(max(amount), (sum(amount)+1)//2) 求解。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+
+        <footer class="source hash-sources">
+          <a href="../markdown/DS_priority_queue.md">查看 Markdown 原笔记</a>
+        </footer>

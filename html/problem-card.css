@@ -1,0 +1,99 @@
+[data-lesson] .problem-card {
+  min-inline-size: 0;
+  padding: var(--lesson-card-padding, clamp(1rem, 3vw, 1.65rem));
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+  background: var(--white);
+  box-shadow: 0 3px 12px #28263708;
+}
+.problem-card { margin-block-start: 1rem; min-width: 0; }
+[data-lesson] .problem-card p + p { margin-block-start: .85rem; }
+[data-lesson] .problem-card pre {
+  margin-block: 1rem;
+  background: #f6f5fa;
+  line-height: 1.6;
+}
+[data-lesson] .problem-card pre:last-child { margin-block-end: 0; }
+[data-lesson] .problem-card {
+  background: linear-gradient(90deg, var(--rainbow)) top / 100% 2px no-repeat, var(--white);
+}
+.problem-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .35rem 1rem;
+  margin-block-end: .55rem;
+}
+[data-lesson] .problem-card-header :is(h2, h3) {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+[data-lesson] .problem-card-header h2 span { display: inline; margin: 0; }
+.problem-card-header a { white-space: nowrap; }
+.problem-variant { font-size: .85rem; color: var(--muted); }
+.problem-example {
+  padding: .7rem 1rem;
+  background: #f2f7fb;
+  color: #244661;
+  border-radius: .6rem;
+}
+.problem-card > .problem-example { margin-block-start: .8rem; }
+.problem-card > .problem-prompt { font-weight: 600; }
+.problem-card-header a { color: #52667f; font-size: .85rem; }
+.problem-card h4 { margin: 1.25rem 0 .35rem; line-height: 1.35; }
+.problem-card > h5 { margin: .65rem 0 .25rem; font-size: .88rem; }
+.problem-card .problem-callout {
+  margin-block-start: .5rem;
+  border-inline-start-color: #dfc596;
+  background: #fff8ea;
+  color: #523b22;
+}
+.problem-card .problem-callout code { background: #f7ead3; }
+.problem-card-details { margin-block-start: .2rem; }
+.problem-card-details summary {
+  width: fit-content;
+  padding-block: .2rem;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: .86rem;
+  list-style-position: inside;
+}
+.problem-card-details summary::marker { color: #787086; }
+.problem-card-details summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.problem-card-details p { margin-block-start: .35rem; color: var(--muted); }
+[data-lesson] .problem-card > pre {
+  margin-block: .65rem .35rem;
+  border-color: #ece4f0;
+  background: #faf7fc;
+}
+[data-lesson] .problem-card-details pre { margin-block-start: .35rem; background: #fbfafc; }
+.problem-card-review {
+  margin-block-start: 1rem;
+  padding: .75rem clamp(.75rem, 2vw, 1rem);
+  border: 1px solid #efdee5;
+  border-radius: .65rem;
+  background: #fdf5f7;
+  font-size: .9rem;
+}
+.problem-card-review h4 { margin-block-start: 0; color: #75445a; }
+[data-lesson] .problem-card .problem-card-review p + p { margin-block-start: .35rem; }
+.problem-card-review code { background: #f8e8ee; }
+.problem-visual {
+  margin: 1rem 0 0;
+  padding: clamp(.65rem, 2vw, 1rem);
+  border: 1px solid #e1eaf2;
+  border-radius: .65rem;
+  background: #f8fbfe;
+}
+.problem-visual figcaption { font-size: .95rem; font-weight: 700; }
+.problem-visual-note { margin-block-start: .65rem; color: var(--muted); font-size: .88rem; }
+.problem-callout {
+  margin-block-start: 1rem;
+  padding: .75rem .95rem;
+  border-inline-start: 3px solid var(--lesson-accent);
+  border-radius: .35rem;
+  background: var(--lesson-surface);
+}
