@@ -52,6 +52,8 @@ h1, h2, h3 { line-height: 1.25; }
 .tree summary, .tree-link { display: block; padding: .3rem .45rem; border-radius: .35rem; color: var(--ink); font-size: .88rem; text-decoration: none; }
 .tree summary { display: list-item; cursor: pointer; list-style-position: inside; font-weight: 650; }
 .tree summary::marker { color: #755c98; }
+.tree summary a { color: inherit; text-decoration: none; }
+.tree summary a[aria-current] { color: var(--violet); }
 .tree-index { color: var(--muted); font-weight: 500; }
 .tree-children { margin-left: .76rem; padding-left: .28rem; border-left: 1px solid var(--line); }
 .tree-active { background: #eee7f8; color: var(--violet); font-weight: 700; }
@@ -829,8 +831,11 @@ tbody th { font-weight: 650; }
 .exercise summary { cursor: pointer; }
 .exercise p { margin-top: .55rem; }
 .source { padding-block: 1rem; }
-.outline { padding-block: 1.65rem; max-width: 52rem; }
-.outline .lesson-section { padding-block: 1.15rem; }
+.workspace.workspace-without-sidebar { grid-template-columns: minmax(0, 1fr) 10rem; }
+.workspace-without-sidebar .document { grid-column: 1; }
+.workspace-without-sidebar .page-toc { grid-column: 2; }
+.outline { width: 100%; max-width: 52rem; margin-inline: auto; }
+.outline > .lesson-section:not(.coin-panel) { margin-block-start: 0; padding-block: 1.15rem; border-bottom: 1px solid var(--line); }
 
 @media (max-width: 68rem) {
   .workspace { grid-template-columns: 10rem minmax(0, 1fr) 8.5rem; }
@@ -843,6 +848,9 @@ tbody th { font-weight: 650; }
   .page-toc a { margin-top: 0; }
   .sidebar { grid-row: 1 / span 2; }
   .document { grid-column: 2; grid-row: 2; }
+  .workspace.workspace-without-sidebar { grid-template-columns: minmax(0, 1fr); }
+  .workspace-without-sidebar .page-toc { grid-column: 1; grid-row: 1; }
+  .workspace-without-sidebar .document { grid-row: 2; }
 }
 @media (max-width: 38rem) {
   .workspace { grid-template-columns: minmax(0, 1fr); padding-top: 1rem; }

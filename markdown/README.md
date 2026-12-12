@@ -41,4 +41,4 @@ reference:
   - Matrix
   - 0-1 Matrix
 - Node
-- Graph (see `special_topics/input_graph.md`)
+- Graph (see [graph notes](special_topics/input_graph.md))

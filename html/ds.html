@@ -9,14 +9,14 @@
   <link rel="stylesheet" href="ds-hash.css">
   <script src="ds-hash-demos.js" defer></script>
   <link rel="stylesheet" href="ds-heap.css">
-  <script src="ds-navigation.js" defer></script>
+  <script src="lesson-navigation.js" defer></script>
   <script src="ds-heap.js" defer></script>
 </head>
 <body>
   <header class="masthead">
     <div class="shell topbar">
       <a class="brand" href="index.html"><span>观解</span><span class="brand-en">· Guanjie</span></a>
-      <nav aria-label="一级导航"><a class="top-link" href="recursive.html" aria-current="true">Method</a></nav>
+      <nav aria-label="一级导航"><a class="top-link" href="ds.html" aria-current="true">Method</a></nav>
     </div>
     <div class="shell">
       <nav class="method-nav" aria-label="二级导航">
@@ -33,55 +33,55 @@
       <nav aria-label="章节树">
         <p class="sidebar-title">DS</p>
         <details class="tree" open>
-          <summary><span class="tree-index">1.1</span> 哈希集合和哈希表</summary>
+          <summary><a href="#hash"><span class="tree-index">1.1</span> 哈希集合和哈希表</a></summary>
           <div class="tree-children">
-            <a class="tree-link" href="#hash" data-ds-chapter>1.1.1 概念</a>
-            <a class="tree-link" href="#hash-methodology" data-ds-chapter>1.1.2 Methodology</a>
-            <a class="tree-link" href="#hash-classic" data-ds-chapter>1.1.3 Classic</a>
+            <a class="tree-link" href="#hash" data-chapter-link>1.1.1 概念</a>
+            <a class="tree-link" href="#hash-methodology" data-chapter-link>1.1.2 Methodology</a>
+            <a class="tree-link" href="#hash-classic" data-chapter-link>1.1.3 Classic</a>
           </div>
         </details>
         <details class="tree" open>
-          <summary><span class="tree-index">1.2</span> 优先队列</summary>
+          <summary><a href="#heap"><span class="tree-index">1.2</span> 优先队列</a></summary>
           <div class="tree-children">
-            <a class="tree-link" href="#heap" data-ds-chapter>1.2.1 概念与基础代码</a>
-            <a class="tree-link" href="#heap-methodology" data-ds-chapter>1.2.2 Methodology</a>
-            <a class="tree-link" href="#heap-classic" data-ds-chapter>1.2.3 Classic</a>
+            <a class="tree-link" href="#heap" data-chapter-link>1.2.1 概念与基础代码</a>
+            <a class="tree-link" href="#heap-methodology" data-chapter-link>1.2.2 Methodology</a>
+            <a class="tree-link" href="#heap-classic" data-chapter-link>1.2.3 Classic</a>
           </div>
         </details>
-        <a class="tree-link" href="#others" data-ds-chapter>1.3 栈、并查集与 Trie</a>
+        <a class="tree-link" href="#others" data-chapter-link>1.3 栈、并查集与 Trie</a>
       </nav>
     </aside>
 
     <aside class="page-toc">
-      <nav data-ds-toc="hash" aria-label="概念 小节">
+      <nav data-lesson-toc="hash" aria-label="概念 小节">
         <p>本页目录</p>
         <a href="#hash-buckets">键是怎样找到位置的</a>
         <a href="#hash-set-map">同一份输入，两种记法</a>
         <a href="#hash-roadmap">从要问的问题选方法</a>
       </nav>
-      <nav data-ds-toc="hash-visited" aria-label="Visited 小节">
+      <nav data-lesson-toc="hash-visited" aria-label="Visited 小节">
         <p>本页目录</p>
         <a href="#hash-cycle">节点重复</a>
         <a href="#hash-happy">计算状态重复</a>
         <a href="#hash-sudoku">约束签名重复</a>
       </nav>
-      <nav data-ds-toc="hash-existence" aria-label="Existence 小节">
+      <nav data-lesson-toc="hash-existence" aria-label="Existence 小节">
         <p>本页目录</p>
         <a href="#hash-consecutive">只从连续段的起点出发</a>
       </nav>
-      <nav data-ds-toc="hash-counter" aria-label="Counter 小节">
+      <nav data-lesson-toc="hash-counter" aria-label="Counter 小节">
         <p>本页目录</p>
         <a href="#hash-frequency">从频次表开始</a>
         <a href="#hash-inventory">剩余库存与顺序出库</a>
         <a href="#hash-degree">给图的节点计数</a>
         <a href="#hash-pairs">给中间结果计数</a>
       </nav>
-      <nav data-ds-toc="hash-locator" aria-label="Locator 小节">
+      <nav data-lesson-toc="hash-locator" aria-label="Locator 小节">
         <p>本页目录</p>
         <a href="#hash-two-sum">从目标反推查询键</a>
         <a href="#hash-location-rules">该保存哪个位置</a>
       </nav>
-      <nav data-ds-toc="hash-classic" aria-label="Classic 小节">
+      <nav data-lesson-toc="hash-classic" aria-label="Classic 小节">
         <p>本页目录</p>
         <a href="#hash-anagrams">字母异位词 · 频次签名</a>
         <a href="#hash-regions">连续区间 · 先选思路</a>
@@ -90,38 +90,38 @@
         <a href="#hash-boundaries">边界定位 · 直接读取区间端点</a>
         <a href="#hash-practice">练习</a>
       </nav>
-      <nav data-ds-toc="heap" aria-label="概念与基础代码 小节">
+      <nav data-lesson-toc="heap" aria-label="概念与基础代码 小节">
         <p>本页目录</p>
         <a href="#heap-overview">堆顶为什么是最小值</a>
         <a href="#heap-python">Python heapq 基础代码</a>
         <a href="#heap-tuples">先决定比较键，再装业务信息</a>
         <a href="#heap-patterns">先看候选从哪里来</a>
       </nav>
-      <nav data-ds-toc="heap-all-in" aria-label="全量入堆 小节">
+      <nav data-lesson-toc="heap-all-in" aria-label="全量入堆 小节">
         <p>本页目录</p>
         <a href="#heap-all-demo">建一次堆，然后连续颁奖</a>
         <a href="#heap-all-sort">全取 · 排名与按频次排序</a>
         <a href="#heap-all-prefix">取前 K 个 · 两种排序键</a>
       </nav>
-      <nav data-ds-toc="heap-replace" aria-label="取出并回填 小节">
+      <nav data-lesson-toc="heap-replace" aria-label="取出并回填 小节">
         <p>本页目录</p>
         <a href="#heap-take-two">同一轮取两个极值</a>
       </nav>
-      <nav data-ds-toc="heap-deferred" aria-label="延迟回填 小节">
+      <nav data-lesson-toc="heap-deferred" aria-label="延迟回填 小节">
         <p>本页目录</p>
         <a href="#heap-cooldown">选了谁，暂时把谁移出候选</a>
       </nav>
-      <nav data-ds-toc="heap-top-k" aria-label="固定容量 Top K 小节">
+      <nav data-lesson-toc="heap-top-k" aria-label="固定容量 Top K 小节">
         <p>本页目录</p>
         <a href="#heap-gate">让最差的入围者守门</a>
         <a href="#heap-bounded-examples">同一道题，压缩候选空间</a>
       </nav>
-      <nav data-ds-toc="heap-frontier" aria-label="有序前沿 小节">
+      <nav data-lesson-toc="heap-frontier" aria-label="有序前沿 小节">
         <p>本页目录</p>
         <a href="#heap-pairs">弹出一个格子，只推开它右边的门</a>
         <a href="#heap-frontier-compare">辨认两种逐步入堆</a>
       </nav>
-      <nav data-ds-toc="heap-classic" aria-label="Classic 小节">
+      <nav data-lesson-toc="heap-classic" aria-label="Classic 小节">
         <p>本页目录</p>
         <a href="#heap-sections">Sections · 先释放，再占用</a>
         <a href="#heap-network">Dijkstra · 按累计到达时间扩展</a>
@@ -129,10 +129,10 @@
         <a href="#heap-other-classics">其他经典 · 解锁、归并与扫线</a>
         <a href="#heap-practice">练习</a>
       </nav>
-      <nav data-ds-toc="others" aria-label="栈、并查集与 Trie 小节"><p>本页目录</p><a href="#others-overview">概览</a></nav>
+      <nav data-lesson-toc="others" aria-label="栈、并查集与 Trie 小节"><p>本页目录</p><a href="#others-overview">概览</a></nav>
     </aside>
 
-    <main class="document">
+    <main class="document" data-lesson-title="DS">
       <article id="hash" data-lesson>
         <header class="chapter">
           <p class="chapter-path">1.1.1 <span>DS / 哈希集合和哈希表</span></p>
@@ -180,14 +180,14 @@ for x in nums:
         </footer>
       </article>
 
-      <nav class="badges" id="hash-methodology" data-ds-badges aria-label="Methodology 算法">
+      <nav class="badges" id="hash-methodology" data-lesson-topics aria-label="Methodology 算法">
         <a href="#hash-visited">Visited</a>
         <a href="#hash-existence">Existence</a>
         <a href="#hash-counter">Counter</a>
         <a href="#hash-locator">Locator</a>
       </nav>
 
-      <article id="hash-visited" data-lesson data-ds-group="hash-methodology">
+      <article id="hash-visited" data-lesson data-lesson-group="hash-methodology">
         <header class="chapter">
           <p class="chapter-path">1.1.2 <span>哈希 / Methodology</span></p>
           <h1>Visited</h1>
@@ -318,7 +318,7 @@ seen.update(keys)</code></pre>
         </footer>
       </article>
 
-      <article id="hash-existence" data-lesson data-ds-group="hash-methodology">
+      <article id="hash-existence" data-lesson data-lesson-group="hash-methodology">
         <header class="chapter">
           <p class="chapter-path">1.1.2 <span>哈希 / Methodology</span></p>
           <h1>Existence</h1>
@@ -374,7 +374,7 @@ seen.update(keys)</code></pre>
         </footer>
       </article>
 
-      <article id="hash-counter" data-lesson data-ds-group="hash-methodology">
+      <article id="hash-counter" data-lesson data-lesson-group="hash-methodology">
         <header class="chapter">
           <p class="chapter-path">1.1.2 <span>哈希 / Methodology</span></p>
           <h1>Counter</h1>
@@ -549,7 +549,7 @@ def equivalent_domino_pairs(dominoes):
         </footer>
       </article>
 
-      <article id="hash-locator" data-lesson data-ds-group="hash-methodology">
+      <article id="hash-locator" data-lesson data-lesson-group="hash-methodology">
         <header class="chapter">
           <p class="chapter-path">1.1.2 <span>哈希 / Methodology</span></p>
           <h1>Locator</h1>
@@ -1070,7 +1070,7 @@ assert heappop(by_value) == (1, 1)</code></pre>
         </footer>
       </article>
 
-      <nav class="badges" id="heap-methodology" data-ds-badges aria-label="优先队列 Methodology 算法">
+      <nav class="badges" id="heap-methodology" data-lesson-topics aria-label="优先队列 Methodology 算法">
         <a href="#heap-all-in">全量入堆</a>
         <a href="#heap-replace">取出并回填</a>
         <a href="#heap-deferred">延迟回填</a>
@@ -1078,7 +1078,7 @@ assert heappop(by_value) == (1, 1)</code></pre>
         <a href="#heap-frontier">有序前沿</a>
       </nav>
 
-      <article id="heap-all-in" data-lesson data-ds-group="heap-methodology">
+      <article id="heap-all-in" data-lesson data-lesson-group="heap-methodology">
         <header class="chapter">
           <p class="chapter-path">1.2.2 <span>优先队列 / Methodology</span></p>
           <h1>全量入堆</h1>
@@ -1227,7 +1227,7 @@ def weakest_rows_all(mat, k):
         </footer>
       </article>
 
-      <article id="heap-replace" data-lesson data-ds-group="heap-methodology">
+      <article id="heap-replace" data-lesson data-lesson-group="heap-methodology">
         <header class="chapter">
           <p class="chapter-path">1.2.2 <span>优先队列 / Methodology</span></p>
           <h1>取出并回填</h1>
@@ -1317,7 +1317,7 @@ def fill_cups(amount):
         </footer>
       </article>
 
-      <article id="heap-deferred" data-lesson data-ds-group="heap-methodology">
+      <article id="heap-deferred" data-lesson data-lesson-group="heap-methodology">
         <header class="chapter">
           <p class="chapter-path">1.2.2 <span>优先队列 / Methodology</span></p>
           <h1>延迟回填</h1>
@@ -1421,7 +1421,7 @@ def least_interval(tasks, cooldown):
         </footer>
       </article>
 
-      <article id="heap-top-k" data-lesson data-ds-group="heap-methodology">
+      <article id="heap-top-k" data-lesson data-lesson-group="heap-methodology">
         <header class="chapter">
           <p class="chapter-path">1.2.2 <span>优先队列 / Methodology</span></p>
           <h1>固定容量 Top K</h1>
@@ -1528,7 +1528,7 @@ def weakest_rows_bounded(mat, k):
         </footer>
       </article>
 
-      <article id="heap-frontier" data-lesson data-ds-group="heap-methodology">
+      <article id="heap-frontier" data-lesson data-lesson-group="heap-methodology">
         <header class="chapter">
           <p class="chapter-path">1.2.2 <span>优先队列 / Methodology</span></p>
           <h1>有序前沿</h1>

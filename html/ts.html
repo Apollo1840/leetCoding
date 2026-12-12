@@ -7,13 +7,14 @@
   <meta name="description" content="观解算法知识库 · BFS 队列、分层、多源距离、逆向搜索与拓扑排序。">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="ts-bfs.css">
+  <script src="lesson-navigation.js" defer></script>
   <script src="ts-bfs.js" defer></script>
 </head>
 <body>
   <header class="masthead">
     <div class="shell topbar">
       <a class="brand" href="index.html"><span>观解</span><span class="brand-en">· Guanjie</span></a>
-      <nav aria-label="一级导航"><a class="top-link" href="recursive.html" aria-current="true">Method</a></nav>
+      <nav aria-label="一级导航"><a class="top-link" href="ds.html" aria-current="true">Method</a></nav>
     </div>
     <div class="shell">
       <nav class="method-nav" aria-label="二级导航">
@@ -30,50 +31,56 @@
       <nav aria-label="章节树">
         <p class="sidebar-title">TS</p>
         <details class="tree" open>
-          <summary><span class="tree-index">1.1</span> BFS 广度优先搜索</summary>
+          <summary><a href="ts.html#bfs"><span class="tree-index">1.1</span> BFS 广度优先搜索</a></summary>
           <div class="tree-children">
-            <a class="tree-link" href="#bfs" data-bfs-chapter>1.1.1 概念与基础代码</a>
-            <a class="tree-link" href="#bfs-methodology" data-bfs-chapter>1.1.2 Methodology</a>
-            <a class="tree-link" href="#bfs-classic" data-bfs-chapter>1.1.3 Classic</a>
+            <a class="tree-link" href="ts.html#bfs" data-chapter-link>1.1.1 概念与基础代码</a>
+            <a class="tree-link" href="ts.html#bfs-methodology" data-chapter-link>1.1.2 Methodology</a>
+            <a class="tree-link" href="ts.html#bfs-classic" data-chapter-link>1.1.3 Classic</a>
           </div>
         </details>
-        <a class="tree-link" href="#dfs" data-bfs-chapter>1.2 深度优先搜索</a>
-        <a class="tree-link" href="#backtracking" data-bfs-chapter>1.3 DFS 回溯</a>
+        <a class="tree-link" href="ts.html#dfs" data-chapter-link>1.2 深度优先搜索</a>
+        <details class="tree">
+          <summary><a href="ts.html#backtracking"><span class="tree-index">1.3</span> DFS 回溯</a></summary>
+          <div class="tree-children">
+            <a class="tree-link" href="ts.html#backtracking" data-chapter-link>1.3.1 综述</a>
+            <a class="tree-link" href="dfs-backtracking.html#backtracking-tutorial" data-chapter-link>1.3.2 互动教程</a>
+          </div>
+        </details>
       </nav>
     </aside>
     <aside class="page-toc">
-      <nav data-bfs-toc="bfs" aria-label="概念与基础代码 目录">
+      <nav data-lesson-toc="bfs" aria-label="概念与基础代码 目录">
         <p>本页目录</p>
         <a href="#bfs-queue">队列像一道可移动的层边界</a>
         <a href="#bfs-template">Hard-in / Easy-out</a>
         <a href="#bfs-roadmap">题目在问哪一种扩展</a>
       </nav>
-      <nav data-bfs-toc="bfs-components" aria-label="连通区域 目录">
+      <nav data-lesson-toc="bfs-components" aria-label="连通区域 目录">
         <p>本页目录</p>
         <a href="#bfs-components-rule">入队规则</a>
         <a href="#bfs-components-practice">用图看状态变化</a>
       </nav>
-      <nav data-bfs-toc="bfs-level" aria-label="显式分层 目录">
+      <nav data-lesson-toc="bfs-level" aria-label="显式分层 目录">
         <p>本页目录</p>
         <a href="#bfs-level-rule">入队规则</a>
         <a href="#bfs-level-practice">用图看状态变化</a>
       </nav>
-      <nav data-bfs-toc="bfs-multi" aria-label="多源距离 目录">
+      <nav data-lesson-toc="bfs-multi" aria-label="多源距离 目录">
         <p>本页目录</p>
         <a href="#bfs-multi-rule">入队规则</a>
         <a href="#bfs-multi-practice">用图看状态变化</a>
       </nav>
-      <nav data-bfs-toc="bfs-reverse" aria-label="逆向可达 目录">
+      <nav data-lesson-toc="bfs-reverse" aria-label="逆向可达 目录">
         <p>本页目录</p>
         <a href="#bfs-reverse-rule">入队规则</a>
         <a href="#bfs-reverse-practice">用图看状态变化</a>
       </nav>
-      <nav data-bfs-toc="bfs-topology" aria-label="拓扑排序 目录">
+      <nav data-lesson-toc="bfs-topology" aria-label="拓扑排序 目录">
         <p>本页目录</p>
         <a href="#bfs-topology-rule">入队规则</a>
         <a href="#bfs-topology-practice">用图看状态变化</a>
       </nav>
-      <nav data-bfs-toc="bfs-classic" aria-label="Classic 目录">
+      <nav data-lesson-toc="bfs-classic" aria-label="Classic 目录">
         <p>本页目录</p>
         <a href="#bfs-grid">染色与岛屿 · 数块、数格、数边</a>
         <a href="#bfs-layers">树层与最短距离 · 固定层宽</a>
@@ -81,16 +88,16 @@
         <a href="#bfs-water">逆向水流 · 两次搜索取交集</a>
         <a href="#bfs-review">总结与自测</a>
       </nav>
-      <nav data-bfs-toc="dfs" aria-label="深度优先搜索（DFS） 目录">
+      <nav data-lesson-toc="dfs" aria-label="深度优先搜索（DFS） 目录">
         <p>本页目录</p>
         <a href="#dfs-overview">概览</a>
       </nav>
-      <nav data-bfs-toc="backtracking" aria-label="DFS 回溯 目录">
+      <nav data-lesson-toc="backtracking" aria-label="DFS 回溯 目录">
         <p>本页目录</p>
         <a href="#backtracking-overview">概览</a>
       </nav>
     </aside>
-    <main class="document">
+    <main class="document" data-lesson-title="TS">
       <article id="bfs" data-lesson>
         <header class="chapter">
           <p class="chapter-path">1.1.1 <span>TS / BFS</span></p>
@@ -148,7 +155,7 @@ def bfs_distances(graph, start):
         </footer>
       </article>
 
-      <nav id="bfs-methodology" class="badges" aria-label="BFS 方法选择">
+      <nav id="bfs-methodology" class="badges" data-lesson-topics aria-label="BFS 方法选择">
         <a href="#bfs-components">连通区域</a>
         <a href="#bfs-level">显式分层</a>
         <a href="#bfs-multi">多源距离</a>
@@ -156,7 +163,7 @@ def bfs_distances(graph, start):
         <a href="#bfs-topology">拓扑排序</a>
       </nav>
 
-      <article id="bfs-components" data-lesson data-bfs-group="bfs-methodology">
+      <article id="bfs-components" data-lesson data-lesson-group="bfs-methodology">
         <header class="chapter">
           <p class="chapter-path">1.1.2.1 <span>BFS / Methodology</span></p>
           <h1>连通区域</h1>
@@ -187,7 +194,7 @@ def bfs_distances(graph, start):
         </footer>
       </article>
 
-      <article id="bfs-level" data-lesson data-bfs-group="bfs-methodology">
+      <article id="bfs-level" data-lesson data-lesson-group="bfs-methodology">
         <header class="chapter">
           <p class="chapter-path">1.1.2.2 <span>BFS / Methodology</span></p>
           <h1>显式分层</h1>
@@ -218,7 +225,7 @@ def bfs_distances(graph, start):
         </footer>
       </article>
 
-      <article id="bfs-multi" data-lesson data-bfs-group="bfs-methodology">
+      <article id="bfs-multi" data-lesson data-lesson-group="bfs-methodology">
         <header class="chapter">
           <p class="chapter-path">1.1.2.3 <span>BFS / Methodology</span></p>
           <h1>多源距离</h1>
@@ -249,7 +256,7 @@ def bfs_distances(graph, start):
         </footer>
       </article>
 
-      <article id="bfs-reverse" data-lesson data-bfs-group="bfs-methodology">
+      <article id="bfs-reverse" data-lesson data-lesson-group="bfs-methodology">
         <header class="chapter">
           <p class="chapter-path">1.1.2.4 <span>BFS / Methodology</span></p>
           <h1>逆向可达</h1>
@@ -280,7 +287,7 @@ def bfs_distances(graph, start):
         </footer>
       </article>
 
-      <article id="bfs-topology" data-lesson data-bfs-group="bfs-methodology">
+      <article id="bfs-topology" data-lesson data-lesson-group="bfs-methodology">
         <header class="chapter">
           <p class="chapter-path">1.1.2.5 <span>BFS / Methodology</span></p>
           <h1>拓扑排序</h1>
@@ -977,7 +984,8 @@ def pacific_atlantic(heights):
         <section id="backtracking-overview" class="lesson-section">
           <h2>概览</h2>
           <p>枚举排列时，记录当前路径与已用元素。每次返回上一层时恢复这两项，方便尝试其他分支。</p>
-          <p class="examples"><strong>例题</strong> 46 全排列、78 子集、131 分割回文串、79 单词搜索</p>
+          <p class="examples"><strong>例题</strong> 17 电话号码的字母组合、78 子集、46 全排列、90 子集 II、131 分割回文串、79 单词搜索、797 所有可能的路径、126 单词接龙 II</p>
+          <p><a href="dfs-backtracking.html#backtracking-tutorial"><strong>进入 DFS 回溯互动教程</strong></a></p>
           <p><a href="../markdown/TS_dfs_backtracking.md">查看 DFS 回溯 的 Markdown 笔记</a></p>
         </section>
 

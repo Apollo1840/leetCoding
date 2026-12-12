@@ -681,14 +681,14 @@ Solution:
 
 # Task: minimum number of coins.
 # ...
-for i in range(M+1):
+for i in range(M + 1):
     for c in coins:
         if i - c >= 0:
             dp[i] = min(dp[i], dp[i - c] + 1)
 
 # or
 for c in coins:
-    for i in range(c, M):  
+    for i in range(c, M + 1):
         dp[i] = min(dp[i], dp[i - c] + 1)
 
 # print(dp) suppose coins = [1,2,5], amount = 5
@@ -700,7 +700,7 @@ for c in coins:
 
 # Task: maximum number of coins.
 # ...
-for i in range(M+1):
+for i in range(M + 1):
     for c in coins:
         if i - c >= 0:
             dp[i] = max(dp[i], dp[i - c] + 1)
@@ -714,7 +714,7 @@ Solution:
 
 ```python
 # ...
-for i in range(M+1):
+for i in range(M + 1):
     for c in coins:
         if i - c >= 0:
             dp[i] |= dp[i - c]

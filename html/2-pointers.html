@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>2-pointers 双指针 · 观解 · Guanjie</title>
   <link rel="stylesheet" href="style.css">
+  <script src="lesson-navigation.js" defer></script>
 </head>
 <body>
   <header class="masthead">
     <div class="shell topbar">
       <a class="brand" href="index.html"><span>观解</span><span class="brand-en">· Guanjie</span></a>
-      <nav aria-label="一级导航"><a class="top-link" href="recursive.html" aria-current="true">Method</a></nav>
+      <nav aria-label="一级导航"><a class="top-link" href="ds.html" aria-current="true">Method</a></nav>
     </div>
     <div class="shell">
       <nav class="method-nav" aria-label="二级导航">
@@ -22,8 +23,18 @@
     </div>
   </header>
 
-  <main class="shell outline">
-    <header class="chapter"><h1>2-pointers 双指针</h1><p>先定义两个指针各自代表什么，再决定初始位置、移动条件和停止条件。</p></header>
+  <div class="shell workspace workspace-without-sidebar">
+    <aside class="page-toc">
+      <nav data-lesson-toc="two-pointers" aria-label="双指针目录">
+        <p>本页目录</p>
+        <a href="#two-arrays">双序列</a>
+        <a href="#slow-fast">快慢指针与滑动窗口</a>
+        <a href="#left-right">左右指针</a>
+        <a href="#binary-search">二分查找</a>
+      </nav>
+    </aside>
+    <main class="document outline" id="two-pointers" data-lesson>
+      <header class="chapter"><h1>2-pointers 双指针</h1><p>先定义两个指针各自代表什么，再决定初始位置、移动条件和停止条件。</p></header>
       <section class="lesson-section" id="two-arrays">
         <h2>双序列</h2>
         <p>两个指针分别追踪两个序列的进度。常见场景包括匹配子序列、比较字符段或同步处理两个有序序列。</p>
@@ -52,6 +63,7 @@
         <p class="examples"><strong>例题</strong> 153 寻找旋转排序数组中的最小值、875 爱吃香蕉的珂珂、1011 在 D 天内送达包裹的能力</p>
         <p><a href="../markdown/2pointers_BS.md">查看 二分查找 的 Markdown 笔记</a></p>
       </section>
-  </main>
+    </main>
+  </div>
 </body>
 </html>

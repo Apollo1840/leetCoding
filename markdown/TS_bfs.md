@@ -168,7 +168,7 @@ def bfs(self, q, grid, m, n, ans):
 
 ```
 
-(see more island-related challenges in `special_topics/island.md`)
+(see more island-related challenges in `special_topics/input_island.md`)
 
 ### (Grid-based) Others
 

@@ -1,39 +1,4 @@
 (() => {
-  const lessons = [...document.querySelectorAll("main [data-lesson]")];
-  const badges = document.getElementById("bfs-methodology");
-  const chapterLinks = document.querySelectorAll("[data-bfs-chapter]");
-  const tocs = document.querySelectorAll("[data-bfs-toc]");
-
-  function highlight(link, active, value = "location") {
-    if (active) link.setAttribute("aria-current", value);
-    else link.removeAttribute("aria-current");
-  }
-
-  function navigate() {
-    const target = document.getElementById(location.hash.slice(1));
-    const current = target?.closest("[data-lesson]")
-      ?? (target === badges ? lessons.find((lesson) => lesson.dataset.bfsGroup === badges.id) : lessons[0]);
-    const group = current.dataset.bfsGroup;
-    const section = target?.closest(".lesson-section");
-    for (const lesson of lessons) lesson.hidden = lesson !== current;
-    badges.hidden = group !== badges.id;
-    for (const link of badges.querySelectorAll("a")) highlight(link, link.hash === `#${current.id}`, "true");
-    for (const link of chapterLinks) {
-      const active = link.hash === `#${group ?? current.id}`;
-      link.classList.toggle("tree-active", active);
-      highlight(link, active);
-      if (active && link.closest("details")) link.closest("details").open = true;
-    }
-    for (const toc of tocs) {
-      toc.hidden = toc.dataset.bfsToc !== current.id;
-      for (const link of toc.querySelectorAll("a")) highlight(link, !toc.hidden && link.hash === `#${section?.id}`);
-    }
-    document.title = `${current.querySelector("h1").textContent} · TS · 观解 · Guanjie`;
-    (target === current && group ? badges : target)?.scrollIntoView();
-  }
-  window.addEventListener("hashchange", navigate);
-  navigate();
-
   // Diagrams use fixed lesson inputs. Every step shows a snapshot of the algorithm state.
   const demos = new Map();
   const one = (name, frames) => demos.set(name, [{ frames }]);
@@ -630,7 +595,8 @@
       const { title, note, view } = frames[step];
       for (const [i, button] of switches.entries()) button.setAttribute("aria-pressed", String(i === selected));
       for (const button of jumpBar?.querySelectorAll("button") ?? []) {
-        highlight(button, Number(button.dataset.jump) === step, "step");
+        if (Number(button.dataset.jump) === step) button.setAttribute("aria-current", "step");
+        else button.removeAttribute("aria-current");
       }
       maps.forEach((map) => mapObserver.unobserve(map));
       body.innerHTML = view;
