@@ -1,78 +1,14 @@
+{% from "ds/hash-560.html" import subarray_sum %}
 {% from "problem.html" import problem, solution, review %}
-{% set summary %}<p>异位词用频次签名识别同类。遇到连续区间时，先看约束来自窗口内部、历史累计，还是可以直接由端点确定。</p>{% endset %}
-<section id="hash-anagrams" class="lesson-section" data-toc>
-          <h2>字母异位词 · 频次签名</h2>
-          {% call problem('242', 'hash-classic-242') %}
-            <p>判断两个字符串是否由相同的字符按不同或相同的顺序组成。</p>
-            <p class="problem-example">"listen" 和 "silent" 各字符频次相同，返回 True。</p>
-            <h4>核心思路</h4>
-            <p class="problem-callout"><strong>第一串加一，第二串减一。全部余额归零时，字符的种类和次数都相同。</strong></p>
-            <figure class="hash-demo" data-hash-demo="anagram">
-              <figcaption>正负筹码 · 两边的同类字符相互抵消</figcaption>
-              <noscript>开启 JavaScript 后可操作演示。</noscript>
-            </figure>
-            <h4>核心代码</h4>
-            <pre><code>for a, b in zip(s, t):
-    balance[a] += 1
-    balance[b] -= 1
-return all(value == 0 for value in balance.values())</code></pre>
-            {% call solution() %}
-              <pre><code>from collections import Counter
-
-def is_anagram(s, t):
-    if len(s) != len(t):
-        return False
-    balance = Counter()
-    for a, b in zip(s, t):
-        balance[a] += 1
-        balance[b] -= 1
-    return all(value == 0 for value in balance.values())</code></pre>
-            {% endcall %}
-            {% call review() %}
-              <p>平均时间 O(n)，额外空间 O(字符种类数)。</p>
-            {% endcall %}
-          {% endcall %}
-          {% call problem('49', 'hash-classic-49') %}
-            <p>给一批单词，将字母组成完全相同的单词放进同一组。</p>
-            <p class="problem-example">["eat", "tea", "bat"] 分成 ["eat", "tea"] 和 ["bat"]。</p>
-            <h4>核心思路</h4>
-            <p class="problem-callout"><strong>把字母的多重集合变成可哈希的签名，签名相同就进同一组。</strong></p>
-            <figure class="hash-demo" data-hash-demo="group">
-              <figcaption>签名分拣 · 三种拼写流入同一个槽</figcaption>
-              <noscript>开启 JavaScript 后可操作演示。</noscript>
-            </figure>
-            <h4>核心代码</h4>
-            <pre><code>count = [0] * 26
-for char in word:
-    count[ord(char) - ord(&quot;a&quot;)] += 1
-groups[tuple(count)].append(word)</code></pre>
-            {% call solution() %}
-              <pre><code>from collections import defaultdict
-
-def group_anagrams(words):
-    groups = defaultdict(list)
-    for word in words:
-        count = [0] * 26
-        for char in word:
-            count[ord(char) - ord(&quot;a&quot;)] += 1
-        groups[tuple(count)].append(word)
-    return list(groups.values())</code></pre>
-            {% endcall %}
-            {% call review() %}
-              <p>小写字母适合 26 格频次元组。任意字符可用 tuple(sorted(Counter(word).items()))，同时保留字符和频次。也可用排序后的字符作为键，此时每个长度为 m 的词需要 O(m log m) 时间。</p>
-            {% endcall %}
-          {% endcall %}
-          <p>单词整体比较与分组用完整签名。在长字符串里找所有异位词时，使用下面的 <a href="#hash-windows">438 固定窗口</a> 增量维护签名。</p>
-        </section>
-
-        <section id="hash-regions" class="lesson-section" data-toc>
+{% set summary %}<p>寻找连续子数组或子串时，先看约束来自窗口内部、历史累计，还是可以直接由端点确定。</p>{% endset %}
+<section id="hash-regions" class="lesson-section" data-toc>
           <h2>连续区间 · 先选思路</h2>
           <div class="hash-table-scroll" role="region" aria-label="三种方法对应三种约束" tabindex="0">
             <table class="hash-table">
               <caption>三种方法对应三种约束</caption>
               <thead><tr><th scope="col">问题线索</th><th scope="col">怎么找区间</th><th scope="col">代表题</th></tr></thead>
               <tbody>
-                <tr><td>区间内部是否满足频次或去重？</td><td>滑动窗口，维护当前窗口</td><td><a href="#hash-windows">438 / 76 / 3</a></td></tr>
+                <tr><td>区间内部是否满足频次或去重？</td><td>滑动窗口，维护当前窗口</td><td><a href="#hash-windows">76 / 3</a></td></tr>
                 <tr><td>区间和或数量差是多少？</td><td>前缀和，查找匹配的历史状态</td><td><a href="#hash-prefix">560 / 525</a></td></tr>
                 <tr><td>已经知道哪些出现必须包含在内？</td><td>直接由首次与末次确定区间</td><td><a href="#hash-boundaries">697</a></td></tr>
               </tbody>
@@ -83,55 +19,6 @@ def group_anagrams(words):
 
         <section id="hash-windows" class="lesson-section" data-toc>
           <h2>滑动窗口 · 维护当前区间</h2>
-          {% call problem('438', 'hash-classic-438') %}
-            <p>给定字符串 s 和非空模式 p，返回所有与 p 互为异位词的子串起点。</p>
-            <p class="problem-example">在 "abab" 中找 "ab" 的异位词，起点为 [0, 1, 2]。</p>
-            <h4>核心思路</h4>
-            <p class="problem-callout"><strong>窗口固定为 len(p)。移入字符消耗一份需求，移出字符恢复一份需求。</strong></p>
-            <figure class="hash-demo" data-hash-demo="fixed">
-              <figcaption>固定长度的取景框 · 每次移出一格、移入一格</figcaption>
-              <noscript>开启 JavaScript 后可操作演示。</noscript>
-            </figure>
-            <h4>核心代码</h4>
-            <pre><code>if char in need:
-    need[char] -= 1
-    if need[char] == 0:
-        matched += 1
-if right &gt;= size and s[right - size] in need:
-    old = s[right - size]
-    need[old] += 1
-    if need[old] == 1:
-        matched -= 1
-if right &gt;= size - 1 and matched == len(need):
-    result.append(right - size + 1)</code></pre>
-            {% call solution() %}
-              <pre><code>from collections import Counter
-
-def find_anagrams(s, p):
-    need = Counter(p)
-    size = len(p)
-    matched = 0
-    result = []
-    for right, char in enumerate(s):
-        if char in need:
-            need[char] -= 1
-            if need[char] == 0:
-                matched += 1
-
-        if right &gt;= size and s[right - size] in need:
-            old = s[right - size]
-            need[old] += 1
-            if need[old] == 1:
-                matched -= 1
-
-        if right &gt;= size - 1 and matched == len(need):
-            result.append(right - size + 1)
-    return result</code></pre>
-            {% endcall %}
-            {% call review() %}
-              <p>matched 数满足需求的字符种类。窗口恰好有 len(p) 个字符时，全部种类达标就意味着频次完全相同。平均时间 O(n + m)。</p>
-            {% endcall %}
-          {% endcall %}
           {% call problem('76', 'hash-classic-76') %}
             <p>在 s 中找最短的连续子串，要求覆盖 t 中各字符的全部出现次数。</p>
             <p class="problem-example">在 "ADOBECODEBANC" 中覆盖 "ABC" 的最短子串是 "BANC"。</p>
@@ -222,36 +109,8 @@ maxlen = max(maxlen, r - l + 1)</code></pre>
 
         <section id="hash-prefix" class="lesson-section" data-toc>
           <h2>前缀和 · 查找历史状态</h2>
-          <p>把 <code>P[r]</code> 定义为前 <code>r</code> 个元素的和。边界 <code>l</code> 与 <code>r</code> 之间的元素和是 <code>P[r] − P[l]</code>。扫描时依次<strong>计算当前值 → 查历史 → 写当前值</strong>。统计方案数时关注出现次数，求最长时关注最早边界。</p>
-          {% call problem('560', 'hash-classic-560') %}
-            <p>统计和为 k 的非空连续子数组，数组可以含负数。</p>
-            <p class="problem-example">[1, 1, 1] 中和为 2 的连续子数组有 2 个。</p>
-            <h4>核心思路</h4>
-            <p class="problem-callout"><strong>固定右端，查找所有满足 P[left] = P[right] − k 的历史边界。每个匹配都贡献一个区间。</strong></p>
-            <figure class="hash-demo" data-hash-demo="prefix-count">
-              <figcaption>同一个右端，可连到多个左端 · 每条线贡献一次</figcaption>
-              <noscript>开启 JavaScript 后可操作演示。</noscript>
-            </figure>
-            <h4>核心代码</h4>
-            <pre><code>total += value
-answer += seen[total - k]
-seen[total] += 1</code></pre>
-            {% call solution() %}
-              <pre><code>from collections import Counter
-
-def subarray_sum(nums, k):
-    seen = Counter({0: 1})
-    total = answer = 0
-    for value in nums:
-        total += value
-        answer += seen[total - k]
-        seen[total] += 1
-    return answer</code></pre>
-            {% endcall %}
-            {% call review() %}
-              <p>初始 P[0] = 0，对应从开头取的区间。先查后写可防止 k = 0 时把当前边界和自己配成空区间。平均时间与额外空间均为 O(n)。</p>
-            {% endcall %}
-          {% endcall %}
+          <p>同样是查找历史前缀和，560 记录出现次数，525 记录最早出现的位置。</p>
+          {{ subarray_sum('hash-classic-560') }}
           {% call problem('525', 'hash-classic-525') %}
             <p>找含相同数量 0 和 1 的最长连续子数组。</p>
             <p class="problem-example">[0, 1, 0] 中，0 和 1 等量的最长子数组长度为 2。</p>
@@ -321,7 +180,6 @@ record[2] = i</code></pre>
         <section id="hash-practice" class="lesson-section" data-toc>
           <h2>练习</h2>
           <details class="exercise"><summary>数组 [0, 0, 0] 中有几个和为 0 的非空子数组？</summary><p>6 个。依次查历史前缀 0，每次获得 1、2、3 个左端。前缀和的频次表一开始就有空前缀的 1 次。</p></details>
-          <details class="exercise"><summary>查找模式 AAB 时，窗口 ABX 有几种字符已满足？</summary><p>只有 B 一种。A 需要两份，窗口只有一份。</p></details>
           <details class="exercise"><summary>输入 [1, 2, 1, 2, 2, 1]，哪些值达到数组的度？最短同度区间有多长？</summary><p>1 和 2 都出现三次。1 的跨度为 6，2 的跨度为 4，所以返回 4。</p></details>
         </section>
 

@@ -427,7 +427,7 @@
   },
   "560": {
     "en": "Subarray Sum Equals K",
-    "zh": "和为 K 的子数组",
+    "zh": "k和子串数",
     "number": 560,
     "slug": "subarray-sum-equals-k"
   },

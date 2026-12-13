@@ -1,3 +1,4 @@
+{% from "ds/hash-560.html" import subarray_sum %}
 {% from "problem.html" import problem, solution, review %}
 {% set summary %}<p>先确定计数的对象，再决定何时增减。字典里可以放元素频次、剩余库存、节点度数和中间状态的出现次数。</p>{% endset %}
 <section id="hash-frequency" class="lesson-section" data-toc>
@@ -139,7 +140,8 @@ def equivalent_domino_pairs(dominoes):
               <li>Perfect pairs。先由题目条件推导配对键或互补键，再统计历史频次。配对是否有序决定最终怎样累加。</li>
             </ul>
           {% endcall %}
-          <p>当配对双方是两个前缀状态时，同一种计数思路也能解 <a href="#hash-prefix">560 · 和为 K 的子数组</a>。</p>
+          <p>骨牌题把每张骨牌归到一个键。下面这道题要先从数组中算出值得计数的键。</p>
+          {{ subarray_sum('hash-counter-560') }}
         </section>
 
         <footer class="source hash-sources">

@@ -181,6 +181,133 @@
 .hash-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .32rem .5rem; padding-block: .62rem; border-top: 1px solid var(--hash-border); }
 .hash-actions input { flex: 1 1 5.5rem; min-width: 4rem; accent-color: var(--hash-teal); }
 .hash-actions output { font: 700 .75rem ui-monospace, monospace; min-width: 3.8rem; text-align: end; white-space: nowrap; }
+.hash-match-map {
+  padding: .65rem .35rem;
+  background: white;
+  border: 1px solid var(--hash-border);
+  border-radius: .55rem;
+}
+.hash-map-row {
+  display: grid;
+  grid-template-columns: 4.3rem minmax(0, 1fr);
+  align-items: center;
+  font: 700 clamp(.72rem, 2cqi, .88rem)/1.4 ui-monospace, monospace;
+}
+.hash-map-row > div {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+}
+.hash-map-row .hash-cell { margin-inline: 2px; min-height: 2.65rem; }
+.hash-map-row [data-match="0"], .hash-map-range[data-match="0"] {
+  --match: #146651;
+  --wash: #e1f4ed;
+}
+.hash-map-row [data-match="1"], .hash-map-range[data-match="1"] {
+  --match: #64419b;
+  --wash: #f0e9fc;
+}
+.hash-map-row [data-match="2"], .hash-map-range[data-match="2"] {
+  --match: #245ea6;
+  --wash: #e7f1ff;
+}
+.hash-map-row .hash-cell[data-match]:not([data-match="-1"]), .hash-map-range .hash-cell {
+  background: var(--wash);
+  color: var(--match);
+  border-color: var(--match);
+}
+.hash-map-arrows { position: relative; height: clamp(3rem, 10cqi, 5rem); }
+.hash-addition { position: absolute; inset: 0; color: var(--hash-gold); }
+.hash-addition b {
+  position: absolute;
+  left: var(--current);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--hash-warm);
+  font: 800 17px/1 system-ui, sans-serif;
+}
+.hash-addition i { position: absolute; }
+.hash-add-previous {
+  left: var(--previous);
+  right: calc(100% - var(--current) + 11px);
+  top: calc(50% - 1px);
+  bottom: 0;
+  border: solid #244573;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 8px;
+  color: #244573;
+}
+.hash-add-number, .hash-add-result {
+  left: calc(var(--current) - 1px);
+  height: calc(50% - 11px);
+  border-left: 2px solid;
+}
+.hash-add-number { top: 0; }
+.hash-add-result { bottom: 0; }
+.hash-addition i::after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  bottom: 0;
+  border: 4px solid transparent;
+  border-top: 6px solid currentColor;
+  border-bottom: 0;
+}
+.hash-addition .hash-add-previous::after {
+  inset: -5px 0 auto auto;
+  border: 4px solid transparent;
+  border-left: 6px solid currentColor;
+  border-right: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hash-addition b { animation: hash-reveal .2s .25s both; }
+  .hash-add-result { animation: hash-reveal .25s .45s both; }
+}
+.hash-link-arc { position: absolute; inset: 0; pointer-events: none; }
+.hash-link-arc svg { width: 100%; height: calc(100% - 7px); display: block; }
+.hash-link-arc path { stroke: var(--match); stroke-width: 2.5px; fill: none; }
+.hash-link-arc::after {
+  content: "";
+  position: absolute;
+  left: var(--target);
+  bottom: 0;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top: 9px solid var(--match);
+  border-bottom: none;
+}
+.hash-map-range { margin-top: .3rem; color: var(--match); }
+.hash-map-range .hash-cell { min-height: 1.8rem; }
+.hash-map-caption { margin-top: .65rem; font-size: .78rem; font-weight: 650; }
+@media (prefers-reduced-motion: no-preference) {
+  .hash-flash .hash-link-arc path {
+    stroke-dasharray: 1;
+    animation: hash-trace .45s ease-out both;
+  }
+  .hash-flash .hash-link-arc::after, .hash-flash .hash-map-range {
+    animation: hash-reveal .2s .4s both;
+  }
+}
+@keyframes hash-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes hash-reveal { from { opacity: 0; } to { opacity: 1; } }
+.hash-count-action > strong { color: var(--hash-teal); font-variant-numeric: tabular-nums; }
+.hash-count-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem;
+  font-size: .86rem;
+}
+.hash-demo .hash-map-guide {
+  padding: .65rem clamp(.65rem, 3cqi, 1.25rem) 0;
+  font-size: .85rem;
+  color: #36544f;
+}
 .hash-prefix-plot { display: grid; gap: .25rem; }
 .hash-prefix-level { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); align-items: center; column-gap: .3rem; }
 .hash-prefix-level > b { text-align: center; font: 650 .83rem ui-monospace, monospace; }

@@ -8,10 +8,10 @@
   <meta name="description" content="观解算法知识库 · 哈希集合、哈希表与优先队列的概念、方法和经典题型。">
   <link rel="stylesheet" href="style.css?v=7b620925d116">
   <link rel="stylesheet" href="problem-card.css?v=b926d1d37698">
-  <link rel="stylesheet" href="ds-hash.css?v=64c46281fff3">
+  <link rel="stylesheet" href="ds-hash.css?v=5c88c5918140">
   <link rel="stylesheet" href="ds-heap.css?v=5470fe15e25e">
   <script src="lesson-navigation.js?v=3d4c2cf77d26" defer></script>
-  <script src="ds-hash-demos.js?v=8afec02bf1c0" defer></script>
+  <script src="ds-hash-demos.js?v=7f0813103d52" defer></script>
   <script src="ds-heap.js?v=968b175d9cea" defer></script>
 </head>
 <body>
@@ -83,9 +83,14 @@
         <a href="#hash-two-sum">从目标反推查询键</a>
         <a href="#hash-location-rules">该保存哪个位置</a>
       </nav>
-      <nav data-lesson-toc="hash-classic" aria-label="Classic 目录">
+      <nav data-lesson-toc="hash-anagram" aria-label="Anagram 目录">
         <p>本页目录</p>
         <a href="#hash-anagrams">字母异位词 · 频次签名</a>
+        <a href="#hash-anagram-window">固定窗口 · 找出所有异位词</a>
+        <a href="#hash-anagram-practice">练习</a>
+      </nav>
+      <nav data-lesson-toc="hash-subarray" aria-label="Subarray 目录">
+        <p>本页目录</p>
         <a href="#hash-regions">连续区间 · 先选思路</a>
         <a href="#hash-windows">滑动窗口 · 维护当前区间</a>
         <a href="#hash-prefix">前缀和 · 查找历史状态</a>
@@ -571,7 +576,50 @@ def equivalent_domino_pairs(dominoes):
             </ul>
 
 </section>
-          <p>当配对双方是两个前缀状态时，同一种计数思路也能解 <a href="#hash-prefix">560 · 和为 K 的子数组</a>。</p>
+          <p>骨牌题把每张骨牌归到一个键。下面这道题要先从数组中算出值得计数的键。</p>
+          <section id="hash-counter-560" class="problem-card" aria-labelledby="hash-counter-560-title">
+  <header class="problem-card-header">
+    <h3 id="hash-counter-560-title"><span lang="en">Subarray Sum Equals K</span> · k和子串数</h3>
+    <a href="https://leetcode.com/problems/subarray-sum-equals-k/">LeetCode 560</a>
+  </header>
+            <p>给定整数数组，统计有多少个非空连续子数组的和等于 k。数组中可以有负数。</p>
+            <p class="problem-example"><code>nums = [2, 1, -1, 3]</code>，<code>k = 3</code>。答案是 3。除了开头的 <code>[2, 1]</code>，还有哪两段？</p>
+            <h4>Counter 里要数什么？</h4>
+            <p>从头开始累加，每读入一个数，就得到一个前缀和。读到最后一个 3 时，累计和是 5。想留下和为 3 的一段，就要从开头去掉和为 <code>5 − 3 = 2</code> 的一段。</p>
+            <p>前缀和 2 出现过两次。去掉 <code>[2]</code>，剩下 <code>[1, −1, 3]</code>。去掉 <code>[2, 1, −1]</code>，剩下 <code>[3]</code>。两段都以当前数结尾，所以这一次答案加 2。</p>
+            <p class="problem-callout"><strong><code>counter</code> 是一张频次表，键是以前出现过的前缀和，值是它出现的次数。</strong>每次出现都对应一种去掉开头、留下连续子数组的方法。因此只要查出 <code>pre_sum - k</code> 出现过几次，就知道本轮新增几段。</p>
+            <figure class="hash-demo" data-hash-demo="prefix-count">
+              <figcaption>累加时沿箭头相加，查表时每条匹配箭头对应一个和为 k 的子数组</figcaption>
+              <p class="hash-map-guide">第二排前缀和仅用于示意，展示相同的和出现在哪些位置。实际计算只用 Counter 查询次数，无需保存整排前缀和或逐个查找位置。</p>
+            </figure>
+            <h4>先查次数，再登记当前前缀和</h4>
+            <p>读入一个数，更新累计和。查表时，没出现过的和按 0 次计算。把查到的次数加进答案后，再把当前前缀和的次数加 1。</p>
+            <pre><code>pre_sum += num
+count += counter.get(pre_sum - k, 0)
+counter[pre_sum] = counter.get(pre_sum, 0) + 1</code></pre>
+            <h4>为什么一开始就有一次 0？</h4>
+            <p>还没读入任何数时，累计和已经是 0，所以初始化为 <code>counter = {0: 1}</code>。读完 <code>[2, 1]</code> 时，累计和是 3，查找 <code>3 − 3 = 0</code> 正好得到一次。这就数到了从数组开头开始的那一段。</p>
+<details class="problem-card-details">
+  <summary>完整代码 · Python</summary>
+              <pre><code>def subarray_sum(nums, k):
+    counter = {0: 1}  # pre_sum: count
+    count = 0
+    pre_sum = 0
+    for num in nums:
+        pre_sum += num
+        count += counter.get(pre_sum - k, 0)
+        counter[pre_sum] = counter.get(pre_sum, 0) + 1
+    return count</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+              <p>为什么先查后登记？当 <code>k = 0</code> 时，查找的正是当前前缀和。提前登记会让当前前缀和与自己相减，多算一个空区间。每轮字典查询和更新平均耗时 O(1)，共 n 轮，平均时间 O(n)。字典最多保存 n + 1 个不同的前缀和，额外空间 O(n)。</p>
+
+</aside>
+
+</section>
+
         </section>
 
         <footer class="source hash-sources">
@@ -649,11 +697,15 @@ index[x] = i</code></pre>
         </footer>
 
       </article>
-      <article id="hash-classic" data-lesson>
+      <nav class="badges" id="hash-classic" data-lesson-topics aria-label="Classic 专题">
+        <a href="ds.html#hash-anagram">Anagram</a>
+        <a href="ds.html#hash-subarray">Subarray</a>
+      </nav>
+      <article id="hash-anagram" data-lesson data-lesson-group="hash-classic">
         <header class="chapter">
-          <p class="chapter-path">DS / 哈希集合和哈希表</p>
-          <h1>Classic</h1>
-          <p>异位词用频次签名识别同类。遇到连续区间时，先看约束来自窗口内部、历史累计，还是可以直接由端点确定。</p>
+          <p class="chapter-path">DS / 哈希集合和哈希表 / Classic</p>
+          <h1>Anagram</h1>
+          <p>字母异位词的字符顺序可以不同，但每个字符的出现次数必须相同。用同一份频次签名判断两个词、给一组词分类，再沿字符串滑动窗口找出所有匹配。</p>
         </header>
         <section id="hash-anagrams" class="lesson-section" data-toc>
           <h2>字母异位词 · 频次签名</h2>
@@ -735,27 +787,11 @@ def group_anagrams(words):
 </aside>
 
 </section>
-          <p>单词整体比较与分组用完整签名。在长字符串里找所有异位词时，使用下面的 <a href="#hash-windows">438 固定窗口</a> 增量维护签名。</p>
+          <p>单词整体比较与分组用完整签名。在长字符串里找所有异位词时，使用下面的 <a href="#hash-classic-438">438 固定窗口</a> 增量维护签名。</p>
         </section>
 
-        <section id="hash-regions" class="lesson-section" data-toc>
-          <h2>连续区间 · 先选思路</h2>
-          <div class="hash-table-scroll" role="region" aria-label="三种方法对应三种约束" tabindex="0">
-            <table class="hash-table">
-              <caption>三种方法对应三种约束</caption>
-              <thead><tr><th scope="col">问题线索</th><th scope="col">怎么找区间</th><th scope="col">代表题</th></tr></thead>
-              <tbody>
-                <tr><td>区间内部是否满足频次或去重？</td><td>滑动窗口，维护当前窗口</td><td><a href="#hash-windows">438 / 76 / 3</a></td></tr>
-                <tr><td>区间和或数量差是多少？</td><td>前缀和，查找匹配的历史状态</td><td><a href="#hash-prefix">560 / 525</a></td></tr>
-                <tr><td>已经知道哪些出现必须包含在内？</td><td>直接由首次与末次确定区间</td><td><a href="#hash-boundaries">697</a></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p><a href="../markdown/special_topics/sub_array.md">更多连续区间题型</a></p>
-        </section>
-
-        <section id="hash-windows" class="lesson-section" data-toc>
-          <h2>滑动窗口 · 维护当前区间</h2>
+        <section id="hash-anagram-window" class="lesson-section" data-toc>
+          <h2>固定窗口 · 找出所有异位词</h2>
 <section id="hash-classic-438" class="problem-card" aria-labelledby="hash-classic-438-title">
   <header class="problem-card-header">
     <h3 id="hash-classic-438-title"><span lang="en">Find Anagrams</span> · 找到字符串中所有字母异位词</h3>
@@ -814,6 +850,43 @@ def find_anagrams(s, p):
 </aside>
 
 </section>
+        </section>
+
+        <section id="hash-anagram-practice" class="lesson-section" data-toc>
+          <h2>练习</h2>
+          <details class="exercise"><summary>查找模式 AAB 时，窗口 ABX 有几种字符已满足？</summary><p>只有 B 一种。A 需要两份，窗口只有一份。</p></details>
+        </section>
+
+        <footer class="source hash-sources">
+          <a href="../markdown/DS_hash.md">查看 Markdown 原笔记</a>
+          <a href="https://chatgpt.com/share/6b182947-cb8c-83eb-9bb5-efdcc47bd327">查看共享讲解</a>
+        </footer>
+
+      </article>
+      <article id="hash-subarray" data-lesson data-lesson-group="hash-classic">
+        <header class="chapter">
+          <p class="chapter-path">DS / 哈希集合和哈希表 / Classic</p>
+          <h1>Subarray</h1>
+          <p>寻找连续子数组或子串时，先看约束来自窗口内部、历史累计，还是可以直接由端点确定。</p>
+        </header>
+        <section id="hash-regions" class="lesson-section" data-toc>
+          <h2>连续区间 · 先选思路</h2>
+          <div class="hash-table-scroll" role="region" aria-label="三种方法对应三种约束" tabindex="0">
+            <table class="hash-table">
+              <caption>三种方法对应三种约束</caption>
+              <thead><tr><th scope="col">问题线索</th><th scope="col">怎么找区间</th><th scope="col">代表题</th></tr></thead>
+              <tbody>
+                <tr><td>区间内部是否满足频次或去重？</td><td>滑动窗口，维护当前窗口</td><td><a href="#hash-windows">76 / 3</a></td></tr>
+                <tr><td>区间和或数量差是多少？</td><td>前缀和，查找匹配的历史状态</td><td><a href="#hash-prefix">560 / 525</a></td></tr>
+                <tr><td>已经知道哪些出现必须包含在内？</td><td>直接由首次与末次确定区间</td><td><a href="#hash-boundaries">697</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><a href="../markdown/special_topics/sub_array.md">更多连续区间题型</a></p>
+        </section>
+
+        <section id="hash-windows" class="lesson-section" data-toc>
+          <h2>滑动窗口 · 维护当前区间</h2>
 <section id="hash-classic-76" class="problem-card" aria-labelledby="hash-classic-76-title">
   <header class="problem-card-header">
     <h3 id="hash-classic-76-title"><span lang="en">Minimum Window Substring</span> · 最小覆盖子串</h3>
@@ -922,45 +995,50 @@ maxlen = max(maxlen, r - l + 1)</code></pre>
 
         <section id="hash-prefix" class="lesson-section" data-toc>
           <h2>前缀和 · 查找历史状态</h2>
-          <p>把 <code>P[r]</code> 定义为前 <code>r</code> 个元素的和。边界 <code>l</code> 与 <code>r</code> 之间的元素和是 <code>P[r] − P[l]</code>。扫描时依次<strong>计算当前值 → 查历史 → 写当前值</strong>。统计方案数时关注出现次数，求最长时关注最早边界。</p>
-<section id="hash-classic-560" class="problem-card" aria-labelledby="hash-classic-560-title">
+          <p>同样是查找历史前缀和，560 记录出现次数，525 记录最早出现的位置。</p>
+          <section id="hash-classic-560" class="problem-card" aria-labelledby="hash-classic-560-title">
   <header class="problem-card-header">
-    <h3 id="hash-classic-560-title"><span lang="en">Subarray Sum Equals K</span> · 和为 K 的子数组</h3>
+    <h3 id="hash-classic-560-title"><span lang="en">Subarray Sum Equals K</span> · k和子串数</h3>
     <a href="https://leetcode.com/problems/subarray-sum-equals-k/">LeetCode 560</a>
   </header>
-            <p>统计和为 k 的非空连续子数组，数组可以含负数。</p>
-            <p class="problem-example">[1, 1, 1] 中和为 2 的连续子数组有 2 个。</p>
-            <h4>核心思路</h4>
-            <p class="problem-callout"><strong>固定右端，查找所有满足 P[left] = P[right] − k 的历史边界。每个匹配都贡献一个区间。</strong></p>
+            <p>给定整数数组，统计有多少个非空连续子数组的和等于 k。数组中可以有负数。</p>
+            <p class="problem-example"><code>nums = [2, 1, -1, 3]</code>，<code>k = 3</code>。答案是 3。除了开头的 <code>[2, 1]</code>，还有哪两段？</p>
+            <h4>Counter 里要数什么？</h4>
+            <p>从头开始累加，每读入一个数，就得到一个前缀和。读到最后一个 3 时，累计和是 5。想留下和为 3 的一段，就要从开头去掉和为 <code>5 − 3 = 2</code> 的一段。</p>
+            <p>前缀和 2 出现过两次。去掉 <code>[2]</code>，剩下 <code>[1, −1, 3]</code>。去掉 <code>[2, 1, −1]</code>，剩下 <code>[3]</code>。两段都以当前数结尾，所以这一次答案加 2。</p>
+            <p class="problem-callout"><strong><code>counter</code> 是一张频次表，键是以前出现过的前缀和，值是它出现的次数。</strong>每次出现都对应一种去掉开头、留下连续子数组的方法。因此只要查出 <code>pre_sum - k</code> 出现过几次，就知道本轮新增几段。</p>
             <figure class="hash-demo" data-hash-demo="prefix-count">
-              <figcaption>同一个右端，可连到多个左端 · 每条线贡献一次</figcaption>
-              <noscript>开启 JavaScript 后可操作演示。</noscript>
+              <figcaption>累加时沿箭头相加，查表时每条匹配箭头对应一个和为 k 的子数组</figcaption>
+              <p class="hash-map-guide">第二排前缀和仅用于示意，展示相同的和出现在哪些位置。实际计算只用 Counter 查询次数，无需保存整排前缀和或逐个查找位置。</p>
             </figure>
-            <h4>核心代码</h4>
-            <pre><code>total += value
-answer += seen[total - k]
-seen[total] += 1</code></pre>
+            <h4>先查次数，再登记当前前缀和</h4>
+            <p>读入一个数，更新累计和。查表时，没出现过的和按 0 次计算。把查到的次数加进答案后，再把当前前缀和的次数加 1。</p>
+            <pre><code>pre_sum += num
+count += counter.get(pre_sum - k, 0)
+counter[pre_sum] = counter.get(pre_sum, 0) + 1</code></pre>
+            <h4>为什么一开始就有一次 0？</h4>
+            <p>还没读入任何数时，累计和已经是 0，所以初始化为 <code>counter = {0: 1}</code>。读完 <code>[2, 1]</code> 时，累计和是 3，查找 <code>3 − 3 = 0</code> 正好得到一次。这就数到了从数组开头开始的那一段。</p>
 <details class="problem-card-details">
   <summary>完整代码 · Python</summary>
-              <pre><code>from collections import Counter
-
-def subarray_sum(nums, k):
-    seen = Counter({0: 1})
-    total = answer = 0
-    for value in nums:
-        total += value
-        answer += seen[total - k]
-        seen[total] += 1
-    return answer</code></pre>
+              <pre><code>def subarray_sum(nums, k):
+    counter = {0: 1}  # pre_sum: count
+    count = 0
+    pre_sum = 0
+    for num in nums:
+        pre_sum += num
+        count += counter.get(pre_sum - k, 0)
+        counter[pre_sum] = counter.get(pre_sum, 0) + 1
+    return count</code></pre>
 
 </details>
 <aside class="problem-card-review">
   <h4>评述</h4>
-              <p>初始 P[0] = 0，对应从开头取的区间。先查后写可防止 k = 0 时把当前边界和自己配成空区间。平均时间与额外空间均为 O(n)。</p>
+              <p>为什么先查后登记？当 <code>k = 0</code> 时，查找的正是当前前缀和。提前登记会让当前前缀和与自己相减，多算一个空区间。每轮字典查询和更新平均耗时 O(1)，共 n 轮，平均时间 O(n)。字典最多保存 n + 1 个不同的前缀和，额外空间 O(n)。</p>
 
 </aside>
 
 </section>
+
 <section id="hash-classic-525" class="problem-card" aria-labelledby="hash-classic-525-title">
   <header class="problem-card-header">
     <h3 id="hash-classic-525-title"><span lang="en">Contiguous Array</span> · 连续数组</h3>
@@ -1048,7 +1126,6 @@ record[2] = i</code></pre>
         <section id="hash-practice" class="lesson-section" data-toc>
           <h2>练习</h2>
           <details class="exercise"><summary>数组 [0, 0, 0] 中有几个和为 0 的非空子数组？</summary><p>6 个。依次查历史前缀 0，每次获得 1、2、3 个左端。前缀和的频次表一开始就有空前缀的 1 次。</p></details>
-          <details class="exercise"><summary>查找模式 AAB 时，窗口 ABX 有几种字符已满足？</summary><p>只有 B 一种。A 需要两份，窗口只有一份。</p></details>
           <details class="exercise"><summary>输入 [1, 2, 1, 2, 2, 1]，哪些值达到数组的度？最短同度区间有多长？</summary><p>1 和 2 都出现三次。1 的跨度为 6，2 的跨度为 4，所以返回 4。</p></details>
         </section>
 

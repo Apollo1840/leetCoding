@@ -43,8 +43,18 @@
                   ]
                 },
                 {
-                  "article": "hash-classic",
-                  "title": "Classic"
+                  "id": "hash-classic",
+                  "label": "Classic",
+                  "children": [
+                    {
+                      "article": "hash-anagram",
+                      "title": "Anagram"
+                    },
+                    {
+                      "article": "hash-subarray",
+                      "title": "Subarray"
+                    }
+                  ]
                 }
               ]
             },

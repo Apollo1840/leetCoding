@@ -415,46 +415,128 @@
       }).join("")}</div>`;
   }
 
-  function prefixDemo(nums, k, earliestOnly) {
-    const values = earliestOnly ? nums.map((bit) => bit === 0 ? -1 : 1) : nums;
+  function prefixSums(nums) {
     const prefix = [0];
-    for (const number of values) prefix.push(prefix.at(-1) + number);
-    const history = new Map([[0, [0]]]);
-    let result = 0;
+    for (const num of nums) prefix.push(prefix.at(-1) + num);
+    return prefix;
+  }
+
+  function prefixMap(nums, prefix, r, hits, phase) {
+    // The first column holds the empty prefix. Each number sits above its running sum.
+    const columns = nums.length + 1;
+    const center = (index) => (index + 0.5) * 1000 / columns;
+    const input = nums.map((num, i) => {
+      const tone = i === r - 1 ? "is-current" : i < r ? "is-past" : "is-gap";
+      return `<span class="hash-cell ${tone}" style="grid-column:${i + 2}">${show(num)}</span>`;
+    });
+    const sums = prefix.map((sum, i) => {
+      const match = hits.indexOf(i);
+      const tone = phase === "add" && i === r - 1 ? "is-range"
+        : i === r ? "is-current" : i > r ? "is-gap" : "is-past";
+      return `<span class="hash-cell ${tone}" data-match="${match}" style="grid-column:${i + 1}">
+        ${i <= r ? show(sum) : "·"}</span>`;
+    });
+    const origin = center(r);
+    const addition = phase === "add" ? `<div class="hash-addition" style="--previous:${center(r - 1) / 10}%;--current:${origin / 10}%">
+      <i class="hash-add-previous"></i><i class="hash-add-number"></i>
+      <b>+</b><i class="hash-add-result"></i>
+    </div>` : "";
+    const arrows = hits.map((left, index) => {
+      const target = center(left);
+      return `<div class="hash-link-arc" data-match="${index}" style="--target:${target / 10}%">
+        <svg viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M ${origin} 0 C ${origin} 32 ${target} 28 ${target} 80" pathLength="1" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </div>`;
+    });
+    const intervals = hits.map((left, index) => {
+      const cells = nums.slice(left, r).map((num, offset) =>
+        `<span class="hash-cell" style="grid-column:${left + offset + 2}">${show(num)}</span>`);
+      return `<div class="hash-map-row hash-map-range" data-match="${index}">
+        <b>第 ${index + 1} 段</b><div>${cells.join("")}</div></div>`;
+    });
+    return `<div class="hash-match-map" style="--columns:${columns}">
+      <div class="hash-map-row"><b>原数组</b><div>${input.join("")}</div></div>
+      <div class="hash-map-row"><span></span><div class="hash-map-arrows" aria-hidden="true">${addition}${arrows.join("")}</div></div>
+      <div class="hash-map-row"><b>前缀和</b><div>${sums.join("")}</div></div>
+      ${intervals.length ? `<div class="hash-map-caption">每条箭头对应一段 · 每段和为 ${show(prefix[r] - prefix[hits[0]])}</div>${intervals.join("")}` : ""}
+    </div>`;
+  }
+
+  function countingFrames(nums, k) {
+    const prefix = prefixSums(nums);
+    const counter = new Map([[0, 1]]);
     const frames = [];
-    for (let right = 1; right < prefix.length; right += 1) {
-      const current = prefix[right];
+    let count = 0;
+    function record(r, phase, action, hits, note) {
+      const current = prefix[r];
+      const key = phase === "query" ? current - k : phase === "save" ? current : null;
+      const scene = `<div class="hash-count-action"><b>${action}</b><strong>累计 ${count} 段</strong></div>`
+        + prefixMap(nums, prefix, r, hits, phase)
+        + indexPanel("Counter · 前缀和 → 出现次数", counter, key);
+      frames.push({ scene, note, phase });
+    }
+
+    record(0, "initial", `目标和 ${k} · 初始累计和 0`, [],
+      "读入第一个数之前，累计和 0 已经出现了一次。");
+    for (let r = 1; r <= nums.length; r += 1) {
+      const current = prefix[r];
+      const num = nums[r - 1];
       const need = current - k;
-      const hits = history.get(need) ?? [];
-      if (earliestOnly) {
-        if (hits.length) result = Math.max(result, right - hits[0]);
-      } else {
-        result += hits.length;
+      const matches = counter.get(need) ?? 0;
+      record(r, "add", `累加 · ${show(prefix[r - 1])} ${num < 0 ? "−" : "+"} ${Math.abs(num)} = ${show(current)}`, [],
+        `把上一次的前缀和 ${show(prefix[r - 1])} 与当前数 ${show(num)} 相加，得到新的前缀和 ${show(current)}。`);
+
+      // The dictionary supplies the count. The drawing also needs each matching boundary.
+      const hits = [];
+      for (let l = 0; l < r; l += 1) {
+        if (prefix[l] === need) hits.push(l);
       }
-      const arcs = hits.map((left) => bracket(nums.length, left, right - 1, `[${left}, ${right}) · ${earliestOnly ? `长 ${right - left}` : "计 1 次"}`, "is-hit"));
-      const snapshot = new Map([...history].map(([key, lefts]) => [key, earliestOnly ? lefts[0] : lefts.length]));
-      const state = rail(earliestOnly ? "原输入 · 0 按 −1 计，1 按 +1 计" : `原输入 · K = ${k}`, nums,
-        (i) => i === right - 1 ? "is-current" : hits.length && i >= hits[0] && i < right ? "is-hit" : "",
-        ...arcs)
-        + prefixPlot(prefix, right, hits)
-        + flow(flowCard(`当前 P[${right}]`, current, "is-current"),
-          arrow(earliestOnly ? "查同高度" : "减 K"),
-          flowCard("查找键", need, hits.length ? "is-hit" : "is-miss"),
-          arrow(), flowCard(earliestOnly ? "最长长度" : "累计区间数", result, "is-hit"))
-        + indexPanel(earliestOnly ? "查询前 · 和 → 最早边界" : "查询前 · 和 → 次数", snapshot, need);
-      frames.push(frame(state, hits.length
-        ? earliestOnly ? `前缀和 ${current} 最早在边界 ${hits[0]} 出现，固定右端时这个区间最长。`
-          : `找到 ${hits.length} 个历史边界（${hits.join("、")}），每个都和当前右端组成一个区间。`
-        : `没有和为 ${need} 的历史前缀。这一步不产生新区间。`));
-      if (!earliestOnly || !history.has(current)) history.set(current, [...(history.get(current) ?? []), right]);
+      count += matches;
+      record(r, "query", `查表 · ${show(current)} − ${k} = ${show(need)}`, hits, matches
+        ? `前缀和 ${show(need)} 出现过 ${matches} 次。每次都能留下和为 ${k} 的一段，所以答案从 ${count - matches} 增至 ${count}。`
+        : `前缀和 ${show(need)} 还没出现过，这一轮新增 0 段。`);
+
+      const before = counter.get(current) ?? 0;
+      counter.set(current, before + 1);
+      record(r, "save", `登记前缀和 ${show(current)} · ${before} 次 → ${before + 1} 次`, hits,
+        r === nums.length ? `扫描结束，共找到 ${count} 个和为 ${k} 的非空子数组。`
+          : k === 0 ? "查完再登记这次出现的 0，就能避免把当前前缀与自己配对。"
+            : `这次出现的 ${show(current)} 已记入频次表，下一轮查询时就能用到。`);
     }
     return frames;
   }
   demos.set("prefix-count", [
-    { label: "含负数 · K = 3", frames: prefixDemo([1, -1, 1, 2, -2, 3], 3, false) },
-    { label: "全零 · K = 0", frames: prefixDemo([0, 0, 0], 0, false) }
+    { label: "例题 · k = 3", frames: countingFrames([2, 1, -1, 3], 3) },
+    { label: "全零 · k = 0", frames: countingFrames([0, 0, 0], 0) }
   ]);
-  register("prefix-first", prefixDemo([0, 1, 0, 1, 1, 0], 0, true));
+
+  function balanceFrames(nums) {
+    const prefix = prefixSums(nums.map((bit) => bit === 0 ? -1 : 1));
+    const history = new Map([[0, 0]]);
+    let result = 0;
+    const frames = [];
+    for (let right = 1; right < prefix.length; right += 1) {
+      const current = prefix[right];
+      const left = history.get(current);
+      const found = left !== undefined;
+      if (found) result = Math.max(result, right - left);
+      const state = rail("原输入 · 0 按 −1 计，1 按 +1 计", nums,
+        (i) => i === right - 1 ? "is-current" : i >= left && i < right ? "is-hit" : "",
+        found ? bracket(nums.length, left, right - 1, `[${left}, ${right}) · 长 ${right - left}`, "is-hit") : "")
+        + prefixPlot(prefix, right, found ? [left] : [])
+        + flow(flowCard(`当前 P[${right}]`, current, "is-current"),
+          arrow("查同高度"), flowCard("查找键", current, found ? "is-hit" : "is-miss"),
+          arrow(), flowCard("最长长度", result, "is-hit"))
+        + indexPanel("查询前 · 和 → 最早边界", history, current);
+      frames.push(frame(state, found
+        ? `前缀和 ${current} 最早在边界 ${left} 出现，固定右端时这个区间最长。`
+        : `没有和为 ${current} 的历史前缀。这一步不产生新区间。`));
+      if (!found) history.set(current, right);
+    }
+    return frames;
+  }
+  register("prefix-first", balanceFrames([0, 1, 0, 1, 1, 0]));
 
   {
     const nums = [1, 2, 1, 2, 2, 1];
@@ -511,13 +593,14 @@
 
     function render(animate = false) {
       const { frames } = cases[selected];
-      const { scene: body, note } = frames[step];
+      const { scene: body, note, phase } = frames[step];
       const moveWindow = animate && slidesWindow && !reducedMotion.matches;
       const start = moveWindow ? scene.querySelector(".hash-bracket")?.getBoundingClientRect() : null;
       for (const [i, control] of switches.entries()) {
         control.setAttribute("aria-pressed", String(selected === i));
       }
-      scene.innerHTML = `<div class="hash-stage-content ${animate && !moveWindow ? "hash-flash" : ""}">${body}</div>`;
+      const flash = animate && !moveWindow && (id !== "prefix-count" || phase === "query");
+      scene.innerHTML = `<div class="hash-stage-content ${flash ? "hash-flash" : ""}">${body}</div>`;
       if (start?.width) {
         const marker = scene.querySelector(".hash-bracket");
         const end = marker?.getBoundingClientRect();
@@ -552,6 +635,17 @@
       render(true);
     }
 
+    if (id === "prefix-count") {
+      const jump = document.createElement("button");
+      jump.type = "button";
+      jump.textContent = "看最后一次查询";
+      jump.addEventListener("click", () => {
+        const phases = cases[selected].frames.map((item) => item.phase);
+        move(phases.lastIndexOf("query"));
+      });
+      figure.querySelector(".hash-picker").append(jump);
+    }
+
     for (const button of switches) {
       button.addEventListener("click", () => {
         selected = Number(button.dataset.case);
@@ -571,7 +665,7 @@
         step += 1;
         render(true);
         if (next.disabled) stop();
-      }, 1550);
+      }, id === "prefix-count" ? 3000 : 1550);
       render();
     });
     window.addEventListener("hashchange", stop);
