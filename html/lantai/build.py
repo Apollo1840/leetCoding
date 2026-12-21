@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import shutil
 from collections import Counter, defaultdict
 from html import escape
 from pathlib import Path
@@ -10,7 +11,7 @@ from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-ROOT = Path(__file__).resolve().parents[1]
+PACKAGE = Path(__file__).resolve().parent
 
 
 def prepare(node, site, depth=1, page=None, parents=()):
@@ -75,7 +76,25 @@ def render_article(env, article):
     return dict(article, body=body, summary=getattr(module, "summary", ""), toc=toc)
 
 
-def validate(outputs):
+def number_nodes(nodes, site, prefix="", depth=1):
+    """Count siblings independently, reserving zero for a leading overview."""
+    mode = site["numbering"]
+    position = 0
+    for index, node in enumerate(nodes):
+        home = depth == 1 and node["page"] == site.get("homepage")
+        if mode == "hierarchical" and not home:
+            if index or node["label"] != site["overview"]:
+                position += 1
+            number = f"{prefix}.{position}" if prefix else str(position)
+        elif mode == "local" and depth in (3, 4):
+            number = str(index + 1) if depth == 3 else f"{prefix}.{index + 1}"
+        else:
+            number = ""
+        node["number"] = number
+        number_nodes(node["children"], site, number, depth + 1)
+
+
+def validate(outputs, sidebar_numbers):
     docs = {file: BeautifulSoup(html, "html.parser") for file, html in outputs.items()}
     ids = {}
     for file, doc in docs.items():
@@ -84,11 +103,9 @@ def validate(outputs):
         if duplicates:
             raise ValueError(f"{file}: duplicate IDs {duplicates}")
         ids[file] = set(counts)
-        for index, node in enumerate(doc.select(".sidebar nav > :is(details, a)"), 1):
-            expected = [str(index)]
-            expected.extend(f"{index}.{n}" for n in range(1, len(node.select("[data-chapter-link]")) + 1))
-            if [el.get_text(strip=True) for el in node.select(".tree-index")] != expected:
-                raise ValueError(f"{file}: invalid sidebar numbering for {index}")
+        actual = [el.get_text(strip=True) for el in doc.select(".sidebar nav .tree-index")]
+        if actual != sidebar_numbers.get(file, []):
+            raise ValueError(f"{file}: invalid sidebar numbering")
         for toc in doc.select("[data-lesson-toc]"):
             owner = doc.find(id=toc["data-lesson-toc"])
             for link in toc.select("a"):
@@ -104,24 +121,43 @@ def validate(outputs):
                 raise ValueError(f"{file}: broken link {link['href']}")
 
 
-def build(source, assets):
-    site = json.loads((source / "site.json").read_text())
+def build(root):
+    source = root / "content"
+    site = json.loads((root / "site.json").read_text(encoding="utf-8"))
+    if not site.get("sections"):
+        raise ValueError("Expected at least one section in site.json")
+    site.setdefault("language", "zh-CN")
+    site.setdefault("overview", "综述")
+    site.setdefault("toc", "本页目录")
     site.setdefault("subtitle", "")
-    env = Environment(loader=FileSystemLoader([source, ROOT / "lantai/templates"]),
+    env = Environment(loader=FileSystemLoader([PACKAGE / "templates", source]),
                       autoescape=True, undefined=StrictUndefined, trim_blocks=True,
                       lstrip_blocks=True, keep_trailing_newline=True)
     for name, filename in site.get("data", {}).items():
         env.globals[name] = json.loads((source / filename).read_text())
 
     def version(file):
-        digest = hashlib.sha256((assets / file).read_bytes()).hexdigest()[:12]
+        digest = hashlib.sha256((root / file).read_bytes()).hexdigest()[:12]
         return f"{file}?v={digest}"
 
     brand = " · ".join(filter(None, (site["brand"], site.get("subtitle"))))
     env.globals.update(site=site, brand=brand, version=version)
-    outputs = {}
+    if site.setdefault("numbering", "local") not in ("local", "hierarchical", "none"):
+        raise ValueError("Unknown numbering mode")
+    homepage = site.get("homepage")
+    if "homepage" in site and not any(
+        homepage and node.get("page") == homepage and node.get("article") and not node.get("children")
+        for node in site["sections"]
+    ):
+        raise ValueError("homepage must name a standalone top-level page")
     for section in site["sections"]:
         prepare(section, site)
+        if section["page"] == homepage:
+            section["href"] = "index.html"
+    number_nodes(site["sections"], site)
+    outputs = {}
+    sidebar_numbers = {}
+    for section in site["sections"]:
         for area in section["children"] or [section]:
             pages = defaultdict(list)
             sidebar = area["children"] if area is not section else []
@@ -129,31 +165,60 @@ def build(source, assets):
                 rendered = render_article(env, article)
                 pages[article["page"]].append(dict(rendered, group=group))
             for page, articles in pages.items():
-                file = Path("html") / f"{page}.html"
+                if not page or page == "index" or Path(page).name != page:
+                    raise ValueError(f"Invalid page name: {page}")
+                file = Path("index.html" if page == homepage else f"{page}.html")
                 if file in outputs:
                     raise ValueError(f"{file} belongs to multiple sections")
+                sidebar_numbers[file] = [
+                    item["number"] for node in sidebar for item in (node, *node["children"])
+                    if item["number"]
+                ]
                 outputs[file] = env.get_template("page.html").render(
                     section=section, area=area, sidebar=sidebar, articles=articles,
                     assets=site["pages"][page])
-    for directory, prefix in (("html", ""), (".", "html/")):
-        outputs[Path(directory) / "index.html"] = env.get_template("index.html").render(
-            entry=prefix + site["sections"][0]["href"])
-    validate(outputs)
+    if not homepage:
+        outputs[Path("index.html")] = env.get_template("index.html").render(
+            entry=site["sections"][0]["href"])
+    validate(outputs, sidebar_numbers)
     return outputs
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--check", action="store_true", help="Verify checked-in pages without writing")
-    parser.add_argument("--output", type=Path, default=ROOT)
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Verify generated files without writing")
+    parser.add_argument("--output", type=Path, help="Build a separate static site directory")
     args = parser.parse_args()
-    pages = build(ROOT / "content", ROOT / "html")
+    root = PACKAGE.parent
+    output = args.output.resolve() if args.output else root
+    folders = (Path("lantai/static"), Path("assets"))
+    if any(output.is_relative_to(root / folder) for folder in folders):
+        parser.error("Choose an output directory outside static resources")
+    pages = build(root)
     for filename, html in pages.items():
-        dest = args.output / filename
+        dest = output / filename
         if args.check:
-            if not dest.exists() or dest.read_text() != html:
-                raise SystemExit(f"Outdated {filename}. Run python3 lantai/build.py")
+            if not dest.is_file() or dest.read_text(encoding="utf-8") != html:
+                raise SystemExit(f"Outdated {dest}. Run python3 lantai/build.py")
         else:
             dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_text(html)
+            dest.write_text(html, encoding="utf-8")
+
+    if output != root:
+        for folder in folders:
+            source = root / folder
+            if not source.is_dir():
+                continue
+            if args.check:
+                for asset in source.rglob("*"):
+                    if asset.is_file():
+                        dest = output / asset.relative_to(root)
+                        if not dest.is_file() or dest.read_bytes() != asset.read_bytes():
+                            raise SystemExit(f"Outdated {dest}")
+            else:
+                shutil.copytree(source, output / folder, dirs_exist_ok=True)
     print(f"Validated {len(pages)} static pages")
+
+
+if __name__ == "__main__":
+    main()

@@ -6,9 +6,6 @@ on:
     paths:
       - '.github/workflows/pages.yml'
       - 'index.html'
-      - 'content/**'
-      - 'lantai/**'
-      - 'tests/**'
       - 'html/**'
       - 'markdown/**'
   workflow_dispatch:
@@ -27,9 +24,10 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/configure-pages@v5
       - name: Build and validate Lantai pages
+        working-directory: html
         run: |
           python3 -m pip install -r lantai/requirements.txt playwright
-          python3 -B -m unittest discover -s tests
+          python3 -B -m unittest discover -s lantai/tests
           python3 lantai/build.py --check
       - name: Check desktop and mobile navigation in Chrome
         run: |
@@ -41,7 +39,7 @@ jobs:
           with sync_playwright() as runtime:
               browser = runtime.chromium.launch(channel="chrome")
               page = browser.new_page()
-              page.goto("http://127.0.0.1:8766/tests/navigation.html")
+              page.goto("http://127.0.0.1:8766/html/tests/navigation.html")
               result = page.locator("#report[data-result]")
               result.wait_for(timeout=30000)
               assert result.get_attribute("data-result") == "passed", result.inner_text()
@@ -51,8 +49,7 @@ jobs:
         run: |
           mkdir -p _site/html
           cp index.html _site/
-          cp html/*.html html/*.css html/*.js _site/html/
-          cp -R html/figures _site/html/
+          python3 -B html/lantai/build.py --output _site/html
           find markdown -name '.*' -prune -o -type f -name '*.md' -exec cp --parents -t _site -- {} +
       - uses: actions/upload-pages-artifact@v4
         with:

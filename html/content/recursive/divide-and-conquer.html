@@ -167,58 +167,88 @@ return left[:i]</code></pre>
           {% call problem('912', 'dc-problem-912') %}
             <p>用归并排序把数组按升序排列。</p>
             {% call example() %}
-              <p>示例 <code>[5, 2, 3, 1]</code> 返回 <code>[1, 2, 3, 5]</code>。</p>
+              <p>示例 <code>[6, 2, 4, 3, 5, 1]</code> 返回 <code>[1, 2, 3, 4, 5, 6]</code>。</p>
             {% endcall %}
 
             <h4>核心思路</h4>
-            <p class="problem-callout"><code>sort(lo, hi)</code> 将区间 <code>[lo, hi)</code> 排好。两段递归返回后，反复取两侧尚未消费的首项中较小者，写入缓冲区。区间处理完后，再写回原数组。</p>
-            <figure class="problem-visual" data-recursive-trace>
-              <figcaption>示例推演</figcaption>
-              <ol class="dp-example-steps">
-                <li><small>拆分</small><strong><code>[5, 2] ｜ [3, 1]</code></strong></li>
-                <li><small>子区间各自排好</small><strong><code>[2, 5] ｜ [1, 3]</code></strong></li>
-                <li><small>合并顺序</small><strong>右侧的 1 → 左侧的 2 → 右侧的 3 → 左侧的 5</strong></li>
+            <p class="problem-callout">把数组切成两半，递归得到排好序的 <code>left</code> 和 <code>right</code>。用两个指针比较两边的首个待选元素，把较小的追加到 <code>res</code>。一边用完后，另一边剩下的元素已经有序，可以直接接到末尾。</p>
+            <figure class="problem-visual" data-merge-demo aria-labelledby="merge-demo-title">
+              <div class="reachability-header">
+                <h5 id="merge-demo-title">图像演示</h5>
+                <div class="reachability-controls" role="group" aria-label="归并动画控件" hidden>
+                  <button type="button" data-slide-previous aria-label="上一步">‹</button>
+                  <button type="button" data-slide-play>播放</button>
+                  <button type="button" data-slide-next aria-label="下一步">›</button>
+                  <span class="reachability-count" data-merge-count>1 / 7</span>
+                </div>
+              </div>
+              <p class="problem-visual-note">输入 <code>[6, 2, 4, 3, 5, 1]</code>，递归返回两个有序半区。</p>
+              <div class="merge-inputs">
+                <div class="merge-left">
+                  <p class="visual-label">左半区 <code>i</code></p>
+                  <ol class="merge-cells" data-merge-left aria-label="左半区">
+                    <li data-merge-value aria-current="step">2</li>
+                    <li data-merge-value>4</li>
+                    <li data-merge-value>6</li>
+                    <li class="merge-end" aria-label="左半区已取完">∅</li>
+                  </ol>
+                </div>
+                <div class="merge-right">
+                  <p class="visual-label">右半区 <code>j</code></p>
+                  <ol class="merge-cells" data-merge-right aria-label="右半区">
+                    <li data-merge-value aria-current="step">1</li>
+                    <li data-merge-value>3</li>
+                    <li data-merge-value>5</li>
+                    <li class="merge-end" aria-label="右半区已取完">∅</li>
+                  </ol>
+                </div>
+              </div>
+              <p class="visual-label">合并结果 <code>res</code></p>
+              <ol class="merge-cells merge-result" data-merge-output aria-label="合并结果">
+                <li>—</li><li>—</li><li>—</li><li>—</li><li>—</li><li>—</li>
               </ol>
+              <p class="problem-visual-note" data-merge-status aria-live="polite">两个指针从各自半区的第一格开始，先比较 2 和 1。</p>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>left, right = lo, mid
-for write in range(lo, hi):
-    if left &lt; mid and (right == hi or nums[left] &lt;= nums[right]):
-        buffer[write] = nums[left]
-        left += 1
-    else:
-        buffer[write] = nums[right]
-        right += 1</code></pre>
+            <pre><code>mid = len(nums) // 2
+left = self.sortArray(nums[:mid])
+right = self.sortArray(nums[mid:])</code></pre>
             {% call solution() %}
-              <pre><code>def merge_sort(nums):
-    buffer = [0] * len(nums)
+              <pre><code>class Solution:
+    def sortArray(self, nums: list[int]) -> list[int]:
+        # Base Case
+        if len(nums) &lt;= 1:
+            return nums
 
-    def sort(lo, hi):
-        if hi - lo &lt;= 1:
-            return
-        mid = (lo + hi) // 2
-        sort(lo, mid)
-        sort(mid, hi)
+        # Divide
+        mid = len(nums) // 2
 
-        left, right = lo, mid
-        for write in range(lo, hi):
-            if left &lt; mid and (right == hi or nums[left] &lt;= nums[right]):
-                buffer[write] = nums[left]
-                left += 1
+        # Conquer
+        left = self.sortArray(nums[:mid])
+        right = self.sortArray(nums[mid:])
+
+        # Combine: Two Pointers
+        res = []
+        i, j = 0, 0
+        while i &lt; len(left) and j &lt; len(right):
+            if left[i] &lt;= right[j]:
+                res.append(left[i])
+                i += 1
             else:
-                buffer[write] = nums[right]
-                right += 1
+                res.append(right[j])
+                j += 1
 
-        for i in range(lo, hi):
-            nums[i] = buffer[i]
-
-    sort(0, len(nums))
-    return nums</code></pre>
+        # Append remaining elements
+        res.extend(left[i:])
+        res.extend(right[j:])
+        return res</code></pre>
             {% endcall %}
 
             {% call review('dc-problem-912-review') %}
-              <p>用 <code>&lt;=</code> 在值相等时优先取左侧，保持排序的稳定性。时间 O(n log n)，辅助空间 O(n)，包括共用的缓冲区和递归栈。</p>
+              <p>比较时用 <code>&lt;=</code>，相等时先取左侧元素，保留它们在原数组中的相对顺序。循环结束时至少有一侧已用完，对空切片调用 <code>extend</code> 不会添加元素，所以两行都可以直接执行。</p>
+              <p><strong>如何减少临时列表的分配？</strong> Python 的列表切片会创建新列表，复制其中的元素引用。可以改用 <code>sort(lo, hi)</code> 处理原数组的左闭右开区间 <code>[lo, hi)</code>，递归时只传下标。在递归开始前一次性分配 <code>buffer = [0] * len(nums)</code>，各层合并时按下标写入这块共享缓冲区，再逐项写回原数组的对应区间。这样就省去了反复分配和释放切片与结果列表的开销。</p>
+              <p>两种写法的时间复杂度都是 O(n log n)，峰值辅助空间都是 O(n)。切片版保留原数组，区间写回版会修改原数组。</p>
             {% endcall %}
           {% endcall %}
           {% call problem('23', 'dc-problem-23') %}

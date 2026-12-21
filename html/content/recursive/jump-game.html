@@ -15,14 +15,14 @@
                   <label><input type="radio" name="jump-example" value="blocked"> 中途卡住</label>
                 </fieldset>
                 <div class="jump-example" data-jump-example="reachable">
-                  <img class="jump-illustration" src="figures/jump-game/reachable.svg" width="380" height="203" alt="最大跳距依次是 2、3、1、1、4。从下标 0 只跳 1 格到下标 1，再跳 3 格到终点。">
+                  <img class="jump-illustration" src="assets/figures/jump-game/reachable.svg" width="380" height="203" alt="最大跳距依次是 2、3、1、1、4。从下标 0 只跳 1 格到下标 1，再跳 3 格到终点。">
                   <div class="jump-coverage">
                     <div><span style="--covered: 60%">扫过下标 0 · 最远到 2</span></div>
                     <div><span class="jump-cover-goal" style="--covered: 100%">扫过下标 1 · 最远到 4</span></div>
                   </div>
                 </div>
                 <div class="jump-example" data-jump-example="blocked">
-                  <img class="jump-illustration" src="figures/jump-game/blocked.svg" width="380" height="203" alt="最大跳距依次是 3、2、1、0、4。从下标 0、1、2 最远都只到下标 3，那里跳距为 0，无法到终点。">
+                  <img class="jump-illustration" src="assets/figures/jump-game/blocked.svg" width="380" height="203" alt="最大跳距依次是 3、2、1、0、4。从下标 0、1、2 最远都只到下标 3，那里跳距为 0，无法到终点。">
                   <div class="jump-coverage">
                     <div><span style="--covered: 80%">扫过下标 0 · 最远到 3</span></div>
                     <div><span class="jump-cover-stuck" style="--covered: 80%">扫过下标 1、2、3 · 边界仍在 3</span></div>
@@ -76,7 +76,7 @@
             <p>从下标 0 到最后一格，求最少跳几次。题目保证终点可达。</p>
 
             <figure class="coin-figure">
-              <img src="figures/jump-game/reachable.svg" width="380" height="203" alt="起点弹簧板最多跳 2 格，终点在下标 4。先从下标 0 跳到 1，再从 1 跳到 4。">
+              <img src="assets/figures/jump-game/reachable.svg" width="380" height="203" alt="起点弹簧板最多跳 2 格，终点在下标 4。先从下标 0 跳到 1，再从 1 跳到 4。">
               <figcaption>第一跳最多到下标 2。沿 <code>0 → 1 → 4</code> 两跳就能到终点。</figcaption>
             </figure>
 

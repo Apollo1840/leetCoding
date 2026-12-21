@@ -14,7 +14,7 @@ const check = (ok, message) => {
 
 async function visit(path) {
   const loaded = new Promise(resolve => frame.onload = resolve);
-  frame.src = "../html/" + path;
+  frame.src = "../" + path;
   await loaded;
   await nextFrame();
   return frame.contentDocument;

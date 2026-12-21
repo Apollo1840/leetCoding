@@ -534,8 +534,8 @@
     "slug": "koko-eating-bananas"
   },
   "912": {
-    "en": "Sort an Array",
-    "zh": "排序数组",
+    "en": "MergeSort",
+    "zh": "归并排序",
     "number": 912,
     "slug": "sort-an-array"
   },

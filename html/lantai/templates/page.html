@@ -8,10 +8,10 @@
   {% if assets.description is defined %}
   <meta name="description" content="{{ assets.description }}">
   {% endif %}
-  {% for file in ['style.css'] + site.get('styles', []) + assets.styles %}
+  {% for file in ['lantai/static/lantai.css'] + site.get('styles', []) + assets.get('styles', []) %}
   <link rel="stylesheet" href="{{ version(file) }}">
   {% endfor %}
-  {% for file in ['lesson-navigation.js'] + assets.scripts %}
+  {% for file in ['lantai/static/lantai.js'] + assets.get('scripts', []) %}
   <script src="{{ version(file) }}" defer></script>
   {% endfor %}
 </head>
@@ -35,8 +35,8 @@
     </div>
     {% endif %}
   </header>
-  {% macro chapter(node, index) -%}
-    <a class="tree-link" href="{{ node.href }}" data-chapter-link><span class="tree-index">{{ index }}</span> {{ node.label }}</a>
+  {% macro chapter(node) -%}
+    <a class="tree-link" href="{{ node.href }}" data-chapter-link>{% if node.number %}<span class="tree-index">{{ node.number }}</span> {% endif %}{{ node.label }}</a>
   {%- endmacro %}
   <div class="shell workspace{% if not sidebar %} workspace-without-sidebar{% endif %}">
     {% if sidebar %}
@@ -44,18 +44,17 @@
       <nav aria-label="章节树">
         <p class="sidebar-title">{{ area.label }}</p>
         {% for node in sidebar %}
-        {% set index = loop.index %}
         {% if node.children %}
         <details class="tree">
-          <summary><a href="{{ node.href }}"><span class="tree-index">{{ index }}</span> {{ node.label }}</a></summary>
+          <summary><a href="{{ node.href }}">{% if node.number %}<span class="tree-index">{{ node.number }}</span> {% endif %}{{ node.label }}</a></summary>
           <div class="tree-children">
             {% for child in node.children %}
-            {{ chapter(child, index ~ '.' ~ loop.index) }}
+            {{ chapter(child) }}
             {% endfor %}
           </div>
         </details>
         {% else %}
-        {{ chapter(node, index) }}
+        {{ chapter(node) }}
         {% endif %}
         {% endfor %}
       </nav>
@@ -83,7 +82,7 @@
       <article id="{{ article.article }}" data-lesson{% if article.style is defined %} class="{{ article.style }}"{% endif %}{% if article.group %} data-lesson-group="{{ article.group.id }}"{% endif %}>
         <header class="chapter">
           {% if article.path %}
-          <p class="chapter-path">{{ article.path }}</p>
+          <p class="chapter-path">{% if site.numbering == "hierarchical" and article.number %}{{ article.number }} {% endif %}{{ article.path }}</p>
           {% endif %}
           <h1>{{ article.title }}</h1>
           {{ article.summary }}

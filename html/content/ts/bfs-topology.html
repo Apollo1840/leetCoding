@@ -2,7 +2,7 @@
 <section id="bfs-topology-rule" class="lesson-section" data-toc>
           <h2>入队规则</h2>
           <p class="lesson-panel">边从先修指向后修。初始零入度入队，每完成一门课就划掉它的出边，后修课程的剩余入度减到 0 才解锁。</p>
-          <p>207 判断能否处理全部课程；210 把相同的弹出顺序写成答案。停在非空的剩余子图意味着有环。</p>
+          <p>队列耗尽后，207 检查剩余入度之和是否为 0。210 还要记录出队顺序，只有所有课程都已出队时才返回这个顺序。</p>
         </section>
 
         <section id="bfs-topology-practice" class="lesson-section" data-toc>

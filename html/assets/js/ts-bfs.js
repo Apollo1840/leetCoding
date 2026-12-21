@@ -477,12 +477,13 @@
     const cut = new Set();
     const frames = [];
     function render(title, note, current, last, end = false, jump) {
-      const locked = end && finished.length < lessons.length;
+      const remainingEdges = edges.length - cut.size;
+      const locked = end && remainingEdges > 0;
       const board = graph(layout, edges, (node) => ({
         note: node === current && !end ? "上课" : finished.includes(node) ? "完成" : count.get(node) ? `余 ${count.get(node)} 门` : "就绪",
         tone: node === current ? "is-active" : finished.includes(node) ? "is-visited" : locked ? "is-error" : queue.includes(node) ? "is-frontier" : ""
       }), (a, b) => last === a + b ? "active" : cut.has(a + b) ? "cut" : locked ? "error" : "base", true);
-      frames.push(frame(title, note, board
+      frames.push(frame(title, `剩余入度之和 = ${remainingEdges}。${note}`, board
         + pair(panel("现在能上的课 · 队首先上", tickets(queue)),
           panel("已经完成的顺序", chips(finished.map((course) => chip(course, "is-visited"))))), jump));
     }
@@ -503,7 +504,7 @@
           current, a + b, false, remaining === 0 && b === "C" ? "最后一把锁解除" : undefined);
       }
     }
-    const success = finished.length === lessons.length;
+    const success = [...count.values()].reduce((sum, degree) => sum + degree, 0) === 0;
     render(success ? "全部完成 · 得到拓扑序" : "队列耗尽 · 依赖环仍锁住课程",
       success ? `207 返回 True，210 可返回顺序 ${finished.join(" → ")}。` : "剩余依赖中有环。207 返回 False，210 返回空列表。",
       null, null, true, "看最终状态");

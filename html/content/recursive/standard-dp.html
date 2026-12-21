@@ -37,22 +37,22 @@
           <p>沿着同一排格子看，灰格是已经算出的其他状态，浅色格是当前要读取的前驱，实色格是这一步要计算的状态。</p>
           <figure class="dp-intuition-figure">
             <figcaption><a href="#standard-state">① Basic DP — 固定依赖</a></figcaption>
-            <img src="figures/standard-dp/basic.svg" width="340" height="92" alt="从左到右是 i−4、i−3、i−2、i−1 和 i。灰色的 i−4、i−3 留在原位。只有 i−2 和 i−1 的绿色弧线指向 i。">
+            <img src="assets/figures/standard-dp/basic.svg" width="340" height="92" alt="从左到右是 i−4、i−3、i−2、i−1 和 i。灰色的 i−4、i−3 留在原位。只有 i−2 和 i−1 的绿色弧线指向 i。">
             <p>每次都读取相同的相对位置。</p>
           </figure>
           <figure class="dp-intuition-figure">
             <figcaption><a href="#standard-aligned">② Aligned DP — 结合输入</a></figcaption>
-            <img src="figures/standard-dp/aligned.svg" width="340" height="113" alt="a[0] 到 a[3] 排在 dp[0] 到 dp[3] 的正上方。每个输入有向下的箭头，DP 行另有向右的箭头。">
+            <img src="assets/figures/standard-dp/aligned.svg" width="340" height="113" alt="a[0] 到 a[3] 排在 dp[0] 到 dp[3] 的正上方。每个输入有向下的箭头，DP 行另有向右的箭头。">
             <p>同一列的输入也会参与计算。这里画出每一步都使用上一格和本列输入的情形。</p>
           </figure>
           <figure class="dp-intuition-figure">
             <figcaption><a href="#standard-transitions">③④ Conditional DP — 筛选前驱</a></figcaption>
-            <img src="figures/standard-dp/conditional.svg" width="340" height="105" alt="从 i−5 到 i 的六个格子完整排列。i−5、i−3 和 i−1 的紫色弧线指向 i，夹在中间的 i−4 和 i−2 为灰色。">
+            <img src="assets/figures/standard-dp/conditional.svg" width="340" height="105" alt="从 i−5 到 i 的六个格子完整排列。i−5、i−3 和 i−1 的紫色弧线指向 i，夹在中间的 i−4 和 i−2 为灰色。">
             <p>先找候选，再筛选。合法前驱可以隔着几个灰格。</p>
           </figure>
           <figure class="dp-intuition-figure">
             <figcaption><a href="#standard-jumping">⑤ Jumping DP — 数学索引</a></figcaption>
-            <img src="figures/standard-dp/jumping.svg" width="340" height="87" alt="从 0 到 6 的七个格子完整排列。橙色弧线从 3 跨过 4、5，指向 6。">
+            <img src="assets/figures/standard-dp/jumping.svg" width="340" height="87" alt="从 0 到 6 的七个格子完整排列。橙色弧线从 3 跨过 4、5，指向 6。">
             <p>用下标关系直接定位前驱。这里计算第 6 格时，直接读取第 3 格。</p>
           </figure>
         </section>

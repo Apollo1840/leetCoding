@@ -8,6 +8,7 @@
   const defaultTarget = defaultChapter && document.getElementById(defaultChapter.hash.slice(1));
   const { lessonTitle, siteTitle } = lessons[0].closest("main").dataset;
   let pendingTopic;
+  let activeLesson = null;
 
   // Remember the bar before native fragment navigation scrolls to the article.
   for (const bar of topicBars) {
@@ -76,6 +77,19 @@
 
     const title = lesson.querySelector("h1").textContent;
     document.title = [title, lessonTitle, siteTitle].filter(Boolean).join(" · ");
+    if (lesson !== activeLesson) {
+      const previousLesson = activeLesson;
+      activeLesson = lesson;
+      const notify = () => document.dispatchEvent(new CustomEvent("lantai:lessonchange", {
+        detail: { lesson, previousLesson }
+      }));
+      // Page scripts are deferred after the framework and can subscribe on load.
+      if (!previousLesson && document.readyState !== "complete") {
+        document.addEventListener("DOMContentLoaded", notify, { once: true });
+      } else {
+        notify();
+      }
+    }
     if (currentTopics) {
       // The browser may scroll to the article again after deferred scripts finish.
       const offset = lesson.getBoundingClientRect().top - currentTopics.getBoundingClientRect().top;

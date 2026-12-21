@@ -137,3 +137,101 @@ playReachabilitySlides.addEventListener("click", () => {
 
 renderReachabilitySlide();
 reachabilityControls.hidden = false;
+
+for (const figure of document.querySelectorAll("[data-merge-demo]")) {
+  const leftCells = [...figure.querySelector("[data-merge-left]").children];
+  const rightCells = [...figure.querySelector("[data-merge-right]").children];
+  const output = [...figure.querySelector("[data-merge-output]").children];
+  const status = figure.querySelector("[data-merge-status]");
+  const controls = figure.querySelector(".reachability-controls");
+  const previous = controls.querySelector("[data-slide-previous]");
+  const next = controls.querySelector("[data-slide-next]");
+  const play = controls.querySelector("[data-slide-play]");
+  const count = controls.querySelector("[data-merge-count]");
+  const left = leftCells.slice(0, -1).map((cell) => Number(cell.textContent));
+  const right = rightCells.slice(0, -1).map((cell) => Number(cell.textContent));
+
+  const frames = [{ i: 0, j: 0, result: [], note: status.textContent.trim() }];
+  const result = [];
+  let i = 0;
+  let j = 0;
+  while (i < left.length && j < right.length) {
+    const a = left[i];
+    const b = right[j];
+    const takeLeft = a <= b;
+    result.push(takeLeft ? left[i++] : right[j++]);
+    const movement = takeLeft ? `取左侧的 ${a}，i 前进一格。` : `取右侧的 ${b}，j 前进一格。`;
+    frames.push({ i, j, result: [...result], note: `比较 ${a} 和 ${b}。${movement}` });
+  }
+  const tail = [...left.slice(i), ...right.slice(j)];
+  if (tail.length) {
+    const finishedLeft = i === left.length;
+    frames.push({
+      i: left.length, j: right.length, result: [...result, ...tail],
+      note: `${finishedLeft ? "左" : "右"}半区已取完，接上${finishedLeft ? "右" : "左"}半区剩下的 ${tail.join("、")}。`,
+    });
+  }
+
+  let frameIndex = 0;
+  let timer = null;
+  function renderFrame(animate = false) {
+    const frame = frames[frameIndex];
+    const prior = frames[frameIndex - 1];
+    for (const [cells, pointer, priorPointer] of [[leftCells, frame.i, prior?.i], [rightCells, frame.j, prior?.j]]) {
+      cells.forEach((cell, index) => {
+        if (index === pointer) cell.setAttribute("aria-current", "step");
+        else cell.removeAttribute("aria-current");
+        cell.toggleAttribute("data-merge-consumed", index < pointer);
+      });
+      if (animate && !reducedMotion.matches && pointer !== priorPointer) {
+        cells[pointer].animate([{ transform: "translateY(-3px)" }, { transform: "translateY(0)" }], { duration: 240 });
+      }
+    }
+    output.forEach((cell, index) => {
+      const filled = index < frame.result.length;
+      const written = filled && index >= (prior?.result.length ?? 0);
+      cell.textContent = filled ? String(frame.result[index]) : "—";
+      cell.toggleAttribute("data-merge-filled", filled);
+      cell.toggleAttribute("data-merge-new", written);
+      if (animate && written && !reducedMotion.matches) {
+        cell.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 240 });
+      }
+    });
+    status.textContent = frame.note;
+    previous.disabled = frameIndex === 0;
+    next.disabled = frameIndex === frames.length - 1;
+    count.textContent = `${frameIndex + 1} / ${frames.length}`;
+    play.textContent = timer !== null ? "暂停" : next.disabled ? "重播" : "播放";
+  }
+
+  function pause() {
+    clearInterval(timer);
+    timer = null;
+  }
+
+  previous.addEventListener("click", () => {
+    pause();
+    frameIndex -= 1;
+    renderFrame();
+  });
+  next.addEventListener("click", () => {
+    pause();
+    frameIndex += 1;
+    renderFrame(true);
+  });
+  play.addEventListener("click", () => {
+    if (timer === null) {
+      if (next.disabled) frameIndex = 0;
+      timer = setInterval(() => {
+        frameIndex += 1;
+        if (frameIndex === frames.length - 1) pause();
+        renderFrame(true);
+      }, 1800);
+    } else {
+      pause();
+    }
+    renderFrame();
+  });
+  renderFrame();
+  controls.hidden = false;
+}

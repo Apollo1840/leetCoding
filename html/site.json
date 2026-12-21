@@ -300,50 +300,50 @@
   "pages": {
     "recursive": {
       "styles": [
-        "recursive.css"
+        "assets/css/recursive.css"
       ],
       "scripts": [
-        "recursive.js",
-        "standard-dp.js",
-        "dp-grids.js"
+        "assets/js/recursive.js",
+        "assets/js/standard-dp.js",
+        "assets/js/dp-grids.js"
       ],
       "description": "观解算法知识库 · 分治、减治与动态规划的基本原理、解题方法和经典题型。",
       "toc_id": "coins-toc"
     },
     "ts": {
       "styles": [
-        "ts-bfs.css"
+        "assets/css/ts-bfs.css"
       ],
       "scripts": [
-        "ts-bfs.js"
+        "assets/js/ts-bfs.js"
       ],
       "description": "观解算法知识库 · BFS 队列、分层、多源距离、逆向搜索与拓扑排序。"
     },
     "ds": {
       "styles": [
-        "ds-hash.css",
-        "ds-heap.css"
+        "assets/css/ds-hash.css",
+        "assets/css/ds-heap.css"
       ],
       "scripts": [
-        "ds-hash-demos.js",
-        "ds-heap.js"
+        "assets/js/ds-hash-demos.js",
+        "assets/js/ds-heap.js"
       ],
       "description": "观解算法知识库 · 哈希集合、哈希表与优先队列的概念、方法和经典题型。"
     },
     "2-pointers": {
       "styles": [
-        "two-pointers.css"
+        "assets/css/two-pointers.css"
       ],
       "scripts": [
-        "two-pointers.js"
+        "assets/js/two-pointers.js"
       ]
     },
     "dfs-backtracking": {
       "styles": [
-        "dfs-backtracking.css"
+        "assets/css/dfs-backtracking.css"
       ],
       "scripts": [
-        "dfs-backtracking.js"
+        "assets/js/dfs-backtracking.js"
       ],
       "description": "用决策树、动态路径和八道经典题学习 DFS 回溯。"
     }
@@ -352,6 +352,6 @@
     "problems": "problems.json"
   },
   "styles": [
-    "problem-card.css"
+    "assets/css/problem-card.css"
   ]
 }

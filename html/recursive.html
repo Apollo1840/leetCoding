@@ -6,13 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>分治 · Recursive · 观解 · Guanjie</title>
   <meta name="description" content="观解算法知识库 · 分治、减治与动态规划的基本原理、解题方法和经典题型。">
-  <link rel="stylesheet" href="style.css?v=7b620925d116">
-  <link rel="stylesheet" href="problem-card.css?v=b926d1d37698">
-  <link rel="stylesheet" href="recursive.css?v=26e7a69fc254">
-  <script src="lesson-navigation.js?v=3d4c2cf77d26" defer></script>
-  <script src="recursive.js?v=eb994106257b" defer></script>
-  <script src="standard-dp.js?v=8c1f1e68eaee" defer></script>
-  <script src="dp-grids.js?v=3fa8b606aadc" defer></script>
+  <link rel="stylesheet" href="lantai/static/lantai.css?v=7b620925d116">
+  <link rel="stylesheet" href="assets/css/problem-card.css?v=b926d1d37698">
+  <link rel="stylesheet" href="assets/css/recursive.css?v=b15cc5854d4f">
+  <script src="lantai/static/lantai.js?v=c9987e027575" defer></script>
+  <script src="assets/js/recursive.js?v=248374d7d49e" defer></script>
+  <script src="assets/js/standard-dp.js?v=8c1f1e68eaee" defer></script>
+  <script src="assets/js/dp-grids.js?v=3fa8b606aadc" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -340,68 +340,98 @@ return left[:i]</code></pre>
 </section>
 <section id="dc-problem-912" class="problem-card" aria-labelledby="dc-problem-912-title">
   <header class="problem-card-header">
-    <h3 id="dc-problem-912-title"><span lang="en">Sort an Array</span> · 排序数组</h3>
+    <h3 id="dc-problem-912-title"><span lang="en">MergeSort</span> · 归并排序</h3>
     <a href="https://leetcode.com/problems/sort-an-array/">LeetCode 912</a>
   </header>
             <p>用归并排序把数组按升序排列。</p>
 <details class="problem-card-details problem-example">
   <summary>题目详情与示例</summary>
-              <p>示例 <code>[5, 2, 3, 1]</code> 返回 <code>[1, 2, 3, 5]</code>。</p>
+              <p>示例 <code>[6, 2, 4, 3, 5, 1]</code> 返回 <code>[1, 2, 3, 4, 5, 6]</code>。</p>
 
 </details>
 
             <h4>核心思路</h4>
-            <p class="problem-callout"><code>sort(lo, hi)</code> 将区间 <code>[lo, hi)</code> 排好。两段递归返回后，反复取两侧尚未消费的首项中较小者，写入缓冲区。区间处理完后，再写回原数组。</p>
-            <figure class="problem-visual" data-recursive-trace>
-              <figcaption>示例推演</figcaption>
-              <ol class="dp-example-steps">
-                <li><small>拆分</small><strong><code>[5, 2] ｜ [3, 1]</code></strong></li>
-                <li><small>子区间各自排好</small><strong><code>[2, 5] ｜ [1, 3]</code></strong></li>
-                <li><small>合并顺序</small><strong>右侧的 1 → 左侧的 2 → 右侧的 3 → 左侧的 5</strong></li>
+            <p class="problem-callout">把数组切成两半，递归得到排好序的 <code>left</code> 和 <code>right</code>。用两个指针比较两边的首个待选元素，把较小的追加到 <code>res</code>。一边用完后，另一边剩下的元素已经有序，可以直接接到末尾。</p>
+            <figure class="problem-visual" data-merge-demo aria-labelledby="merge-demo-title">
+              <div class="reachability-header">
+                <h5 id="merge-demo-title">图像演示</h5>
+                <div class="reachability-controls" role="group" aria-label="归并动画控件" hidden>
+                  <button type="button" data-slide-previous aria-label="上一步">‹</button>
+                  <button type="button" data-slide-play>播放</button>
+                  <button type="button" data-slide-next aria-label="下一步">›</button>
+                  <span class="reachability-count" data-merge-count>1 / 7</span>
+                </div>
+              </div>
+              <p class="problem-visual-note">输入 <code>[6, 2, 4, 3, 5, 1]</code>，递归返回两个有序半区。</p>
+              <div class="merge-inputs">
+                <div class="merge-left">
+                  <p class="visual-label">左半区 <code>i</code></p>
+                  <ol class="merge-cells" data-merge-left aria-label="左半区">
+                    <li data-merge-value aria-current="step">2</li>
+                    <li data-merge-value>4</li>
+                    <li data-merge-value>6</li>
+                    <li class="merge-end" aria-label="左半区已取完">∅</li>
+                  </ol>
+                </div>
+                <div class="merge-right">
+                  <p class="visual-label">右半区 <code>j</code></p>
+                  <ol class="merge-cells" data-merge-right aria-label="右半区">
+                    <li data-merge-value aria-current="step">1</li>
+                    <li data-merge-value>3</li>
+                    <li data-merge-value>5</li>
+                    <li class="merge-end" aria-label="右半区已取完">∅</li>
+                  </ol>
+                </div>
+              </div>
+              <p class="visual-label">合并结果 <code>res</code></p>
+              <ol class="merge-cells merge-result" data-merge-output aria-label="合并结果">
+                <li>—</li><li>—</li><li>—</li><li>—</li><li>—</li><li>—</li>
               </ol>
+              <p class="problem-visual-note" data-merge-status aria-live="polite">两个指针从各自半区的第一格开始，先比较 2 和 1。</p>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>left, right = lo, mid
-for write in range(lo, hi):
-    if left &lt; mid and (right == hi or nums[left] &lt;= nums[right]):
-        buffer[write] = nums[left]
-        left += 1
-    else:
-        buffer[write] = nums[right]
-        right += 1</code></pre>
+            <pre><code>mid = len(nums) // 2
+left = self.sortArray(nums[:mid])
+right = self.sortArray(nums[mid:])</code></pre>
 <details class="problem-card-details">
   <summary>完整代码 · Python</summary>
-              <pre><code>def merge_sort(nums):
-    buffer = [0] * len(nums)
+              <pre><code>class Solution:
+    def sortArray(self, nums: list[int]) -> list[int]:
+        # Base Case
+        if len(nums) &lt;= 1:
+            return nums
 
-    def sort(lo, hi):
-        if hi - lo &lt;= 1:
-            return
-        mid = (lo + hi) // 2
-        sort(lo, mid)
-        sort(mid, hi)
+        # Divide
+        mid = len(nums) // 2
 
-        left, right = lo, mid
-        for write in range(lo, hi):
-            if left &lt; mid and (right == hi or nums[left] &lt;= nums[right]):
-                buffer[write] = nums[left]
-                left += 1
+        # Conquer
+        left = self.sortArray(nums[:mid])
+        right = self.sortArray(nums[mid:])
+
+        # Combine: Two Pointers
+        res = []
+        i, j = 0, 0
+        while i &lt; len(left) and j &lt; len(right):
+            if left[i] &lt;= right[j]:
+                res.append(left[i])
+                i += 1
             else:
-                buffer[write] = nums[right]
-                right += 1
+                res.append(right[j])
+                j += 1
 
-        for i in range(lo, hi):
-            nums[i] = buffer[i]
-
-    sort(0, len(nums))
-    return nums</code></pre>
+        # Append remaining elements
+        res.extend(left[i:])
+        res.extend(right[j:])
+        return res</code></pre>
 
 </details>
 
 <aside class="problem-card-review" aria-labelledby="dc-problem-912-review">
   <h4 id="dc-problem-912-review">评述</h4>
-              <p>用 <code>&lt;=</code> 在值相等时优先取左侧，保持排序的稳定性。时间 O(n log n)，辅助空间 O(n)，包括共用的缓冲区和递归栈。</p>
+              <p>比较时用 <code>&lt;=</code>，相等时先取左侧元素，保留它们在原数组中的相对顺序。循环结束时至少有一侧已用完，对空切片调用 <code>extend</code> 不会添加元素，所以两行都可以直接执行。</p>
+              <p><strong>如何减少临时列表的分配？</strong> Python 的列表切片会创建新列表，复制其中的元素引用。可以改用 <code>sort(lo, hi)</code> 处理原数组的左闭右开区间 <code>[lo, hi)</code>，递归时只传下标。在递归开始前一次性分配 <code>buffer = [0] * len(nums)</code>，各层合并时按下标写入这块共享缓冲区，再逐项写回原数组的对应区间。这样就省去了反复分配和释放切片与结果列表的开销。</p>
+              <p>两种写法的时间复杂度都是 O(n log n)，峰值辅助空间都是 O(n)。切片版保留原数组，区间写回版会修改原数组。</p>
 
 </aside>
 
@@ -959,22 +989,22 @@ return [1] + digits</code></pre>
           <p>沿着同一排格子看，灰格是已经算出的其他状态，浅色格是当前要读取的前驱，实色格是这一步要计算的状态。</p>
           <figure class="dp-intuition-figure">
             <figcaption><a href="#standard-state">① Basic DP — 固定依赖</a></figcaption>
-            <img src="figures/standard-dp/basic.svg" width="340" height="92" alt="从左到右是 i−4、i−3、i−2、i−1 和 i。灰色的 i−4、i−3 留在原位。只有 i−2 和 i−1 的绿色弧线指向 i。">
+            <img src="assets/figures/standard-dp/basic.svg" width="340" height="92" alt="从左到右是 i−4、i−3、i−2、i−1 和 i。灰色的 i−4、i−3 留在原位。只有 i−2 和 i−1 的绿色弧线指向 i。">
             <p>每次都读取相同的相对位置。</p>
           </figure>
           <figure class="dp-intuition-figure">
             <figcaption><a href="#standard-aligned">② Aligned DP — 结合输入</a></figcaption>
-            <img src="figures/standard-dp/aligned.svg" width="340" height="113" alt="a[0] 到 a[3] 排在 dp[0] 到 dp[3] 的正上方。每个输入有向下的箭头，DP 行另有向右的箭头。">
+            <img src="assets/figures/standard-dp/aligned.svg" width="340" height="113" alt="a[0] 到 a[3] 排在 dp[0] 到 dp[3] 的正上方。每个输入有向下的箭头，DP 行另有向右的箭头。">
             <p>同一列的输入也会参与计算。这里画出每一步都使用上一格和本列输入的情形。</p>
           </figure>
           <figure class="dp-intuition-figure">
             <figcaption><a href="#standard-transitions">③④ Conditional DP — 筛选前驱</a></figcaption>
-            <img src="figures/standard-dp/conditional.svg" width="340" height="105" alt="从 i−5 到 i 的六个格子完整排列。i−5、i−3 和 i−1 的紫色弧线指向 i，夹在中间的 i−4 和 i−2 为灰色。">
+            <img src="assets/figures/standard-dp/conditional.svg" width="340" height="105" alt="从 i−5 到 i 的六个格子完整排列。i−5、i−3 和 i−1 的紫色弧线指向 i，夹在中间的 i−4 和 i−2 为灰色。">
             <p>先找候选，再筛选。合法前驱可以隔着几个灰格。</p>
           </figure>
           <figure class="dp-intuition-figure">
             <figcaption><a href="#standard-jumping">⑤ Jumping DP — 数学索引</a></figcaption>
-            <img src="figures/standard-dp/jumping.svg" width="340" height="87" alt="从 0 到 6 的七个格子完整排列。橙色弧线从 3 跨过 4、5，指向 6。">
+            <img src="assets/figures/standard-dp/jumping.svg" width="340" height="87" alt="从 0 到 6 的七个格子完整排列。橙色弧线从 3 跨过 4、5，指向 6。">
             <p>用下标关系直接定位前驱。这里计算第 6 格时，直接读取第 3 格。</p>
           </figure>
         </section>
@@ -4153,7 +4183,7 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
             <p>每次走一级或两级，数一数能用多少种走法到顶。</p>
 
             <figure class="coin-figure">
-              <img src="figures/climbing-stairs/climb.svg" width="380" height="210" alt="从地面到第 4 级的楼梯。最后一步可从第 2 级跨两级，也可从第 3 级跨一级。">
+              <img src="assets/figures/climbing-stairs/climb.svg" width="380" height="210" alt="从地面到第 4 级的楼梯。最后一步可从第 2 级跨两级，也可从第 3 级跨一级。">
               <figcaption>以 4 级楼梯为例。到顶的最后一步，可以走一级或两级。</figcaption>
             </figure>
 
@@ -4220,7 +4250,7 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
             <p>可以从下标 0 或 1 开始。每次离开一个台阶时支付该阶费用，再走一级或两级。求到达楼顶的最低总花费。</p>
 
             <figure class="coin-figure">
-              <img src="figures/climbing-stairs/cost.svg" width="380" height="226" alt="下标 0 和 1 都可作为起点。各阶费用依次是 1、100、1、1。箭头从 0 跨到 2，再跨到楼顶 4。">
+              <img src="assets/figures/climbing-stairs/cost.svg" width="380" height="226" alt="下标 0 和 1 都可作为起点。各阶费用依次是 1、100、1、1。箭头从 0 跨到 2，再跨到楼顶 4。">
               <figcaption>沿 <code>0 → 2 → 4</code> 上楼。离开下标 0 和 2 时各付 1，总共花 2。</figcaption>
             </figure>
 
@@ -4422,14 +4452,14 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
                   <label><input type="radio" name="jump-example" value="blocked"> 中途卡住</label>
                 </fieldset>
                 <div class="jump-example" data-jump-example="reachable">
-                  <img class="jump-illustration" src="figures/jump-game/reachable.svg" width="380" height="203" alt="最大跳距依次是 2、3、1、1、4。从下标 0 只跳 1 格到下标 1，再跳 3 格到终点。">
+                  <img class="jump-illustration" src="assets/figures/jump-game/reachable.svg" width="380" height="203" alt="最大跳距依次是 2、3、1、1、4。从下标 0 只跳 1 格到下标 1，再跳 3 格到终点。">
                   <div class="jump-coverage">
                     <div><span style="--covered: 60%">扫过下标 0 · 最远到 2</span></div>
                     <div><span class="jump-cover-goal" style="--covered: 100%">扫过下标 1 · 最远到 4</span></div>
                   </div>
                 </div>
                 <div class="jump-example" data-jump-example="blocked">
-                  <img class="jump-illustration" src="figures/jump-game/blocked.svg" width="380" height="203" alt="最大跳距依次是 3、2、1、0、4。从下标 0、1、2 最远都只到下标 3，那里跳距为 0，无法到终点。">
+                  <img class="jump-illustration" src="assets/figures/jump-game/blocked.svg" width="380" height="203" alt="最大跳距依次是 3、2、1、0、4。从下标 0、1、2 最远都只到下标 3，那里跳距为 0，无法到终点。">
                   <div class="jump-coverage">
                     <div><span style="--covered: 80%">扫过下标 0 · 最远到 3</span></div>
                     <div><span class="jump-cover-stuck" style="--covered: 80%">扫过下标 1、2、3 · 边界仍在 3</span></div>
@@ -4494,7 +4524,7 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
             <p>从下标 0 到最后一格，求最少跳几次。题目保证终点可达。</p>
 
             <figure class="coin-figure">
-              <img src="figures/jump-game/reachable.svg" width="380" height="203" alt="起点弹簧板最多跳 2 格，终点在下标 4。先从下标 0 跳到 1，再从 1 跳到 4。">
+              <img src="assets/figures/jump-game/reachable.svg" width="380" height="203" alt="起点弹簧板最多跳 2 格，终点在下标 4。先从下标 0 跳到 1，再从 1 跳到 4。">
               <figcaption>第一跳最多到下标 2。沿 <code>0 → 1 → 4</code> 两跳就能到终点。</figcaption>
             </figure>
 

@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>概念与基础代码 · TS · 观解 · Guanjie</title>
   <meta name="description" content="观解算法知识库 · BFS 队列、分层、多源距离、逆向搜索与拓扑排序。">
-  <link rel="stylesheet" href="style.css?v=7b620925d116">
-  <link rel="stylesheet" href="problem-card.css?v=b926d1d37698">
-  <link rel="stylesheet" href="ts-bfs.css?v=64190ea9b749">
-  <script src="lesson-navigation.js?v=3d4c2cf77d26" defer></script>
-  <script src="ts-bfs.js?v=76cc7a1b0e60" defer></script>
+  <link rel="stylesheet" href="lantai/static/lantai.css?v=7b620925d116">
+  <link rel="stylesheet" href="assets/css/problem-card.css?v=b926d1d37698">
+  <link rel="stylesheet" href="assets/css/ts-bfs.css?v=64190ea9b749">
+  <script src="lantai/static/lantai.js?v=c9987e027575" defer></script>
+  <script src="assets/js/ts-bfs.js?v=7f11e23dbf71" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -318,7 +318,7 @@ def bfs_distances(graph, start):
         <section id="bfs-topology-rule" class="lesson-section" data-toc>
           <h2>入队规则</h2>
           <p class="lesson-panel">边从先修指向后修。初始零入度入队，每完成一门课就划掉它的出边，后修课程的剩余入度减到 0 才解锁。</p>
-          <p>207 判断能否处理全部课程；210 把相同的弹出顺序写成答案。停在非空的剩余子图意味着有环。</p>
+          <p>队列耗尽后，207 检查剩余入度之和是否为 0。210 还要记录出队顺序，只有所有课程都已出队时才返回这个顺序。</p>
         </section>
 
         <section id="bfs-topology-practice" class="lesson-section" data-toc>
@@ -963,37 +963,47 @@ def valid_path(n, edges, source, destination):
               <noscript><p>完成前驱后，出边变为虚线，后修课程的剩余入度减一。含环时队列耗尽但仍有锁。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>take = queue.popleft()
-finished += 1
-for course in dependents[take]:
-    indegree[course] -= 1
-    if indegree[course] == 0:
-        queue.append(course)</code></pre>
+            <pre><code>while q:
+    c = q.popleft()
+    for i in graph[c]:
+        in_degree[i] -= 1
+        if in_degree[i] == 0:
+            q.append(i)
+
+return sum(in_degree) == 0</code></pre>
 <details class="problem-card-details">
   <summary>完整代码 · Python</summary>
               <pre><code>from collections import deque
+from typing import List
 
-def can_finish(num_courses, prerequisites):
-    dependents = [[] for _ in range(num_courses)]
-    indegree = [0] * num_courses
-    for course, prereq in prerequisites:
-        dependents[prereq].append(course)
-        indegree[course] += 1
-    queue = deque(course for course, count in enumerate(indegree) if count == 0)
-    finished = 0
-    while queue:
-        take = queue.popleft()
-        finished += 1
-        for course in dependents[take]:
-            indegree[course] -= 1
-            if indegree[course] == 0:
-                queue.append(course)
-    return finished == num_courses</code></pre>
+class Solution:
+    def canFinish(self, numCourses: int,
+                  prerequisites: List[List[int]]) -> bool:
+        # 从先修课指向后修课
+        graph = [[] for _ in range(numCourses)]
+        in_degree = [0] * numCourses
+        for course, pre in prerequisites:
+            graph[pre].append(course)
+            in_degree[course] += 1
+
+        q = deque(i for i in range(numCourses) if in_degree[i] == 0)
+        while q:
+            c = q.popleft()
+            for i in graph[c]:
+                in_degree[i] -= 1
+                if in_degree[i] == 0:
+                    q.append(i)
+
+        # 入度之和等于尚未解除的依赖数
+        return sum(in_degree) == 0</code></pre>
 
 </details>
 <aside class="problem-card-review">
   <h4>评述</h4>
-              <p>若队列空时还有课程，每个剩余节点都有未解除的先修条件。沿剩余前驱反复追溯，有限图中一定会回到某一点，即存在有向环。时间 O(V + E)。</p>
+              <p><strong>为什么最后看入度之和？</strong> 每条边只给终点贡献 1 个入度。每划掉一条边，入度之和就减 1。队列耗尽后，和为 0 表示所有依赖都已解除。若仍有边，每门未完成的课都还有未完成的先修课。沿着先修关系一直往回找，有限门课程中必然有一门重复出现，说明存在环。</p>
+              <p><strong>为什么用两个列表？</strong> 用字典把课程映射到后修课和入度很自然。本题的编号恰好是 <code>0</code> 到 <code>numCourses - 1</code>，可以直接当下标。比如课程 2 没出现在任何依赖中，初始化后就有 <code>graph[2] == []</code> 和 <code>in_degree[2] == 0</code>。它能直接入队，出队时也能直接遍历空列表。用普通字典按需建图时，这两处都要处理缺失的键。</p>
+              <p><strong>什么时候用字典？</strong> 如果课程用字符串或稀疏编号标识，<code>defaultdict(list)</code> 和 <code>defaultdict(int)</code> 很合适。建图时用 <code>graph[pre].append(course)</code>。写成 <code>graph.get(pre, []) + [course]</code> 会反复复制旧列表，一门课有 k 门后修课时，仅这一项就要花 O(k²) 时间。</p>
+              <p>设 V 为课程数，E 为依赖数。每门课最多入队一次，每条边最多处理一次，最后求和需要 O(V) 时间。总时间和额外空间均为 O(V + E)。</p>
 
 </aside>
 
