@@ -140,17 +140,27 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre data-extrema="minimum"><code>for i in range(1, amount + 1):
+            <pre data-extrema="minimum"><code class="language-python" data-code-language="python">for i in range(1, amount + 1):
     for c in coins:
         if c &lt;= i:
-            dp[i] = min(dp[i], dp[i - c] + 1)</code></pre>
-            <pre data-extrema="maximum"><code>for i in range(1, amount + 1):
+            dp[i] = min(dp[i], dp[i - c] + 1)</code><code class="language-java" data-code-language="java">for (int i = 1; i &lt;= amount; i++) {
+    for (int c : coins) {
+        if (c &lt;= i) dp[i] = Math.min(dp[i], dp[i - c] + 1);
+    }
+}</code></pre>
+            <pre data-extrema="maximum"><code class="language-python" data-code-language="python">for i in range(1, amount + 1):
     for c in coins:
         if c &lt;= i:
-            dp[i] = max(dp[i], dp[i - c] + 1)</code></pre>
+            dp[i] = max(dp[i], dp[i - c] + 1)</code><code class="language-java" data-code-language="java">for (int i = 1; i &lt;= amount; i++) {
+    for (int c : coins) {
+        if (c &lt;= i &amp;&amp; dp[i - c] &gt;= 0) {
+            dp[i] = Math.max(dp[i], dp[i - c] + 1);
+        }
+    }
+}</code></pre>
 
             {% call solution() %}
-              <pre data-extrema="minimum"><code>def minimum_coins(coins: list[int], amount: int) -&gt; int:
+              <pre data-extrema="minimum"><code class="language-python" data-code-language="python">def minimum_coins(coins: list[int], amount: int) -&gt; int:
     unreachable = float("inf")
     dp = [0] + [unreachable] * amount
 
@@ -159,8 +169,19 @@
             if c &lt;= i:
                 dp[i] = min(dp[i], dp[i - c] + 1)
 
-    return -1 if dp[amount] == unreachable else dp[amount]</code></pre>
-              <pre data-extrema="maximum"><code>def maximum_coins(coins: list[int], amount: int) -&gt; int:
+    return -1 if dp[amount] == unreachable else dp[amount]</code><code class="language-java" data-code-language="java">int minimumCoins(int[] coins, int amount) {
+    int[] dp = new int[amount + 1];
+    int unreachable = amount + 1;
+    Arrays.fill(dp, unreachable);
+    dp[0] = 0;
+    for (int i = 1; i &lt;= amount; i++) {
+        for (int c : coins) {
+            if (c &lt;= i) dp[i] = Math.min(dp[i], dp[i - c] + 1);
+        }
+    }
+    return dp[amount] == unreachable ? -1 : dp[amount];
+}</code></pre>
+              <pre data-extrema="maximum"><code class="language-python" data-code-language="python">def maximum_coins(coins: list[int], amount: int) -&gt; int:
     unreachable = float("-inf")
     dp = [0] + [unreachable] * amount
 
@@ -169,7 +190,19 @@
             if c &lt;= i:
                 dp[i] = max(dp[i], dp[i - c] + 1)
 
-    return -1 if dp[amount] == unreachable else dp[amount]</code></pre>
+    return -1 if dp[amount] == unreachable else dp[amount]</code><code class="language-java" data-code-language="java">int maximumCoins(int[] coins, int amount) {
+    int[] dp = new int[amount + 1];
+    Arrays.fill(dp, -1);
+    dp[0] = 0;
+    for (int i = 1; i &lt;= amount; i++) {
+        for (int c : coins) {
+            if (c &lt;= i &amp;&amp; dp[i - c] &gt;= 0) {
+                dp[i] = Math.max(dp[i], dp[i - c] + 1);
+            }
+        }
+    }
+    return dp[amount];
+}</code></pre>
             {% endcall %}
 
             {% call review('minimum-review') %}
@@ -217,13 +250,17 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(1, amount + 1):
+            <pre><code class="language-python" data-code-language="python">for i in range(1, amount + 1):
     for c in coins:
         if c &lt;= i:
-            dp[i] = dp[i] or dp[i - c]</code></pre>
+            dp[i] = dp[i] or dp[i - c]</code><code class="language-java" data-code-language="java">for (int i = 1; i &lt;= amount; i++) {
+    for (int c : coins) {
+        if (c &lt;= i) dp[i] |= dp[i - c];
+    }
+}</code></pre>
 
             {% call solution() %}
-              <pre><code>def can_make_unlimited(coins: list[int], amount: int) -&gt; bool:
+              <pre><code class="language-python" data-code-language="python">def can_make_unlimited(coins: list[int], amount: int) -&gt; bool:
     dp = [True] + [False] * amount
 
     for i in range(1, amount + 1):
@@ -231,7 +268,16 @@
             if c &lt;= i:
                 dp[i] = dp[i] or dp[i - c]
 
-    return dp[amount]</code></pre>
+    return dp[amount]</code><code class="language-java" data-code-language="java">boolean canMakeUnlimited(int[] coins, int amount) {
+    boolean[] dp = new boolean[amount + 1];
+    dp[0] = true;
+    for (int i = 1; i &lt;= amount; i++) {
+        for (int c : coins) {
+            if (c &lt;= i) dp[i] |= dp[i - c];
+        }
+    }
+    return dp[amount];
+}</code></pre>
             {% endcall %}
 
             {% call review('infinite-reachable-review') %}
@@ -279,13 +325,17 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(1, amount + 1):
+            <pre><code class="language-python" data-code-language="python">for i in range(1, amount + 1):
     for c in coins:
         if c &lt;= i:
-            dp[i] += dp[i - c]</code></pre>
+            dp[i] += dp[i - c]</code><code class="language-java" data-code-language="java">for (int i = 1; i &lt;= target; i++) {
+    for (int c : nums) {
+        if (c &lt;= i) dp[i] += dp[i - c];
+    }
+}</code></pre>
 
             {% call solution() %}
-              <pre><code>def count_sequences(nums: list[int], target: int) -&gt; int:
+              <pre><code class="language-python" data-code-language="python">def count_sequences(nums: list[int], target: int) -&gt; int:
     dp = [1] + [0] * target
 
     for i in range(1, target + 1):
@@ -293,7 +343,16 @@
             if c &lt;= i:
                 dp[i] += dp[i - c]
 
-    return dp[target]</code></pre>
+    return dp[target]</code><code class="language-java" data-code-language="java">int countSequences(int[] nums, int target) {
+    int[] dp = new int[target + 1];
+    dp[0] = 1;
+    for (int i = 1; i &lt;= target; i++) {
+        for (int c : nums) {
+            if (c &lt;= i) dp[i] += dp[i - c];
+        }
+    }
+    return dp[target];
+}</code></pre>
             {% endcall %}
 
             {% call review('sequences-review') %}
@@ -337,19 +396,32 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for c in coins:
+            <pre><code class="language-python" data-code-language="python">for c in coins:
     for i in range(c, amount + 1):
-        dp[i] += dp[i - c]</code></pre>
+        dp[i] += dp[i - c]</code><code class="language-java" data-code-language="java">for (int c : coins) {
+    for (int i = c; i &lt;= amount; i++) {
+        dp[i] += dp[i - c];
+    }
+}</code></pre>
 
             {% call solution() %}
-              <pre><code>def count_combinations(coins: list[int], amount: int) -&gt; int:
+              <pre><code class="language-python" data-code-language="python">def count_combinations(coins: list[int], amount: int) -&gt; int:
     dp = [1] + [0] * amount
 
     for c in coins:
         for i in range(c, amount + 1):
             dp[i] += dp[i - c]
 
-    return dp[amount]</code></pre>
+    return dp[amount]</code><code class="language-java" data-code-language="java">int countCombinations(int[] coins, int amount) {
+    int[] dp = new int[amount + 1];
+    dp[0] = 1;
+    for (int c : coins) {
+        for (int i = c; i &lt;= amount; i++) {
+            dp[i] += dp[i - c];
+        }
+    }
+    return dp[amount];
+}</code></pre>
             {% endcall %}
 
             {% call review('counting-review') %}
@@ -380,14 +452,22 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for c in coins:
+            <pre><code class="language-python" data-code-language="python">for c in coins:
     for i in range(c, amount + 1):
         fewest[i] = min(fewest[i], fewest[i - c] + 1)
         most[i] = max(most[i], most[i - c] + 1)
-        reachable[i] = reachable[i] or reachable[i - c]</code></pre>
+        reachable[i] = reachable[i] or reachable[i - c]</code><code class="language-java" data-code-language="java">for (int c : coins) {
+    for (int i = c; i &lt;= amount; i++) {
+        if (reachable[i - c]) {
+            fewest[i] = Math.min(fewest[i], fewest[i - c] + 1);
+            most[i] = Math.max(most[i], most[i - c] + 1);
+            reachable[i] = true;
+        }
+    }
+}</code></pre>
 
             {% call solution() %}
-              <pre><code>def coin_first_states(coins: list[int], amount: int) -&gt; tuple[int, int, bool]:
+              <pre><code class="language-python" data-code-language="python">def coin_first_states(coins: list[int], amount: int) -&gt; tuple[int, int, bool]:
     fewest = [0] + [float("inf")] * amount
     most = [0] + [float("-inf")] * amount
     reachable = [True] + [False] * amount
@@ -398,7 +478,28 @@
             most[i] = max(most[i], most[i - c] + 1)
             reachable[i] = reachable[i] or reachable[i - c]
 
-    return (-1, -1, False) if not reachable[amount] else (fewest[amount], most[amount], True)</code></pre>
+    return (-1, -1, False) if not reachable[amount] else (fewest[amount], most[amount], True)</code><code class="language-java" data-code-language="java">record CoinStates(int fewest, int most, boolean reachable) {}
+
+CoinStates coinFirstStates(int[] coins, int amount) {
+    int[] fewest = new int[amount + 1], most = new int[amount + 1];
+    boolean[] reachable = new boolean[amount + 1];
+    Arrays.fill(fewest, amount + 1);
+    Arrays.fill(most, -1);
+    fewest[0] = most[0] = 0;
+    reachable[0] = true;
+    for (int c : coins) {
+        for (int i = c; i &lt;= amount; i++) {
+            if (reachable[i - c]) {
+                fewest[i] = Math.min(fewest[i], fewest[i - c] + 1);
+                most[i] = Math.max(most[i], most[i - c] + 1);
+                reachable[i] = true;
+            }
+        }
+    }
+    return reachable[amount]
+            ? new CoinStates(fewest[amount], most[amount], true)
+            : new CoinStates(-1, -1, false);
+}</code></pre>
             {% endcall %}
 
             {% call review('infinite-coin-first-review') %}
@@ -475,8 +576,10 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(amount, c - 1, -1):
-    dp[i] = dp[i] or dp[i - c]</code></pre>
+            <pre><code class="language-python" data-code-language="python">for i in range(amount, c - 1, -1):
+    dp[i] = dp[i] or dp[i - c]</code><code class="language-java" data-code-language="java">for (int i = amount; i &gt;= c; i--) {
+    dp[i] |= dp[i - c];
+}</code></pre>
 
             {% call review('finite-descending-review') %}
               <p>每枚只能拿一次，就从右往左填。完整的可达性写法见<a href="#finite-reachable-card">{{ problems["finite-reachable-card"].zh }}</a>。</p>
@@ -528,15 +631,23 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre data-extrema="minimum"><code>for c in coins:
+            <pre data-extrema="minimum"><code class="language-python" data-code-language="python">for c in coins:
     for i in range(amount, c - 1, -1):
-        dp[i] = min(dp[i], dp[i - c] + 1)</code></pre>
-            <pre data-extrema="maximum"><code>for c in coins:
+        dp[i] = min(dp[i], dp[i - c] + 1)</code><code class="language-java" data-code-language="java">for (int c : coins) {
+    for (int i = amount; i &gt;= c; i--) {
+        dp[i] = Math.min(dp[i], dp[i - c] + 1);
+    }
+}</code></pre>
+            <pre data-extrema="maximum"><code class="language-python" data-code-language="python">for c in coins:
     for i in range(amount, c - 1, -1):
-        dp[i] = max(dp[i], dp[i - c] + 1)</code></pre>
+        dp[i] = max(dp[i], dp[i - c] + 1)</code><code class="language-java" data-code-language="java">for (int c : coins) {
+    for (int i = amount; i &gt;= c; i--) {
+        if (dp[i - c] &gt;= 0) dp[i] = Math.max(dp[i], dp[i - c] + 1);
+    }
+}</code></pre>
 
             {% call solution() %}
-              <pre data-extrema="minimum"><code>def finite_minimum_coins(coins: list[int], amount: int) -&gt; int:
+              <pre data-extrema="minimum"><code class="language-python" data-code-language="python">def finite_minimum_coins(coins: list[int], amount: int) -&gt; int:
     unreachable = float("inf")
     dp = [0] + [unreachable] * amount
 
@@ -544,8 +655,19 @@
         for i in range(amount, c - 1, -1):
             dp[i] = min(dp[i], dp[i - c] + 1)
 
-    return -1 if dp[amount] == unreachable else dp[amount]</code></pre>
-              <pre data-extrema="maximum"><code>def finite_maximum_coins(coins: list[int], amount: int) -&gt; int:
+    return -1 if dp[amount] == unreachable else dp[amount]</code><code class="language-java" data-code-language="java">int finiteMinimumCoins(int[] coins, int amount) {
+    int[] dp = new int[amount + 1];
+    int unreachable = amount + 1;
+    Arrays.fill(dp, unreachable);
+    dp[0] = 0;
+    for (int c : coins) {
+        for (int i = amount; i &gt;= c; i--) {
+            dp[i] = Math.min(dp[i], dp[i - c] + 1);
+        }
+    }
+    return dp[amount] == unreachable ? -1 : dp[amount];
+}</code></pre>
+              <pre data-extrema="maximum"><code class="language-python" data-code-language="python">def finite_maximum_coins(coins: list[int], amount: int) -&gt; int:
     unreachable = float("-inf")
     dp = [0] + [unreachable] * amount
 
@@ -553,7 +675,17 @@
         for i in range(amount, c - 1, -1):
             dp[i] = max(dp[i], dp[i - c] + 1)
 
-    return -1 if dp[amount] == unreachable else dp[amount]</code></pre>
+    return -1 if dp[amount] == unreachable else dp[amount]</code><code class="language-java" data-code-language="java">int finiteMaximumCoins(int[] coins, int amount) {
+    int[] dp = new int[amount + 1];
+    Arrays.fill(dp, -1);
+    dp[0] = 0;
+    for (int c : coins) {
+        for (int i = amount; i &gt;= c; i--) {
+            if (dp[i - c] &gt;= 0) dp[i] = Math.max(dp[i], dp[i - c] + 1);
+        }
+    }
+    return dp[amount];
+}</code></pre>
             {% endcall %}
 
             {% call review('finite-extrema-review') %}
@@ -609,12 +741,16 @@
 
             <h4>核心代码</h4>
             <p>金额从大到小更新。<code>i - c</code> 比 <code>i</code> 小，读到的仍是上一轮的状态，因此每轮只用一次当前硬币。</p>
-            <pre><code>for c in coins:
+            <pre><code class="language-python" data-code-language="python">for c in coins:
     for i in range(amount, c - 1, -1):
-        dp[i] = dp[i] or dp[i - c]</code></pre>
+        dp[i] = dp[i] or dp[i - c]</code><code class="language-java" data-code-language="java">for (int c : coins) {
+    for (int i = amount; i &gt;= c; i--) {
+        dp[i] |= dp[i - c];
+    }
+}</code></pre>
 
             {% call solution() %}
-              <pre><code>def can_make_amount(coins: list[int], amount: int) -&gt; bool:
+              <pre><code class="language-python" data-code-language="python">def can_make_amount(coins: list[int], amount: int) -&gt; bool:
     dp = [False] * (amount + 1)
     dp[0] = True  # 空选就能凑出 0
 
@@ -622,7 +758,16 @@
         for i in range(amount, c - 1, -1):
             dp[i] = dp[i] or dp[i - c]
 
-    return dp[amount]</code></pre>
+    return dp[amount]</code><code class="language-java" data-code-language="java">boolean canMakeAmount(int[] coins, int amount) {
+    boolean[] dp = new boolean[amount + 1];
+    dp[0] = true; // 空选就能凑出 0
+    for (int c : coins) {
+        for (int i = amount; i &gt;= c; i--) {
+            dp[i] |= dp[i - c];
+        }
+    }
+    return dp[amount];
+}</code></pre>
             {% endcall %}
 
             {% call review('finite-reachable-review') %}
@@ -668,17 +813,28 @@
 
             <h4>核心代码</h4>
             <h5>按下标计数</h5>
-            <pre><code>for c in coins:
+            <pre><code class="language-python" data-code-language="python">for c in coins:
     for i in range(amount, c - 1, -1):
-        dp[i] += dp[i - c]</code></pre>
+        dp[i] += dp[i - c]</code><code class="language-java" data-code-language="java">for (int c : coins) {
+    for (int i = amount; i &gt;= c; i--) {
+        dp[i] += dp[i - c];
+    }
+}</code></pre>
             <h5>按面额计数</h5>
-            <pre><code>for c, stock in Counter(coins).items():
+            <pre><code class="language-python" data-code-language="python">for c, stock in Counter(coins).items():
     for i in range(amount, c - 1, -1):
         for q in range(1, min(stock, i // c) + 1):
-            dp[i] += dp[i - q * c]</code></pre>
+            dp[i] += dp[i - q * c]</code><code class="language-java" data-code-language="java">for (var entry : counts.entrySet()) {
+    int c = entry.getKey(), stock = entry.getValue();
+    for (int i = amount; i &gt;= c; i--) {
+        for (int q = 1; q &lt;= Math.min(stock, i / c); q++) {
+            dp[i] += dp[i - q * c];
+        }
+    }
+}</code></pre>
 
             {% call solution() %}
-              <pre><code>from collections import Counter
+              <pre><code class="language-python" data-code-language="python">from collections import Counter
 
 
 def count_by_index(coins: list[int], amount: int) -&gt; int:
@@ -699,7 +855,32 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
             for q in range(1, min(stock, i // c) + 1):
                 dp[i] += dp[i - q * c]
 
-    return dp[amount]</code></pre>
+    return dp[amount]</code><code class="language-java" data-code-language="java">long countByIndex(int[] coins, int amount) {
+    long[] dp = new long[amount + 1];
+    dp[0] = 1;
+    for (int c : coins) {
+        for (int i = amount; i &gt;= c; i--) {
+            dp[i] += dp[i - c];
+        }
+    }
+    return dp[amount];
+}
+
+long countByValue(int[] coins, int amount) {
+    long[] dp = new long[amount + 1];
+    dp[0] = 1;
+    Map&lt;Integer, Integer&gt; counts = new HashMap&lt;&gt;();
+    for (int c : coins) counts.merge(c, 1, Integer::sum);
+    for (var entry : counts.entrySet()) {
+        int c = entry.getKey(), stock = entry.getValue();
+        for (int i = amount; i &gt;= c; i--) {
+            for (int q = 1; q &lt;= Math.min(stock, i / c); q++) {
+                dp[i] += dp[i - q * c];
+            }
+        }
+    }
+    return dp[amount];
+}</code></pre>
             {% endcall %}
 
             {% call review('finite-counting-review') %}

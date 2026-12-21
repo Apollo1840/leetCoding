@@ -4,12 +4,13 @@
   "language": "zh-CN",
   "overview": "综述",
   "toc": "本页目录",
+  "code_language_settings": true,
   "sections": [
     {
       "label": "Method",
       "children": [
         {
-          "label": "DS",
+          "label": "DS-数据结构",
           "page": "ds",
           "children": [
             {
@@ -138,7 +139,7 @@
           ]
         },
         {
-          "label": "TS",
+          "label": "TS-树搜索",
           "page": "ts",
           "children": [
             {
@@ -279,34 +280,43 @@
           ]
         },
         {
-          "label": "2-pointers",
+          "label": "2P-双指针",
           "page": "2-pointers",
           "children": [
             {
               "article": "overview",
-              "title": "2-pointers 双指针",
-              "label": "综述"
+              "title": "综述"
             },
             {
-              "article": "left-right",
-              "title": "LR · 左右指针"
+              "label": "同向",
+              "children": [
+                {
+                  "article": "slow-fast",
+                  "title": "快慢指针"
+                },
+                {
+                  "article": "two-arrays",
+                  "title": "双序列"
+                }
+              ]
             },
             {
-              "article": "slow-fast",
-              "title": "SF · 快慢指针"
-            },
-            {
-              "article": "binary-search",
-              "title": "BS · 二分"
-            },
-            {
-              "article": "two-arrays",
-              "title": "双序列扫描"
+              "label": "相向",
+              "children": [
+                {
+                  "article": "left-right",
+                  "title": "左右指针"
+                },
+                {
+                  "article": "binary-search",
+                  "title": "二分法"
+                }
+              ]
             }
           ]
         },
         {
-          "label": "Recursive",
+          "label": "RE-递归",
           "page": "recursive",
           "children": [
             {
@@ -320,11 +330,10 @@
             {
               "id": "prerequisites-branch",
               "label": "DP",
+              "article": "prerequisites",
+              "title": "综述",
+              "number_overview": false,
               "children": [
-                {
-                  "article": "prerequisites",
-                  "title": "Prerequisites & Ideology"
-                },
                 {
                   "id": "methodology",
                   "label": "Methodology",
@@ -374,6 +383,267 @@
           ]
         }
       ]
+    },
+    {
+      "label": "Problem",
+      "children": [
+        {
+          "label": "Find/Search · 查找",
+          "compact_label": "Find",
+          "page": "problem-find",
+          "children": [
+            {
+              "article": "find-item",
+              "title": "查找元素",
+              "label": "查找元素",
+              "children": [
+                {
+                  "article": "find-single-item",
+                  "title": "单个元素"
+                },
+                {
+                  "article": "find-top-k",
+                  "title": "第 k 个与 Top K"
+                },
+                {
+                  "article": "find-item-set",
+                  "title": "多个元素"
+                }
+              ],
+              "number_overview": false
+            },
+            {
+              "article": "find-index",
+              "title": "定位下标",
+              "label": "定位下标",
+              "children": [
+                {
+                  "article": "find-one-index",
+                  "title": "一个下标"
+                },
+                {
+                  "article": "find-two-indices",
+                  "title": "两个下标"
+                },
+                {
+                  "article": "find-many-indices",
+                  "title": "多个位置或候选"
+                }
+              ],
+              "number_overview": false
+            },
+            {
+              "article": "find-range",
+              "title": "定位连续区间",
+              "label": "定位连续区间",
+              "children": [
+                {
+                  "article": "find-one-range",
+                  "title": "前缀与单个区间"
+                },
+                {
+                  "article": "find-many-ranges",
+                  "title": "多个区间"
+                }
+              ],
+              "number_overview": false
+            }
+          ]
+        },
+        {
+          "label": "Judge · 判定",
+          "compact_label": "Judge",
+          "page": "problem-judge",
+          "children": [
+            {
+              "article": "judge-identity",
+              "title": "对象是否合法",
+              "label": "对象是否合法",
+              "children": [
+                {
+                  "article": "judge-value",
+                  "title": "数字、数组与字符串"
+                },
+                {
+                  "article": "judge-structure",
+                  "title": "链表、树、图与网格"
+                }
+              ],
+              "number_overview": false
+            },
+            {
+              "article": "judge-relation",
+              "title": "对象之间的关系",
+              "label": "对象之间的关系",
+              "children": [
+                {
+                  "article": "judge-pair",
+                  "title": "对应与等价"
+                },
+                {
+                  "article": "judge-containment",
+                  "title": "包含与结构匹配"
+                },
+                {
+                  "article": "judge-three-way",
+                  "title": "三个对象的组合关系"
+                }
+              ],
+              "number_overview": false
+            },
+            {
+              "article": "judge-plan",
+              "title": "计划可行性"
+            },
+            {
+              "article": "judge-search",
+              "title": "目标是否存在"
+            },
+            {
+              "article": "judge-solution",
+              "title": "解是否存在",
+              "label": "解是否存在",
+              "children": [
+                {
+                  "article": "judge-partition-game",
+                  "title": "划分与博弈"
+                },
+                {
+                  "article": "judge-word-path",
+                  "title": "单词、路径与依赖"
+                }
+              ],
+              "number_overview": false
+            }
+          ]
+        },
+        {
+          "label": "Count · 求数值",
+          "compact_label": "Count",
+          "page": "problem-count",
+          "children": [
+            {
+              "article": "count-add",
+              "title": "逐步累加",
+              "label": "逐步累加",
+              "children": [
+                {
+                  "article": "count-condition",
+                  "title": "按条件累加"
+                },
+                {
+                  "article": "count-queue",
+                  "title": "调度次数与扩展层数"
+                }
+              ],
+              "number_overview": false
+            },
+            {
+              "article": "count-best",
+              "title": "维护最值",
+              "label": "维护最值",
+              "children": [
+                {
+                  "article": "count-greedy",
+                  "title": "缩减候选"
+                },
+                {
+                  "article": "count-running-best",
+                  "title": "遍历中更新最值"
+                }
+              ],
+              "number_overview": false
+            },
+            {
+              "article": "count-binary",
+              "title": "二分答案"
+            },
+            {
+              "article": "count-recursion",
+              "title": "递推与状态累计",
+              "label": "递推与状态累计",
+              "children": [
+                {
+                  "article": "count-recursive",
+                  "title": "递归"
+                },
+                {
+                  "article": "count-dp",
+                  "title": "动态规划"
+                }
+              ],
+              "number_overview": false
+            },
+            {
+              "article": "count-others",
+              "title": "其他数值题",
+              "label": "其他数值题",
+              "children": [
+                {
+                  "article": "count-process",
+                  "title": "按规则处理"
+                },
+                {
+                  "article": "count-difference",
+                  "title": "前缀差"
+                },
+                {
+                  "article": "count-formula",
+                  "title": "组合计数"
+                },
+                {
+                  "article": "count-simulation",
+                  "title": "数值模拟"
+                }
+              ],
+              "number_overview": false
+            }
+          ]
+        },
+        {
+          "label": "Transform · 转换与构造",
+          "compact_label": "Transform",
+          "page": "problem-transform",
+          "children": [
+            {
+              "article": "transform-self",
+              "title": "同类结构变换",
+              "label": "同类结构变换",
+              "children": [
+                {
+                  "article": "transform-in-place",
+                  "title": "原地修改"
+                },
+                {
+                  "article": "transform-same-shape",
+                  "title": "同类型同形状"
+                },
+                {
+                  "article": "transform-same-type",
+                  "title": "同类输出，形状可变"
+                }
+              ],
+              "number_overview": false
+            },
+            {
+              "article": "transform-build",
+              "title": "构造新结果",
+              "label": "构造新结果",
+              "children": [
+                {
+                  "article": "transform-classic",
+                  "title": "经典构造"
+                },
+                {
+                  "article": "transform-general",
+                  "title": "一般类型转换"
+                }
+              ],
+              "number_overview": false
+            }
+          ]
+        }
+      ]
     }
   ],
   "pages": {
@@ -391,7 +661,6 @@
     },
     "ts": {
       "styles": [
-        "assets/css/code-language-picker.css",
         "assets/css/ts-bfs.css",
         "assets/css/ts-dfs.css"
       ],
@@ -403,7 +672,6 @@
     },
     "ds": {
       "styles": [
-        "assets/css/code-language-picker.css",
         "assets/css/ds-hash.css",
         "assets/css/ds-heap.css",
         "assets/css/ds-structure.css"
@@ -431,12 +699,38 @@
         "assets/js/dfs-backtracking.js"
       ],
       "description": "用决策树、动态路径和八道经典题学习 DFS 回溯。"
+    },
+    "problem-find": {
+      "article_template": "problem-type/section.html",
+      "styles": [
+        "assets/css/problem-type.css"
+      ]
+    },
+    "problem-judge": {
+      "article_template": "problem-type/section.html",
+      "styles": [
+        "assets/css/problem-type.css"
+      ]
+    },
+    "problem-count": {
+      "article_template": "problem-type/section.html",
+      "styles": [
+        "assets/css/problem-type.css"
+      ]
+    },
+    "problem-transform": {
+      "article_template": "problem-type/section.html",
+      "styles": [
+        "assets/css/problem-type.css"
+      ]
     }
   },
   "data": {
-    "problems": "problems.json"
+    "problems": "problems.json",
+    "problem_types": "problem-types.json"
   },
   "styles": [
-    "assets/css/problem-card.css"
+    "assets/css/problem-card.css",
+    "assets/css/code-language-picker.css"
   ]
 }

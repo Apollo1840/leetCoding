@@ -1,0 +1,44 @@
+{% set section = problem_types.sections[article.article] %}
+{% set summary %}<p>{{ section.intro }}</p>{% endset %}
+{% for group in section.groups %}
+<section class="lesson-section" id="{{ article.article }}-{{ loop.index }}" data-toc>
+  <h2>{{ group.title }}</h2>
+  {% if group.intro %}<p>{{ group.intro }}</p>{% endif %}
+  {% if group.template is defined %}
+    {% include group.template %}
+  {% endif %}
+  {% for key, hint in group["items"] %}
+    {% set item = problems[key] %}
+    {% set reference = problem_types.cards.get(key) %}
+    {% if reference %}
+      {% set source, anchor = reference.split('#') %}
+      {% set card = content_element(reference) %}
+      {% set idea = card.select_one('p.problem-callout') %}
+      {% set example = card.select_one('p.problem-example, details.problem-example p') %}
+      {% set code = card.select_one('pre:has(code[data-code-language="python"]):has(code[data-code-language="java"])') %}
+      {% set complete = card.select_one('.problem-card-details pre:has(code[data-code-language="python"]):has(code[data-code-language="java"])') %}
+      {% set code = complete or code %}
+      <details class="problem-card" id="{{ article.article }}-problem-{{ key }}">
+        <summary>{{ item.number }} · {{ item.zh }} <span lang="en">{{ item.en }}</span></summary>
+        <p>{{ hint }}</p>
+        {% if example %}
+        <p class="problem-example">{{ example.get_text() }}</p>
+        {% endif %}
+        {% if idea %}
+        <p class="problem-callout">{{ idea.get_text() }}</p>
+        {% endif %}
+        {% if code %}
+        <details class="problem-card-details">
+          <summary>{% if complete %}完整代码{% else %}核心代码{% endif %}</summary>
+          <pre>{% for language in ['python', 'java'] %}<code class="language-{{ language }}" data-code-language="{{ language }}">{{ code.select_one('[data-code-language="' ~ language ~ '"]').get_text() }}</code>{% endfor %}</pre>
+        </details>
+        {% endif %}
+        <p><a href="{{ source.split('/')[0] }}.html#{{ anchor }}">查看完整题卡</a></p>
+      </details>
+    {% else %}
+      <p><a href="https://leetcode.com/problems/{{ item.slug }}/">{{ item.number }} · {{ item.zh }}</a>。{{ hint }}</p>
+    {% endif %}
+  {% endfor %}
+</section>
+{% endfor %}
+<footer class="source"><a href="../markdown/problem_type/{{ section.source }}.md">题型原笔记</a></footer>

@@ -13,13 +13,21 @@
               <p class="problem-visual-note" data-pointer-fallback>读到第二个 1 时跳过。读到 2 时覆盖下标 1，随后把慢指针移到下标 2。</p>
             </figure>
             {% call solution() %}
-              <pre><code>def remove_duplicates(nums):
+              <pre><code class="language-python" data-code-language="python">def remove_duplicates(nums):
     slow = 0
     for fast, value in enumerate(nums):
         if slow == 0 or value != nums[slow - 1]:
             nums[slow] = nums[fast]
             slow += 1
-    return slow</code></pre>
+    return slow</code><code class="language-java" data-code-language="java">int removeDuplicates(int[] nums) {
+    int slow = 0;
+    for (int value : nums) {
+        if (slow == 0 || value != nums[slow - 1]) {
+            nums[slow++] = value;
+        }
+    }
+    return slow;
+}</code></pre>
             {% endcall %}
             {% call review() %}<p>返回的是有效前缀的长度。尾部的值无关紧要。一次扫描，时间 O(n)，额外空间 O(1)。</p>{% endcall %}
           {% endcall %}
@@ -38,7 +46,7 @@
               <p data-pointer-subs hidden><code></code></p>
             </figure>
             {% call solution() %}
-              <pre><code>class Solution:
+              <pre><code class="language-python" data-code-language="python">class Solution:
     def lengthOfLongestSubstring2(self, s: str) -&gt; int:
         l = 0
         subs = set()
@@ -49,19 +57,41 @@
                 l += 1
             subs.add(s[r])
             maxlen = max(maxlen, r - l + 1)
-        return maxlen</code></pre>
+        return maxlen</code><code class="language-java" data-code-language="java">int lengthOfLongestSubstring(String s) {
+    Set&lt;Character&gt; window = new HashSet&lt;&gt;();
+    int left = 0, best = 0;
+    for (int right = 0; right &lt; s.length(); right++) {
+        char c = s.charAt(right);
+        while (window.contains(c)) {
+            window.remove(s.charAt(left++));
+        }
+        window.add(c);
+        best = Math.max(best, right - left + 1);
+    }
+    return best;
+}</code></pre>
             {% endcall %}
             <details class="problem-card-details">
               <summary>用上次出现的位置直接跳过重复字符</summary>
               <p>记住每个字符上次出现的下标。重复字符仍在窗口内时，左边界直接跳到那个下标之后。取 <code>max</code> 保证左边界不会退回去。</p>
-              <pre><code>def longest_substring_jumping(s):
+              <pre><code class="language-python" data-code-language="python">def longest_substring_jumping(s):
     left = best = 0
     last = {}
     for right, char in enumerate(s):
         left = max(left, last.get(char, -1) + 1)
         last[char] = right
         best = max(best, right - left + 1)
-    return best</code></pre>
+    return best</code><code class="language-java" data-code-language="java">int lengthOfLongestSubstring(String s) {
+    Map&lt;Character, Integer&gt; last = new HashMap&lt;&gt;();
+    int left = 0, best = 0;
+    for (int right = 0; right &lt; s.length(); right++) {
+        char c = s.charAt(right);
+        left = Math.max(left, last.getOrDefault(c, -1) + 1);
+        last.put(c, right);
+        best = Math.max(best, right - left + 1);
+    }
+    return best;
+}</code></pre>
             </details>
             {% call review() %}
               <p>每个字符最多进窗和出窗各一次，时间 O(n)，额外空间取决于窗口内不同字符的数量。</p>
@@ -69,4 +99,4 @@
             {% endcall %}
           {% endcall %}
         </section>
-        <footer class="source"><a href="../markdown/2pointers_slowFast.md">快慢指针原笔记</a> · <a href="#binary-search">下一篇：BS · 二分</a></footer>
+        <footer class="source"><a href="../markdown/2pointers_slowFast.md">快慢指针原笔记</a> · <a href="#two-arrays">下一篇 双序列</a></footer>

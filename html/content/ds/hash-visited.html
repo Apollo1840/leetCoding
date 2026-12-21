@@ -12,12 +12,13 @@
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>if node in seen:
+            <pre><code class="language-python" data-code-language="python">if node in seen:
     return True
 seen.add(node)
-node = node.next</code></pre>
+node = node.next</code><code class="language-java" data-code-language="java">if (!seen.add(node)) return true;
+node = node.next;</code></pre>
             {% call solution() %}
-              <pre><code>def has_cycle(head):
+              <pre><code class="language-python" data-code-language="python">def has_cycle(head):
     seen = set()
     node = head
     while node is not None:
@@ -25,7 +26,15 @@ node = node.next</code></pre>
             return True
         seen.add(node)
         node = node.next
-    return False</code></pre>
+    return False</code><code class="language-java" data-code-language="java">boolean hasCycle(ListNode head) {
+    Set&lt;ListNode&gt; seen = Collections.newSetFromMap(new IdentityHashMap&lt;&gt;());
+    ListNode node = head;
+    while (node != null) {
+        if (!seen.add(node)) return true;
+        node = node.next;
+    }
+    return false;
+}</code></pre>
             {% endcall %}
             {% call review() %}
               <p>最多访问 n 个不同节点，平均时间和额外空间均为 O(n)。如果走到 None，路径结束。</p>
@@ -45,20 +54,42 @@ node = node.next</code></pre>
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>while n != 1:
+            <pre><code class="language-python" data-code-language="python">while n != 1:
     if n in seen:
         return False
     seen.add(n)
-    n = sum(int(digit) ** 2 for digit in str(n))</code></pre>
+    n = sum(int(digit) ** 2 for digit in str(n))</code><code class="language-java" data-code-language="java">while (n != 1) {
+    if (!seen.add(n)) return false;
+    int next = 0;
+    while (n &gt; 0) {
+        int digit = n % 10;
+        next += digit * digit;
+        n /= 10;
+    }
+    n = next;
+}</code></pre>
             {% call solution() %}
-              <pre><code>def is_happy(n):
+              <pre><code class="language-python" data-code-language="python">def is_happy(n):
     seen = set()
     while n != 1:
         if n in seen:
             return False
         seen.add(n)
         n = sum(int(digit) ** 2 for digit in str(n))
-    return True</code></pre>
+    return True</code><code class="language-java" data-code-language="java">boolean isHappy(int n) {
+    Set&lt;Integer&gt; seen = new HashSet&lt;&gt;();
+    while (n != 1) {
+        if (!seen.add(n)) return false;
+        int next = 0;
+        while (n &gt; 0) {
+            int digit = n % 10;
+            next += digit * digit;
+            n /= 10;
+        }
+        n = next;
+    }
+    return true;
+}</code></pre>
             {% endcall %}
             {% call review() %}
               <p>设实际访问了 t 个不同状态，集合用 O(t) 空间，每次转换的时间与当前整数的位数成正比。</p>
@@ -78,13 +109,16 @@ node = node.next</code></pre>
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>keys = ((&quot;row&quot;, r, digit), (&quot;col&quot;, c, digit),
+            <pre><code class="language-python" data-code-language="python">keys = ((&quot;row&quot;, r, digit), (&quot;col&quot;, c, digit),
         (&quot;box&quot;, r // 3, c // 3, digit))
 if any(key in seen for key in keys):
     return False
-seen.update(keys)</code></pre>
+seen.update(keys)</code><code class="language-java" data-code-language="java">String row = "row:" + r + ":" + digit;
+String col = "col:" + c + ":" + digit;
+String box = "box:" + (r / 3) + ":" + (c / 3) + ":" + digit;
+if (!seen.add(row) || !seen.add(col) || !seen.add(box)) return false;</code></pre>
             {% call solution() %}
-              <pre><code>def is_valid_sudoku(board):
+              <pre><code class="language-python" data-code-language="python">def is_valid_sudoku(board):
     seen = set()
     for r, row in enumerate(board):
         for c, digit in enumerate(row):
@@ -95,7 +129,20 @@ seen.update(keys)</code></pre>
             if any(key in seen for key in keys):
                 return False
             seen.update(keys)
-    return True</code></pre>
+    return True</code><code class="language-java" data-code-language="java">boolean isValidSudoku(char[][] board) {
+    Set&lt;String&gt; seen = new HashSet&lt;&gt;();
+    for (int r = 0; r &lt; board.length; r++) {
+        for (int c = 0; c &lt; board[r].length; c++) {
+            char digit = board[r][c];
+            if (digit == '.') continue;
+            String row = "row:" + r + ":" + digit;
+            String col = "col:" + c + ":" + digit;
+            String box = "box:" + (r / 3) + ":" + (c / 3) + ":" + digit;
+            if (!seen.add(row) || !seen.add(col) || !seen.add(box)) return false;
+        }
+    }
+    return true;
+}</code></pre>
             {% endcall %}
             {% call review() %}
               <p>为三类约束加不同标签，数字 5 可以同时存在于第 0 行和第 0 列的不同记录中。</p>

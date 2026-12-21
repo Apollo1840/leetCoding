@@ -80,14 +80,20 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(2, n + 1):
-    dp[i] = dp[i - 1] + dp[i - 2]</code></pre>
+            <pre><code class="language-python" data-code-language="python">for i in range(2, n + 1):
+    dp[i] = dp[i - 1] + dp[i - 2]</code><code class="language-java" data-code-language="java">for (int i = 2; i &lt;= n; i++) dp[i] = dp[i - 1] + dp[i - 2];</code></pre>
             {% call solution() %}
-              <pre><code>def fib(n):
+              <pre><code class="language-python" data-code-language="python">def fib(n):
     dp = [0, 1] + [0] * max(0, n - 1)
     for i in range(2, n + 1):
         dp[i] = dp[i - 1] + dp[i - 2]
-    return dp[n]</code></pre>
+    return dp[n]</code><code class="language-java" data-code-language="java">int fib(int n) {
+    if (n &lt; 2) return n;
+    int[] dp = new int[n + 1];
+    dp[1] = 1;
+    for (int i = 2; i &lt;= n; i++) dp[i] = dp[i - 1] + dp[i - 2];
+    return dp[n];
+}</code></pre>
             {% endcall %}
 
             {% call review('method-problem-509-review') %}
@@ -115,14 +121,20 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(2, n + 1):
-    dp[i] = dp[i - 1] + dp[i - 2]</code></pre>
+            <pre><code class="language-python" data-code-language="python">for i in range(2, n + 1):
+    dp[i] = dp[i - 1] + dp[i - 2]</code><code class="language-java" data-code-language="java">for (int i = 2; i &lt;= n; i++) dp[i] = dp[i - 1] + dp[i - 2];</code></pre>
             {% call solution() %}
-              <pre><code>def climb_stairs(n):
+              <pre><code class="language-python" data-code-language="python">def climb_stairs(n):
     dp = [1] * (n + 1)
     for i in range(2, n + 1):
         dp[i] = dp[i - 1] + dp[i - 2]
-    return dp[n]</code></pre>
+    return dp[n]</code><code class="language-java" data-code-language="java">int climbStairs(int n) {
+    if (n &lt; 2) return 1;
+    int[] dp = new int[n + 1];
+    dp[0] = dp[1] = 1;
+    for (int i = 2; i &lt;= n; i++) dp[i] = dp[i - 1] + dp[i - 2];
+    return dp[n];
+}</code></pre>
             {% endcall %}
 
             {% call review('method-problem-70-review') %}
@@ -155,15 +167,24 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(2, n + 1):
-    dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2])</code></pre>
+            <pre><code class="language-python" data-code-language="python">for i in range(2, n + 1):
+    dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2])</code><code class="language-java" data-code-language="java">for (int i = 2; i &lt;= n; i++) {
+    dp[i] = Math.min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2]);
+}</code></pre>
             {% call solution() %}
-              <pre><code>def min_cost_climbing_stairs(cost):
+              <pre><code class="language-python" data-code-language="python">def min_cost_climbing_stairs(cost):
     n = len(cost)
     dp = [0] * (n + 1)
     for i in range(2, n + 1):
         dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2])
-    return dp[n]</code></pre>
+    return dp[n]</code><code class="language-java" data-code-language="java">int minCostClimbingStairs(int[] cost) {
+    int n = cost.length;
+    int[] dp = new int[n + 1];
+    for (int i = 2; i &lt;= n; i++) {
+        dp[i] = Math.min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2]);
+    }
+    return dp[n];
+}</code></pre>
             {% endcall %}
 
             {% call review('method-problem-746-review') %}
@@ -192,16 +213,27 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(2, len(nums) + 1):
-    dp[i] = max(dp[i - 1], dp[i - 2] + nums[i - 1])</code></pre>
+            <pre><code class="language-python" data-code-language="python">for i in range(2, len(nums) + 1):
+    dp[i] = max(dp[i - 1], dp[i - 2] + nums[i - 1])</code><code class="language-java" data-code-language="java">for (int i = 2; i &lt;= n; i++) {
+    dp[i] = Math.max(dp[i - 1], dp[i - 2] + nums[i - 1]);
+}</code></pre>
             {% call solution() %}
-              <pre><code>def rob(nums):
+              <pre><code class="language-python" data-code-language="python">def rob(nums):
     dp = [0] * (len(nums) + 1)
     if nums:
         dp[1] = nums[0]
     for i in range(2, len(nums) + 1):
         dp[i] = max(dp[i - 1], dp[i - 2] + nums[i - 1])
-    return dp[-1]</code></pre>
+    return dp[-1]</code><code class="language-java" data-code-language="java">int rob(int[] nums) {
+    int n = nums.length;
+    if (n == 0) return 0;
+    int[] dp = new int[n + 1];
+    dp[1] = nums[0];
+    for (int i = 2; i &lt;= n; i++) {
+        dp[i] = Math.max(dp[i - 1], dp[i - 2] + nums[i - 1]);
+    }
+    return dp[n];
+}</code></pre>
             {% endcall %}
 
             {% call review('method-problem-198-review') %}
@@ -231,19 +263,37 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>if s[i - 1] != "0":
+            <pre><code class="language-python" data-code-language="python">if s[i - 1] != "0":
     dp[i] += dp[i - 1]
 if i &gt;= 2 and 10 &lt;= int(s[i - 2:i]) &lt;= 26:
-    dp[i] += dp[i - 2]</code></pre>
+    dp[i] += dp[i - 2]</code><code class="language-java" data-code-language="java">char current = s.charAt(i - 1);
+if (current != '0') dp[i] += dp[i - 1];
+if (i &gt;= 2) {
+    int two = 10 * (s.charAt(i - 2) - '0') + current - '0';
+    if (10 &lt;= two &amp;&amp; two &lt;= 26) dp[i] += dp[i - 2];
+}</code></pre>
             {% call solution() %}
-              <pre><code>def num_decodings(s):
+              <pre><code class="language-python" data-code-language="python">def num_decodings(s):
     dp = [1] + [0] * len(s)
     for i in range(1, len(s) + 1):
         if s[i - 1] != "0":
             dp[i] += dp[i - 1]
         if i &gt;= 2 and 10 &lt;= int(s[i - 2:i]) &lt;= 26:
             dp[i] += dp[i - 2]
-    return dp[-1]</code></pre>
+    return dp[-1]</code><code class="language-java" data-code-language="java">int numDecodings(String s) {
+    int n = s.length();
+    int[] dp = new int[n + 1];
+    dp[0] = 1;
+    for (int i = 1; i &lt;= n; i++) {
+        char current = s.charAt(i - 1);
+        if (current != '0') dp[i] += dp[i - 1];
+        if (i &gt;= 2) {
+            int two = 10 * (s.charAt(i - 2) - '0') + current - '0';
+            if (10 &lt;= two &amp;&amp; two &lt;= 26) dp[i] += dp[i - 2];
+        }
+    }
+    return dp[n];
+}</code></pre>
             {% endcall %}
 
             {% call review('method-problem-91-review') %}
@@ -279,18 +329,31 @@ if i &gt;= 2 and 10 &lt;= int(s[i - 2:i]) &lt;= 26:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for coin in coins:
+            <pre><code class="language-python" data-code-language="python">for coin in coins:
     if coin &lt;= total:
-        dp[total] = min(dp[total], dp[total - coin] + 1)</code></pre>
+        dp[total] = min(dp[total], dp[total - coin] + 1)</code><code class="language-java" data-code-language="java">for (int coin : coins) {
+    if (coin &lt;= total) dp[total] = Math.min(dp[total], dp[total - coin] + 1);
+}</code></pre>
             {% call solution() %}
-              <pre><code>def coin_change(coins, amount):
+              <pre><code class="language-python" data-code-language="python">def coin_change(coins, amount):
     unreachable = amount + 1
     dp = [0] + [unreachable] * amount
     for total in range(1, amount + 1):
         for coin in coins:
             if coin &lt;= total:
                 dp[total] = min(dp[total], dp[total - coin] + 1)
-    return dp[amount] if dp[amount] != unreachable else -1</code></pre>
+    return dp[amount] if dp[amount] != unreachable else -1</code><code class="language-java" data-code-language="java">int coinChange(int[] coins, int amount) {
+    int unreachable = amount + 1;
+    int[] dp = new int[amount + 1];
+    Arrays.fill(dp, unreachable);
+    dp[0] = 0;
+    for (int total = 1; total &lt;= amount; total++) {
+        for (int coin : coins) {
+            if (coin &lt;= total) dp[total] = Math.min(dp[total], dp[total - coin] + 1);
+        }
+    }
+    return dp[amount] == unreachable ? -1 : dp[amount];
+}</code></pre>
             {% endcall %}
 
             {% call review('method-problem-322-review') %}
@@ -319,12 +382,15 @@ if i &gt;= 2 and 10 &lt;= int(s[i - 2:i]) &lt;= 26:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for square in squares:
+            <pre><code class="language-python" data-code-language="python">for square in squares:
     if square &gt; total:
         break
-    dp[total] = min(dp[total], dp[total - square] + 1)</code></pre>
+    dp[total] = min(dp[total], dp[total - square] + 1)</code><code class="language-java" data-code-language="java">for (int i = 1; i &lt;= total / i; i++) {
+    int square = i * i;
+    dp[total] = Math.min(dp[total], dp[total - square] + 1);
+}</code></pre>
             {% call solution() %}
-              <pre><code>def num_squares(n):
+              <pre><code class="language-python" data-code-language="python">def num_squares(n):
     from math import isqrt
     dp = [0] + [n + 1] * n
     squares = [i * i for i in range(1, isqrt(n) + 1)]
@@ -333,7 +399,18 @@ if i &gt;= 2 and 10 &lt;= int(s[i - 2:i]) &lt;= 26:
             if square &gt; total:
                 break
             dp[total] = min(dp[total], dp[total - square] + 1)
-    return dp[n]</code></pre>
+    return dp[n]</code><code class="language-java" data-code-language="java">int numSquares(int n) {
+    int[] dp = new int[n + 1];
+    Arrays.fill(dp, n + 1);
+    dp[0] = 0;
+    for (int total = 1; total &lt;= n; total++) {
+        for (int i = 1; i &lt;= total / i; i++) {
+            int square = i * i;
+            dp[total] = Math.min(dp[total], dp[total - square] + 1);
+        }
+    }
+    return dp[n];
+}</code></pre>
             {% endcall %}
 
             {% call review('method-problem-279-review') %}
@@ -361,18 +438,31 @@ if i &gt;= 2 and 10 &lt;= int(s[i - 2:i]) &lt;= 26:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for total in range(1, target + 1):
+            <pre><code class="language-python" data-code-language="python">for total in range(1, target + 1):
     for num in nums:
         if num &lt;= total:
-            dp[total] += dp[total - num]</code></pre>
+            dp[total] += dp[total - num]</code><code class="language-java" data-code-language="java">for (int total = 1; total &lt;= target; total++) {
+    for (int num : nums) {
+        if (num &lt;= total) dp[total] += dp[total - num];
+    }
+}</code></pre>
             {% call solution() %}
-              <pre><code>def combination_sum(nums, target):
+              <pre><code class="language-python" data-code-language="python">def combination_sum(nums, target):
     dp = [1] + [0] * target
     for total in range(1, target + 1):
         for num in nums:
             if num &lt;= total:
                 dp[total] += dp[total - num]
-    return dp[target]</code></pre>
+    return dp[target]</code><code class="language-java" data-code-language="java">int combinationSum4(int[] nums, int target) {
+    int[] dp = new int[target + 1];
+    dp[0] = 1;
+    for (int total = 1; total &lt;= target; total++) {
+        for (int num : nums) {
+            if (num &lt;= total) dp[total] += dp[total - num];
+        }
+    }
+    return dp[target];
+}</code></pre>
             {% endcall %}
 
             {% call review('method-problem-377-review') %}
@@ -405,18 +495,31 @@ if i &gt;= 2 and 10 &lt;= int(s[i - 2:i]) &lt;= 26:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i, end in enumerate(nums):
+            <pre><code class="language-python" data-code-language="python">for i, end in enumerate(nums):
     for j in range(i):
         if nums[j] &lt; end:
-            dp[i] = max(dp[i], dp[j] + 1)</code></pre>
+            dp[i] = max(dp[i], dp[j] + 1)</code><code class="language-java" data-code-language="java">for (int i = 0; i &lt; nums.length; i++) {
+    for (int j = 0; j &lt; i; j++) {
+        if (nums[j] &lt; nums[i]) dp[i] = Math.max(dp[i], dp[j] + 1);
+    }
+}</code></pre>
             {% call solution() %}
-              <pre><code>def length_of_lis(nums):
+              <pre><code class="language-python" data-code-language="python">def length_of_lis(nums):
     dp = [1] * len(nums)
     for i, end in enumerate(nums):
         for j in range(i):
             if nums[j] &lt; end:
                 dp[i] = max(dp[i], dp[j] + 1)
-    return max(dp, default=0)</code></pre>
+    return max(dp, default=0)</code><code class="language-java" data-code-language="java">int lengthOfLIS(int[] nums) {
+    int[] dp = new int[nums.length];
+    Arrays.fill(dp, 1);
+    for (int i = 0; i &lt; nums.length; i++) {
+        for (int j = 0; j &lt; i; j++) {
+            if (nums[j] &lt; nums[i]) dp[i] = Math.max(dp[i], dp[j] + 1);
+        }
+    }
+    return Arrays.stream(dp).max().orElse(0);
+}</code></pre>
             {% endcall %}
 
             {% call review('method-problem-300-review') %}
@@ -446,20 +549,38 @@ if i &gt;= 2 and 10 &lt;= int(s[i - 2:i]) &lt;= 26:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for value in range(2, n + 1):
+            <pre><code class="language-python" data-code-language="python">for value in range(2, n + 1):
     dp[value] = any(
         value % move == 0 and not dp[value - move]
         for move in range(1, value)
-    )</code></pre>
+    )</code><code class="language-java" data-code-language="java">for (int value = 2; value &lt;= n; value++) {
+    for (int move = 1; move &lt; value; move++) {
+        if (value % move == 0 &amp;&amp; !dp[value - move]) {
+            dp[value] = true;
+            break;
+        }
+    }
+}</code></pre>
             {% call solution() %}
-              <pre><code>def divisor_game(n):
+              <pre><code class="language-python" data-code-language="python">def divisor_game(n):
     dp = [False] * (n + 1)
     for value in range(2, n + 1):
         dp[value] = any(
             value % move == 0 and not dp[value - move]
             for move in range(1, value)
         )
-    return dp[n]</code></pre>
+    return dp[n]</code><code class="language-java" data-code-language="java">boolean divisorGame(int n) {
+    boolean[] dp = new boolean[n + 1];
+    for (int value = 2; value &lt;= n; value++) {
+        for (int move = 1; move &lt; value; move++) {
+            if (value % move == 0 &amp;&amp; !dp[value - move]) {
+                dp[value] = true;
+                break;
+            }
+        }
+    }
+    return dp[n];
+}</code></pre>
             {% endcall %}
 
             {% call review('method-problem-1025-review') %}
@@ -487,13 +608,20 @@ if i &gt;= 2 and 10 &lt;= int(s[i - 2:i]) &lt;= 26:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i, end in enumerate(nums):
+            <pre><code class="language-python" data-code-language="python">for i, end in enumerate(nums):
     for j in range(i):
         if end % nums[j] == 0 and dp[j] + 1 &gt; dp[i]:
             dp[i] = dp[j] + 1
-            prev[i] = j</code></pre>
+            prev[i] = j</code><code class="language-java" data-code-language="java">for (int i = 0; i &lt; n; i++) {
+    for (int j = 0; j &lt; i; j++) {
+        if (nums[i] % nums[j] == 0 &amp;&amp; dp[j] + 1 &gt; dp[i]) {
+            dp[i] = dp[j] + 1;
+            prev[i] = j;
+        }
+    }
+}</code></pre>
             {% call solution() %}
-              <pre><code>def largest_divisible_subset(nums):
+              <pre><code class="language-python" data-code-language="python">def largest_divisible_subset(nums):
     if not nums:
         return []
     nums = sorted(nums)
@@ -509,7 +637,31 @@ if i &gt;= 2 and 10 &lt;= int(s[i - 2:i]) &lt;= 26:
     while index != -1:
         subset.append(nums[index])
         index = prev[index]
-    return subset[::-1]</code></pre>
+    return subset[::-1]</code><code class="language-java" data-code-language="java">List&lt;Integer&gt; largestDivisibleSubset(int[] nums) {
+    int n = nums.length;
+    List&lt;Integer&gt; subset = new ArrayList&lt;&gt;();
+    if (n == 0) return subset;
+    nums = nums.clone();
+    Arrays.sort(nums);
+    int[] dp = new int[n], prev = new int[n];
+    Arrays.fill(dp, 1);
+    Arrays.fill(prev, -1);
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; i; j++) {
+            if (nums[i] % nums[j] == 0 &amp;&amp; dp[j] + 1 &gt; dp[i]) {
+                dp[i] = dp[j] + 1;
+                prev[i] = j;
+            }
+        }
+    }
+    int index = 0;
+    for (int i = 1; i &lt; n; i++) {
+        if (dp[i] &gt; dp[index]) index = i;
+    }
+    for (; index != -1; index = prev[index]) subset.add(nums[index]);
+    Collections.reverse(subset);
+    return subset;
+}</code></pre>
             {% endcall %}
 
             {% call review('method-problem-368-review') %}
@@ -545,16 +697,32 @@ if i &gt;= 2 and 10 &lt;= int(s[i - 2:i]) &lt;= 26:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>if mode == "bounded":
+            <pre><code class="language-python" data-code-language="python">if mode == "bounded":
     dp[i] = any(
         len(word) &lt;= i and dp[i - len(word)] and s.startswith(word, i - len(word))
         for word in words
     )
 else:
     start = max(0, i - max_word_len) if mode == "hybrid" else 0
-    dp[i] = any(dp[j] and s[j:i] in word_set for j in range(start, i))</code></pre>
+    dp[i] = any(dp[j] and s[j:i] in word_set for j in range(start, i))</code><code class="language-java" data-code-language="java">if ("bounded".equals(mode)) {
+    for (String word : words) {
+        int start = i - word.length();
+        if (start &gt;= 0 &amp;&amp; dp[start] &amp;&amp; s.startsWith(word, start)) {
+            dp[i] = true;
+            break;
+        }
+    }
+} else {
+    int start = "hybrid".equals(mode) ? Math.max(0, i - maxWordLength) : 0;
+    for (int j = start; j &lt; i; j++) {
+        if (dp[j] &amp;&amp; wordSet.contains(s.substring(j, i))) {
+            dp[i] = true;
+            break;
+        }
+    }
+}</code></pre>
             {% call solution() %}
-              <pre><code>def word_break(s, words, mode="hybrid"):
+              <pre><code class="language-python" data-code-language="python">def word_break(s, words, mode="hybrid"):
     word_set = set(words)
     max_word_len = max(map(len, words), default=0)
     dp = [True] + [False] * len(s)
@@ -567,7 +735,36 @@ else:
         else:
             start = max(0, i - max_word_len) if mode == "hybrid" else 0
             dp[i] = any(dp[j] and s[j:i] in word_set for j in range(start, i))
-    return dp[-1]</code></pre>
+    return dp[-1]</code><code class="language-java" data-code-language="java">boolean wordBreak(String s, List&lt;String&gt; words) {
+    return wordBreak(s, words, "hybrid");
+}
+
+boolean wordBreak(String s, List&lt;String&gt; words, String mode) {
+    Set&lt;String&gt; wordSet = new HashSet&lt;&gt;(words);
+    int maxWordLength = words.stream().mapToInt(String::length).max().orElse(0);
+    boolean[] dp = new boolean[s.length() + 1];
+    dp[0] = true;
+    for (int i = 1; i &lt;= s.length(); i++) {
+        if ("bounded".equals(mode)) {
+            for (String word : words) {
+                int start = i - word.length();
+                if (start &gt;= 0 &amp;&amp; dp[start] &amp;&amp; s.startsWith(word, start)) {
+                    dp[i] = true;
+                    break;
+                }
+            }
+        } else {
+            int start = "hybrid".equals(mode) ? Math.max(0, i - maxWordLength) : 0;
+            for (int j = start; j &lt; i; j++) {
+                if (dp[j] &amp;&amp; wordSet.contains(s.substring(j, i))) {
+                    dp[i] = true;
+                    break;
+                }
+            }
+        }
+    }
+    return dp[s.length()];
+}</code></pre>
             {% endcall %}
 
             {% call review('method-problem-139-review') %}
@@ -599,14 +796,18 @@ else:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(1, n + 1):
-    dp[i] = dp[i // 2] + i % 2</code></pre>
+            <pre><code class="language-python" data-code-language="python">for i in range(1, n + 1):
+    dp[i] = dp[i // 2] + i % 2</code><code class="language-java" data-code-language="java">for (int i = 1; i &lt;= n; i++) dp[i] = dp[i / 2] + i % 2;</code></pre>
             {% call solution() %}
-              <pre><code>def count_bits(n):
+              <pre><code class="language-python" data-code-language="python">def count_bits(n):
     dp = [0] * (n + 1)
     for i in range(1, n + 1):
         dp[i] = dp[i // 2] + i % 2
-    return dp</code></pre>
+    return dp</code><code class="language-java" data-code-language="java">int[] countBits(int n) {
+    int[] dp = new int[n + 1];
+    for (int i = 1; i &lt;= n; i++) dp[i] = dp[i / 2] + i % 2;
+    return dp;
+}</code></pre>
             {% endcall %}
 
             {% call review('method-problem-338-review') %}

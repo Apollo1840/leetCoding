@@ -43,7 +43,7 @@
     {% endfor %}
   {% endcall %}
   {% call solution() %}
-  <pre><code class="language-python">def find_redundant_connection(edges: list[list[int]]) -&gt; list[int]:
+  <pre><code class="language-python" data-code-language="python">def find_redundant_connection(edges: list[list[int]]) -&gt; list[int]:
     parent = list(range(len(edges) + 1))
     size = [1] * len(parent)
 
@@ -61,7 +61,31 @@
             root_a, root_b = root_b, root_a
         parent[root_b] = root_a
         size[root_a] += size[root_b]
-    return []</code></pre>
+    return []</code><code class="language-java" data-code-language="java">int[] findRedundantConnection(int[][] edges) {
+    int[] parent = new int[edges.length + 1], size = new int[parent.length];
+    for (int i = 0; i &lt; parent.length; i++) parent[i] = i;
+    Arrays.fill(size, 1);
+    for (int[] edge : edges) {
+        int a = find(parent, edge[0]), b = find(parent, edge[1]);
+        if (a == b) return edge.clone();
+        if (size[a] &lt; size[b]) {
+            int swap = a;
+            a = b;
+            b = swap;
+        }
+        parent[b] = a;
+        size[a] += size[b];
+    }
+    return new int[0];
+}
+
+private int find(int[] parent, int node) {
+    while (parent[node] != node) {
+        parent[node] = parent[parent[node]];
+        node = parent[node];
+    }
+    return node;
+}</code></pre>
   {% endcall %}
   {% call review() %}
     <p>并查集的父指针用于找集合代表，图中的边用于描述原有连接。按大小合并与路径压缩合用时，总时间为 O(n α(n))，额外空间 O(n)。</p>

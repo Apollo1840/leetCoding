@@ -13,12 +13,13 @@
             <noscript><p>一条轨道代表一间房。会议结束时刻等于下一场开始时刻时，房间可以复用。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code>if release and release[0] &lt;= start:
+            <pre><code class="language-python" data-code-language="python">if release and release[0] &lt;= start:
     heapreplace(release, end)
 else:
-    heappush(release, end)</code></pre>
+    heappush(release, end)</code><code class="language-java" data-code-language="java">if (!release.isEmpty() &amp;&amp; release.peek() &lt;= start) release.remove();
+release.add(end);</code></pre>
             {% call solution() %}
-              <pre><code>from heapq import heappush, heapreplace
+              <pre><code class="language-python" data-code-language="python">from heapq import heappush, heapreplace
 
 def min_meeting_rooms(intervals):
     release = []
@@ -27,7 +28,17 @@ def min_meeting_rooms(intervals):
             heapreplace(release, end)
         else:
             heappush(release, end)
-    return len(release)</code></pre>
+    return len(release)</code><code class="language-java" data-code-language="java">int minMeetingRooms(int[][] intervals) {
+    int[][] sorted = intervals.clone();
+    Arrays.sort(sorted, Comparator.comparingInt(interval -&gt; interval[0]));
+    PriorityQueue&lt;Integer&gt; release = new PriorityQueue&lt;&gt;();
+    for (int[] interval : sorted) {
+        int start = interval[0], end = interval[1];
+        if (!release.isEmpty() &amp;&amp; release.peek() &lt;= start) release.remove();
+        release.add(end);
+    }
+    return release.size();
+}</code></pre>
             {% endcall %}
 
             {% call review() %}
@@ -45,13 +56,17 @@ def min_meeting_rooms(intervals):
             <noscript><p>同站下车的人先离开。车内人数是当前活动区间的权重之和。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code>while dropoffs and dropoffs[0][0] &lt;= start:
+            <pre><code class="language-python" data-code-language="python">while dropoffs and dropoffs[0][0] &lt;= start:
     _, leaving = heappop(dropoffs)
     onboard -= leaving
 heappush(dropoffs, (end, passengers))
-onboard += passengers</code></pre>
+onboard += passengers</code><code class="language-java" data-code-language="java">while (!dropoffs.isEmpty() &amp;&amp; dropoffs.peek()[0] &lt;= start) {
+    onboard -= dropoffs.remove()[1];
+}
+dropoffs.add(new int[] {end, passengers});
+onboard += passengers;</code></pre>
             {% call solution() %}
-              <pre><code>from heapq import heappop, heappush
+              <pre><code class="language-python" data-code-language="python">from heapq import heappop, heappush
 
 def car_pooling(trips, capacity):
     dropoffs, onboard = [], 0
@@ -63,7 +78,22 @@ def car_pooling(trips, capacity):
         onboard += passengers
         if onboard &gt; capacity:
             return False
-    return True</code></pre>
+    return True</code><code class="language-java" data-code-language="java">boolean carPooling(int[][] trips, int capacity) {
+    int[][] sorted = trips.clone();
+    Arrays.sort(sorted, Comparator.comparingInt(trip -&gt; trip[1]));
+    PriorityQueue&lt;int[]&gt; dropoffs = new PriorityQueue&lt;&gt;(Comparator.comparingInt(stop -&gt; stop[0]));
+    int onboard = 0;
+    for (int[] trip : sorted) {
+        int passengers = trip[0], start = trip[1], end = trip[2];
+        while (!dropoffs.isEmpty() &amp;&amp; dropoffs.peek()[0] &lt;= start) {
+            onboard -= dropoffs.remove()[1];
+        }
+        dropoffs.add(new int[] {end, passengers});
+        onboard += passengers;
+        if (onboard &gt; capacity) return false;
+    }
+    return true;
+}</code></pre>
             {% endcall %}
 
             {% call review() %}

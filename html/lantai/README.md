@@ -22,7 +22,7 @@
 
 ## 栏目与正文
 
-- 配置中的 `sections` 是根节点下的有序栏目。有子专题的四级节点须提供唯一的 `id`。一个节点可有 `label`、`children`、`article`、`title` 和 `page`。正文名默认用作栏目名，需要短标签时指定 `label`。
+- 配置中的 `sections` 是根节点下的有序栏目。有子专题的四级节点须提供唯一的 `id`。一个节点可有 `label`、`children`、`article`、`title` 和 `page`。正文名默认用作栏目名，需要短标签时指定 `label`。二级栏目可用 `compact_label` 设置窄屏页眉的显示文字。
 - `page` 是输出文件名（省略扩展名），子项可以继承。正文标识 `article` 同时用于查找源文件和生成稳定锚点。位置或标题改变时保留标识。跨页移动时先保留旧地址的兼容入口。
 - 只有正文的栏目直接打开正文。只有子栏目的节点沿顺序进入第一篇正文。两者兼有时，构建器将本栏正文放在首个「综述」入口，名称由 `overview` 配置。第五级直接承载正文。
 - 同一个二级栏目可以包含多个 HTML 文件。共用侧栏由同一棵树生成。同一专题栏下的正文放在同一文件。独立的二级栏目使用各自的文件。
@@ -67,6 +67,7 @@ python3 -B -m unittest discover -s lantai/tests
 
 - [通用生成器](build.py)和[页面模板](templates/page.html)负责栏目、导航、页首和目录。修改模板或资源后重新生成。使用 `--output public` 可将页面、框架静态资源与站点 assets 导出到单独目录。使用 `--output public --check` 校验该目录。
 - [导航脚本](static/lantai.js)和[基础样式](static/lantai.css)供各领域复用。站点级样式通过 `styles` 添加，页面级脚本和样式通过 `pages` 配置。额外 JSON 数据由 `data` 按名称注入模板，路径相对 `content/`。
+- 页面可用 `pages.<page>.article_template` 指定共享正文模板。模板通过 `article.article` 读取当前正文标识，也可用 `content_element("page/article#id")` 读取其他普通正文模板中的指定元素。
 - [摄影手册测试](tests/test_lantai.py)覆盖混合栏目、五级专题、重排和超深路径及独立目录导出。
 
 ## 课程站点配置

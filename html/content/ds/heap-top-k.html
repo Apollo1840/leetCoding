@@ -18,12 +18,17 @@
             <p class="problem-callout"><strong>最小堆按 (频次, 值) 比较，堆顶是频次最低的入围者。</strong></p>
 
             <h4>核心代码</h4>
-            <pre><code>if len(heap) &lt; k:
+            <pre><code class="language-python" data-code-language="python">if len(heap) &lt; k:
     heappush(heap, (count, value))
 elif count &gt; heap[0][0]:
-    heapreplace(heap, (count, value))</code></pre>
+    heapreplace(heap, (count, value))</code><code class="language-java" data-code-language="java">if (heap.size() &lt; k) {
+    heap.add(new Frequency(value, count));
+} else if (count &gt; heap.peek().count()) {
+    heap.remove();
+    heap.add(new Frequency(value, count));
+}</code></pre>
             {% call solution() %}
-              <pre><code>from collections import Counter
+              <pre><code class="language-python" data-code-language="python">from collections import Counter
 from heapq import heappush, heapreplace
 
 def top_k_bounded(nums, k):
@@ -35,7 +40,25 @@ def top_k_bounded(nums, k):
             heappush(heap, (count, value))
         elif count &gt; heap[0][0]:
             heapreplace(heap, (count, value))
-    return [value for _, value in heap]</code></pre>
+    return [value for _, value in heap]</code><code class="language-java" data-code-language="java">record Frequency(int value, int count) {}
+
+int[] topKFrequent(int[] nums, int k) {
+    if (k &lt;= 0) return new int[0];
+    Map&lt;Integer, Integer&gt; counts = new LinkedHashMap&lt;&gt;();
+    for (int num : nums) counts.merge(num, 1, Integer::sum);
+    PriorityQueue&lt;Frequency&gt; heap = new PriorityQueue&lt;&gt;(
+            Comparator.comparingInt(Frequency::count).thenComparingInt(Frequency::value));
+    for (var entry : counts.entrySet()) {
+        int count = entry.getValue(), value = entry.getKey();
+        if (heap.size() &lt; k) {
+            heap.add(new Frequency(value, count));
+        } else if (count &gt; heap.peek().count()) {
+            heap.remove();
+            heap.add(new Frequency(value, count));
+        }
+    }
+    return heap.stream().mapToInt(Frequency::value).toArray();
+}</code></pre>
             {% endcall %}
 
             {% call review() %}
@@ -49,13 +72,19 @@ def top_k_bounded(nums, k):
             <p class="problem-callout"><strong>对士兵数和行号都取负。堆顶是保留行中最强或同行强度下行号最大的行。</strong></p>
 
             <h4>核心代码</h4>
-            <pre><code>entry = (-soldiers, -i)
+            <pre><code class="language-python" data-code-language="python">entry = (-soldiers, -i)
 if len(heap) &lt; k:
     heappush(heap, entry)
 elif entry &gt; heap[0]:
-    heapreplace(heap, entry)</code></pre>
+    heapreplace(heap, entry)</code><code class="language-java" data-code-language="java">Row entry = new Row(soldiers, i);
+if (heap.size() &lt; k) {
+    heap.add(entry);
+} else if (strength.compare(entry, heap.peek()) &lt; 0) {
+    heap.remove();
+    heap.add(entry);
+}</code></pre>
             {% call solution() %}
-              <pre><code>from heapq import heappop, heappush, heapreplace
+              <pre><code class="language-python" data-code-language="python">from heapq import heappop, heappush, heapreplace
 
 def weakest_rows_bounded(mat, k):
     if k &lt;= 0:
@@ -75,7 +104,36 @@ def weakest_rows_bounded(mat, k):
             heappush(heap, entry)
         elif entry &gt; heap[0]:
             heapreplace(heap, entry)
-    return [-heappop(heap)[1] for _ in range(len(heap))][::-1]</code></pre>
+    return [-heappop(heap)[1] for _ in range(len(heap))][::-1]</code><code class="language-java" data-code-language="java">record Row(int soldiers, int index) {}
+
+int[] kWeakestRows(int[][] mat, int k) {
+    if (k &lt;= 0) return new int[0];
+    Comparator&lt;Row&gt; strength = Comparator.comparingInt(Row::soldiers).thenComparingInt(Row::index);
+    PriorityQueue&lt;Row&gt; heap = new PriorityQueue&lt;&gt;(strength.reversed());
+    for (int i = 0; i &lt; mat.length; i++) {
+        int[] row = mat[i];
+        int lo = 0, hi = row.length;
+        while (lo &lt; hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (row[mid] == 1) {
+                lo = mid + 1;
+            } else {
+                hi = mid;
+            }
+        }
+        int soldiers = lo;
+        Row entry = new Row(soldiers, i);
+        if (heap.size() &lt; k) {
+            heap.add(entry);
+        } else if (strength.compare(entry, heap.peek()) &lt; 0) {
+            heap.remove();
+            heap.add(entry);
+        }
+    }
+    int[] result = new int[heap.size()];
+    for (int i = result.length - 1; i &gt;= 0; i--) result[i] = heap.remove().index();
+    return result;
+}</code></pre>
             {% endcall %}
 
             {% call review() %}

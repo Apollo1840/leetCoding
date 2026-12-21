@@ -746,5 +746,407 @@
     "zh": "被围绕的区域",
     "number": 130,
     "slug": "surrounded-regions"
+  },
+  "268": {
+    "en": "Missing Number",
+    "zh": "丢失的数字",
+    "number": 268,
+    "slug": "missing-number"
+  },
+  "169": {
+    "en": "Majority Element",
+    "zh": "多数元素",
+    "number": 169,
+    "slug": "majority-element"
+  },
+  "387": {
+    "en": "First Unique Character",
+    "zh": "字符串中的第一个唯一字符",
+    "number": 387,
+    "slug": "first-unique-character-in-a-string"
+  },
+  "658": {
+    "en": "Find K Closest Elements",
+    "zh": "找到 K 个最接近的元素",
+    "number": 658,
+    "slug": "find-k-closest-elements"
+  },
+  "349": {
+    "en": "Intersection of Two Arrays",
+    "zh": "两个数组的交集",
+    "number": 349,
+    "slug": "intersection-of-two-arrays"
+  },
+  "153": {
+    "en": "Find Minimum in Rotated Sorted Array",
+    "zh": "寻找旋转排序数组中的最小值",
+    "number": 153,
+    "slug": "find-minimum-in-rotated-sorted-array"
+  },
+  "33": {
+    "en": "Search in Rotated Sorted Array",
+    "zh": "搜索旋转排序数组",
+    "number": 33,
+    "slug": "search-in-rotated-sorted-array"
+  },
+  "162": {
+    "en": "Find Peak Element",
+    "zh": "寻找峰值",
+    "number": 162,
+    "slug": "find-peak-element"
+  },
+  "34": {
+    "en": "Find First and Last Position",
+    "zh": "查找元素的第一个和最后一个位置",
+    "number": 34,
+    "slug": "find-first-and-last-position-of-element-in-sorted-array"
+  },
+  "16": {
+    "en": "3Sum Closest",
+    "zh": "最接近的三数之和",
+    "number": 16,
+    "slug": "3sum-closest"
+  },
+  "18": {
+    "en": "4Sum",
+    "zh": "四数之和",
+    "number": 18,
+    "slug": "4sum"
+  },
+  "53": {
+    "en": "Maximum Subarray",
+    "zh": "最大子数组和",
+    "number": 53,
+    "slug": "maximum-subarray"
+  },
+  "152": {
+    "en": "Maximum Product Subarray",
+    "zh": "乘积最大子数组",
+    "number": 152,
+    "slug": "maximum-product-subarray"
+  },
+  "763": {
+    "en": "Partition Labels",
+    "zh": "划分字母区间",
+    "number": 763,
+    "slug": "partition-labels"
+  },
+  "263": {
+    "en": "Ugly Number",
+    "zh": "丑数",
+    "number": 263,
+    "slug": "ugly-number"
+  },
+  "217": {
+    "en": "Contains Duplicate",
+    "zh": "存在重复元素",
+    "number": 217,
+    "slug": "contains-duplicate"
+  },
+  "219": {
+    "en": "Contains Duplicate II",
+    "zh": "存在重复元素 II",
+    "number": 219,
+    "slug": "contains-duplicate-ii"
+  },
+  "605": {
+    "en": "Can Place Flowers",
+    "zh": "种花问题",
+    "number": 605,
+    "slug": "can-place-flowers"
+  },
+  "125": {
+    "en": "Valid Palindrome",
+    "zh": "验证回文串",
+    "number": 125,
+    "slug": "valid-palindrome"
+  },
+  "234": {
+    "en": "Palindrome Linked List",
+    "zh": "回文链表",
+    "number": 234,
+    "slug": "palindrome-linked-list"
+  },
+  "101": {
+    "en": "Symmetric Tree",
+    "zh": "对称二叉树",
+    "number": 101,
+    "slug": "symmetric-tree"
+  },
+  "785": {
+    "en": "Is Graph Bipartite?",
+    "zh": "判断二分图",
+    "number": 785,
+    "slug": "is-graph-bipartite"
+  },
+  "205": {
+    "en": "Isomorphic Strings",
+    "zh": "同构字符串",
+    "number": 205,
+    "slug": "isomorphic-strings"
+  },
+  "290": {
+    "en": "Word Pattern",
+    "zh": "单词规律",
+    "number": 290,
+    "slug": "word-pattern"
+  },
+  "383": {
+    "en": "Ransom Note",
+    "zh": "赎金信",
+    "number": 383,
+    "slug": "ransom-note"
+  },
+  "392": {
+    "en": "Is Subsequence",
+    "zh": "判断子序列",
+    "number": 392,
+    "slug": "is-subsequence"
+  },
+  "925": {
+    "en": "Long Pressed Name",
+    "zh": "长按键入",
+    "number": 925,
+    "slug": "long-pressed-name"
+  },
+  "567": {
+    "en": "Permutation in String",
+    "zh": "字符串的排列",
+    "number": 567,
+    "slug": "permutation-in-string"
+  },
+  "572": {
+    "en": "Subtree of Another Tree",
+    "zh": "另一棵树的子树",
+    "number": 572,
+    "slug": "subtree-of-another-tree"
+  },
+  "1496": {
+    "en": "Path Crossing",
+    "zh": "判断路径是否相交",
+    "number": 1496,
+    "slug": "path-crossing"
+  },
+  "74": {
+    "en": "Search a 2D Matrix",
+    "zh": "搜索二维矩阵",
+    "number": 74,
+    "slug": "search-a-2d-matrix"
+  },
+  "81": {
+    "en": "Search in Rotated Sorted Array II",
+    "zh": "搜索旋转排序数组 II",
+    "number": 81,
+    "slug": "search-in-rotated-sorted-array-ii"
+  },
+  "127": {
+    "en": "Word Ladder",
+    "zh": "单词接龙",
+    "number": 127,
+    "slug": "word-ladder"
+  },
+  "1319": {
+    "en": "Make Network Connected",
+    "zh": "连通网络的操作次数",
+    "number": 1319,
+    "slug": "number-of-operations-to-make-network-connected"
+  },
+  "771": {
+    "en": "Jewels and Stones",
+    "zh": "宝石与石头",
+    "number": 771,
+    "slug": "jewels-and-stones"
+  },
+  "1926": {
+    "en": "Nearest Exit from Entrance in Maze",
+    "zh": "迷宫中离入口最近的出口",
+    "number": 1926,
+    "slug": "nearest-exit-from-entrance-in-maze"
+  },
+  "1284": {
+    "en": "Minimum Flips to Convert to Zero Matrix",
+    "zh": "转化为全零矩阵的最少反转次数",
+    "number": 1284,
+    "slug": "minimum-number-of-flips-to-convert-binary-matrix-to-zero-matrix"
+  },
+  "2385": {
+    "en": "Amount of Time for Binary Tree to Be Infected",
+    "zh": "感染二叉树需要的总时间",
+    "number": 2385,
+    "slug": "amount-of-time-for-binary-tree-to-be-infected"
+  },
+  "121": {
+    "en": "Best Time to Buy and Sell Stock",
+    "zh": "买卖股票的最佳时机",
+    "number": 121,
+    "slug": "best-time-to-buy-and-sell-stock"
+  },
+  "11": {
+    "en": "Container With Most Water",
+    "zh": "盛最多水的容器",
+    "number": 11,
+    "slug": "container-with-most-water"
+  },
+  "42": {
+    "en": "Trapping Rain Water",
+    "zh": "接雨水",
+    "number": 42,
+    "slug": "trapping-rain-water"
+  },
+  "69": {
+    "en": "Sqrt(x)",
+    "zh": "x 的平方根",
+    "number": 69,
+    "slug": "sqrtx"
+  },
+  "410": {
+    "en": "Split Array Largest Sum",
+    "zh": "分割数组的最大值",
+    "number": 410,
+    "slug": "split-array-largest-sum"
+  },
+  "1011": {
+    "en": "Capacity to Ship Packages Within D Days",
+    "zh": "在 D 天内送达包裹的能力",
+    "number": 1011,
+    "slug": "capacity-to-ship-packages-within-d-days"
+  },
+  "1840": {
+    "en": "Maximum Building Height",
+    "zh": "最高建筑高度",
+    "number": 1840,
+    "slug": "maximum-building-height"
+  },
+  "64": {
+    "en": "Minimum Path Sum",
+    "zh": "最小路径和",
+    "number": 64,
+    "slug": "minimum-path-sum"
+  },
+  "2055": {
+    "en": "Plates Between Candles",
+    "zh": "蜡烛之间的盘子",
+    "number": 2055,
+    "slug": "plates-between-candles"
+  },
+  "447": {
+    "en": "Number of Boomerangs",
+    "zh": "回旋镖的数量",
+    "number": 447,
+    "slug": "number-of-boomerangs"
+  },
+  "688": {
+    "en": "Knight Probability in Chessboard",
+    "zh": "骑士在棋盘上的概率",
+    "number": 688,
+    "slug": "knight-probability-in-chessboard"
+  },
+  "345": {
+    "en": "Reverse Vowels of a String",
+    "zh": "反转字符串中的元音字母",
+    "number": 345,
+    "slug": "reverse-vowels-of-a-string"
+  },
+  "917": {
+    "en": "Reverse Only Letters",
+    "zh": "仅仅反转字母",
+    "number": 917,
+    "slug": "reverse-only-letters"
+  },
+  "443": {
+    "en": "String Compression",
+    "zh": "压缩字符串",
+    "number": 443,
+    "slug": "string-compression"
+  },
+  "88": {
+    "en": "Merge Sorted Array",
+    "zh": "合并两个有序数组",
+    "number": 88,
+    "slug": "merge-sorted-array"
+  },
+  "73": {
+    "en": "Set Matrix Zeroes",
+    "zh": "矩阵置零",
+    "number": 73,
+    "slug": "set-matrix-zeroes"
+  },
+  "48": {
+    "en": "Rotate Image",
+    "zh": "旋转图像",
+    "number": 48,
+    "slug": "rotate-image"
+  },
+  "151": {
+    "en": "Reverse Words in a String",
+    "zh": "反转字符串中的单词",
+    "number": 151,
+    "slug": "reverse-words-in-a-string"
+  },
+  "67": {
+    "en": "Add Binary",
+    "zh": "二进制求和",
+    "number": 67,
+    "slug": "add-binary"
+  },
+  "56": {
+    "en": "Merge Intervals",
+    "zh": "合并区间",
+    "number": 56,
+    "slug": "merge-intervals"
+  },
+  "57": {
+    "en": "Insert Interval",
+    "zh": "插入区间",
+    "number": 57,
+    "slug": "insert-interval"
+  },
+  "435": {
+    "en": "Non-overlapping Intervals",
+    "zh": "无重叠区间",
+    "number": 435,
+    "slug": "non-overlapping-intervals"
+  },
+  "31": {
+    "en": "Next Permutation",
+    "zh": "下一个排列",
+    "number": 31,
+    "slug": "next-permutation"
+  },
+  "54": {
+    "en": "Spiral Matrix",
+    "zh": "螺旋矩阵",
+    "number": 54,
+    "slug": "spiral-matrix"
+  },
+  "113": {
+    "en": "Path Sum II",
+    "zh": "路径总和 II",
+    "number": 113,
+    "slug": "path-sum-ii"
+  },
+  "12": {
+    "en": "Integer to Roman",
+    "zh": "整数转罗马数字",
+    "number": 12,
+    "slug": "integer-to-roman"
+  },
+  "13": {
+    "en": "Roman to Integer",
+    "zh": "罗马数字转整数",
+    "number": 13,
+    "slug": "roman-to-integer"
+  },
+  "238": {
+    "en": "Product of Array Except Self",
+    "zh": "除自身以外数组的乘积",
+    "number": 238,
+    "slug": "product-of-array-except-self"
+  },
+  "114": {
+    "en": "Flatten Binary Tree to Linked List",
+    "zh": "二叉树展开为链表",
+    "number": 114,
+    "slug": "flatten-binary-tree-to-linked-list"
   }
 }

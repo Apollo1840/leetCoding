@@ -16,17 +16,30 @@
             {% set loop_body %}pre_sum += num
 count += counter.get(pre_sum - k, 0)
 counter[pre_sum] = counter.get(pre_sum, 0) + 1{% endset %}
-            <pre><code>{{ loop_body }}</code></pre>
+            <pre><code class="language-python" data-code-language="python">{{ loop_body }}</code><code class="language-java" data-code-language="java">preSum += num;
+count += counter.getOrDefault(preSum - k, 0);
+counter.merge(preSum, 1, Integer::sum);</code></pre>
             <h4>为什么一开始就有一次 0？</h4>
             <p>还没读入任何数时，累计和已经是 0，所以初始化为 <code>counter = {0: 1}</code>。读完 <code>[2, 1]</code> 时，累计和是 3，查找 <code>3 − 3 = 0</code> 正好得到一次。这就数到了从数组开头开始的那一段。</p>
             {% call solution() %}
-              <pre><code>def subarray_sum(nums, k):
+              <pre><code class="language-python" data-code-language="python">def subarray_sum(nums, k):
     counter = {0: 1}  # pre_sum: count
     count = 0
     pre_sum = 0
     for num in nums:
 {{ loop_body | indent(8, true) }}
-    return count</code></pre>
+    return count</code><code class="language-java" data-code-language="java">int subarraySum(int[] nums, int k) {
+    Map&lt;Long, Integer&gt; counter = new HashMap&lt;&gt;();
+    counter.put(0L, 1);
+    int count = 0;
+    long preSum = 0;
+    for (int num : nums) {
+        preSum += num;
+        count += counter.getOrDefault(preSum - k, 0);
+        counter.merge(preSum, 1, Integer::sum);
+    }
+    return count;
+}</code></pre>
             {% endcall %}
             {% call review() %}
               <p>为什么先查后登记？当 <code>k = 0</code> 时，查找的正是当前前缀和。提前登记会让当前前缀和与自己相减，多算一个空区间。每轮字典查询和更新平均耗时 O(1)，共 n 轮，平均时间 O(n)。字典最多保存 n + 1 个不同的前缀和，额外空间 O(n)。</p>

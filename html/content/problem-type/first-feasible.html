@@ -1,0 +1,21 @@
+<details class="problem-card-details">
+  <summary>首个可行值模板</summary>
+  <pre><code class="language-python" data-code-language="python">def first_feasible(lo, hi, feasible):
+    while lo &lt; hi:
+        mid = lo + (hi - lo) // 2
+        if feasible(mid):
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo</code><code class="language-java" data-code-language="java">long firstFeasible(long lo, long hi, java.util.function.LongPredicate feasible) {
+    while (lo &lt; hi) {
+        long mid = lo + (hi - lo) / 2;
+        if (feasible.test(mid)) {
+            hi = mid;
+        } else {
+            lo = mid + 1;
+        }
+    }
+    return lo;
+}</code></pre>
+</details>

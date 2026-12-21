@@ -42,7 +42,7 @@
     {% endfor %}
   {% endcall %}
   {% call solution() %}
-  <pre><code class="language-python">def is_valid(s: str) -&gt; bool:
+  <pre><code class="language-python" data-code-language="python">def is_valid(s: str) -&gt; bool:
     opening = {"(": ")", "[": "]", "{": "}"}
     stack = []
     for ch in s:
@@ -50,7 +50,18 @@
             stack.append(ch)
         elif not stack or opening[stack.pop()] != ch:
             return False
-    return not stack</code></pre>
+    return not stack</code><code class="language-java" data-code-language="java">boolean isValid(String s) {
+    Map&lt;Character, Character&gt; opening = Map.of('(', ')', '[', ']', '{', '}');
+    Deque&lt;Character&gt; stack = new ArrayDeque&lt;&gt;();
+    for (char c : s.toCharArray()) {
+        if (opening.containsKey(c)) {
+            stack.push(c);
+        } else if (stack.isEmpty() || opening.get(stack.pop()) != c) {
+            return false;
+        }
+    }
+    return stack.isEmpty();
+}</code></pre>
   {% endcall %}
   {% call review() %}
     <p>栈保存尚未匹配的左括号。遇到右括号时要先判空，匹配完还要检查是否遗留左括号。时间 O(n)，最坏辅助空间 O(n)。</p>

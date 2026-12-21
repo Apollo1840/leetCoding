@@ -13,13 +13,16 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>count, char = heappop(heap)
+            <pre><code class="language-python" data-code-language="python">count, char = heappop(heap)
 answer.append(char)
 if hold and hold[0] &lt; 0:
     heappush(heap, hold)
-hold = (count + 1, char)</code></pre>
+hold = (count + 1, char)</code><code class="language-java" data-code-language="java">Letter next = heap.remove();
+answer.append(next.value());
+if (hold != null &amp;&amp; hold.count() &gt; 0) heap.add(hold);
+hold = new Letter(next.value(), next.count() - 1);</code></pre>
             {% call solution() %}
-              <pre><code>from collections import Counter
+              <pre><code class="language-python" data-code-language="python">from collections import Counter
 from heapq import heapify, heappop, heappush
 
 def reorganize(s):
@@ -32,7 +35,24 @@ def reorganize(s):
         if hold and hold[0] &lt; 0:
             heappush(heap, hold)
         hold = (count + 1, char)
-    return "".join(answer) if len(answer) == len(s) else ""</code></pre>
+    return "".join(answer) if len(answer) == len(s) else ""</code><code class="language-java" data-code-language="java">record Letter(char value, int count) {}
+
+String reorganizeString(String s) {
+    Map&lt;Character, Integer&gt; counts = new HashMap&lt;&gt;();
+    for (char c : s.toCharArray()) counts.merge(c, 1, Integer::sum);
+    PriorityQueue&lt;Letter&gt; heap = new PriorityQueue&lt;&gt;(
+            Comparator.comparingInt(Letter::count).reversed().thenComparingInt(Letter::value));
+    counts.forEach((value, count) -&gt; heap.add(new Letter(value, count)));
+    StringBuilder answer = new StringBuilder();
+    Letter hold = null;
+    while (!heap.isEmpty()) {
+        Letter next = heap.remove();
+        answer.append(next.value());
+        if (hold != null &amp;&amp; hold.count() &gt; 0) heap.add(hold);
+        hold = new Letter(next.value(), next.count() - 1);
+    }
+    return answer.length() == s.length() ? answer.toString() : "";
+}</code></pre>
             {% endcall %}
 
             {% call review() %}
@@ -49,12 +69,15 @@ def reorganize(s):
             <noscript><p>刚执行的任务进入冷却轨，达到解锁时刻时才重新成为堆候选。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code>while waiting and waiting[0][0] &lt;= time:
+            <pre><code class="language-python" data-code-language="python">while waiting and waiting[0][0] &lt;= time:
     _, entry = waiting.popleft()
     heappush(ready, entry)
-count, task = heappop(ready)</code></pre>
+count, task = heappop(ready)</code><code class="language-java" data-code-language="java">while (!waiting.isEmpty() &amp;&amp; waiting.peekFirst().readyTime() &lt;= time) {
+    ready.add(waiting.removeFirst().remaining());
+}
+int count = ready.remove();</code></pre>
             {% call solution() %}
-              <pre><code>from collections import Counter, deque
+              <pre><code class="language-python" data-code-language="python">from collections import Counter, deque
 from heapq import heapify, heappop, heappush
 
 def least_interval(tasks, cooldown):
@@ -72,7 +95,26 @@ def least_interval(tasks, cooldown):
         if count &lt; -1:
             waiting.append((time + cooldown + 1, (count + 1, task)))
         time += 1
-    return time</code></pre>
+    return time</code><code class="language-java" data-code-language="java">record Cooling(int readyTime, int remaining) {}
+
+int leastInterval(char[] tasks, int cooldown) {
+    Map&lt;Character, Integer&gt; counts = new HashMap&lt;&gt;();
+    for (char task : tasks) counts.merge(task, 1, Integer::sum);
+    PriorityQueue&lt;Integer&gt; ready = new PriorityQueue&lt;&gt;(Comparator.reverseOrder());
+    ready.addAll(counts.values());
+    Deque&lt;Cooling&gt; waiting = new ArrayDeque&lt;&gt;();
+    int time = 0;
+    while (!ready.isEmpty() || !waiting.isEmpty()) {
+        if (ready.isEmpty()) time = Math.max(time, waiting.peekFirst().readyTime());
+        while (!waiting.isEmpty() &amp;&amp; waiting.peekFirst().readyTime() &lt;= time) {
+            ready.add(waiting.removeFirst().remaining());
+        }
+        int count = ready.remove();
+        if (count &gt; 1) waiting.addLast(new Cooling(time + cooldown + 1, count - 1));
+        time++;
+    }
+    return time;
+}</code></pre>
             {% endcall %}
 
             {% call review() %}

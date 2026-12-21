@@ -1,4 +1,12 @@
 (() => {
+  for (const nav of document.querySelectorAll(".nav-scroll")) {
+    const current = nav.querySelector("[aria-current]");
+    if (!current || nav.scrollWidth <= nav.clientWidth) continue;
+    const viewport = nav.getBoundingClientRect();
+    const link = current.getBoundingClientRect();
+    nav.scrollBy({ left: (link.left + link.right - viewport.left - viewport.right) / 2 });
+  }
+
   const lessons = [...document.querySelectorAll("main[data-lesson], main [data-lesson]")];
   const chapters = [...document.querySelectorAll("[data-chapter-link]")];
   const branches = document.querySelectorAll(".sidebar details.tree");

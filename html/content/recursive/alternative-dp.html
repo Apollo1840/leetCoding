@@ -23,12 +23,15 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i, distance in enumerate(nums):
+            <pre><code class="language-python" data-code-language="python">for i, distance in enumerate(nums):
     if i &gt; farthest:
         return False
-    farthest = max(farthest, i + distance)</code></pre>
+    farthest = max(farthest, i + distance)</code><code class="language-java" data-code-language="java">for (int i = 0; i &lt; nums.length; i++) {
+    if (i &gt; farthest) return false;
+    farthest = Math.max(farthest, i + nums[i]);
+}</code></pre>
             {% call solution() %}
-              <pre><code>def can_jump(nums):
+              <pre><code class="language-python" data-code-language="python">def can_jump(nums):
     if not nums:
         return False
     farthest = 0
@@ -36,7 +39,15 @@
         if i &gt; farthest:
             return False
         farthest = max(farthest, i + distance)
-    return True</code></pre>
+    return True</code><code class="language-java" data-code-language="java">boolean canJump(int[] nums) {
+    if (nums.length == 0) return false;
+    int farthest = 0;
+    for (int i = 0; i &lt; nums.length; i++) {
+        if (i &gt; farthest) return false;
+        farthest = Math.max(farthest, i + nums[i]);
+    }
+    return true;
+}</code></pre>
             {% endcall %}
 
             {% call review('method-problem-55-review') %}
@@ -68,20 +79,36 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(len(nums) - 1):
+            <pre><code class="language-python" data-code-language="python">for i in range(len(nums) - 1):
     farthest = max(farthest, i + nums[i])
     if i == end:
         jumps += 1
-        end = farthest</code></pre>
+        end = farthest</code><code class="language-java" data-code-language="java">for (int i = 0; i &lt; nums.length - 1; i++) {
+    farthest = Math.max(farthest, i + nums[i]);
+    if (i == end) {
+        jumps++;
+        end = farthest;
+    }
+}</code></pre>
             {% call solution() %}
-              <pre><code>def min_jumps(nums):
+              <pre><code class="language-python" data-code-language="python">def min_jumps(nums):
     jumps = end = farthest = 0
     for i in range(len(nums) - 1):
         farthest = max(farthest, i + nums[i])
         if i == end:
             jumps += 1
             end = farthest
-    return jumps</code></pre>
+    return jumps</code><code class="language-java" data-code-language="java">int jump(int[] nums) {
+    int jumps = 0, end = 0, farthest = 0;
+    for (int i = 0; i &lt; nums.length - 1; i++) {
+        farthest = Math.max(farthest, i + nums[i]);
+        if (i == end) {
+            jumps++;
+            end = farthest;
+        }
+    }
+    return jumps;
+}</code></pre>
             {% endcall %}
 
             {% call review('method-problem-45-review') %}

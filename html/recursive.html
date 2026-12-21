@@ -4,45 +4,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>分治 · Recursive · 观解 · Guanjie</title>
+  <title>分治 · RE-递归 · 观解 · Guanjie</title>
   <meta name="description" content="观解算法知识库 · 分治、减治与动态规划的基本原理、解题方法和经典题型。">
-  <link rel="stylesheet" href="lantai/static/lantai.css?v=7b620925d116">
+  <link rel="stylesheet" href="lantai/static/lantai.css?v=fd81efe559bd">
   <link rel="stylesheet" href="assets/css/problem-card.css?v=b926d1d37698">
+  <link rel="stylesheet" href="assets/css/code-language-picker.css?v=40963b07cb77">
   <link rel="stylesheet" href="assets/css/recursive.css?v=b15cc5854d4f">
-  <script src="lantai/static/lantai.js?v=c9987e027575" defer></script>
+  <script src="lantai/static/lantai.js?v=7ad68f801740" defer></script>
   <script src="assets/js/recursive.js?v=248374d7d49e" defer></script>
   <script src="assets/js/standard-dp.js?v=8c1f1e68eaee" defer></script>
   <script src="assets/js/dp-grids.js?v=3fa8b606aadc" defer></script>
+  <script src="assets/js/code-language.js?v=eba6de0a1ee8"></script>
 </head>
 <body>
   <header class="masthead">
     <div class="shell topbar">
       <a class="brand" href="index.html"><span>观解</span><span class="brand-en">· Guanjie</span></a>
-      <nav aria-label="一级导航">
+      <nav class="primary-nav nav-scroll" aria-label="一级导航">
         <a class="top-link" href="ds.html" aria-current="true">Method</a>
+        <a class="top-link" href="problem-find.html">Problem</a>
       </nav>
+      <details class="masthead-actions code-settings" data-code-settings>
+        <summary>设置</summary>
+        <fieldset>
+          <legend>编程语言</legend>
+          <label><input type="radio" name="code-language" value="python" checked>Python</label>
+          <label><input type="radio" name="code-language" value="java">Java</label>
+        </fieldset>
+      </details>
     </div>
-    <div class="shell">
-      <nav class="method-nav" aria-label="二级导航">
-        <a href="ds.html">DS</a>
-        <a href="ts.html">TS</a>
-        <a href="2-pointers.html">2-pointers</a>
-        <a href="recursive.html" aria-current="page">Recursive</a>
+    <div class="section-bar">
+      <nav class="shell section-nav nav-scroll" aria-label="二级导航">
+        <a href="ds.html">DS-数据结构</a>
+        <a href="ts.html">TS-树搜索</a>
+        <a href="2-pointers.html">2P-双指针</a>
+        <a href="recursive.html" aria-current="page">RE-递归</a>
       </nav>
     </div>
   </header>
   <div class="shell workspace">
-    <aside class="sidebar" aria-label="Recursive 目录">
+    <aside class="sidebar" aria-label="RE-递归 目录">
       <nav aria-label="章节树">
-        <p class="sidebar-title">Recursive</p>
+        <p class="sidebar-title">RE-递归</p>
         <a class="tree-link" href="recursive.html#divide-and-conquer" data-chapter-link><span class="tree-index">1</span> 分治</a>
         <a class="tree-link" href="recursive.html#reduce-and-conquer" data-chapter-link><span class="tree-index">2</span> 减治</a>
         <details class="tree">
           <summary><a href="recursive.html#prerequisites"><span class="tree-index">3</span> DP</a></summary>
           <div class="tree-children">
-            <a class="tree-link" href="recursive.html#prerequisites" data-chapter-link><span class="tree-index">3.1</span> Prerequisites &amp; Ideology</a>
-            <a class="tree-link" href="recursive.html#methodology" data-chapter-link><span class="tree-index">3.2</span> Methodology</a>
-            <a class="tree-link" href="recursive.html#classic" data-chapter-link><span class="tree-index">3.3</span> Classic</a>
+            <a class="tree-link" href="recursive.html#prerequisites" data-chapter-link>综述</a>
+            <a class="tree-link" href="recursive.html#methodology" data-chapter-link><span class="tree-index">3.1</span> Methodology</a>
+            <a class="tree-link" href="recursive.html#classic" data-chapter-link><span class="tree-index">3.2</span> Classic</a>
           </div>
         </details>
       </nav>
@@ -63,7 +74,7 @@
         <a href="#rc-pascal">杨辉三角与单行维护</a>
         <a href="#rc-practice">总结与练习</a>
       </nav>
-      <nav data-lesson-toc="prerequisites" aria-label="Prerequisites &amp; Ideology 目录">
+      <nav data-lesson-toc="prerequisites" aria-label="综述 目录">
         <p>本页目录</p>
         <a href="#dp-recurrence">递推关系</a>
         <a href="#dp-reuse">复用子问题</a>
@@ -134,10 +145,10 @@
         <a href="#jump-practice">练习</a>
       </nav>
     </aside>
-    <main class="document" data-lesson-title="Recursive" data-site-title="观解 · Guanjie">
+    <main class="document" data-lesson-title="RE-递归" data-site-title="观解 · Guanjie">
       <article id="divide-and-conquer" data-lesson>
         <header class="chapter">
-          <p class="chapter-path">Recursive</p>
+          <p class="chapter-path">RE-递归</p>
           <h1>分治</h1>
           <p lang="en">Divide and Conquer</p>
           <p>把问题拆成规模更小、定义相同的子问题。先递归解决子问题，再用它们的返回值构造当前答案。</p>
@@ -150,14 +161,20 @@
             <li><strong>求解</strong>。最小规模直接返回。其余子问题的规模必须严格变小。</li>
             <li><strong>合并</strong>。假设子调用都满足返回值定义，说明怎样由它们得到当前答案。</li>
           </ol>
-          <pre><code class="language-text">solve(lo, hi):
+          <pre><code class="language-python" data-code-language="python">solve(lo, hi):
     if hi - lo &lt;= 1:
         return 最小区间的答案
     mid = (lo + hi) // 2
     left = solve(lo, mid)
     right = solve(mid, hi)
     return combine(left, right)
-</code></pre>
+</code><code class="language-java" data-code-language="java">Result solve(int lo, int hi) {
+    if (hi - lo &lt;= 1) return baseCase(lo, hi);
+    int mid = lo + (hi - lo) / 2;
+    Result left = solve(lo, mid);
+    Result right = solve(mid, hi);
+    return combine(left, right);
+}</code></pre>
           <p>平衡拆分的递归深度是 O(log n)。归并排序每层合计扫描 O(n) 个元素，总时间为 O(n log n)。建平衡树时每次调用只花常数时间创建和连接一个节点，总时间为 O(n)。</p>
           <figure class="problem-visual">
             <figcaption>拆分 [5, 2, 3, 1] 后的两条分支</figcaption>
@@ -198,12 +215,14 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>half = power(base, exponent // 2)
+            <pre><code class="language-python" data-code-language="python">half = power(base, exponent // 2)
 square = half * half
-return square * base if exponent % 2 else square</code></pre>
+return square * base if exponent % 2 else square</code><code class="language-java" data-code-language="java">double half = power(base, exponent / 2);
+double square = half * half;
+return exponent % 2 == 0 ? square : square * base;</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def my_pow(x, n):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def my_pow(x, n):
     def power(base, exponent):
         if exponent == 0:
             return 1.0
@@ -213,7 +232,17 @@ return square * base if exponent % 2 else square</code></pre>
 
     if n &lt; 0:
         x, n = 1 / x, -n
-    return power(x, n)</code></pre>
+    return power(x, n)</code><code class="language-java" data-code-language="java">double myPow(double x, int n) {
+    long exponent = n;
+    return exponent &lt; 0 ? power(1.0 / x, -exponent) : power(x, exponent);
+}
+
+private double power(double base, long exponent) {
+    if (exponent == 0) return 1.0;
+    double half = power(base, exponent / 2);
+    double square = half * half;
+    return exponent % 2 == 0 ? square : square * base;
+}</code></pre>
 
 </details>
 
@@ -248,11 +277,13 @@ return square * base if exponent % 2 else square</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for digit in digits:
-    result = mod_power(result, 10) * mod_power(a, digit) % modulus</code></pre>
+            <pre><code class="language-python" data-code-language="python">for digit in digits:
+    result = mod_power(result, 10) * mod_power(a, digit) % modulus</code><code class="language-java" data-code-language="java">for (int digit : digits) {
+    result = modPower(result, 10) * modPower(a, digit) % MODULUS;
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def super_pow(a, digits):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def super_pow(a, digits):
     modulus = 1337
 
     def mod_power(base, exponent):
@@ -268,7 +299,26 @@ return square * base if exponent % 2 else square</code></pre>
     result = 1
     for digit in digits:
         result = mod_power(result, 10) * mod_power(a, digit) % modulus
-    return result</code></pre>
+    return result</code><code class="language-java" data-code-language="java">private static final int MODULUS = 1337;
+
+int superPow(int a, int[] digits) {
+    int result = 1;
+    for (int digit : digits) {
+        result = modPower(result, 10) * modPower(a, digit) % MODULUS;
+    }
+    return result;
+}
+
+private int modPower(int base, int exponent) {
+    base = Math.floorMod(base, MODULUS);
+    int result = 1;
+    while (exponent &gt; 0) {
+        if (exponent % 2 != 0) result = result * base % MODULUS;
+        base = base * base % MODULUS;
+        exponent /= 2;
+    }
+    return result;
+}</code></pre>
 
 </details>
 
@@ -306,14 +356,17 @@ return square * base if exponent % 2 else square</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>i = 0
+            <pre><code class="language-python" data-code-language="python">i = 0
 limit = min(len(left), len(right))
 while i &lt; limit and left[i] == right[i]:
     i += 1
-return left[:i]</code></pre>
+return left[:i]</code><code class="language-java" data-code-language="java">int i = 0;
+int limit = Math.min(left.length(), right.length());
+while (i &lt; limit &amp;&amp; left.charAt(i) == right.charAt(i)) i++;
+return left.substring(0, i);</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def longest_common_prefix(strings):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def longest_common_prefix(strings):
     def solve(lo, hi):
         if hi - lo == 1:
             return strings[lo]
@@ -327,7 +380,20 @@ return left[:i]</code></pre>
             i += 1
         return left[:i]
 
-    return solve(0, len(strings)) if strings else ""</code></pre>
+    return solve(0, len(strings)) if strings else ""</code><code class="language-java" data-code-language="java">String longestCommonPrefix(String[] strings) {
+    return strings.length == 0 ? "" : solve(strings, 0, strings.length);
+}
+
+private String solve(String[] strings, int lo, int hi) {
+    if (hi - lo == 1) return strings[lo];
+    int mid = lo + (hi - lo) / 2;
+    String left = solve(strings, lo, mid);
+    String right = solve(strings, mid, hi);
+    int i = 0;
+    int limit = Math.min(left.length(), right.length());
+    while (i &lt; limit &amp;&amp; left.charAt(i) == right.charAt(i)) i++;
+    return left.substring(0, i);
+}</code></pre>
 
 </details>
 
@@ -391,12 +457,14 @@ return left[:i]</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>mid = len(nums) // 2
+            <pre><code class="language-python" data-code-language="python">mid = len(nums) // 2
 left = self.sortArray(nums[:mid])
-right = self.sortArray(nums[mid:])</code></pre>
+right = self.sortArray(nums[mid:])</code><code class="language-java" data-code-language="java">int mid = nums.length / 2;
+int[] left = sortArray(Arrays.copyOfRange(nums, 0, mid));
+int[] right = sortArray(Arrays.copyOfRange(nums, mid, nums.length));</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>class Solution:
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">class Solution:
     def sortArray(self, nums: list[int]) -> list[int]:
         # Base Case
         if len(nums) &lt;= 1:
@@ -423,7 +491,24 @@ right = self.sortArray(nums[mid:])</code></pre>
         # Append remaining elements
         res.extend(left[i:])
         res.extend(right[j:])
-        return res</code></pre>
+        return res</code><code class="language-java" data-code-language="java">int[] sortArray(int[] nums) {
+    if (nums.length &lt;= 1) return nums;
+    int mid = nums.length / 2;
+    int[] left = sortArray(Arrays.copyOfRange(nums, 0, mid));
+    int[] right = sortArray(Arrays.copyOfRange(nums, mid, nums.length));
+    int[] result = new int[nums.length];
+    int i = 0, j = 0, k = 0;
+    while (i &lt; left.length &amp;&amp; j &lt; right.length) {
+        if (left[i] &lt;= right[j]) {
+            result[k++] = left[i++];
+        } else {
+            result[k++] = right[j++];
+        }
+    }
+    while (i &lt; left.length) result[k++] = left[i++];
+    while (j &lt; right.length) result[k++] = right[j++];
+    return result;
+}</code></pre>
 
 </details>
 
@@ -460,7 +545,7 @@ right = self.sortArray(nums[mid:])</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>while left and right:
+            <pre><code class="language-python" data-code-language="python">while left and right:
     if left.val &lt;= right.val:
         tail.next = left
         left = left.next
@@ -468,10 +553,20 @@ right = self.sortArray(nums[mid:])</code></pre>
         tail.next = right
         right = right.next
     tail = tail.next
-tail.next = left if left else right</code></pre>
+tail.next = left if left else right</code><code class="language-java" data-code-language="java">while (left != null &amp;&amp; right != null) {
+    if (left.val &lt;= right.val) {
+        tail.next = left;
+        left = left.next;
+    } else {
+        tail.next = right;
+        right = right.next;
+    }
+    tail = tail.next;
+}
+tail.next = left != null ? left : right;</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>class ListNode:
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">class ListNode:
     def __init__(self, val=0, next=None):
         self.val = val
         self.next = next
@@ -499,7 +594,32 @@ def merge_k_lists(lists):
         mid = (lo + hi) // 2
         return merge(solve(lo, mid), solve(mid, hi))
 
-    return solve(0, len(lists))</code></pre>
+    return solve(0, len(lists))</code><code class="language-java" data-code-language="java">ListNode mergeKLists(ListNode[] lists) {
+    return mergeRange(lists, 0, lists.length);
+}
+
+private ListNode mergeRange(ListNode[] lists, int lo, int hi) {
+    if (lo == hi) return null;
+    if (hi - lo == 1) return lists[lo];
+    int mid = lo + (hi - lo) / 2;
+    return merge(mergeRange(lists, lo, mid), mergeRange(lists, mid, hi));
+}
+
+private ListNode merge(ListNode left, ListNode right) {
+    ListNode head = new ListNode(0), tail = head;
+    while (left != null &amp;&amp; right != null) {
+        if (left.val &lt;= right.val) {
+            tail.next = left;
+            left = left.next;
+        } else {
+            tail.next = right;
+            right = right.next;
+        }
+        tail = tail.next;
+    }
+    tail.next = left != null ? left : right;
+    return head.next;
+}</code></pre>
 
 </details>
 
@@ -537,13 +657,15 @@ def merge_k_lists(lists):
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>if lo == hi:
+            <pre><code class="language-python" data-code-language="python">if lo == hi:
     return None
 mid = (lo + hi) // 2
-return TreeNode(nums[mid], build(lo, mid), build(mid + 1, hi))</code></pre>
+return TreeNode(nums[mid], build(lo, mid), build(mid + 1, hi))</code><code class="language-java" data-code-language="java">if (lo == hi) return null;
+int mid = lo + (hi - lo) / 2;
+return new TreeNode(nums[mid], build(nums, lo, mid), build(nums, mid + 1, hi));</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>class TreeNode:
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">class TreeNode:
     def __init__(self, val=0, left=None, right=None):
         self.val = val
         self.left = left
@@ -557,7 +679,15 @@ def sorted_array_to_bst(nums):
         mid = (lo + hi) // 2
         return TreeNode(nums[mid], build(lo, mid), build(mid + 1, hi))
 
-    return build(0, len(nums))</code></pre>
+    return build(0, len(nums))</code><code class="language-java" data-code-language="java">TreeNode sortedArrayToBST(int[] nums) {
+    return build(nums, 0, nums.length);
+}
+
+private TreeNode build(int[] nums, int lo, int hi) {
+    if (lo == hi) return null;
+    int mid = lo + (hi - lo) / 2;
+    return new TreeNode(nums[mid], build(nums, lo, mid), build(nums, mid + 1, hi));
+}</code></pre>
 
 </details>
 
@@ -633,7 +763,7 @@ def sorted_array_to_bst(nums):
       </article>
       <article id="reduce-and-conquer" data-lesson>
         <header class="chapter">
-          <p class="chapter-path">Recursive</p>
+          <p class="chapter-path">RE-递归</p>
           <h1>减治</h1>
           <p lang="en">Reduce and Conquer</p>
           <p>每一步只求解一个规模更小的同类问题，再用这一步的信息更新结果。减一常见于前缀与逐行构造。折半也只保留一个子问题，快速幂和二分查找都能用这条思路解释。</p>
@@ -646,12 +776,16 @@ def sorted_array_to_bst(nums):
             <li>写出最小输入的答案，或找到能提前停止的条件。</li>
             <li>确定从子问题回到当前答案的更新规则。只依赖前一步时，可以将递归改成迭代，仅保留后续仍需访问的信息。</li>
           </ol>
-          <pre><code class="language-text">solve(size):
+          <pre><code class="language-python" data-code-language="python">solve(size):
     if size == 0:
         return 初始结果
     smaller = solve(size - 1)
     return extend(smaller, size)
-</code></pre>
+</code><code class="language-java" data-code-language="java">Result solve(int size) {
+    if (size == 0) return baseCase();
+    Result smaller = solve(size - 1);
+    return extend(smaller, size);
+}</code></pre>
           <table>
             <thead>
             <tr>
@@ -700,23 +834,43 @@ def sorted_array_to_bst(nums):
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(len(digits) - 1, -1, -1):
+            <pre><code class="language-python" data-code-language="python">for i in range(len(digits) - 1, -1, -1):
     if digits[i] &lt; 9:
         digits[i] += 1
         return digits
     digits[i] = 0
 
-return [1] + digits</code></pre>
+return [1] + digits</code><code class="language-java" data-code-language="java">for (int i = digits.length - 1; i &gt;= 0; i--) {
+    if (digits[i] &lt; 9) {
+        digits[i]++;
+        return digits;
+    }
+    digits[i] = 0;
+}
+int[] result = new int[digits.length + 1];
+result[0] = 1;
+return result;</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def plus_one(digits):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def plus_one(digits):
     for i in range(len(digits) - 1, -1, -1):
         if digits[i] &lt; 9:
             digits[i] += 1
             return digits
         digits[i] = 0
 
-    return [1] + digits</code></pre>
+    return [1] + digits</code><code class="language-java" data-code-language="java">int[] plusOne(int[] digits) {
+    for (int i = digits.length - 1; i &gt;= 0; i--) {
+        if (digits[i] &lt; 9) {
+            digits[i]++;
+            return digits;
+        }
+        digits[i] = 0;
+    }
+    int[] result = new int[digits.length + 1];
+    result[0] = 1;
+    return result;
+}</code></pre>
 
 </details>
 
@@ -764,11 +918,13 @@ return [1] + digits</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for j in range(1, width - 1):
-    row[j] = previous[j - 1] + previous[j]</code></pre>
+            <pre><code class="language-python" data-code-language="python">for j in range(1, width - 1):
+    row[j] = previous[j - 1] + previous[j]</code><code class="language-java" data-code-language="java">for (int j = 1; j &lt; width - 1; j++) {
+    row.set(j, previous.get(j - 1) + previous.get(j));
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def generate(num_rows):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def generate(num_rows):
     triangle = []
     for width in range(1, num_rows + 1):
         row = [1] * width
@@ -777,14 +933,27 @@ return [1] + digits</code></pre>
             for j in range(1, width - 1):
                 row[j] = previous[j - 1] + previous[j]
         triangle.append(row)
-    return triangle</code></pre>
+    return triangle</code><code class="language-java" data-code-language="java">List&lt;List&lt;Integer&gt;&gt; generate(int numRows) {
+    List&lt;List&lt;Integer&gt;&gt; triangle = new ArrayList&lt;&gt;();
+    for (int width = 1; width &lt;= numRows; width++) {
+        List&lt;Integer&gt; row = new ArrayList&lt;&gt;(Collections.nCopies(width, 1));
+        if (!triangle.isEmpty()) {
+            List&lt;Integer&gt; previous = triangle.get(triangle.size() - 1);
+            for (int j = 1; j &lt; width - 1; j++) {
+                row.set(j, previous.get(j - 1) + previous.get(j));
+            }
+        }
+        triangle.add(row);
+    }
+    return triangle;
+}</code></pre>
 
 </details>
 
             <details class="problem-card-details">
               <summary>递归写法</summary>
               <p>让子调用返回前 <code>num_rows - 1</code> 行，追加新行后把同一个列表交给上一层。</p>
-              <pre><code>def generate_recursive(num_rows):
+              <pre><code class="language-python" data-code-language="python">def generate_recursive(num_rows):
     if num_rows == 0:
         return []
     triangle = generate_recursive(num_rows - 1)
@@ -792,7 +961,21 @@ return [1] + digits</code></pre>
     middle = [left + right for left, right in zip(previous, previous[1:])]
     row = [1, *middle, 1] if previous else [1]
     triangle.append(row)
-    return triangle</code></pre>
+    return triangle</code><code class="language-java" data-code-language="java">List&lt;List&lt;Integer&gt;&gt; generateRecursive(int numRows) {
+    if (numRows == 0) return new ArrayList&lt;&gt;();
+    List&lt;List&lt;Integer&gt;&gt; triangle = generateRecursive(numRows - 1);
+    List&lt;Integer&gt; row = new ArrayList&lt;&gt;();
+    row.add(1);
+    if (!triangle.isEmpty()) {
+        List&lt;Integer&gt; previous = triangle.get(triangle.size() - 1);
+        for (int j = 1; j &lt; previous.size(); j++) {
+            row.add(previous.get(j - 1) + previous.get(j));
+        }
+        row.add(1);
+    }
+    triangle.add(row);
+    return triangle;
+}</code></pre>
             </details>
 <aside class="problem-card-review" aria-labelledby="rc-problem-118-review">
   <h4 id="rc-problem-118-review">评述</h4>
@@ -825,17 +1008,29 @@ return [1] + digits</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for j in range(width - 2, 0, -1):
-    row[j] += row[j - 1]</code></pre>
+            <pre><code class="language-python" data-code-language="python">for j in range(width - 2, 0, -1):
+    row[j] += row[j - 1]</code><code class="language-java" data-code-language="java">for (int j = width - 2; j &gt;= 1; j--) {
+    row.set(j, row.get(j) + row.get(j - 1));
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def get_row(row_index):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def get_row(row_index):
     row = [1]
     for width in range(2, row_index + 2):
         row.append(1)
         for j in range(width - 2, 0, -1):
             row[j] += row[j - 1]
-    return row</code></pre>
+    return row</code><code class="language-java" data-code-language="java">List&lt;Integer&gt; getRow(int rowIndex) {
+    List&lt;Integer&gt; row = new ArrayList&lt;&gt;();
+    row.add(1);
+    for (int width = 2; width &lt;= rowIndex + 1; width++) {
+        row.add(1);
+        for (int j = width - 2; j &gt;= 1; j--) {
+            row.set(j, row.get(j) + row.get(j - 1));
+        }
+    }
+    return row;
+}</code></pre>
 
 </details>
 
@@ -897,8 +1092,8 @@ return [1] + digits</code></pre>
       </article>
       <article id="prerequisites" data-lesson>
         <header class="chapter">
-          <p class="chapter-path">Recursive / DP</p>
-          <h1>Prerequisites &amp; Ideology</h1>
+          <p class="chapter-path">RE-递归 / DP</p>
+          <h1>综述</h1>
           <p>把问题写成可以复用的子问题。相同的状态只求一次，再用已知结果推出答案。</p>
         </header>
         <section id="dp-recurrence" class="lesson-section" data-toc>
@@ -948,7 +1143,7 @@ return [1] + digits</code></pre>
       </nav>
       <article id="standard-dp" data-lesson data-lesson-group="methodology">
         <header class="chapter">
-          <p class="chapter-path">Recursive / DP / Methodology</p>
+          <p class="chapter-path">RE-递归 / DP / Methodology</p>
           <h1>Standard DP</h1>
           <p>用一个下标表示一个子问题，例如前 <code>i</code> 项、以 <code>i</code> 结尾，或目标金额 <code>i</code>。</p>
         </header>
@@ -1038,15 +1233,21 @@ return [1] + digits</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(2, n + 1):
-    dp[i] = dp[i - 1] + dp[i - 2]</code></pre>
+            <pre><code class="language-python" data-code-language="python">for i in range(2, n + 1):
+    dp[i] = dp[i - 1] + dp[i - 2]</code><code class="language-java" data-code-language="java">for (int i = 2; i &lt;= n; i++) dp[i] = dp[i - 1] + dp[i - 2];</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def fib(n):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def fib(n):
     dp = [0, 1] + [0] * max(0, n - 1)
     for i in range(2, n + 1):
         dp[i] = dp[i - 1] + dp[i - 2]
-    return dp[n]</code></pre>
+    return dp[n]</code><code class="language-java" data-code-language="java">int fib(int n) {
+    if (n &lt; 2) return n;
+    int[] dp = new int[n + 1];
+    dp[1] = 1;
+    for (int i = 2; i &lt;= n; i++) dp[i] = dp[i - 1] + dp[i - 2];
+    return dp[n];
+}</code></pre>
 
 </details>
 
@@ -1084,15 +1285,21 @@ return [1] + digits</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(2, n + 1):
-    dp[i] = dp[i - 1] + dp[i - 2]</code></pre>
+            <pre><code class="language-python" data-code-language="python">for i in range(2, n + 1):
+    dp[i] = dp[i - 1] + dp[i - 2]</code><code class="language-java" data-code-language="java">for (int i = 2; i &lt;= n; i++) dp[i] = dp[i - 1] + dp[i - 2];</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def climb_stairs(n):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def climb_stairs(n):
     dp = [1] * (n + 1)
     for i in range(2, n + 1):
         dp[i] = dp[i - 1] + dp[i - 2]
-    return dp[n]</code></pre>
+    return dp[n]</code><code class="language-java" data-code-language="java">int climbStairs(int n) {
+    if (n &lt; 2) return 1;
+    int[] dp = new int[n + 1];
+    dp[0] = dp[1] = 1;
+    for (int i = 2; i &lt;= n; i++) dp[i] = dp[i - 1] + dp[i - 2];
+    return dp[n];
+}</code></pre>
 
 </details>
 
@@ -1135,16 +1342,25 @@ return [1] + digits</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(2, n + 1):
-    dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2])</code></pre>
+            <pre><code class="language-python" data-code-language="python">for i in range(2, n + 1):
+    dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2])</code><code class="language-java" data-code-language="java">for (int i = 2; i &lt;= n; i++) {
+    dp[i] = Math.min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2]);
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def min_cost_climbing_stairs(cost):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def min_cost_climbing_stairs(cost):
     n = len(cost)
     dp = [0] * (n + 1)
     for i in range(2, n + 1):
         dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2])
-    return dp[n]</code></pre>
+    return dp[n]</code><code class="language-java" data-code-language="java">int minCostClimbingStairs(int[] cost) {
+    int n = cost.length;
+    int[] dp = new int[n + 1];
+    for (int i = 2; i &lt;= n; i++) {
+        dp[i] = Math.min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2]);
+    }
+    return dp[n];
+}</code></pre>
 
 </details>
 
@@ -1183,17 +1399,28 @@ return [1] + digits</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(2, len(nums) + 1):
-    dp[i] = max(dp[i - 1], dp[i - 2] + nums[i - 1])</code></pre>
+            <pre><code class="language-python" data-code-language="python">for i in range(2, len(nums) + 1):
+    dp[i] = max(dp[i - 1], dp[i - 2] + nums[i - 1])</code><code class="language-java" data-code-language="java">for (int i = 2; i &lt;= n; i++) {
+    dp[i] = Math.max(dp[i - 1], dp[i - 2] + nums[i - 1]);
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def rob(nums):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def rob(nums):
     dp = [0] * (len(nums) + 1)
     if nums:
         dp[1] = nums[0]
     for i in range(2, len(nums) + 1):
         dp[i] = max(dp[i - 1], dp[i - 2] + nums[i - 1])
-    return dp[-1]</code></pre>
+    return dp[-1]</code><code class="language-java" data-code-language="java">int rob(int[] nums) {
+    int n = nums.length;
+    if (n == 0) return 0;
+    int[] dp = new int[n + 1];
+    dp[1] = nums[0];
+    for (int i = 2; i &lt;= n; i++) {
+        dp[i] = Math.max(dp[i - 1], dp[i - 2] + nums[i - 1]);
+    }
+    return dp[n];
+}</code></pre>
 
 </details>
 
@@ -1233,20 +1460,38 @@ return [1] + digits</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>if s[i - 1] != "0":
+            <pre><code class="language-python" data-code-language="python">if s[i - 1] != "0":
     dp[i] += dp[i - 1]
 if i &gt;= 2 and 10 &lt;= int(s[i - 2:i]) &lt;= 26:
-    dp[i] += dp[i - 2]</code></pre>
+    dp[i] += dp[i - 2]</code><code class="language-java" data-code-language="java">char current = s.charAt(i - 1);
+if (current != '0') dp[i] += dp[i - 1];
+if (i &gt;= 2) {
+    int two = 10 * (s.charAt(i - 2) - '0') + current - '0';
+    if (10 &lt;= two &amp;&amp; two &lt;= 26) dp[i] += dp[i - 2];
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def num_decodings(s):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def num_decodings(s):
     dp = [1] + [0] * len(s)
     for i in range(1, len(s) + 1):
         if s[i - 1] != "0":
             dp[i] += dp[i - 1]
         if i &gt;= 2 and 10 &lt;= int(s[i - 2:i]) &lt;= 26:
             dp[i] += dp[i - 2]
-    return dp[-1]</code></pre>
+    return dp[-1]</code><code class="language-java" data-code-language="java">int numDecodings(String s) {
+    int n = s.length();
+    int[] dp = new int[n + 1];
+    dp[0] = 1;
+    for (int i = 1; i &lt;= n; i++) {
+        char current = s.charAt(i - 1);
+        if (current != '0') dp[i] += dp[i - 1];
+        if (i &gt;= 2) {
+            int two = 10 * (s.charAt(i - 2) - '0') + current - '0';
+            if (10 &lt;= two &amp;&amp; two &lt;= 26) dp[i] += dp[i - 2];
+        }
+    }
+    return dp[n];
+}</code></pre>
 
 </details>
 
@@ -1292,19 +1537,32 @@ if i &gt;= 2 and 10 &lt;= int(s[i - 2:i]) &lt;= 26:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for coin in coins:
+            <pre><code class="language-python" data-code-language="python">for coin in coins:
     if coin &lt;= total:
-        dp[total] = min(dp[total], dp[total - coin] + 1)</code></pre>
+        dp[total] = min(dp[total], dp[total - coin] + 1)</code><code class="language-java" data-code-language="java">for (int coin : coins) {
+    if (coin &lt;= total) dp[total] = Math.min(dp[total], dp[total - coin] + 1);
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def coin_change(coins, amount):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def coin_change(coins, amount):
     unreachable = amount + 1
     dp = [0] + [unreachable] * amount
     for total in range(1, amount + 1):
         for coin in coins:
             if coin &lt;= total:
                 dp[total] = min(dp[total], dp[total - coin] + 1)
-    return dp[amount] if dp[amount] != unreachable else -1</code></pre>
+    return dp[amount] if dp[amount] != unreachable else -1</code><code class="language-java" data-code-language="java">int coinChange(int[] coins, int amount) {
+    int unreachable = amount + 1;
+    int[] dp = new int[amount + 1];
+    Arrays.fill(dp, unreachable);
+    dp[0] = 0;
+    for (int total = 1; total &lt;= amount; total++) {
+        for (int coin : coins) {
+            if (coin &lt;= total) dp[total] = Math.min(dp[total], dp[total - coin] + 1);
+        }
+    }
+    return dp[amount] == unreachable ? -1 : dp[amount];
+}</code></pre>
 
 </details>
 
@@ -1343,13 +1601,16 @@ if i &gt;= 2 and 10 &lt;= int(s[i - 2:i]) &lt;= 26:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for square in squares:
+            <pre><code class="language-python" data-code-language="python">for square in squares:
     if square &gt; total:
         break
-    dp[total] = min(dp[total], dp[total - square] + 1)</code></pre>
+    dp[total] = min(dp[total], dp[total - square] + 1)</code><code class="language-java" data-code-language="java">for (int i = 1; i &lt;= total / i; i++) {
+    int square = i * i;
+    dp[total] = Math.min(dp[total], dp[total - square] + 1);
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def num_squares(n):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def num_squares(n):
     from math import isqrt
     dp = [0] + [n + 1] * n
     squares = [i * i for i in range(1, isqrt(n) + 1)]
@@ -1358,7 +1619,18 @@ if i &gt;= 2 and 10 &lt;= int(s[i - 2:i]) &lt;= 26:
             if square &gt; total:
                 break
             dp[total] = min(dp[total], dp[total - square] + 1)
-    return dp[n]</code></pre>
+    return dp[n]</code><code class="language-java" data-code-language="java">int numSquares(int n) {
+    int[] dp = new int[n + 1];
+    Arrays.fill(dp, n + 1);
+    dp[0] = 0;
+    for (int total = 1; total &lt;= n; total++) {
+        for (int i = 1; i &lt;= total / i; i++) {
+            int square = i * i;
+            dp[total] = Math.min(dp[total], dp[total - square] + 1);
+        }
+    }
+    return dp[n];
+}</code></pre>
 
 </details>
 
@@ -1396,19 +1668,32 @@ if i &gt;= 2 and 10 &lt;= int(s[i - 2:i]) &lt;= 26:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for total in range(1, target + 1):
+            <pre><code class="language-python" data-code-language="python">for total in range(1, target + 1):
     for num in nums:
         if num &lt;= total:
-            dp[total] += dp[total - num]</code></pre>
+            dp[total] += dp[total - num]</code><code class="language-java" data-code-language="java">for (int total = 1; total &lt;= target; total++) {
+    for (int num : nums) {
+        if (num &lt;= total) dp[total] += dp[total - num];
+    }
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def combination_sum(nums, target):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def combination_sum(nums, target):
     dp = [1] + [0] * target
     for total in range(1, target + 1):
         for num in nums:
             if num &lt;= total:
                 dp[total] += dp[total - num]
-    return dp[target]</code></pre>
+    return dp[target]</code><code class="language-java" data-code-language="java">int combinationSum4(int[] nums, int target) {
+    int[] dp = new int[target + 1];
+    dp[0] = 1;
+    for (int total = 1; total &lt;= target; total++) {
+        for (int num : nums) {
+            if (num &lt;= total) dp[total] += dp[total - num];
+        }
+    }
+    return dp[target];
+}</code></pre>
 
 </details>
 
@@ -1451,19 +1736,32 @@ if i &gt;= 2 and 10 &lt;= int(s[i - 2:i]) &lt;= 26:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i, end in enumerate(nums):
+            <pre><code class="language-python" data-code-language="python">for i, end in enumerate(nums):
     for j in range(i):
         if nums[j] &lt; end:
-            dp[i] = max(dp[i], dp[j] + 1)</code></pre>
+            dp[i] = max(dp[i], dp[j] + 1)</code><code class="language-java" data-code-language="java">for (int i = 0; i &lt; nums.length; i++) {
+    for (int j = 0; j &lt; i; j++) {
+        if (nums[j] &lt; nums[i]) dp[i] = Math.max(dp[i], dp[j] + 1);
+    }
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def length_of_lis(nums):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def length_of_lis(nums):
     dp = [1] * len(nums)
     for i, end in enumerate(nums):
         for j in range(i):
             if nums[j] &lt; end:
                 dp[i] = max(dp[i], dp[j] + 1)
-    return max(dp, default=0)</code></pre>
+    return max(dp, default=0)</code><code class="language-java" data-code-language="java">int lengthOfLIS(int[] nums) {
+    int[] dp = new int[nums.length];
+    Arrays.fill(dp, 1);
+    for (int i = 0; i &lt; nums.length; i++) {
+        for (int j = 0; j &lt; i; j++) {
+            if (nums[j] &lt; nums[i]) dp[i] = Math.max(dp[i], dp[j] + 1);
+        }
+    }
+    return Arrays.stream(dp).max().orElse(0);
+}</code></pre>
 
 </details>
 
@@ -1503,21 +1801,39 @@ if i &gt;= 2 and 10 &lt;= int(s[i - 2:i]) &lt;= 26:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for value in range(2, n + 1):
+            <pre><code class="language-python" data-code-language="python">for value in range(2, n + 1):
     dp[value] = any(
         value % move == 0 and not dp[value - move]
         for move in range(1, value)
-    )</code></pre>
+    )</code><code class="language-java" data-code-language="java">for (int value = 2; value &lt;= n; value++) {
+    for (int move = 1; move &lt; value; move++) {
+        if (value % move == 0 &amp;&amp; !dp[value - move]) {
+            dp[value] = true;
+            break;
+        }
+    }
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def divisor_game(n):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def divisor_game(n):
     dp = [False] * (n + 1)
     for value in range(2, n + 1):
         dp[value] = any(
             value % move == 0 and not dp[value - move]
             for move in range(1, value)
         )
-    return dp[n]</code></pre>
+    return dp[n]</code><code class="language-java" data-code-language="java">boolean divisorGame(int n) {
+    boolean[] dp = new boolean[n + 1];
+    for (int value = 2; value &lt;= n; value++) {
+        for (int move = 1; move &lt; value; move++) {
+            if (value % move == 0 &amp;&amp; !dp[value - move]) {
+                dp[value] = true;
+                break;
+            }
+        }
+    }
+    return dp[n];
+}</code></pre>
 
 </details>
 
@@ -1555,14 +1871,21 @@ if i &gt;= 2 and 10 &lt;= int(s[i - 2:i]) &lt;= 26:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i, end in enumerate(nums):
+            <pre><code class="language-python" data-code-language="python">for i, end in enumerate(nums):
     for j in range(i):
         if end % nums[j] == 0 and dp[j] + 1 &gt; dp[i]:
             dp[i] = dp[j] + 1
-            prev[i] = j</code></pre>
+            prev[i] = j</code><code class="language-java" data-code-language="java">for (int i = 0; i &lt; n; i++) {
+    for (int j = 0; j &lt; i; j++) {
+        if (nums[i] % nums[j] == 0 &amp;&amp; dp[j] + 1 &gt; dp[i]) {
+            dp[i] = dp[j] + 1;
+            prev[i] = j;
+        }
+    }
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def largest_divisible_subset(nums):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def largest_divisible_subset(nums):
     if not nums:
         return []
     nums = sorted(nums)
@@ -1578,7 +1901,31 @@ if i &gt;= 2 and 10 &lt;= int(s[i - 2:i]) &lt;= 26:
     while index != -1:
         subset.append(nums[index])
         index = prev[index]
-    return subset[::-1]</code></pre>
+    return subset[::-1]</code><code class="language-java" data-code-language="java">List&lt;Integer&gt; largestDivisibleSubset(int[] nums) {
+    int n = nums.length;
+    List&lt;Integer&gt; subset = new ArrayList&lt;&gt;();
+    if (n == 0) return subset;
+    nums = nums.clone();
+    Arrays.sort(nums);
+    int[] dp = new int[n], prev = new int[n];
+    Arrays.fill(dp, 1);
+    Arrays.fill(prev, -1);
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; i; j++) {
+            if (nums[i] % nums[j] == 0 &amp;&amp; dp[j] + 1 &gt; dp[i]) {
+                dp[i] = dp[j] + 1;
+                prev[i] = j;
+            }
+        }
+    }
+    int index = 0;
+    for (int i = 1; i &lt; n; i++) {
+        if (dp[i] &gt; dp[index]) index = i;
+    }
+    for (; index != -1; index = prev[index]) subset.add(nums[index]);
+    Collections.reverse(subset);
+    return subset;
+}</code></pre>
 
 </details>
 
@@ -1624,17 +1971,33 @@ if i &gt;= 2 and 10 &lt;= int(s[i - 2:i]) &lt;= 26:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>if mode == "bounded":
+            <pre><code class="language-python" data-code-language="python">if mode == "bounded":
     dp[i] = any(
         len(word) &lt;= i and dp[i - len(word)] and s.startswith(word, i - len(word))
         for word in words
     )
 else:
     start = max(0, i - max_word_len) if mode == "hybrid" else 0
-    dp[i] = any(dp[j] and s[j:i] in word_set for j in range(start, i))</code></pre>
+    dp[i] = any(dp[j] and s[j:i] in word_set for j in range(start, i))</code><code class="language-java" data-code-language="java">if ("bounded".equals(mode)) {
+    for (String word : words) {
+        int start = i - word.length();
+        if (start &gt;= 0 &amp;&amp; dp[start] &amp;&amp; s.startsWith(word, start)) {
+            dp[i] = true;
+            break;
+        }
+    }
+} else {
+    int start = "hybrid".equals(mode) ? Math.max(0, i - maxWordLength) : 0;
+    for (int j = start; j &lt; i; j++) {
+        if (dp[j] &amp;&amp; wordSet.contains(s.substring(j, i))) {
+            dp[i] = true;
+            break;
+        }
+    }
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def word_break(s, words, mode="hybrid"):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def word_break(s, words, mode="hybrid"):
     word_set = set(words)
     max_word_len = max(map(len, words), default=0)
     dp = [True] + [False] * len(s)
@@ -1647,7 +2010,36 @@ else:
         else:
             start = max(0, i - max_word_len) if mode == "hybrid" else 0
             dp[i] = any(dp[j] and s[j:i] in word_set for j in range(start, i))
-    return dp[-1]</code></pre>
+    return dp[-1]</code><code class="language-java" data-code-language="java">boolean wordBreak(String s, List&lt;String&gt; words) {
+    return wordBreak(s, words, "hybrid");
+}
+
+boolean wordBreak(String s, List&lt;String&gt; words, String mode) {
+    Set&lt;String&gt; wordSet = new HashSet&lt;&gt;(words);
+    int maxWordLength = words.stream().mapToInt(String::length).max().orElse(0);
+    boolean[] dp = new boolean[s.length() + 1];
+    dp[0] = true;
+    for (int i = 1; i &lt;= s.length(); i++) {
+        if ("bounded".equals(mode)) {
+            for (String word : words) {
+                int start = i - word.length();
+                if (start &gt;= 0 &amp;&amp; dp[start] &amp;&amp; s.startsWith(word, start)) {
+                    dp[i] = true;
+                    break;
+                }
+            }
+        } else {
+            int start = "hybrid".equals(mode) ? Math.max(0, i - maxWordLength) : 0;
+            for (int j = start; j &lt; i; j++) {
+                if (dp[j] &amp;&amp; wordSet.contains(s.substring(j, i))) {
+                    dp[i] = true;
+                    break;
+                }
+            }
+        }
+    }
+    return dp[s.length()];
+}</code></pre>
 
 </details>
 
@@ -1689,15 +2081,19 @@ else:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(1, n + 1):
-    dp[i] = dp[i // 2] + i % 2</code></pre>
+            <pre><code class="language-python" data-code-language="python">for i in range(1, n + 1):
+    dp[i] = dp[i // 2] + i % 2</code><code class="language-java" data-code-language="java">for (int i = 1; i &lt;= n; i++) dp[i] = dp[i / 2] + i % 2;</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def count_bits(n):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def count_bits(n):
     dp = [0] * (n + 1)
     for i in range(1, n + 1):
         dp[i] = dp[i // 2] + i % 2
-    return dp</code></pre>
+    return dp</code><code class="language-java" data-code-language="java">int[] countBits(int n) {
+    int[] dp = new int[n + 1];
+    for (int i = 1; i &lt;= n; i++) dp[i] = dp[i / 2] + i % 2;
+    return dp;
+}</code></pre>
 
 </details>
 
@@ -1769,7 +2165,7 @@ else:
       </article>
       <article id="2d-dp" data-lesson data-lesson-group="methodology">
         <header class="chapter">
-          <p class="chapter-path">Recursive / DP / Methodology</p>
+          <p class="chapter-path">RE-递归 / DP / Methodology</p>
           <h1>2D DP</h1>
           <p>原笔记在这个主题下讨论两种情况。可以在同一位置维护多个状态或统计量，也可以用两个下标定位一个子问题。</p>
         </header>
@@ -1803,15 +2199,22 @@ else:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for red_cost, green_cost, blue_cost in costs:
+            <pre><code class="language-python" data-code-language="python">for red_cost, green_cost, blue_cost in costs:
     red, green, blue = (
         red_cost + min(green, blue),
         green_cost + min(red, blue),
         blue_cost + min(red, green),
-    )</code></pre>
+    )</code><code class="language-java" data-code-language="java">for (int[] cost : costs) {
+    int nextRed = cost[0] + Math.min(green, blue);
+    int nextGreen = cost[1] + Math.min(red, blue);
+    int nextBlue = cost[2] + Math.min(red, green);
+    red = nextRed;
+    green = nextGreen;
+    blue = nextBlue;
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def min_paint_cost(costs):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def min_paint_cost(costs):
     red = green = blue = 0
     for red_cost, green_cost, blue_cost in costs:
         red, green, blue = (
@@ -1819,7 +2222,18 @@ else:
             green_cost + min(red, blue),
             blue_cost + min(red, green),
         )
-    return min(red, green, blue)</code></pre>
+    return min(red, green, blue)</code><code class="language-java" data-code-language="java">int minCost(int[][] costs) {
+    int red = 0, green = 0, blue = 0;
+    for (int[] cost : costs) {
+        int nextRed = cost[0] + Math.min(green, blue);
+        int nextGreen = cost[1] + Math.min(red, blue);
+        int nextBlue = cost[2] + Math.min(red, green);
+        red = nextRed;
+        green = nextGreen;
+        blue = nextBlue;
+    }
+    return Math.min(red, Math.min(green, blue));
+}</code></pre>
 
 </details>
 
@@ -1857,17 +2271,26 @@ else:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for j in range(i):
+            <pre><code class="language-python" data-code-language="python">for j in range(i):
     if nums[j] &gt;= end:
         continue
     candidate = length[j] + 1
     if candidate &gt; length[i]:
         length[i], count[i] = candidate, count[j]
     elif candidate == length[i]:
-        count[i] += count[j]</code></pre>
+        count[i] += count[j]</code><code class="language-java" data-code-language="java">for (int j = 0; j &lt; i; j++) {
+    if (nums[j] &gt;= nums[i]) continue;
+    int candidate = length[j] + 1;
+    if (candidate &gt; length[i]) {
+        length[i] = candidate;
+        count[i] = count[j];
+    } else if (candidate == length[i]) {
+        count[i] += count[j];
+    }
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def number_of_lis(nums):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def number_of_lis(nums):
     length = [1] * len(nums)
     count = [1] * len(nums)
     for i, end in enumerate(nums):
@@ -1880,7 +2303,30 @@ else:
             elif candidate == length[i]:
                 count[i] += count[j]
     longest = max(length, default=0)
-    return sum(ways for size, ways in zip(length, count) if size == longest)</code></pre>
+    return sum(ways for size, ways in zip(length, count) if size == longest)</code><code class="language-java" data-code-language="java">int findNumberOfLIS(int[] nums) {
+    int n = nums.length, longest = 0;
+    int[] length = new int[n], count = new int[n];
+    Arrays.fill(length, 1);
+    Arrays.fill(count, 1);
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; i; j++) {
+            if (nums[j] &gt;= nums[i]) continue;
+            int candidate = length[j] + 1;
+            if (candidate &gt; length[i]) {
+                length[i] = candidate;
+                count[i] = count[j];
+            } else if (candidate == length[i]) {
+                count[i] += count[j];
+            }
+        }
+        longest = Math.max(longest, length[i]);
+    }
+    int ways = 0;
+    for (int i = 0; i &lt; n; i++) {
+        if (length[i] == longest) ways += count[i];
+    }
+    return ways;
+}</code></pre>
 
 </details>
 
@@ -1934,17 +2380,31 @@ else:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for row in range(1, rows):
+            <pre><code class="language-python" data-code-language="python">for row in range(1, rows):
     for col in range(1, cols):
-        dp[row][col] = dp[row - 1][col] + dp[row][col - 1]</code></pre>
+        dp[row][col] = dp[row - 1][col] + dp[row][col - 1]</code><code class="language-java" data-code-language="java">for (int row = 1; row &lt; rows; row++) {
+    for (int col = 1; col &lt; cols; col++) {
+        dp[row][col] = dp[row - 1][col] + dp[row][col - 1];
+    }
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def unique_paths(rows, cols):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def unique_paths(rows, cols):
     dp = [[1] * cols for _ in range(rows)]
     for row in range(1, rows):
         for col in range(1, cols):
             dp[row][col] = dp[row - 1][col] + dp[row][col - 1]
-    return dp[-1][-1]</code></pre>
+    return dp[-1][-1]</code><code class="language-java" data-code-language="java">int uniquePaths(int rows, int cols) {
+    int[][] dp = new int[rows][cols];
+    Arrays.fill(dp[0], 1);
+    for (int row = 1; row &lt; rows; row++) dp[row][0] = 1;
+    for (int row = 1; row &lt; rows; row++) {
+        for (int col = 1; col &lt; cols; col++) {
+            dp[row][col] = dp[row - 1][col] + dp[row][col - 1];
+        }
+    }
+    return dp[rows - 1][cols - 1];
+}</code></pre>
 
 </details>
 
@@ -1982,15 +2442,23 @@ else:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for row in grid:
+            <pre><code class="language-python" data-code-language="python">for row in grid:
     for col, blocked in enumerate(row):
         if blocked:
             dp[col] = 0
         elif col &gt; 0:
-            dp[col] += dp[col - 1]</code></pre>
+            dp[col] += dp[col - 1]</code><code class="language-java" data-code-language="java">for (int[] row : grid) {
+    for (int col = 0; col &lt; row.length; col++) {
+        if (row[col] == 1) {
+            dp[col] = 0;
+        } else if (col &gt; 0) {
+            dp[col] += dp[col - 1];
+        }
+    }
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def paths_with_obstacles(grid):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def paths_with_obstacles(grid):
     dp = [1] + [0] * (len(grid[0]) - 1)
     for row in grid:
         for col, blocked in enumerate(row):
@@ -1998,7 +2466,20 @@ else:
                 dp[col] = 0
             elif col &gt; 0:
                 dp[col] += dp[col - 1]
-    return dp[-1]</code></pre>
+    return dp[-1]</code><code class="language-java" data-code-language="java">int uniquePathsWithObstacles(int[][] grid) {
+    int[] dp = new int[grid[0].length];
+    dp[0] = 1;
+    for (int[] row : grid) {
+        for (int col = 0; col &lt; row.length; col++) {
+            if (row[col] == 1) {
+                dp[col] = 0;
+            } else if (col &gt; 0) {
+                dp[col] += dp[col - 1];
+            }
+        }
+    }
+    return dp[dp.length - 1];
+}</code></pre>
 
 </details>
 
@@ -2036,12 +2517,16 @@ else:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>if value == "1":
+            <pre><code class="language-python" data-code-language="python">if value == "1":
     dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])
-    longest = max(longest, dp[i][j])</code></pre>
+    longest = max(longest, dp[i][j])</code><code class="language-java" data-code-language="java">if (matrix[i - 1][j - 1] == '1') {
+    dp[i][j] = 1 + Math.min(dp[i - 1][j - 1],
+            Math.min(dp[i - 1][j], dp[i][j - 1]));
+    longest = Math.max(longest, dp[i][j]);
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def maximal_square(matrix):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def maximal_square(matrix):
     rows, cols = len(matrix), len(matrix[0])
     dp = [[0] * (cols + 1) for _ in range(rows + 1)]
     longest = 0
@@ -2050,7 +2535,21 @@ else:
             if value == "1":
                 dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])
                 longest = max(longest, dp[i][j])
-    return longest * longest</code></pre>
+    return longest * longest</code><code class="language-java" data-code-language="java">int maximalSquare(char[][] matrix) {
+    int rows = matrix.length, cols = matrix[0].length;
+    int[][] dp = new int[rows + 1][cols + 1];
+    int longest = 0;
+    for (int i = 1; i &lt;= rows; i++) {
+        for (int j = 1; j &lt;= cols; j++) {
+            if (matrix[i - 1][j - 1] == '1') {
+                dp[i][j] = 1 + Math.min(dp[i - 1][j - 1],
+                        Math.min(dp[i - 1][j], dp[i][j - 1]));
+                longest = Math.max(longest, dp[i][j]);
+            }
+        }
+    }
+    return longest * longest;
+}</code></pre>
 
 </details>
 
@@ -2088,13 +2587,18 @@ else:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            <pre><code class="language-python" data-code-language="python">for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
     r, c = row + dr, col + dc
     if 0 &lt;= r &lt; rows and 0 &lt;= c &lt; cols and matrix[r][c] &gt; value:
-        dp[row][col] = max(dp[row][col], 1 + dp[r][c])</code></pre>
+        dp[row][col] = max(dp[row][col], 1 + dp[r][c])</code><code class="language-java" data-code-language="java">for (int[] direction : directions) {
+    int r = row + direction[0], c = col + direction[1];
+    if (0 &lt;= r &amp;&amp; r &lt; rows &amp;&amp; 0 &lt;= c &amp;&amp; c &lt; cols &amp;&amp; matrix[r][c] &gt; value) {
+        dp[row][col] = Math.max(dp[row][col], 1 + dp[r][c]);
+    }
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def longest_increasing_path(matrix):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def longest_increasing_path(matrix):
     rows, cols = len(matrix), len(matrix[0])
     cells = sorted(
         ((matrix[r][c], r, c) for r in range(rows) for c in range(cols)),
@@ -2106,7 +2610,29 @@ else:
             r, c = row + dr, col + dc
             if 0 &lt;= r &lt; rows and 0 &lt;= c &lt; cols and matrix[r][c] &gt; value:
                 dp[row][col] = max(dp[row][col], 1 + dp[r][c])
-    return max(map(max, dp))</code></pre>
+    return max(map(max, dp))</code><code class="language-java" data-code-language="java">int longestIncreasingPath(int[][] matrix) {
+    int rows = matrix.length, cols = matrix[0].length;
+    int[][] dp = new int[rows][cols];
+    List&lt;int[]&gt; cells = new ArrayList&lt;&gt;();
+    for (int r = 0; r &lt; rows; r++) {
+        for (int c = 0; c &lt; cols; c++) cells.add(new int[] {r, c});
+    }
+    cells.sort((a, b) -&gt; Integer.compare(matrix[b[0]][b[1]], matrix[a[0]][a[1]]));
+    int[][] directions = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
+    int best = 0;
+    for (int[] cell : cells) {
+        int row = cell[0], col = cell[1], value = matrix[row][col];
+        dp[row][col] = 1;
+        for (int[] direction : directions) {
+            int r = row + direction[0], c = col + direction[1];
+            if (0 &lt;= r &amp;&amp; r &lt; rows &amp;&amp; 0 &lt;= c &amp;&amp; c &lt; cols &amp;&amp; matrix[r][c] &gt; value) {
+                dp[row][col] = Math.max(dp[row][col], 1 + dp[r][c]);
+            }
+        }
+        best = Math.max(best, dp[row][col]);
+    }
+    return best;
+}</code></pre>
 
 </details>
 
@@ -2148,13 +2674,18 @@ else:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>if a == b:
+            <pre><code class="language-python" data-code-language="python">if a == b:
     dp[i][j] = dp[i - 1][j - 1]
 else:
-    dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])</code></pre>
+    dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])</code><code class="language-java" data-code-language="java">if (source.charAt(i - 1) == target.charAt(j - 1)) {
+    dp[i][j] = dp[i - 1][j - 1];
+} else {
+    dp[i][j] = 1 + Math.min(dp[i - 1][j - 1],
+            Math.min(dp[i - 1][j], dp[i][j - 1]));
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def edit_distance(source, target):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def edit_distance(source, target):
     m, n = len(source), len(target)
     dp = [list(range(n + 1))] + [[i] + [0] * n for i in range(1, m + 1)]
     for i, a in enumerate(source, 1):
@@ -2163,7 +2694,23 @@ else:
                 dp[i][j] = dp[i - 1][j - 1]
             else:
                 dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])
-    return dp[m][n]</code></pre>
+    return dp[m][n]</code><code class="language-java" data-code-language="java">int minDistance(String source, String target) {
+    int m = source.length(), n = target.length();
+    int[][] dp = new int[m + 1][n + 1];
+    for (int i = 0; i &lt;= m; i++) dp[i][0] = i;
+    for (int j = 0; j &lt;= n; j++) dp[0][j] = j;
+    for (int i = 1; i &lt;= m; i++) {
+        for (int j = 1; j &lt;= n; j++) {
+            if (source.charAt(i - 1) == target.charAt(j - 1)) {
+                dp[i][j] = dp[i - 1][j - 1];
+            } else {
+                dp[i][j] = 1 + Math.min(dp[i - 1][j - 1],
+                        Math.min(dp[i - 1][j], dp[i][j - 1]));
+            }
+        }
+    }
+    return dp[m][n];
+}</code></pre>
 
 </details>
 
@@ -2201,18 +2748,29 @@ else:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>dp[i][j] = dp[i - 1][j - 1] + 1 if x == y else 0
-best = max(best, dp[i][j])</code></pre>
+            <pre><code class="language-python" data-code-language="python">dp[i][j] = dp[i - 1][j - 1] + 1 if x == y else 0
+best = max(best, dp[i][j])</code><code class="language-java" data-code-language="java">dp[i][j] = a[i - 1] == b[j - 1] ? dp[i - 1][j - 1] + 1 : 0;
+best = Math.max(best, dp[i][j]);</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def repeated_subarray(a, b):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def repeated_subarray(a, b):
     dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
     best = 0
     for i, x in enumerate(a, 1):
         for j, y in enumerate(b, 1):
             dp[i][j] = dp[i - 1][j - 1] + 1 if x == y else 0
             best = max(best, dp[i][j])
-    return best</code></pre>
+    return best</code><code class="language-java" data-code-language="java">int findLength(int[] a, int[] b) {
+    int[][] dp = new int[a.length + 1][b.length + 1];
+    int best = 0;
+    for (int i = 1; i &lt;= a.length; i++) {
+        for (int j = 1; j &lt;= b.length; j++) {
+            dp[i][j] = a[i - 1] == b[j - 1] ? dp[i - 1][j - 1] + 1 : 0;
+            best = Math.max(best, dp[i][j]);
+        }
+    }
+    return best;
+}</code></pre>
 
 </details>
 
@@ -2250,13 +2808,17 @@ best = max(best, dp[i][j])</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>if x == y:
+            <pre><code class="language-python" data-code-language="python">if x == y:
     dp[i][j] = 1 + dp[i - 1][j - 1]
 else:
-    dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])</code></pre>
+    dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])</code><code class="language-java" data-code-language="java">if (a.charAt(i - 1) == b.charAt(j - 1)) {
+    dp[i][j] = 1 + dp[i - 1][j - 1];
+} else {
+    dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def lcs_length(a, b):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def lcs_length(a, b):
     dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
     for i, x in enumerate(a, 1):
         for j, y in enumerate(b, 1):
@@ -2264,7 +2826,20 @@ else:
                 dp[i][j] = 1 + dp[i - 1][j - 1]
             else:
                 dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
-    return dp[-1][-1]</code></pre>
+    return dp[-1][-1]</code><code class="language-java" data-code-language="java">int longestCommonSubsequence(String a, String b) {
+    int m = a.length(), n = b.length();
+    int[][] dp = new int[m + 1][n + 1];
+    for (int i = 1; i &lt;= m; i++) {
+        for (int j = 1; j &lt;= n; j++) {
+            if (a.charAt(i - 1) == b.charAt(j - 1)) {
+                dp[i][j] = 1 + dp[i - 1][j - 1];
+            } else {
+                dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+            }
+        }
+    }
+    return dp[m][n];
+}</code></pre>
 
 </details>
 
@@ -2302,11 +2877,12 @@ else:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>kept = dp[m][n]
-return (m - kept) + (n - kept)</code></pre>
+            <pre><code class="language-python" data-code-language="python">kept = dp[m][n]
+return (m - kept) + (n - kept)</code><code class="language-java" data-code-language="java">int kept = dp[m][n];
+return (m - kept) + (n - kept);</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def min_deletions(a, b):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def min_deletions(a, b):
     m, n = len(a), len(b)
     dp = [[0] * (n + 1) for _ in range(m + 1)]
     for i, x in enumerate(a, 1):
@@ -2315,7 +2891,19 @@ return (m - kept) + (n - kept)</code></pre>
                         else max(dp[i - 1][j], dp[i][j - 1]))
     kept = dp[m][n]
     return (m - kept) + (n - kept)
-</code></pre>
+</code><code class="language-java" data-code-language="java">int minDistance(String a, String b) {
+    int m = a.length(), n = b.length();
+    int[][] dp = new int[m + 1][n + 1];
+    for (int i = 1; i &lt;= m; i++) {
+        for (int j = 1; j &lt;= n; j++) {
+            dp[i][j] = a.charAt(i - 1) == b.charAt(j - 1)
+                    ? 1 + dp[i - 1][j - 1]
+                    : Math.max(dp[i - 1][j], dp[i][j - 1]);
+        }
+    }
+    int kept = dp[m][n];
+    return (m - kept) + (n - kept);
+}</code></pre>
 
 </details>
 
@@ -2354,13 +2942,16 @@ return (m - kept) + (n - kept)</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>last = target[i + j - 1]
+            <pre><code class="language-python" data-code-language="python">last = target[i + j - 1]
 from_a = i &gt; 0 and dp[i - 1][j] and a[i - 1] == last
 from_b = j &gt; 0 and dp[i][j - 1] and b[j - 1] == last
-dp[i][j] = from_a or from_b</code></pre>
+dp[i][j] = from_a or from_b</code><code class="language-java" data-code-language="java">char last = target.charAt(i + j - 1);
+boolean fromA = i &gt; 0 &amp;&amp; dp[i - 1][j] &amp;&amp; a.charAt(i - 1) == last;
+boolean fromB = j &gt; 0 &amp;&amp; dp[i][j - 1] &amp;&amp; b.charAt(j - 1) == last;
+dp[i][j] = fromA || fromB;</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def is_interleave(a, b, target):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def is_interleave(a, b, target):
     m, n = len(a), len(b)
     if m + n != len(target):
         return False
@@ -2374,7 +2965,22 @@ dp[i][j] = from_a or from_b</code></pre>
             from_a = i &gt; 0 and dp[i - 1][j] and a[i - 1] == last
             from_b = j &gt; 0 and dp[i][j - 1] and b[j - 1] == last
             dp[i][j] = from_a or from_b
-    return dp[m][n]</code></pre>
+    return dp[m][n]</code><code class="language-java" data-code-language="java">boolean isInterleave(String a, String b, String target) {
+    int m = a.length(), n = b.length();
+    if (m + n != target.length()) return false;
+    boolean[][] dp = new boolean[m + 1][n + 1];
+    dp[0][0] = true;
+    for (int i = 0; i &lt;= m; i++) {
+        for (int j = 0; j &lt;= n; j++) {
+            if (i == 0 &amp;&amp; j == 0) continue;
+            char last = target.charAt(i + j - 1);
+            boolean fromA = i &gt; 0 &amp;&amp; dp[i - 1][j] &amp;&amp; a.charAt(i - 1) == last;
+            boolean fromB = j &gt; 0 &amp;&amp; dp[i][j - 1] &amp;&amp; b.charAt(j - 1) == last;
+            dp[i][j] = fromA || fromB;
+        }
+    }
+    return dp[m][n];
+}</code></pre>
 
 </details>
 
@@ -2412,19 +3018,35 @@ dp[i][j] = from_a or from_b</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>dp[i][j] = dp[i - 1][j]
+            <pre><code class="language-python" data-code-language="python">dp[i][j] = dp[i - 1][j]
 if x == y:
-    dp[i][j] += dp[i - 1][j - 1]</code></pre>
+    dp[i][j] += dp[i - 1][j - 1]</code><code class="language-java" data-code-language="java">dp[i][j] = dp[i - 1][j];
+if (source.charAt(i - 1) == target.charAt(j - 1)) {
+    dp[i][j] += dp[i - 1][j - 1];
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def num_distinct(source, target):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def num_distinct(source, target):
     dp = [[1] + [0] * len(target) for _ in range(len(source) + 1)]
     for i, x in enumerate(source, 1):
         for j, y in enumerate(target, 1):
             dp[i][j] = dp[i - 1][j]
             if x == y:
                 dp[i][j] += dp[i - 1][j - 1]
-    return dp[-1][-1]</code></pre>
+    return dp[-1][-1]</code><code class="language-java" data-code-language="java">int numDistinct(String source, String target) {
+    int m = source.length(), n = target.length();
+    int[][] dp = new int[m + 1][n + 1];
+    for (int i = 0; i &lt;= m; i++) dp[i][0] = 1;
+    for (int i = 1; i &lt;= m; i++) {
+        for (int j = 1; j &lt;= n; j++) {
+            dp[i][j] = dp[i - 1][j];
+            if (source.charAt(i - 1) == target.charAt(j - 1)) {
+                dp[i][j] += dp[i - 1][j - 1];
+            }
+        }
+    }
+    return dp[m][n];
+}</code></pre>
 
 </details>
 
@@ -2465,14 +3087,19 @@ if x == y:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>dp[left][right] = s[left] == s[right] and (
+            <pre><code class="language-python" data-code-language="python">dp[left][right] = s[left] == s[right] and (
     length &lt;= 2 or dp[left + 1][right - 1]
 )
 if dp[left][right] and length &gt; best:
-    start, best = left, length</code></pre>
+    start, best = left, length</code><code class="language-java" data-code-language="java">dp[left][right] = s.charAt(left) == s.charAt(right)
+        &amp;&amp; (length &lt;= 2 || dp[left + 1][right - 1]);
+if (dp[left][right] &amp;&amp; length &gt; best) {
+    start = left;
+    best = length;
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def longest_palindrome(s):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def longest_palindrome(s):
     n = len(s)
     dp = [[False] * n for _ in range(n)]
     start = best = 0
@@ -2484,7 +3111,22 @@ if dp[left][right] and length &gt; best:
             )
             if dp[left][right] and length &gt; best:
                 start, best = left, length
-    return s[start:start + best]</code></pre>
+    return s[start:start + best]</code><code class="language-java" data-code-language="java">String longestPalindrome(String s) {
+    int n = s.length(), start = 0, best = 0;
+    boolean[][] dp = new boolean[n][n];
+    for (int length = 1; length &lt;= n; length++) {
+        for (int left = 0; left + length &lt;= n; left++) {
+            int right = left + length - 1;
+            dp[left][right] = s.charAt(left) == s.charAt(right)
+                    &amp;&amp; (length &lt;= 2 || dp[left + 1][right - 1]);
+            if (dp[left][right] &amp;&amp; length &gt; best) {
+                start = left;
+                best = length;
+            }
+        }
+    }
+    return s.substring(start, start + best);
+}</code></pre>
 
 </details>
 
@@ -2525,12 +3167,16 @@ if dp[left][right] and length &gt; best:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>dp[d][total] = sum(
+            <pre><code class="language-python" data-code-language="python">dp[d][total] = sum(
     dp[d - 1][total - face] for face in range(1, min(faces, total) + 1)
-) % modulus</code></pre>
+) % modulus</code><code class="language-java" data-code-language="java">long ways = 0;
+for (int face = 1; face &lt;= Math.min(faces, total); face++) {
+    ways += dp[d - 1][total - face];
+}
+dp[d][total] = (int) (ways % mod);</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def dice_rolls(dice, faces, target):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def dice_rolls(dice, faces, target):
     modulus = 10**9 + 7
     dp = [[0] * (target + 1) for _ in range(dice + 1)]
     dp[0][0] = 1
@@ -2539,7 +3185,21 @@ if dp[left][right] and length &gt; best:
             dp[d][total] = sum(
                 dp[d - 1][total - face] for face in range(1, min(faces, total) + 1)
             ) % modulus
-    return dp[dice][target]</code></pre>
+    return dp[dice][target]</code><code class="language-java" data-code-language="java">int numRollsToTarget(int dice, int faces, int target) {
+    final int mod = 1_000_000_007;
+    int[][] dp = new int[dice + 1][target + 1];
+    dp[0][0] = 1;
+    for (int d = 1; d &lt;= dice; d++) {
+        for (int total = 1; total &lt;= target; total++) {
+            long ways = 0;
+            for (int face = 1; face &lt;= Math.min(faces, total); face++) {
+                ways += dp[d - 1][total - face];
+            }
+            dp[d][total] = (int) (ways % mod);
+        }
+    }
+    return dp[dice][target];
+}</code></pre>
 
 </details>
 
@@ -2615,7 +3275,7 @@ if dp[left][right] and length &gt; best:
       </article>
       <article id="multiple-rounds-dp" data-lesson data-lesson-group="methodology">
         <header class="chapter">
-          <p class="chapter-path">Recursive / DP / Methodology</p>
+          <p class="chapter-path">RE-递归 / DP / Methodology</p>
           <h1>Multiple-rounds DP</h1>
           <p>按轮扩展或合并子问题。写清每轮处理什么，再判断转移应读上一轮、当前轮，还是另一个方向的结果。</p>
         </header>
@@ -2649,7 +3309,7 @@ if dp[left][right] and length &gt; best:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i, ch in enumerate(s):
+            <pre><code class="language-python" data-code-language="python">for i, ch in enumerate(s):
     if ch == target:
         nearest = i
     if nearest is not None:
@@ -2660,10 +3320,18 @@ for i in range(n - 1, -1, -1):
     if s[i] == target:
         nearest = i
     if nearest is not None:
-        dist[i] = min(dist[i], nearest - i)</code></pre>
+        dist[i] = min(dist[i], nearest - i)</code><code class="language-java" data-code-language="java">for (int i = 0; i &lt; n; i++) {
+    if (s.charAt(i) == target) nearest = i;
+    if (nearest != -1) dist[i] = i - nearest;
+}
+nearest = -1;
+for (int i = n - 1; i &gt;= 0; i--) {
+    if (s.charAt(i) == target) nearest = i;
+    if (nearest != -1) dist[i] = Math.min(dist[i], nearest - i);
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def shortest_to_char(s, target):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def shortest_to_char(s, target):
     n = len(s)
     dist = [n] * n
     nearest = None
@@ -2679,7 +3347,22 @@ for i in range(n - 1, -1, -1):
             nearest = i
         if nearest is not None:
             dist[i] = min(dist[i], nearest - i)
-    return dist</code></pre>
+    return dist</code><code class="language-java" data-code-language="java">int[] shortestToChar(String s, char target) {
+    int n = s.length();
+    int[] dist = new int[n];
+    Arrays.fill(dist, n);
+    int nearest = -1;
+    for (int i = 0; i &lt; n; i++) {
+        if (s.charAt(i) == target) nearest = i;
+        if (nearest != -1) dist[i] = i - nearest;
+    }
+    nearest = -1;
+    for (int i = n - 1; i &gt;= 0; i--) {
+        if (s.charAt(i) == target) nearest = i;
+        if (nearest != -1) dist[i] = Math.min(dist[i], nearest - i);
+    }
+    return dist;
+}</code></pre>
 
 </details>
 
@@ -2717,7 +3400,7 @@ for i in range(n - 1, -1, -1):
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(rows):
+            <pre><code class="language-python" data-code-language="python">for i in range(rows):
     for j in range(cols):
         if i &gt; 0:
             dist[i][j] = min(dist[i][j], dist[i - 1][j] + 1)
@@ -2729,10 +3412,21 @@ for i in range(rows - 1, -1, -1):
         if i + 1 &lt; rows:
             dist[i][j] = min(dist[i][j], dist[i + 1][j] + 1)
         if j + 1 &lt; cols:
-            dist[i][j] = min(dist[i][j], dist[i][j + 1] + 1)</code></pre>
+            dist[i][j] = min(dist[i][j], dist[i][j + 1] + 1)</code><code class="language-java" data-code-language="java">for (int i = 0; i &lt; rows; i++) {
+    for (int j = 0; j &lt; cols; j++) {
+        if (i &gt; 0) dist[i][j] = Math.min(dist[i][j], dist[i - 1][j] + 1);
+        if (j &gt; 0) dist[i][j] = Math.min(dist[i][j], dist[i][j - 1] + 1);
+    }
+}
+for (int i = rows - 1; i &gt;= 0; i--) {
+    for (int j = cols - 1; j &gt;= 0; j--) {
+        if (i + 1 &lt; rows) dist[i][j] = Math.min(dist[i][j], dist[i + 1][j] + 1);
+        if (j + 1 &lt; cols) dist[i][j] = Math.min(dist[i][j], dist[i][j + 1] + 1);
+    }
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def update_matrix(matrix):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def update_matrix(matrix):
     rows, cols = len(matrix), len(matrix[0])
     unreachable = rows + cols
     dist = [[0 if value == 0 else unreachable for value in row] for row in matrix]
@@ -2749,7 +3443,28 @@ for i in range(rows - 1, -1, -1):
                 dist[i][j] = min(dist[i][j], dist[i + 1][j] + 1)
             if j + 1 &lt; cols:
                 dist[i][j] = min(dist[i][j], dist[i][j + 1] + 1)
-    return dist</code></pre>
+    return dist</code><code class="language-java" data-code-language="java">int[][] updateMatrix(int[][] matrix) {
+    int rows = matrix.length, cols = matrix[0].length;
+    int[][] dist = new int[rows][cols];
+    for (int i = 0; i &lt; rows; i++) {
+        for (int j = 0; j &lt; cols; j++) {
+            dist[i][j] = matrix[i][j] == 0 ? 0 : rows + cols;
+        }
+    }
+    for (int i = 0; i &lt; rows; i++) {
+        for (int j = 0; j &lt; cols; j++) {
+            if (i &gt; 0) dist[i][j] = Math.min(dist[i][j], dist[i - 1][j] + 1);
+            if (j &gt; 0) dist[i][j] = Math.min(dist[i][j], dist[i][j - 1] + 1);
+        }
+    }
+    for (int i = rows - 1; i &gt;= 0; i--) {
+        for (int j = cols - 1; j &gt;= 0; j--) {
+            if (i + 1 &lt; rows) dist[i][j] = Math.min(dist[i][j], dist[i + 1][j] + 1);
+            if (j + 1 &lt; cols) dist[i][j] = Math.min(dist[i][j], dist[i][j + 1] + 1);
+        }
+    }
+    return dist;
+}</code></pre>
 
 </details>
 
@@ -2808,17 +3523,31 @@ for i in range(rows - 1, -1, -1):
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for weight, value in items:
+            <pre><code class="language-python" data-code-language="python">for weight, value in items:
     for cap in range(capacity, weight - 1, -1):
-        dp[cap] = max(dp[cap], dp[cap - weight] + value)</code></pre>
+        dp[cap] = max(dp[cap], dp[cap - weight] + value)</code><code class="language-java" data-code-language="java">for (int[] item : items) {
+    int weight = item[0], value = item[1];
+    for (int cap = capacity; cap &gt;= weight; cap--) {
+        dp[cap] = Math.max(dp[cap], dp[cap - weight] + value);
+    }
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def knapsack(items, capacity):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def knapsack(items, capacity):
     dp = [0] * (capacity + 1)
     for weight, value in items:
         for cap in range(capacity, weight - 1, -1):
             dp[cap] = max(dp[cap], dp[cap - weight] + value)
-    return dp[capacity]</code></pre>
+    return dp[capacity]</code><code class="language-java" data-code-language="java">int knapsack(int[][] items, int capacity) {
+    int[] dp = new int[capacity + 1];
+    for (int[] item : items) {
+        int weight = item[0], value = item[1];
+        for (int cap = capacity; cap &gt;= weight; cap--) {
+            dp[cap] = Math.max(dp[cap], dp[cap - weight] + value);
+        }
+    }
+    return dp[capacity];
+}</code></pre>
 
 </details>
 
@@ -2857,17 +3586,26 @@ for i in range(rows - 1, -1, -1):
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for coin in coins:
+            <pre><code class="language-python" data-code-language="python">for coin in coins:
     for total in range(coin, amount + 1):
-        dp[total] += dp[total - coin]</code></pre>
+        dp[total] += dp[total - coin]</code><code class="language-java" data-code-language="java">for (int coin : coins) {
+    for (int total = coin; total &lt;= amount; total++) dp[total] += dp[total - coin];
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def change_combinations(coins, amount):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def change_combinations(coins, amount):
     dp = [1] + [0] * amount
     for coin in coins:
         for total in range(coin, amount + 1):
             dp[total] += dp[total - coin]
-    return dp[amount]</code></pre>
+    return dp[amount]</code><code class="language-java" data-code-language="java">int change(int amount, int[] coins) {
+    int[] dp = new int[amount + 1];
+    dp[0] = 1;
+    for (int coin : coins) {
+        for (int total = coin; total &lt;= amount; total++) dp[total] += dp[total - coin];
+    }
+    return dp[amount];
+}</code></pre>
 
 </details>
 
@@ -2909,12 +3647,16 @@ for i in range(rows - 1, -1, -1):
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(m, zeros - 1, -1):
+            <pre><code class="language-python" data-code-language="python">for i in range(m, zeros - 1, -1):
     for j in range(n, ones - 1, -1):
-        dp[i][j] = max(dp[i][j], dp[i - zeros][j - ones] + 1)</code></pre>
+        dp[i][j] = max(dp[i][j], dp[i - zeros][j - ones] + 1)</code><code class="language-java" data-code-language="java">for (int i = m; i &gt;= zeros; i--) {
+    for (int j = n; j &gt;= ones; j--) {
+        dp[i][j] = Math.max(dp[i][j], dp[i - zeros][j - ones] + 1);
+    }
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def find_max_form(strs, m, n):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def find_max_form(strs, m, n):
     dp = [[0] * (n + 1) for _ in range(m + 1)]
     for word in strs:
         zeros = word.count("0")
@@ -2922,7 +3664,22 @@ for i in range(rows - 1, -1, -1):
         for i in range(m, zeros - 1, -1):
             for j in range(n, ones - 1, -1):
                 dp[i][j] = max(dp[i][j], dp[i - zeros][j - ones] + 1)
-    return dp[m][n]</code></pre>
+    return dp[m][n]</code><code class="language-java" data-code-language="java">int findMaxForm(String[] strs, int m, int n) {
+    int[][] dp = new int[m + 1][n + 1];
+    for (String word : strs) {
+        int zeros = 0;
+        for (int i = 0; i &lt; word.length(); i++) {
+            if (word.charAt(i) == '0') zeros++;
+        }
+        int ones = word.length() - zeros;
+        for (int i = m; i &gt;= zeros; i--) {
+            for (int j = n; j &gt;= ones; j--) {
+                dp[i][j] = Math.max(dp[i][j], dp[i - zeros][j - ones] + 1);
+            }
+        }
+    }
+    return dp[m][n];
+}</code></pre>
 
 </details>
 
@@ -2960,12 +3717,14 @@ for i in range(rows - 1, -1, -1):
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for num in nums:
+            <pre><code class="language-python" data-code-language="python">for num in nums:
     for value in range(goal, num - 1, -1):
-        dp[value] = dp[value] or dp[value - num]</code></pre>
+        dp[value] = dp[value] or dp[value - num]</code><code class="language-java" data-code-language="java">for (int num : nums) {
+    for (int value = goal; value &gt;= num; value--) dp[value] |= dp[value - num];
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def can_partition(nums):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def can_partition(nums):
     total = sum(nums)
     if total % 2:
         return False
@@ -2974,7 +3733,17 @@ for i in range(rows - 1, -1, -1):
     for num in nums:
         for value in range(goal, num - 1, -1):
             dp[value] = dp[value] or dp[value - num]
-    return dp[goal]</code></pre>
+    return dp[goal]</code><code class="language-java" data-code-language="java">boolean canPartition(int[] nums) {
+    int total = Arrays.stream(nums).sum();
+    if (total % 2 != 0) return false;
+    int goal = total / 2;
+    boolean[] dp = new boolean[goal + 1];
+    dp[0] = true;
+    for (int num : nums) {
+        for (int value = goal; value &gt;= num; value--) dp[value] |= dp[value - num];
+    }
+    return dp[goal];
+}</code></pre>
 
 </details>
 
@@ -3012,13 +3781,16 @@ for i in range(rows - 1, -1, -1):
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for num in nums:
+            <pre><code class="language-python" data-code-language="python">for num in nums:
     delta = 2 * num
     for i in range(goal, delta - 1, -1):
-        dp[i] += dp[i - delta]</code></pre>
+        dp[i] += dp[i - delta]</code><code class="language-java" data-code-language="java">for (int num : nums) {
+    int delta = 2 * num;
+    for (int i = goal; i &gt;= delta; i--) dp[i] += dp[i - delta];
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def count_target_sum(nums, target):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def count_target_sum(nums, target):
     total = sum(nums)
     if abs(target) &gt; total:
         return 0
@@ -3028,7 +3800,18 @@ for i in range(rows - 1, -1, -1):
         delta = 2 * num
         for i in range(goal, delta - 1, -1):
             dp[i] += dp[i - delta]
-    return dp[goal]</code></pre>
+    return dp[goal]</code><code class="language-java" data-code-language="java">int findTargetSumWays(int[] nums, int target) {
+    int total = Arrays.stream(nums).sum();
+    if (target &lt; -total || target &gt; total) return 0;
+    int goal = target + total;
+    int[] dp = new int[goal + 1];
+    dp[0] = 1;
+    for (int num : nums) {
+        int delta = 2 * num;
+        for (int i = goal; i &gt;= delta; i--) dp[i] += dp[i - delta];
+    }
+    return dp[goal];
+}</code></pre>
 
 </details>
 
@@ -3077,7 +3860,7 @@ for i in range(rows - 1, -1, -1):
       </article>
       <article id="alternative-dp" data-lesson data-lesson-group="methodology">
         <header class="chapter">
-          <p class="chapter-path">Recursive / DP / Methodology</p>
+          <p class="chapter-path">RE-递归 / DP / Methodology</p>
           <h1>Alternative DP</h1>
           <p>从前一位置的结果和随扫描维护的边界推导当前结果。跳跃游戏可以用 DP 的语言解释这种贪心扫描。</p>
         </header>
@@ -3110,13 +3893,16 @@ for i in range(rows - 1, -1, -1):
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i, distance in enumerate(nums):
+            <pre><code class="language-python" data-code-language="python">for i, distance in enumerate(nums):
     if i &gt; farthest:
         return False
-    farthest = max(farthest, i + distance)</code></pre>
+    farthest = max(farthest, i + distance)</code><code class="language-java" data-code-language="java">for (int i = 0; i &lt; nums.length; i++) {
+    if (i &gt; farthest) return false;
+    farthest = Math.max(farthest, i + nums[i]);
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def can_jump(nums):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def can_jump(nums):
     if not nums:
         return False
     farthest = 0
@@ -3124,7 +3910,15 @@ for i in range(rows - 1, -1, -1):
         if i &gt; farthest:
             return False
         farthest = max(farthest, i + distance)
-    return True</code></pre>
+    return True</code><code class="language-java" data-code-language="java">boolean canJump(int[] nums) {
+    if (nums.length == 0) return false;
+    int farthest = 0;
+    for (int i = 0; i &lt; nums.length; i++) {
+        if (i &gt; farthest) return false;
+        farthest = Math.max(farthest, i + nums[i]);
+    }
+    return true;
+}</code></pre>
 
 </details>
 
@@ -3166,21 +3960,37 @@ for i in range(rows - 1, -1, -1):
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(len(nums) - 1):
+            <pre><code class="language-python" data-code-language="python">for i in range(len(nums) - 1):
     farthest = max(farthest, i + nums[i])
     if i == end:
         jumps += 1
-        end = farthest</code></pre>
+        end = farthest</code><code class="language-java" data-code-language="java">for (int i = 0; i &lt; nums.length - 1; i++) {
+    farthest = Math.max(farthest, i + nums[i]);
+    if (i == end) {
+        jumps++;
+        end = farthest;
+    }
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def min_jumps(nums):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def min_jumps(nums):
     jumps = end = farthest = 0
     for i in range(len(nums) - 1):
         farthest = max(farthest, i + nums[i])
         if i == end:
             jumps += 1
             end = farthest
-    return jumps</code></pre>
+    return jumps</code><code class="language-java" data-code-language="java">int jump(int[] nums) {
+    int jumps = 0, end = 0, farthest = 0;
+    for (int i = 0; i &lt; nums.length - 1; i++) {
+        farthest = Math.max(farthest, i + nums[i]);
+        if (i == end) {
+            jumps++;
+            end = farthest;
+        }
+    }
+    return jumps;
+}</code></pre>
 
 </details>
 
@@ -3209,7 +4019,7 @@ for i in range(rows - 1, -1, -1):
       </article>
       <article id="hashmap-dp" data-lesson data-lesson-group="methodology">
         <header class="chapter">
-          <p class="chapter-path">Recursive / DP / Methodology</p>
+          <p class="chapter-path">RE-递归 / DP / Methodology</p>
           <h1>Hashmap DP</h1>
           <p>递归遇到同一个子问题时，用状态作键查询缓存，按需保存实际求值的状态。</p>
         </header>
@@ -3246,7 +4056,7 @@ for i in range(rows - 1, -1, -1):
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>if used in memo:
+            <pre><code class="language-python" data-code-language="python">if used in memo:
     return memo[used]
 for choice in range(1, max_number + 1):
     bit = 1 &lt;&lt; (choice - 1)
@@ -3256,10 +4066,20 @@ for choice in range(1, max_number + 1):
         memo[used] = True
         return True
 memo[used] = False
-return False</code></pre>
+return False</code><code class="language-java" data-code-language="java">if (memo.containsKey(used)) return memo.get(used);
+for (int choice = 1; choice &lt;= maxNumber; choice++) {
+    int bit = 1 &lt;&lt; (choice - 1);
+    if ((used &amp; bit) != 0) continue;
+    if (choice &gt;= remaining || !wins(used | bit, remaining - choice, maxNumber, memo)) {
+        memo.put(used, true);
+        return true;
+    }
+}
+memo.put(used, false);
+return false;</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def can_i_win(max_number, target):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def can_i_win(max_number, target):
     if target &lt;= 0:
         return True
     if max_number * (max_number + 1) // 2 &lt; target:
@@ -3279,7 +4099,26 @@ return False</code></pre>
         memo[used] = False
         return False
 
-    return wins(0, target)</code></pre>
+    return wins(0, target)</code><code class="language-java" data-code-language="java">boolean canIWin(int maxNumber, int target) {
+    if (target &lt;= 0) return true;
+    if (maxNumber * (maxNumber + 1) / 2 &lt; target) return false;
+    return wins(0, target, maxNumber, new HashMap&lt;&gt;());
+}
+
+private boolean wins(int used, int remaining, int maxNumber,
+                     Map&lt;Integer, Boolean&gt; memo) {
+    if (memo.containsKey(used)) return memo.get(used);
+    for (int choice = 1; choice &lt;= maxNumber; choice++) {
+        int bit = 1 &lt;&lt; (choice - 1);
+        if ((used &amp; bit) != 0) continue;
+        if (choice &gt;= remaining || !wins(used | bit, remaining - choice, maxNumber, memo)) {
+            memo.put(used, true);
+            return true;
+        }
+    }
+    memo.put(used, false);
+    return false;
+}</code></pre>
 
 </details>
 
@@ -3312,7 +4151,7 @@ return False</code></pre>
       </nav>
       <article id="coins-change" data-lesson data-lesson-group="classic">
         <header class="chapter">
-          <p class="chapter-path">Recursive / DP / Classic</p>
+          <p class="chapter-path">RE-递归 / DP / Classic</p>
           <h1>Coins Change</h1>
           <p>给定一个目标金额，研究如何用手里的硬币恰好凑出这个金额。</p>
         </header>
@@ -3462,18 +4301,28 @@ return False</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre data-extrema="minimum"><code>for i in range(1, amount + 1):
+            <pre data-extrema="minimum"><code class="language-python" data-code-language="python">for i in range(1, amount + 1):
     for c in coins:
         if c &lt;= i:
-            dp[i] = min(dp[i], dp[i - c] + 1)</code></pre>
-            <pre data-extrema="maximum"><code>for i in range(1, amount + 1):
+            dp[i] = min(dp[i], dp[i - c] + 1)</code><code class="language-java" data-code-language="java">for (int i = 1; i &lt;= amount; i++) {
+    for (int c : coins) {
+        if (c &lt;= i) dp[i] = Math.min(dp[i], dp[i - c] + 1);
+    }
+}</code></pre>
+            <pre data-extrema="maximum"><code class="language-python" data-code-language="python">for i in range(1, amount + 1):
     for c in coins:
         if c &lt;= i:
-            dp[i] = max(dp[i], dp[i - c] + 1)</code></pre>
+            dp[i] = max(dp[i], dp[i - c] + 1)</code><code class="language-java" data-code-language="java">for (int i = 1; i &lt;= amount; i++) {
+    for (int c : coins) {
+        if (c &lt;= i &amp;&amp; dp[i - c] &gt;= 0) {
+            dp[i] = Math.max(dp[i], dp[i - c] + 1);
+        }
+    }
+}</code></pre>
 
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre data-extrema="minimum"><code>def minimum_coins(coins: list[int], amount: int) -&gt; int:
+  <summary>完整代码</summary>
+              <pre data-extrema="minimum"><code class="language-python" data-code-language="python">def minimum_coins(coins: list[int], amount: int) -&gt; int:
     unreachable = float("inf")
     dp = [0] + [unreachable] * amount
 
@@ -3482,8 +4331,19 @@ return False</code></pre>
             if c &lt;= i:
                 dp[i] = min(dp[i], dp[i - c] + 1)
 
-    return -1 if dp[amount] == unreachable else dp[amount]</code></pre>
-              <pre data-extrema="maximum"><code>def maximum_coins(coins: list[int], amount: int) -&gt; int:
+    return -1 if dp[amount] == unreachable else dp[amount]</code><code class="language-java" data-code-language="java">int minimumCoins(int[] coins, int amount) {
+    int[] dp = new int[amount + 1];
+    int unreachable = amount + 1;
+    Arrays.fill(dp, unreachable);
+    dp[0] = 0;
+    for (int i = 1; i &lt;= amount; i++) {
+        for (int c : coins) {
+            if (c &lt;= i) dp[i] = Math.min(dp[i], dp[i - c] + 1);
+        }
+    }
+    return dp[amount] == unreachable ? -1 : dp[amount];
+}</code></pre>
+              <pre data-extrema="maximum"><code class="language-python" data-code-language="python">def maximum_coins(coins: list[int], amount: int) -&gt; int:
     unreachable = float("-inf")
     dp = [0] + [unreachable] * amount
 
@@ -3492,7 +4352,19 @@ return False</code></pre>
             if c &lt;= i:
                 dp[i] = max(dp[i], dp[i - c] + 1)
 
-    return -1 if dp[amount] == unreachable else dp[amount]</code></pre>
+    return -1 if dp[amount] == unreachable else dp[amount]</code><code class="language-java" data-code-language="java">int maximumCoins(int[] coins, int amount) {
+    int[] dp = new int[amount + 1];
+    Arrays.fill(dp, -1);
+    dp[0] = 0;
+    for (int i = 1; i &lt;= amount; i++) {
+        for (int c : coins) {
+            if (c &lt;= i &amp;&amp; dp[i - c] &gt;= 0) {
+                dp[i] = Math.max(dp[i], dp[i - c] + 1);
+            }
+        }
+    }
+    return dp[amount];
+}</code></pre>
 
 </details>
 
@@ -3550,14 +4422,18 @@ return False</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(1, amount + 1):
+            <pre><code class="language-python" data-code-language="python">for i in range(1, amount + 1):
     for c in coins:
         if c &lt;= i:
-            dp[i] = dp[i] or dp[i - c]</code></pre>
+            dp[i] = dp[i] or dp[i - c]</code><code class="language-java" data-code-language="java">for (int i = 1; i &lt;= amount; i++) {
+    for (int c : coins) {
+        if (c &lt;= i) dp[i] |= dp[i - c];
+    }
+}</code></pre>
 
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def can_make_unlimited(coins: list[int], amount: int) -&gt; bool:
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def can_make_unlimited(coins: list[int], amount: int) -&gt; bool:
     dp = [True] + [False] * amount
 
     for i in range(1, amount + 1):
@@ -3565,7 +4441,16 @@ return False</code></pre>
             if c &lt;= i:
                 dp[i] = dp[i] or dp[i - c]
 
-    return dp[amount]</code></pre>
+    return dp[amount]</code><code class="language-java" data-code-language="java">boolean canMakeUnlimited(int[] coins, int amount) {
+    boolean[] dp = new boolean[amount + 1];
+    dp[0] = true;
+    for (int i = 1; i &lt;= amount; i++) {
+        for (int c : coins) {
+            if (c &lt;= i) dp[i] |= dp[i - c];
+        }
+    }
+    return dp[amount];
+}</code></pre>
 
 </details>
 
@@ -3623,14 +4508,18 @@ return False</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(1, amount + 1):
+            <pre><code class="language-python" data-code-language="python">for i in range(1, amount + 1):
     for c in coins:
         if c &lt;= i:
-            dp[i] += dp[i - c]</code></pre>
+            dp[i] += dp[i - c]</code><code class="language-java" data-code-language="java">for (int i = 1; i &lt;= target; i++) {
+    for (int c : nums) {
+        if (c &lt;= i) dp[i] += dp[i - c];
+    }
+}</code></pre>
 
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def count_sequences(nums: list[int], target: int) -&gt; int:
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def count_sequences(nums: list[int], target: int) -&gt; int:
     dp = [1] + [0] * target
 
     for i in range(1, target + 1):
@@ -3638,7 +4527,16 @@ return False</code></pre>
             if c &lt;= i:
                 dp[i] += dp[i - c]
 
-    return dp[target]</code></pre>
+    return dp[target]</code><code class="language-java" data-code-language="java">int countSequences(int[] nums, int target) {
+    int[] dp = new int[target + 1];
+    dp[0] = 1;
+    for (int i = 1; i &lt;= target; i++) {
+        for (int c : nums) {
+            if (c &lt;= i) dp[i] += dp[i - c];
+        }
+    }
+    return dp[target];
+}</code></pre>
 
 </details>
 
@@ -3692,20 +4590,33 @@ return False</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for c in coins:
+            <pre><code class="language-python" data-code-language="python">for c in coins:
     for i in range(c, amount + 1):
-        dp[i] += dp[i - c]</code></pre>
+        dp[i] += dp[i - c]</code><code class="language-java" data-code-language="java">for (int c : coins) {
+    for (int i = c; i &lt;= amount; i++) {
+        dp[i] += dp[i - c];
+    }
+}</code></pre>
 
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def count_combinations(coins: list[int], amount: int) -&gt; int:
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def count_combinations(coins: list[int], amount: int) -&gt; int:
     dp = [1] + [0] * amount
 
     for c in coins:
         for i in range(c, amount + 1):
             dp[i] += dp[i - c]
 
-    return dp[amount]</code></pre>
+    return dp[amount]</code><code class="language-java" data-code-language="java">int countCombinations(int[] coins, int amount) {
+    int[] dp = new int[amount + 1];
+    dp[0] = 1;
+    for (int c : coins) {
+        for (int i = c; i &lt;= amount; i++) {
+            dp[i] += dp[i - c];
+        }
+    }
+    return dp[amount];
+}</code></pre>
 
 </details>
 
@@ -3744,15 +4655,23 @@ return False</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for c in coins:
+            <pre><code class="language-python" data-code-language="python">for c in coins:
     for i in range(c, amount + 1):
         fewest[i] = min(fewest[i], fewest[i - c] + 1)
         most[i] = max(most[i], most[i - c] + 1)
-        reachable[i] = reachable[i] or reachable[i - c]</code></pre>
+        reachable[i] = reachable[i] or reachable[i - c]</code><code class="language-java" data-code-language="java">for (int c : coins) {
+    for (int i = c; i &lt;= amount; i++) {
+        if (reachable[i - c]) {
+            fewest[i] = Math.min(fewest[i], fewest[i - c] + 1);
+            most[i] = Math.max(most[i], most[i - c] + 1);
+            reachable[i] = true;
+        }
+    }
+}</code></pre>
 
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def coin_first_states(coins: list[int], amount: int) -&gt; tuple[int, int, bool]:
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def coin_first_states(coins: list[int], amount: int) -&gt; tuple[int, int, bool]:
     fewest = [0] + [float("inf")] * amount
     most = [0] + [float("-inf")] * amount
     reachable = [True] + [False] * amount
@@ -3763,7 +4682,28 @@ return False</code></pre>
             most[i] = max(most[i], most[i - c] + 1)
             reachable[i] = reachable[i] or reachable[i - c]
 
-    return (-1, -1, False) if not reachable[amount] else (fewest[amount], most[amount], True)</code></pre>
+    return (-1, -1, False) if not reachable[amount] else (fewest[amount], most[amount], True)</code><code class="language-java" data-code-language="java">record CoinStates(int fewest, int most, boolean reachable) {}
+
+CoinStates coinFirstStates(int[] coins, int amount) {
+    int[] fewest = new int[amount + 1], most = new int[amount + 1];
+    boolean[] reachable = new boolean[amount + 1];
+    Arrays.fill(fewest, amount + 1);
+    Arrays.fill(most, -1);
+    fewest[0] = most[0] = 0;
+    reachable[0] = true;
+    for (int c : coins) {
+        for (int i = c; i &lt;= amount; i++) {
+            if (reachable[i - c]) {
+                fewest[i] = Math.min(fewest[i], fewest[i - c] + 1);
+                most[i] = Math.max(most[i], most[i - c] + 1);
+                reachable[i] = true;
+            }
+        }
+    }
+    return reachable[amount]
+            ? new CoinStates(fewest[amount], most[amount], true)
+            : new CoinStates(-1, -1, false);
+}</code></pre>
 
 </details>
 
@@ -3848,8 +4788,10 @@ return False</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(amount, c - 1, -1):
-    dp[i] = dp[i] or dp[i - c]</code></pre>
+            <pre><code class="language-python" data-code-language="python">for i in range(amount, c - 1, -1):
+    dp[i] = dp[i] or dp[i - c]</code><code class="language-java" data-code-language="java">for (int i = amount; i &gt;= c; i--) {
+    dp[i] |= dp[i - c];
+}</code></pre>
 
 <aside class="problem-card-review" aria-labelledby="finite-descending-review">
   <h4 id="finite-descending-review">评述</h4>
@@ -3910,16 +4852,24 @@ return False</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre data-extrema="minimum"><code>for c in coins:
+            <pre data-extrema="minimum"><code class="language-python" data-code-language="python">for c in coins:
     for i in range(amount, c - 1, -1):
-        dp[i] = min(dp[i], dp[i - c] + 1)</code></pre>
-            <pre data-extrema="maximum"><code>for c in coins:
+        dp[i] = min(dp[i], dp[i - c] + 1)</code><code class="language-java" data-code-language="java">for (int c : coins) {
+    for (int i = amount; i &gt;= c; i--) {
+        dp[i] = Math.min(dp[i], dp[i - c] + 1);
+    }
+}</code></pre>
+            <pre data-extrema="maximum"><code class="language-python" data-code-language="python">for c in coins:
     for i in range(amount, c - 1, -1):
-        dp[i] = max(dp[i], dp[i - c] + 1)</code></pre>
+        dp[i] = max(dp[i], dp[i - c] + 1)</code><code class="language-java" data-code-language="java">for (int c : coins) {
+    for (int i = amount; i &gt;= c; i--) {
+        if (dp[i - c] &gt;= 0) dp[i] = Math.max(dp[i], dp[i - c] + 1);
+    }
+}</code></pre>
 
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre data-extrema="minimum"><code>def finite_minimum_coins(coins: list[int], amount: int) -&gt; int:
+  <summary>完整代码</summary>
+              <pre data-extrema="minimum"><code class="language-python" data-code-language="python">def finite_minimum_coins(coins: list[int], amount: int) -&gt; int:
     unreachable = float("inf")
     dp = [0] + [unreachable] * amount
 
@@ -3927,8 +4877,19 @@ return False</code></pre>
         for i in range(amount, c - 1, -1):
             dp[i] = min(dp[i], dp[i - c] + 1)
 
-    return -1 if dp[amount] == unreachable else dp[amount]</code></pre>
-              <pre data-extrema="maximum"><code>def finite_maximum_coins(coins: list[int], amount: int) -&gt; int:
+    return -1 if dp[amount] == unreachable else dp[amount]</code><code class="language-java" data-code-language="java">int finiteMinimumCoins(int[] coins, int amount) {
+    int[] dp = new int[amount + 1];
+    int unreachable = amount + 1;
+    Arrays.fill(dp, unreachable);
+    dp[0] = 0;
+    for (int c : coins) {
+        for (int i = amount; i &gt;= c; i--) {
+            dp[i] = Math.min(dp[i], dp[i - c] + 1);
+        }
+    }
+    return dp[amount] == unreachable ? -1 : dp[amount];
+}</code></pre>
+              <pre data-extrema="maximum"><code class="language-python" data-code-language="python">def finite_maximum_coins(coins: list[int], amount: int) -&gt; int:
     unreachable = float("-inf")
     dp = [0] + [unreachable] * amount
 
@@ -3936,7 +4897,17 @@ return False</code></pre>
         for i in range(amount, c - 1, -1):
             dp[i] = max(dp[i], dp[i - c] + 1)
 
-    return -1 if dp[amount] == unreachable else dp[amount]</code></pre>
+    return -1 if dp[amount] == unreachable else dp[amount]</code><code class="language-java" data-code-language="java">int finiteMaximumCoins(int[] coins, int amount) {
+    int[] dp = new int[amount + 1];
+    Arrays.fill(dp, -1);
+    dp[0] = 0;
+    for (int c : coins) {
+        for (int i = amount; i &gt;= c; i--) {
+            if (dp[i - c] &gt;= 0) dp[i] = Math.max(dp[i], dp[i - c] + 1);
+        }
+    }
+    return dp[amount];
+}</code></pre>
 
 </details>
 
@@ -4002,13 +4973,17 @@ return False</code></pre>
 
             <h4>核心代码</h4>
             <p>金额从大到小更新。<code>i - c</code> 比 <code>i</code> 小，读到的仍是上一轮的状态，因此每轮只用一次当前硬币。</p>
-            <pre><code>for c in coins:
+            <pre><code class="language-python" data-code-language="python">for c in coins:
     for i in range(amount, c - 1, -1):
-        dp[i] = dp[i] or dp[i - c]</code></pre>
+        dp[i] = dp[i] or dp[i - c]</code><code class="language-java" data-code-language="java">for (int c : coins) {
+    for (int i = amount; i &gt;= c; i--) {
+        dp[i] |= dp[i - c];
+    }
+}</code></pre>
 
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def can_make_amount(coins: list[int], amount: int) -&gt; bool:
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def can_make_amount(coins: list[int], amount: int) -&gt; bool:
     dp = [False] * (amount + 1)
     dp[0] = True  # 空选就能凑出 0
 
@@ -4016,7 +4991,16 @@ return False</code></pre>
         for i in range(amount, c - 1, -1):
             dp[i] = dp[i] or dp[i - c]
 
-    return dp[amount]</code></pre>
+    return dp[amount]</code><code class="language-java" data-code-language="java">boolean canMakeAmount(int[] coins, int amount) {
+    boolean[] dp = new boolean[amount + 1];
+    dp[0] = true; // 空选就能凑出 0
+    for (int c : coins) {
+        for (int i = amount; i &gt;= c; i--) {
+            dp[i] |= dp[i - c];
+        }
+    }
+    return dp[amount];
+}</code></pre>
 
 </details>
 
@@ -4072,18 +5056,29 @@ return False</code></pre>
 
             <h4>核心代码</h4>
             <h5>按下标计数</h5>
-            <pre><code>for c in coins:
+            <pre><code class="language-python" data-code-language="python">for c in coins:
     for i in range(amount, c - 1, -1):
-        dp[i] += dp[i - c]</code></pre>
+        dp[i] += dp[i - c]</code><code class="language-java" data-code-language="java">for (int c : coins) {
+    for (int i = amount; i &gt;= c; i--) {
+        dp[i] += dp[i - c];
+    }
+}</code></pre>
             <h5>按面额计数</h5>
-            <pre><code>for c, stock in Counter(coins).items():
+            <pre><code class="language-python" data-code-language="python">for c, stock in Counter(coins).items():
     for i in range(amount, c - 1, -1):
         for q in range(1, min(stock, i // c) + 1):
-            dp[i] += dp[i - q * c]</code></pre>
+            dp[i] += dp[i - q * c]</code><code class="language-java" data-code-language="java">for (var entry : counts.entrySet()) {
+    int c = entry.getKey(), stock = entry.getValue();
+    for (int i = amount; i &gt;= c; i--) {
+        for (int q = 1; q &lt;= Math.min(stock, i / c); q++) {
+            dp[i] += dp[i - q * c];
+        }
+    }
+}</code></pre>
 
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import Counter
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import Counter
 
 
 def count_by_index(coins: list[int], amount: int) -&gt; int:
@@ -4104,7 +5099,32 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
             for q in range(1, min(stock, i // c) + 1):
                 dp[i] += dp[i - q * c]
 
-    return dp[amount]</code></pre>
+    return dp[amount]</code><code class="language-java" data-code-language="java">long countByIndex(int[] coins, int amount) {
+    long[] dp = new long[amount + 1];
+    dp[0] = 1;
+    for (int c : coins) {
+        for (int i = amount; i &gt;= c; i--) {
+            dp[i] += dp[i - c];
+        }
+    }
+    return dp[amount];
+}
+
+long countByValue(int[] coins, int amount) {
+    long[] dp = new long[amount + 1];
+    dp[0] = 1;
+    Map&lt;Integer, Integer&gt; counts = new HashMap&lt;&gt;();
+    for (int c : coins) counts.merge(c, 1, Integer::sum);
+    for (var entry : counts.entrySet()) {
+        int c = entry.getKey(), stock = entry.getValue();
+        for (int i = amount; i &gt;= c; i--) {
+            for (int q = 1; q &lt;= Math.min(stock, i / c); q++) {
+                dp[i] += dp[i - q * c];
+            }
+        }
+    }
+    return dp[amount];
+}</code></pre>
 
 </details>
 
@@ -4168,7 +5188,7 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
       </article>
       <article id="climbing-stairs" data-lesson data-lesson-group="classic">
         <header class="chapter">
-          <p class="chapter-path">Recursive / DP / Classic</p>
+          <p class="chapter-path">RE-递归 / DP / Classic</p>
           <h1>Climbing Stairs</h1>
           <p>每次走一级或两级，可以数走法，也可以求到楼顶的最低花费。打家劫舍也依赖前两个状态，但它按选不选当前房屋来转移。</p>
         </header>
@@ -4214,18 +5234,24 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(2, n + 1):
-    dp[i] = dp[i - 1] + dp[i - 2]</code></pre>
+            <pre><code class="language-python" data-code-language="python">for i in range(2, n + 1):
+    dp[i] = dp[i - 1] + dp[i - 2]</code><code class="language-java" data-code-language="java">for (int i = 2; i &lt;= n; i++) dp[i] = dp[i - 1] + dp[i - 2];</code></pre>
 
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def climb_stairs(n: int) -&gt; int:
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def climb_stairs(n: int) -&gt; int:
     dp = [1] * (n + 1)
 
     for i in range(2, n + 1):
         dp[i] = dp[i - 1] + dp[i - 2]
 
-    return dp[n]</code></pre>
+    return dp[n]</code><code class="language-java" data-code-language="java">int climbStairs(int n) {
+    if (n &lt; 2) return 1;
+    int[] dp = new int[n + 1];
+    dp[0] = dp[1] = 1;
+    for (int i = 2; i &lt;= n; i++) dp[i] = dp[i - 1] + dp[i - 2];
+    return dp[n];
+}</code></pre>
 
 </details>
 
@@ -4288,18 +5314,27 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(2, n + 1):
-    dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2])</code></pre>
+            <pre><code class="language-python" data-code-language="python">for i in range(2, n + 1):
+    dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2])</code><code class="language-java" data-code-language="java">for (int i = 2; i &lt;= n; i++) {
+    dp[i] = Math.min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2]);
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def min_cost_climbing_stairs(cost: list[int]) -&gt; int:
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def min_cost_climbing_stairs(cost: list[int]) -&gt; int:
     n = len(cost)
     dp = [0] * (n + 1)
 
     for i in range(2, n + 1):
         dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2])
 
-    return dp[n]</code></pre>
+    return dp[n]</code><code class="language-java" data-code-language="java">int minCostClimbingStairs(int[] cost) {
+    int n = cost.length;
+    int[] dp = new int[n + 1];
+    for (int i = 2; i &lt;= n; i++) {
+        dp[i] = Math.min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2]);
+    }
+    return dp[n];
+}</code></pre>
 
 </details>
 <aside class="problem-card-review" aria-labelledby="stairs-cost-review">
@@ -4354,11 +5389,13 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(2, n + 1):
-    dp[i] = max(dp[i - 2] + nums[i - 1], dp[i - 1])</code></pre>
+            <pre><code class="language-python" data-code-language="python">for i in range(2, n + 1):
+    dp[i] = max(dp[i - 2] + nums[i - 1], dp[i - 1])</code><code class="language-java" data-code-language="java">for (int i = 2; i &lt;= n; i++) {
+    dp[i] = Math.max(dp[i - 1], dp[i - 2] + nums[i - 1]);
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def rob(nums: list[int]) -&gt; int:
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def rob(nums: list[int]) -&gt; int:
     n = len(nums)
     if n == 0:
         return 0
@@ -4369,7 +5406,16 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
     for i in range(2, n + 1):
         dp[i] = max(dp[i - 2] + nums[i - 1], dp[i - 1])
 
-    return dp[n]</code></pre>
+    return dp[n]</code><code class="language-java" data-code-language="java">int rob(int[] nums) {
+    int n = nums.length;
+    if (n == 0) return 0;
+    int[] dp = new int[n + 1];
+    dp[1] = nums[0];
+    for (int i = 2; i &lt;= n; i++) {
+        dp[i] = Math.max(dp[i - 1], dp[i - 2] + nums[i - 1]);
+    }
+    return dp[n];
+}</code></pre>
 
 </details>
 <aside class="problem-card-review" aria-labelledby="stairs-robber-review">
@@ -4429,7 +5475,7 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
       </article>
       <article id="jump-game" data-lesson data-lesson-group="classic">
         <header class="chapter">
-          <p class="chapter-path">Recursive / DP / Classic</p>
+          <p class="chapter-path">RE-递归 / DP / Classic</p>
           <h1>Jump Game</h1>
           <p>从下标 0 出发，每格给出向前跳的最大距离。用最远可达下标判断能否到终点，再按跳跃次数划分范围来求最少步数。</p>
         </header>
@@ -4480,14 +5526,17 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
             <p>起点可达，令 <code>dp[0] = nums[0]</code>。从下标 1 开始，若 <code>i &gt; dp[i - 1]</code>，就无法到达这一格及其右侧。否则用 <code>dp[i] = max(dp[i - 1], i + nums[i])</code> 更新最远可达下标。</p>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(1, n):
+            <pre><code class="language-python" data-code-language="python">for i in range(1, n):
     if i &gt; dp[i - 1]:
         return False
-    dp[i] = max(dp[i - 1], i + nums[i])</code></pre>
+    dp[i] = max(dp[i - 1], i + nums[i])</code><code class="language-java" data-code-language="java">for (int i = 1; i &lt; n; i++) {
+    if (i &gt; dp[i - 1]) return false;
+    dp[i] = Math.max(dp[i - 1], i + nums[i]);
+}</code></pre>
 
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def can_jump(nums: list[int]) -&gt; bool:
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def can_jump(nums: list[int]) -&gt; bool:
     if not nums:
         return False
 
@@ -4500,7 +5549,17 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
             return False
         dp[i] = max(dp[i - 1], i + nums[i])
 
-    return True</code></pre>
+    return True</code><code class="language-java" data-code-language="java">boolean canJump(int[] nums) {
+    int n = nums.length;
+    if (n == 0) return false;
+    int[] dp = new int[n];
+    dp[0] = nums[0];
+    for (int i = 1; i &lt; n; i++) {
+        if (i &gt; dp[i - 1]) return false;
+        dp[i] = Math.max(dp[i - 1], i + nums[i]);
+    }
+    return true;
+}</code></pre>
 
 </details>
 
@@ -4558,16 +5617,24 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(1, n):
+            <pre><code class="language-python" data-code-language="python">for i in range(1, n):
     if i &gt; end:
         dp[i] = dp[i - 1] + 1
         end = farthest
     else:
         dp[i] = dp[i - 1]
-    farthest = max(farthest, i + nums[i])</code></pre>
+    farthest = max(farthest, i + nums[i])</code><code class="language-java" data-code-language="java">for (int i = 1; i &lt; n; i++) {
+    if (i &gt; end) {
+        dp[i] = dp[i - 1] + 1;
+        end = farthest;
+    } else {
+        dp[i] = dp[i - 1];
+    }
+    farthest = Math.max(farthest, i + nums[i]);
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def min_jumps(nums: list[int]) -&gt; int:
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def min_jumps(nums: list[int]) -&gt; int:
     n = len(nums)
     if n &lt;= 1:
         return 0
@@ -4584,7 +5651,22 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
             dp[i] = dp[i - 1]
         farthest = max(farthest, i + nums[i])
 
-    return dp[-1]</code></pre>
+    return dp[-1]</code><code class="language-java" data-code-language="java">int jump(int[] nums) {
+    int n = nums.length;
+    if (n &lt;= 1) return 0;
+    int[] dp = new int[n];
+    int end = 0, farthest = nums[0];
+    for (int i = 1; i &lt; n; i++) {
+        if (i &gt; end) {
+            dp[i] = dp[i - 1] + 1;
+            end = farthest;
+        } else {
+            dp[i] = dp[i - 1];
+        }
+        farthest = Math.max(farthest, i + nums[i]);
+    }
+    return dp[n - 1];
+}</code></pre>
 
 </details>
 <aside class="problem-card-review" aria-labelledby="jump-minimum-review">

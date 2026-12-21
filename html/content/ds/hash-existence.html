@@ -12,15 +12,20 @@
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>for start in values:
+            <pre><code class="language-python" data-code-language="python">for start in values:
     if start - 1 in values:
         continue
     end = start + 1
     while end in values:
         end += 1
-    best = max(best, end - start)</code></pre>
+    best = max(best, end - start)</code><code class="language-java" data-code-language="java">for (long start : values) {
+    if (values.contains(start - 1)) continue;
+    long end = start + 1;
+    while (values.contains(end)) end++;
+    best = Math.max(best, (int) (end - start));
+}</code></pre>
             {% call solution() %}
-              <pre><code>def longest_consecutive(nums):
+              <pre><code class="language-python" data-code-language="python">def longest_consecutive(nums):
     values = set(nums)
     best = 0
     for start in values:
@@ -30,7 +35,18 @@
         while end in values:
             end += 1
         best = max(best, end - start)
-    return best</code></pre>
+    return best</code><code class="language-java" data-code-language="java">int longestConsecutive(int[] nums) {
+    Set&lt;Long&gt; values = new HashSet&lt;&gt;();
+    for (int num : nums) values.add((long) num);
+    int best = 0;
+    for (long start : values) {
+        if (values.contains(start - 1)) continue;
+        long end = start + 1;
+        while (values.contains(end)) end++;
+        best = Math.max(best, (int) (end - start));
+    }
+    return best;
+}</code></pre>
             {% endcall %}
             {% call review() %}
               <p>每个元素只属于一段连续序列。同一段只从起点扩展一次，去重与全部成员查询合计平均 O(n) 时间，额外空间 O(n)。</p>

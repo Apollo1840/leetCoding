@@ -27,9 +27,9 @@
             <div><dt data-resource-label>可用资源</dt><dd data-resource></dd></div>
             <div><dt data-result-label>已收集</dt><dd data-results></dd></div>
           </dl>
-          <details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code"><code><span data-line="scan skip">检查坐标、占用状态和字符是否匹配</span><span data-line="use">board[r][c] = &#x27;#&#x27;  # use resource</span><span data-line="complete">到达最后一个字符，或某个邻居成功</span><span data-line="free">board[r][c] = saved  # free resource</span><span data-line="free done">return found</span></code></pre></details>
+          <details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code"><code class="language-python" data-code-language="python"><span data-line="scan skip">检查坐标、占用状态和字符是否匹配</span><span data-line="use">board[r][c] = &#x27;#&#x27;  # use resource</span><span data-line="complete">到达最后一个字符，或某个邻居成功</span><span data-line="free">board[r][c] = saved  # free resource</span><span data-line="free done">return found</span></code><code class="language-java" data-code-language="java"><span data-line="scan skip">// 检查坐标、占用状态和字符是否匹配</span><span data-line="use">board[r][c] = '#';</span><span data-line="complete">boolean found = i + 1 == word.length(); // 也可由邻居返回 true</span><span data-line="free">board[r][c] = saved;</span><span data-line="free done">return found;</span></code></pre></details>
         </figure>
-          <details class="bt-python problem-card-details"><summary>完整代码 · Python · 原地标记，返回前恢复</summary><p>也可以像原笔记一样传 <code>word[1:]</code>，并在确认最后一个字符匹配时直接返回；那一层还没有修改棋盘。其他层仍须先恢复再返回。<code>#</code> 要选在输入字母表之外。</p><pre><code>def exist(board, word):
+          <details class="bt-solution problem-card-details"><summary>完整代码 · 原地标记，返回前恢复</summary><p>也可以像原笔记一样传 <code>word[1:]</code>，并在确认最后一个字符匹配时直接返回；那一层还没有修改棋盘。其他层仍须先恢复再返回。<code>#</code> 要选在输入字母表之外。</p><pre><code class="language-python" data-code-language="python">def exist(board, word):
     if not word:
         return True
     if not board or not board[0]:
@@ -57,7 +57,33 @@
     return any(
         dfs(r, c, 0) for r in range(rows) for c in range(cols)
         if board[r][c] == word[0]
-    )</code></pre></details>
+    )</code><code class="language-java" data-code-language="java">private static final int[][] DIRECTIONS = { {0, 1}, {1, 0}, {0, -1}, {-1, 0}};
+
+boolean exist(char[][] board, String word) {
+    if (word.isEmpty()) return true;
+    if (board.length == 0 || board[0].length == 0) return false;
+    for (int r = 0; r &lt; board.length; r++) {
+        for (int c = 0; c &lt; board[0].length; c++) {
+            if (dfs(board, word, r, c, 0)) return true;
+        }
+    }
+    return false;
+}
+
+private boolean dfs(char[][] board, String word, int r, int c, int i) {
+    if (r &lt; 0 || r &gt;= board.length || c &lt; 0 || c &gt;= board[0].length) return false;
+    if (board[r][c] == '#' || board[r][c] != word.charAt(i)) return false;
+
+    char saved = board[r][c];
+    board[r][c] = '#';
+    boolean found = i + 1 == word.length();
+    for (int[] d : DIRECTIONS) {
+        if (found) break;
+        found = dfs(board, word, r + d[0], c + d[1], i + 1);
+    }
+    board[r][c] = saved;
+    return found;
+}</code></pre></details>
           {% call review() %}<p>当前路径用过的格子在回退时要恢复，其他起点才能再次使用该格。</p>{% endcall %}
         {% endcall %}
           <p class="note bt-sources">参考 <a href="../markdown/TS_dfs_backtracking.md">DFS Backtracking 原笔记</a></p>

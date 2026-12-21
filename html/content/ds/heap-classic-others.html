@@ -11,14 +11,18 @@
             <noscript><p>资本够用后项目才进入利润堆，每轮取利润最高者。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code>while i &lt; len(projects) and projects[i][0] &lt;= capital:
+            <pre><code class="language-python" data-code-language="python">while i &lt; len(projects) and projects[i][0] &lt;= capital:
     heappush(ready, -projects[i][1])
     i += 1
 if not ready:
     break
-capital -= heappop(ready)</code></pre>
+capital -= heappop(ready)</code><code class="language-java" data-code-language="java">while (i &lt; projects.length &amp;&amp; projects[i][0] &lt;= capital) {
+    ready.add(projects[i++][1]);
+}
+if (ready.isEmpty()) break;
+capital += ready.remove();</code></pre>
             {% call solution() %}
-              <pre><code>from heapq import heappop, heappush
+              <pre><code class="language-python" data-code-language="python">from heapq import heappop, heappush
 
 def maximize_capital(k, capital, profits, costs):
     projects = sorted(zip(costs, profits))
@@ -31,7 +35,21 @@ def maximize_capital(k, capital, profits, costs):
         if not ready:
             break
         capital -= heappop(ready)
-    return capital</code></pre>
+    return capital</code><code class="language-java" data-code-language="java">int findMaximizedCapital(int k, int capital, int[] profits, int[] costs) {
+    int[][] projects = new int[costs.length][2];
+    for (int i = 0; i &lt; costs.length; i++) projects[i] = new int[] {costs[i], profits[i]};
+    Arrays.sort(projects, Comparator.comparingInt(p -&gt; p[0]));
+    PriorityQueue&lt;Integer&gt; ready = new PriorityQueue&lt;&gt;(Comparator.reverseOrder());
+    int i = 0;
+    for (int run = 0; run &lt; k; run++) {
+        while (i &lt; projects.length &amp;&amp; projects[i][0] &lt;= capital) {
+            ready.add(projects[i++][1]);
+        }
+        if (ready.isEmpty()) break;
+        capital += ready.remove();
+    }
+    return capital;
+}</code></pre>
             {% endcall %}
 
             {% call review() %}
@@ -45,11 +63,14 @@ def maximize_capital(k, capital, profits, costs):
             <p class="problem-callout"><strong>复用 373 的有序前沿。堆保存每行还未取出的最小格，弹出后推进该行。</strong></p>
 
             <h4>核心代码</h4>
-            <pre><code>value, r, c = heappop(heap)
+            <pre><code class="language-python" data-code-language="python">value, r, c = heappop(heap)
 if c + 1 &lt; len(matrix[r]):
-    heappush(heap, (matrix[r][c + 1], r, c + 1))</code></pre>
+    heappush(heap, (matrix[r][c + 1], r, c + 1))</code><code class="language-java" data-code-language="java">int[] cell = heap.remove();
+value = cell[0];
+int r = cell[1], c = cell[2];
+if (c + 1 &lt; matrix[r].length) heap.add(new int[] {matrix[r][c + 1], r, c + 1});</code></pre>
             {% call solution() %}
-              <pre><code>from heapq import heapify, heappop, heappush
+              <pre><code class="language-python" data-code-language="python">from heapq import heapify, heappop, heappush
 
 def kth_smallest(matrix, k):
     heap = [(row[0], r, 0) for r, row in enumerate(matrix[:k])]
@@ -58,7 +79,20 @@ def kth_smallest(matrix, k):
         value, r, c = heappop(heap)
         if c + 1 &lt; len(matrix[r]):
             heappush(heap, (matrix[r][c + 1], r, c + 1))
-    return value</code></pre>
+    return value</code><code class="language-java" data-code-language="java">int kthSmallest(int[][] matrix, int k) {
+    PriorityQueue&lt;int[]&gt; heap = new PriorityQueue&lt;&gt;(Comparator.comparingInt(cell -&gt; cell[0]));
+    for (int r = 0; r &lt; Math.min(k, matrix.length); r++) {
+        heap.add(new int[] {matrix[r][0], r, 0});
+    }
+    int value = 0;
+    for (int count = 0; count &lt; k; count++) {
+        int[] cell = heap.remove();
+        value = cell[0];
+        int r = cell[1], c = cell[2];
+        if (c + 1 &lt; matrix[r].length) heap.add(new int[] {matrix[r][c + 1], r, c + 1});
+    }
+    return value;
+}</code></pre>
             {% endcall %}
 
             {% call review() %}
@@ -75,13 +109,17 @@ def kth_smallest(matrix, k):
             <noscript><p>扫描线处只读取仍覆盖当前位置的最高楼，最高楼变化才画一个轮廓转折。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code>while heap[0][1] &lt;= x:
+            <pre><code class="language-python" data-code-language="python">while heap[0][1] &lt;= x:
     heappop(heap)
 height = -heap[0][0]
 if not answer or height != answer[-1][1]:
-    answer.append([x, height])</code></pre>
+    answer.append([x, height])</code><code class="language-java" data-code-language="java">while (!heap.isEmpty() &amp;&amp; heap.peek()[1] &lt;= x) heap.remove();
+int height = heap.isEmpty() ? 0 : heap.peek()[0];
+if (answer.isEmpty() || height != answer.get(answer.size() - 1).get(1)) {
+    answer.add(List.of(x, height));
+}</code></pre>
             {% call solution() %}
-              <pre><code>from heapq import heappop, heappush
+              <pre><code class="language-python" data-code-language="python">from heapq import heappop, heappush
 
 def skyline(buildings):
     events = [(left, -height, right) for left, right, height in buildings]
@@ -102,7 +140,30 @@ def skyline(buildings):
         height = -heap[0][0]
         if not answer or height != answer[-1][1]:
             answer.append([x, height])
-    return answer</code></pre>
+    return answer</code><code class="language-java" data-code-language="java">List&lt;List&lt;Integer&gt;&gt; getSkyline(int[][] buildings) {
+    List&lt;int[]&gt; events = new ArrayList&lt;&gt;();
+    for (int[] b : buildings) {
+        events.add(new int[] {b[0], b[2], b[1]});
+        events.add(new int[] {b[1], 0, 0});
+    }
+    events.sort(Comparator.comparingInt(event -&gt; event[0]));
+    PriorityQueue&lt;int[]&gt; heap = new PriorityQueue&lt;&gt;((a, b) -&gt; Integer.compare(b[0], a[0]));
+    List&lt;List&lt;Integer&gt;&gt; answer = new ArrayList&lt;&gt;();
+    int i = 0;
+    while (i &lt; events.size()) {
+        int x = events.get(i)[0];
+        while (i &lt; events.size() &amp;&amp; events.get(i)[0] == x) {
+            int[] event = events.get(i++);
+            if (event[1] &gt; 0) heap.add(new int[] {event[1], event[2]});
+        }
+        while (!heap.isEmpty() &amp;&amp; heap.peek()[1] &lt;= x) heap.remove();
+        int height = heap.isEmpty() ? 0 : heap.peek()[0];
+        if (answer.isEmpty() || height != answer.get(answer.size() - 1).get(1)) {
+            answer.add(List.of(x, height));
+        }
+    }
+    return answer;
+}</code></pre>
             {% endcall %}
 
             {% call review() %}

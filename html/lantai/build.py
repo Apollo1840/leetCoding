@@ -4,6 +4,7 @@ import hashlib
 import json
 import shutil
 from collections import Counter, defaultdict
+from functools import lru_cache
 from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -58,8 +59,9 @@ def leaves(node, depth=1):
 
 
 def render_article(env, article):
-    source = f'{article["page"]}/{article["article"]}.html'
-    module = env.get_template(source).make_module()
+    page = article["page"]
+    source = env.globals["site"]["pages"][page].get("article_template", f'{page}/{article["article"]}.html')
+    module = env.get_template(source).make_module({"article": article})
     body = str(module)
     fragment = BeautifulSoup(body, "html.parser")
     toc = []
@@ -141,12 +143,24 @@ def build(root):
     for name, filename in site.get("data", {}).items():
         env.globals[name] = json.loads((source / filename).read_text())
 
+    @lru_cache(maxsize=None)
+    def content_document(source):
+        return BeautifulSoup(str(env.get_template(source).module), "html.parser")
+
+    def content_element(reference):
+        """Read a named element from a content template for reuse in another article."""
+        source, anchor = reference.split("#", 1)
+        element = content_document(f"{source}.html").find(id=anchor)
+        if element is None:
+            raise ValueError(f"Missing content element: {reference}")
+        return element
+
     def version(file):
         digest = hashlib.sha256((root / file).read_bytes()).hexdigest()[:12]
         return f"{file}?v={digest}"
 
     brand = " · ".join(filter(None, (site["brand"], site.get("subtitle"))))
-    env.globals.update(site=site, brand=brand, version=version)
+    env.globals.update(site=site, brand=brand, version=version, content_element=content_element)
     if site.setdefault("numbering", "local") not in ("local", "hierarchical", "none"):
         raise ValueError("Unknown numbering mode")
     homepage = site.get("homepage")

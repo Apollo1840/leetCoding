@@ -14,9 +14,9 @@
 </section>
 {% endmacro %}
 
-{% macro solution(language='Python') %}
+{% macro solution() %}
 <details class="problem-card-details">
-  <summary>完整代码 · {{ language }}</summary>
+  <summary>完整代码</summary>
 {{ caller() }}
 </details>
 {% endmacro %}

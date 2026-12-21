@@ -27,7 +27,7 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>if used in memo:
+            <pre><code class="language-python" data-code-language="python">if used in memo:
     return memo[used]
 for choice in range(1, max_number + 1):
     bit = 1 &lt;&lt; (choice - 1)
@@ -37,9 +37,19 @@ for choice in range(1, max_number + 1):
         memo[used] = True
         return True
 memo[used] = False
-return False</code></pre>
+return False</code><code class="language-java" data-code-language="java">if (memo.containsKey(used)) return memo.get(used);
+for (int choice = 1; choice &lt;= maxNumber; choice++) {
+    int bit = 1 &lt;&lt; (choice - 1);
+    if ((used &amp; bit) != 0) continue;
+    if (choice &gt;= remaining || !wins(used | bit, remaining - choice, maxNumber, memo)) {
+        memo.put(used, true);
+        return true;
+    }
+}
+memo.put(used, false);
+return false;</code></pre>
             {% call solution() %}
-              <pre><code>def can_i_win(max_number, target):
+              <pre><code class="language-python" data-code-language="python">def can_i_win(max_number, target):
     if target &lt;= 0:
         return True
     if max_number * (max_number + 1) // 2 &lt; target:
@@ -59,7 +69,26 @@ return False</code></pre>
         memo[used] = False
         return False
 
-    return wins(0, target)</code></pre>
+    return wins(0, target)</code><code class="language-java" data-code-language="java">boolean canIWin(int maxNumber, int target) {
+    if (target &lt;= 0) return true;
+    if (maxNumber * (maxNumber + 1) / 2 &lt; target) return false;
+    return wins(0, target, maxNumber, new HashMap&lt;&gt;());
+}
+
+private boolean wins(int used, int remaining, int maxNumber,
+                     Map&lt;Integer, Boolean&gt; memo) {
+    if (memo.containsKey(used)) return memo.get(used);
+    for (int choice = 1; choice &lt;= maxNumber; choice++) {
+        int bit = 1 &lt;&lt; (choice - 1);
+        if ((used &amp; bit) != 0) continue;
+        if (choice &gt;= remaining || !wins(used | bit, remaining - choice, maxNumber, memo)) {
+            memo.put(used, true);
+            return true;
+        }
+    }
+    memo.put(used, false);
+    return false;
+}</code></pre>
             {% endcall %}
 
             {% call review('method-problem-464-review') %}

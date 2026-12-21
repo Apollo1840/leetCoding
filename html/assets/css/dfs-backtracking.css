@@ -110,12 +110,12 @@
   color: var(--ink);
   font: .87rem/1.55 ui-monospace, monospace;
 }
-.bt-live-code summary, .bt-python summary { cursor: pointer; color: var(--violet); width: fit-content; }
+.bt-live-code summary, .bt-solution summary { cursor: pointer; color: var(--violet); width: fit-content; }
 .bt-live-code pre { margin-bottom: 0; }
 .bt-code [data-line] { display: block; }
 .bt-code .current { background: var(--bt-pale); color: #432a70; }
-.bt-python { margin-top: .8rem; }
-.bt-python > p { margin-top: .55rem; }
+.bt-solution { margin-top: .8rem; }
+.bt-solution > p { margin-top: .55rem; }
 
 @media (pointer: coarse) {
   .bt-controls button, .bt-controls select { min-height: 44px; }

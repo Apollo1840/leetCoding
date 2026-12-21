@@ -13,7 +13,7 @@
               <p class="problem-visual-note" data-pointer-fallback>开始时间为 0、1、3、4、8，结束时间为 3、5、6、7、10。时刻 4 达到峰值 3。时刻 8 只剩一场会议。</p>
             </figure>
             {% call solution() %}
-              <pre><code>def min_meeting_rooms(intervals):
+              <pre><code class="language-python" data-code-language="python">def min_meeting_rooms(intervals):
     starts = sorted(start for start, end in intervals)
     ends = sorted(end for start, end in intervals)
     i = j = peak = 0
@@ -23,7 +23,26 @@
             peak = max(peak, i - j)
         else:
             j += 1
-    return peak</code></pre>
+    return peak</code><code class="language-java" data-code-language="java">int minMeetingRooms(int[][] intervals) {
+    int n = intervals.length;
+    int[] starts = new int[n], ends = new int[n];
+    for (int i = 0; i &lt; n; i++) {
+        starts[i] = intervals[i][0];
+        ends[i] = intervals[i][1];
+    }
+    Arrays.sort(starts);
+    Arrays.sort(ends);
+    int i = 0, j = 0, peak = 0;
+    while (i &lt; n) {
+        if (starts[i] &lt; ends[j]) {
+            i++;
+            peak = Math.max(peak, i - j);
+        } else {
+            j++;
+        }
+    }
+    return peak;
+}</code></pre>
             {% endcall %}
             {% call review() %}
               <p>最后一场开始后，只会有会议结束，峰值不会再增加。两个指针各走至多 n 步，扫描用时 O(n)。排序使总时间为 O(n log n)，两个时间数组占用 O(n) 额外空间。</p>
@@ -31,4 +50,4 @@
             {% endcall %}
           {% endcall %}
         </section>
-        <footer class="source"><a href="#overview">回到综述</a></footer>
+        <footer class="source"><a href="#left-right">下一篇 左右指针</a> · <a href="#overview">回到综述</a></footer>

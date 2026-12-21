@@ -18,10 +18,11 @@
             <p class="problem-callout"><strong>用 (-score, index) 颁奖，原下标决定奖牌放回哪里。</strong></p>
 
             <h4>核心代码</h4>
-            <pre><code>score, i = heappop(heap)
-answer[i] = medals[rank - 1] if rank &lt;= 3 else str(rank)</code></pre>
+            <pre><code class="language-python" data-code-language="python">score, i = heappop(heap)
+answer[i] = medals[rank - 1] if rank &lt;= 3 else str(rank)</code><code class="language-java" data-code-language="java">int i = heap.remove().index();
+answer[i] = rank &lt;= 3 ? medals[rank - 1] : Integer.toString(rank);</code></pre>
             {% call solution() %}
-              <pre><code>from heapq import heapify, heappop
+              <pre><code class="language-python" data-code-language="python">from heapq import heapify, heappop
 
 def relative_ranks(scores):
     heap = [(-score, i) for i, score in enumerate(scores)]
@@ -31,7 +32,25 @@ def relative_ranks(scores):
     for rank in range(1, len(scores) + 1):
         _, i = heappop(heap)
         answer[i] = medals[rank - 1] if rank &lt;= 3 else str(rank)
-    return answer</code></pre>
+    return answer</code><code class="language-java" data-code-language="java">record Athlete(int score, int index) implements Comparable&lt;Athlete&gt; {
+    public int compareTo(Athlete other) {
+        int byScore = Integer.compare(other.score, score);
+        return byScore != 0 ? byScore : Integer.compare(index, other.index);
+    }
+}
+
+String[] findRelativeRanks(int[] scores) {
+    List&lt;Athlete&gt; athletes = new ArrayList&lt;&gt;();
+    for (int i = 0; i &lt; scores.length; i++) athletes.add(new Athlete(scores[i], i));
+    PriorityQueue&lt;Athlete&gt; heap = new PriorityQueue&lt;&gt;(athletes);
+    String[] answer = new String[scores.length];
+    String[] medals = {"Gold Medal", "Silver Medal", "Bronze Medal"};
+    for (int rank = 1; rank &lt;= scores.length; rank++) {
+        int i = heap.remove().index();
+        answer[i] = rank &lt;= 3 ? medals[rank - 1] : Integer.toString(rank);
+    }
+    return answer;
+}</code></pre>
             {% endcall %}
 
             {% call review() %}
@@ -45,10 +64,11 @@ def relative_ranks(scores):
             <p class="problem-callout"><strong>把 (-freq, char) 当成票。每弹出一张票，输出整组字符。</strong></p>
 
             <h4>核心代码</h4>
-            <pre><code>freq, char = heappop(heap)
-parts.append(char * -freq)</code></pre>
+            <pre><code class="language-python" data-code-language="python">freq, char = heappop(heap)
+parts.append(char * -freq)</code><code class="language-java" data-code-language="java">Frequency next = heap.remove();
+result.append(String.valueOf(next.letter()).repeat(next.count()));</code></pre>
             {% call solution() %}
-              <pre><code>from collections import Counter
+              <pre><code class="language-python" data-code-language="python">from collections import Counter
 from heapq import heapify, heappop
 
 def frequency_sort(s):
@@ -58,7 +78,26 @@ def frequency_sort(s):
     while heap:
         freq, char = heappop(heap)
         parts.append(char * -freq)
-    return "".join(parts)</code></pre>
+    return "".join(parts)</code><code class="language-java" data-code-language="java">record Frequency(char letter, int count) implements Comparable&lt;Frequency&gt; {
+    public int compareTo(Frequency other) {
+        int byCount = Integer.compare(other.count, count);
+        return byCount != 0 ? byCount : Character.compare(letter, other.letter);
+    }
+}
+
+String frequencySort(String s) {
+    Map&lt;Character, Integer&gt; counts = new HashMap&lt;&gt;();
+    for (char c : s.toCharArray()) counts.merge(c, 1, Integer::sum);
+    List&lt;Frequency&gt; entries = new ArrayList&lt;&gt;();
+    counts.forEach((letter, count) -&gt; entries.add(new Frequency(letter, count)));
+    PriorityQueue&lt;Frequency&gt; heap = new PriorityQueue&lt;&gt;(entries);
+    StringBuilder result = new StringBuilder();
+    while (!heap.isEmpty()) {
+        Frequency next = heap.remove();
+        result.append(String.valueOf(next.letter()).repeat(next.count()));
+    }
+    return result.toString();
+}</code></pre>
             {% endcall %}
 
             {% call review() %}
@@ -76,16 +115,35 @@ def frequency_sort(s):
             <p class="problem-callout"><strong>先聚合频次，再把 (-频次, 值) 一次建堆。</strong></p>
 
             <h4>核心代码</h4>
-            <pre><code>heapify(heap)
-return [heappop(heap)[1] for _ in range(k)]</code></pre>
+            <pre><code class="language-python" data-code-language="python">heapify(heap)
+return [heappop(heap)[1] for _ in range(k)]</code><code class="language-java" data-code-language="java">PriorityQueue&lt;Frequency&gt; heap = new PriorityQueue&lt;&gt;(entries);
+int[] result = new int[k];
+for (int i = 0; i &lt; k; i++) result[i] = heap.remove().value();
+return result;</code></pre>
             {% call solution() %}
-              <pre><code>from collections import Counter
+              <pre><code class="language-python" data-code-language="python">from collections import Counter
 from heapq import heapify, heappop
 
 def top_k_all(nums, k):
     heap = [(-count, value) for value, count in Counter(nums).items()]
     heapify(heap)
-    return [heappop(heap)[1] for _ in range(k)]</code></pre>
+    return [heappop(heap)[1] for _ in range(k)]</code><code class="language-java" data-code-language="java">record Frequency(int value, int count) implements Comparable&lt;Frequency&gt; {
+    public int compareTo(Frequency other) {
+        int byCount = Integer.compare(other.count, count);
+        return byCount != 0 ? byCount : Integer.compare(value, other.value);
+    }
+}
+
+int[] topKFrequent(int[] nums, int k) {
+    Map&lt;Integer, Integer&gt; counts = new HashMap&lt;&gt;();
+    for (int num : nums) counts.merge(num, 1, Integer::sum);
+    List&lt;Frequency&gt; entries = new ArrayList&lt;&gt;();
+    counts.forEach((value, count) -&gt; entries.add(new Frequency(value, count)));
+    PriorityQueue&lt;Frequency&gt; heap = new PriorityQueue&lt;&gt;(entries);
+    int[] result = new int[k];
+    for (int i = 0; i &lt; k; i++) result[i] = heap.remove().value();
+    return result;
+}</code></pre>
             {% endcall %}
 
             {% call review() %}
@@ -99,15 +157,35 @@ def top_k_all(nums, k):
             <p class="problem-callout"><strong>直接用 (士兵数, 行号) 当最小堆的比较键。</strong></p>
 
             <h4>核心代码</h4>
-            <pre><code>heap = [(sum(row), i) for i, row in enumerate(mat)]
-heapify(heap)</code></pre>
+            <pre><code class="language-python" data-code-language="python">heap = [(sum(row), i) for i, row in enumerate(mat)]
+heapify(heap)</code><code class="language-java" data-code-language="java">List&lt;Row&gt; rows = new ArrayList&lt;&gt;();
+for (int i = 0; i &lt; mat.length; i++) {
+    rows.add(new Row(Arrays.stream(mat[i]).sum(), i));
+}
+PriorityQueue&lt;Row&gt; heap = new PriorityQueue&lt;&gt;(rows);</code></pre>
             {% call solution() %}
-              <pre><code>from heapq import heapify, heappop
+              <pre><code class="language-python" data-code-language="python">from heapq import heapify, heappop
 
 def weakest_rows_all(mat, k):
     heap = [(sum(row), i) for i, row in enumerate(mat)]
     heapify(heap)
-    return [heappop(heap)[1] for _ in range(k)]</code></pre>
+    return [heappop(heap)[1] for _ in range(k)]</code><code class="language-java" data-code-language="java">record Row(int soldiers, int index) implements Comparable&lt;Row&gt; {
+    public int compareTo(Row other) {
+        int byStrength = Integer.compare(soldiers, other.soldiers);
+        return byStrength != 0 ? byStrength : Integer.compare(index, other.index);
+    }
+}
+
+int[] kWeakestRows(int[][] mat, int k) {
+    List&lt;Row&gt; rows = new ArrayList&lt;&gt;();
+    for (int i = 0; i &lt; mat.length; i++) {
+        rows.add(new Row(Arrays.stream(mat[i]).sum(), i));
+    }
+    PriorityQueue&lt;Row&gt; heap = new PriorityQueue&lt;&gt;(rows);
+    int[] result = new int[k];
+    for (int i = 0; i &lt; k; i++) result[i] = heap.remove().index();
+    return result;
+}</code></pre>
             {% endcall %}
 
             {% call review() %}

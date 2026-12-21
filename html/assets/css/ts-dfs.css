@@ -59,16 +59,62 @@
 
 .dfs-demo-graph text { text-anchor: middle; }
 .dfs-demo-value { fill: var(--dfs-ink); font: 750 15px system-ui, sans-serif; }
-.dfs-demo-label { fill: var(--dfs-muted); font: 650 11.5px system-ui, sans-serif; }
+.dfs-demo-label {
+  fill: var(--dfs-muted);
+  stroke: var(--dfs-surface);
+  stroke-width: 3;
+  paint-order: stroke;
+  font: 650 12px system-ui, sans-serif;
+}
 .dfs-demo-node.is-bad .dfs-demo-label { fill: var(--dfs-bad); }
 .dfs-demo-traveler { fill: var(--dfs-active); opacity: 0; }
 
+.dfs-value-badge > rect {
+  fill: #edf3fb;
+  stroke: #aebfd5;
+  stroke-width: .9;
+}
+
+.dfs-value-badge > .dfs-value-slot {
+  fill: white;
+  stroke: #5275a4;
+  stroke-dasharray: 2 2;
+}
+
+.dfs-value-badge text, .dfs-value-token text {
+  fill: var(--dfs-ink);
+  font: 650 12px ui-monospace, monospace;
+  white-space: pre;
+}
+
+.dfs-value-badge text[data-tone="pass"] { fill: var(--dfs-kept); }
+.dfs-value-badge text[data-tone="fail"] { fill: var(--dfs-bad); }
+.dfs-value-token, .dfs-board-token { opacity: 0; pointer-events: none; }
+.dfs-value-token circle { fill: #e2edfb; stroke: #5275a4; }
+
 .dfs-demo-board {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
   gap: .28rem;
   width: min(100%, 15rem);
   margin: .55rem auto .45rem;
+}
+
+.dfs-board-token {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--dfs-kept);
+  border-radius: 50%;
+  background: var(--dfs-kept-fill);
+  color: var(--dfs-kept);
+  font: 750 .85rem system-ui, sans-serif;
 }
 
 .dfs-demo-board > span {
@@ -122,6 +168,36 @@
 .dfs-demo .dfs-demo-checks li[data-verdict="pass"] { background: var(--dfs-kept-fill); color: var(--dfs-kept); }
 .dfs-demo .dfs-demo-checks li[data-verdict="fail"] { background: var(--dfs-bad-fill); color: var(--dfs-bad); }
 .dfs-demo .dfs-demo-feedback p { margin: 0; }
+
+.dfs-demo-code {
+  min-width: 0;
+  margin: 0 var(--dfs-inset);
+  padding: .4rem 0 .55rem;
+  border-top: 1px solid var(--dfs-line);
+  font-size: .82rem;
+}
+
+.dfs-demo-code summary { width: fit-content; color: var(--dfs-muted); cursor: pointer; }
+
+.dfs-demo-code .dfs-demo-code-context {
+  margin: .35rem 0 .22rem;
+  font-size: .8rem;
+  overflow-wrap: anywhere;
+}
+
+[data-lesson] .problem-card .dfs-demo-code pre {
+  margin: 0;
+  padding: .38rem .5rem;
+  border: 0;
+  background: #fff9ee;
+  color: var(--dfs-ink);
+  font-size: .83rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.dfs-demo-code pre code { white-space: inherit; }
 
 .dfs-demo-controls {
   display: flex;

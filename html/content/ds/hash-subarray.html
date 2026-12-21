@@ -33,7 +33,7 @@
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>while matched == len(need):
+            <pre><code class="language-python" data-code-language="python">while matched == len(need):
     if right - left + 1 &lt; best_len:
         best_start, best_len = left, right - left + 1
     old = s[left]
@@ -41,9 +41,16 @@
         need[old] += 1
         if need[old] == 1:
             matched -= 1
-    left += 1</code></pre>
+    left += 1</code><code class="language-java" data-code-language="java">while (matched == need.size()) {
+    if (right - left + 1 &lt; bestLength) {
+        bestStart = left;
+        bestLength = right - left + 1;
+    }
+    char old = s.charAt(left++);
+    if (need.containsKey(old) &amp;&amp; need.merge(old, 1, Integer::sum) == 1) matched--;
+}</code></pre>
             {% call solution() %}
-              <pre><code>from collections import Counter
+              <pre><code class="language-python" data-code-language="python">from collections import Counter
 
 def min_window(s, t):
     if not t:
@@ -70,7 +77,25 @@ def min_window(s, t):
 
     if best_len &gt; len(s):
         return &quot;&quot;
-    return s[best_start:best_start + best_len]</code></pre>
+    return s[best_start:best_start + best_len]</code><code class="language-java" data-code-language="java">String minWindow(String s, String t) {
+    if (t.isEmpty()) return "";
+    Map&lt;Character, Integer&gt; need = new HashMap&lt;&gt;();
+    for (char c : t.toCharArray()) need.merge(c, 1, Integer::sum);
+    int left = 0, matched = 0, bestStart = 0, bestLength = s.length() + 1;
+    for (int right = 0; right &lt; s.length(); right++) {
+        char c = s.charAt(right);
+        if (need.containsKey(c) &amp;&amp; need.merge(c, -1, Integer::sum) == 0) matched++;
+        while (matched == need.size()) {
+            if (right - left + 1 &lt; bestLength) {
+                bestStart = left;
+                bestLength = right - left + 1;
+            }
+            char old = s.charAt(left++);
+            if (need.containsKey(old) &amp;&amp; need.merge(old, 1, Integer::sum) == 1) matched--;
+        }
+    }
+    return bestLength &gt; s.length() ? "" : s.substring(bestStart, bestStart + bestLength);
+}</code></pre>
             {% endcall %}
             {% call review() %}
               <p>缺额跨过 1→0 时新增一种已满足字符，跨过 0→1 时失去一种。t = "AABC" 要求两份 A，但 A 仍只占一种。两个端点各最多走 n 步，平均时间 O(n + m)。</p>
@@ -86,12 +111,14 @@ def min_window(s, t):
               <noscript>读到第二个 b 时，旧 b 在下标 1，左端从 0 跳到 2。读到第二个 a 时，旧 a 在下标 0，比较 2 和 1 后，左端仍为 2。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>if s[r] in locator:
+            <pre><code class="language-python" data-code-language="python">if s[r] in locator:
     l = max(l, locator[s[r]] + 1)
 locator[s[r]] = r
-maxlen = max(maxlen, r - l + 1)</code></pre>
+maxlen = max(maxlen, r - l + 1)</code><code class="language-java" data-code-language="java">if (locator.containsKey(c)) left = Math.max(left, locator.get(c) + 1);
+locator.put(c, right);
+maxLength = Math.max(maxLength, right - left + 1);</code></pre>
             {% call solution() %}
-              <pre><code>class Solution:
+              <pre><code class="language-python" data-code-language="python">class Solution:
     def lengthOfLongestSubstring(self, s: str) -&gt; int:
         l = 0
         locator = dict()
@@ -102,7 +129,17 @@ maxlen = max(maxlen, r - l + 1)</code></pre>
                 l = max(l, locator[s[r]] + 1)
             locator[s[r]] = r
             maxlen = max(maxlen, r - l + 1)
-        return maxlen</code></pre>
+        return maxlen</code><code class="language-java" data-code-language="java">int lengthOfLongestSubstring(String s) {
+    Map&lt;Character, Integer&gt; locator = new HashMap&lt;&gt;();
+    int left = 0, maxLength = 0;
+    for (int right = 0; right &lt; s.length(); right++) {
+        char c = s.charAt(right);
+        if (locator.containsKey(c)) left = Math.max(left, locator.get(c) + 1);
+        locator.put(c, right);
+        maxLength = Math.max(maxLength, right - left + 1);
+    }
+    return maxLength;
+}</code></pre>
             {% endcall %}
             {% call review() %}
               <p><code>max</code> 保证左端只向右移动。以 <code>abcba</code> 为例，读到第二个 <code>b</code> 时左端从 0 跳到 2。读到第二个 <code>a</code> 时，旧下标 0 已在窗外，左端留在 2。平均时间 O(n)，额外空间 O(字符种类数)。</p>
@@ -125,13 +162,15 @@ maxlen = max(maxlen, r - l + 1)</code></pre>
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>total += 1 if bit == 1 else -1
+            <pre><code class="language-python" data-code-language="python">total += 1 if bit == 1 else -1
 if total in first:
     best = max(best, right - first[total])
 else:
-    first[total] = right</code></pre>
+    first[total] = right</code><code class="language-java" data-code-language="java">total += bit == 1 ? 1 : -1;
+Integer start = first.putIfAbsent(total, right);
+if (start != null) best = Math.max(best, right - start);</code></pre>
             {% call solution() %}
-              <pre><code>def longest_balanced(nums):
+              <pre><code class="language-python" data-code-language="python">def longest_balanced(nums):
     first = {0: 0}
     total = best = 0
     for right, bit in enumerate(nums, start=1):
@@ -140,7 +179,18 @@ else:
             best = max(best, right - first[total])
         else:
             first[total] = right
-    return best</code></pre>
+    return best</code><code class="language-java" data-code-language="java">int findMaxLength(int[] nums) {
+    Map&lt;Integer, Integer&gt; first = new HashMap&lt;&gt;();
+    first.put(0, 0);
+    int total = 0, best = 0;
+    for (int right = 1; right &lt;= nums.length; right++) {
+        int bit = nums[right - 1];
+        total += bit == 1 ? 1 : -1;
+        Integer start = first.putIfAbsent(total, right);
+        if (start != null) best = Math.max(best, right - start);
+    }
+    return best;
+}</code></pre>
             {% endcall %}
             {% call review() %}
               <p>这里记录的是边界下标，所以空前缀在 0。若记录的是元素下标，空前缀的位置就是 −1。每个和只记第一次，才能让固定右端对应的区间最长。平均时间与额外空间均为 O(n)。</p>
@@ -160,11 +210,13 @@ else:
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>record = info.setdefault(value, [0, i, i])
+            <pre><code class="language-python" data-code-language="python">record = info.setdefault(value, [0, i, i])
 record[0] += 1
-record[2] = i</code></pre>
+record[2] = i</code><code class="language-java" data-code-language="java">int[] record = info.computeIfAbsent(value, ignored -&gt; new int[] {0, index, index});
+record[0]++;
+record[2] = i;</code></pre>
             {% call solution() %}
-              <pre><code>def shortest_same_degree(nums):
+              <pre><code class="language-python" data-code-language="python">def shortest_same_degree(nums):
     info = {}
     for i, value in enumerate(nums):
         record = info.setdefault(value, [0, i, i])
@@ -173,7 +225,26 @@ record[2] = i</code></pre>
 
     degree = max((count for count, _, _ in info.values()), default=0)
     return min((last - first + 1 for count, first, last in info.values()
-                if count == degree), default=0)</code></pre>
+                if count == degree), default=0)</code><code class="language-java" data-code-language="java">int findShortestSubArray(int[] nums) {
+    Map&lt;Integer, int[]&gt; info = new HashMap&lt;&gt;();
+    for (int i = 0; i &lt; nums.length; i++) {
+        int value = nums[i], index = i;
+        int[] record = info.computeIfAbsent(value, ignored -&gt; new int[] {0, index, index});
+        record[0]++;
+        record[2] = i;
+    }
+    int degree = 0, best = 0;
+    for (int[] record : info.values()) {
+        int count = record[0], width = record[2] - record[1] + 1;
+        if (count &gt; degree) {
+            degree = count;
+            best = width;
+        } else if (count == degree) {
+            best = Math.min(best, width);
+        }
+    }
+    return best;
+}</code></pre>
             {% endcall %}
             {% call review() %}
               <p>若多个元素并列最高频，分别量它们首末位置之间的跨度，取最短。平均时间 O(n)，额外空间 O(不同元素数量)。</p>

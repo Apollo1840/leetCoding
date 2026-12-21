@@ -24,7 +24,7 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i, ch in enumerate(s):
+            <pre><code class="language-python" data-code-language="python">for i, ch in enumerate(s):
     if ch == target:
         nearest = i
     if nearest is not None:
@@ -35,9 +35,17 @@ for i in range(n - 1, -1, -1):
     if s[i] == target:
         nearest = i
     if nearest is not None:
-        dist[i] = min(dist[i], nearest - i)</code></pre>
+        dist[i] = min(dist[i], nearest - i)</code><code class="language-java" data-code-language="java">for (int i = 0; i &lt; n; i++) {
+    if (s.charAt(i) == target) nearest = i;
+    if (nearest != -1) dist[i] = i - nearest;
+}
+nearest = -1;
+for (int i = n - 1; i &gt;= 0; i--) {
+    if (s.charAt(i) == target) nearest = i;
+    if (nearest != -1) dist[i] = Math.min(dist[i], nearest - i);
+}</code></pre>
             {% call solution() %}
-              <pre><code>def shortest_to_char(s, target):
+              <pre><code class="language-python" data-code-language="python">def shortest_to_char(s, target):
     n = len(s)
     dist = [n] * n
     nearest = None
@@ -53,7 +61,22 @@ for i in range(n - 1, -1, -1):
             nearest = i
         if nearest is not None:
             dist[i] = min(dist[i], nearest - i)
-    return dist</code></pre>
+    return dist</code><code class="language-java" data-code-language="java">int[] shortestToChar(String s, char target) {
+    int n = s.length();
+    int[] dist = new int[n];
+    Arrays.fill(dist, n);
+    int nearest = -1;
+    for (int i = 0; i &lt; n; i++) {
+        if (s.charAt(i) == target) nearest = i;
+        if (nearest != -1) dist[i] = i - nearest;
+    }
+    nearest = -1;
+    for (int i = n - 1; i &gt;= 0; i--) {
+        if (s.charAt(i) == target) nearest = i;
+        if (nearest != -1) dist[i] = Math.min(dist[i], nearest - i);
+    }
+    return dist;
+}</code></pre>
             {% endcall %}
 
             {% call review('method-problem-821-review') %}
@@ -81,7 +104,7 @@ for i in range(n - 1, -1, -1):
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(rows):
+            <pre><code class="language-python" data-code-language="python">for i in range(rows):
     for j in range(cols):
         if i &gt; 0:
             dist[i][j] = min(dist[i][j], dist[i - 1][j] + 1)
@@ -93,9 +116,20 @@ for i in range(rows - 1, -1, -1):
         if i + 1 &lt; rows:
             dist[i][j] = min(dist[i][j], dist[i + 1][j] + 1)
         if j + 1 &lt; cols:
-            dist[i][j] = min(dist[i][j], dist[i][j + 1] + 1)</code></pre>
+            dist[i][j] = min(dist[i][j], dist[i][j + 1] + 1)</code><code class="language-java" data-code-language="java">for (int i = 0; i &lt; rows; i++) {
+    for (int j = 0; j &lt; cols; j++) {
+        if (i &gt; 0) dist[i][j] = Math.min(dist[i][j], dist[i - 1][j] + 1);
+        if (j &gt; 0) dist[i][j] = Math.min(dist[i][j], dist[i][j - 1] + 1);
+    }
+}
+for (int i = rows - 1; i &gt;= 0; i--) {
+    for (int j = cols - 1; j &gt;= 0; j--) {
+        if (i + 1 &lt; rows) dist[i][j] = Math.min(dist[i][j], dist[i + 1][j] + 1);
+        if (j + 1 &lt; cols) dist[i][j] = Math.min(dist[i][j], dist[i][j + 1] + 1);
+    }
+}</code></pre>
             {% call solution() %}
-              <pre><code>def update_matrix(matrix):
+              <pre><code class="language-python" data-code-language="python">def update_matrix(matrix):
     rows, cols = len(matrix), len(matrix[0])
     unreachable = rows + cols
     dist = [[0 if value == 0 else unreachable for value in row] for row in matrix]
@@ -112,7 +146,28 @@ for i in range(rows - 1, -1, -1):
                 dist[i][j] = min(dist[i][j], dist[i + 1][j] + 1)
             if j + 1 &lt; cols:
                 dist[i][j] = min(dist[i][j], dist[i][j + 1] + 1)
-    return dist</code></pre>
+    return dist</code><code class="language-java" data-code-language="java">int[][] updateMatrix(int[][] matrix) {
+    int rows = matrix.length, cols = matrix[0].length;
+    int[][] dist = new int[rows][cols];
+    for (int i = 0; i &lt; rows; i++) {
+        for (int j = 0; j &lt; cols; j++) {
+            dist[i][j] = matrix[i][j] == 0 ? 0 : rows + cols;
+        }
+    }
+    for (int i = 0; i &lt; rows; i++) {
+        for (int j = 0; j &lt; cols; j++) {
+            if (i &gt; 0) dist[i][j] = Math.min(dist[i][j], dist[i - 1][j] + 1);
+            if (j &gt; 0) dist[i][j] = Math.min(dist[i][j], dist[i][j - 1] + 1);
+        }
+    }
+    for (int i = rows - 1; i &gt;= 0; i--) {
+        for (int j = cols - 1; j &gt;= 0; j--) {
+            if (i + 1 &lt; rows) dist[i][j] = Math.min(dist[i][j], dist[i + 1][j] + 1);
+            if (j + 1 &lt; cols) dist[i][j] = Math.min(dist[i][j], dist[i][j + 1] + 1);
+        }
+    }
+    return dist;
+}</code></pre>
             {% endcall %}
 
             {% call review('method-problem-542-review') %}
@@ -161,16 +216,30 @@ for i in range(rows - 1, -1, -1):
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for weight, value in items:
+            <pre><code class="language-python" data-code-language="python">for weight, value in items:
     for cap in range(capacity, weight - 1, -1):
-        dp[cap] = max(dp[cap], dp[cap - weight] + value)</code></pre>
+        dp[cap] = max(dp[cap], dp[cap - weight] + value)</code><code class="language-java" data-code-language="java">for (int[] item : items) {
+    int weight = item[0], value = item[1];
+    for (int cap = capacity; cap &gt;= weight; cap--) {
+        dp[cap] = Math.max(dp[cap], dp[cap - weight] + value);
+    }
+}</code></pre>
             {% call solution() %}
-              <pre><code>def knapsack(items, capacity):
+              <pre><code class="language-python" data-code-language="python">def knapsack(items, capacity):
     dp = [0] * (capacity + 1)
     for weight, value in items:
         for cap in range(capacity, weight - 1, -1):
             dp[cap] = max(dp[cap], dp[cap - weight] + value)
-    return dp[capacity]</code></pre>
+    return dp[capacity]</code><code class="language-java" data-code-language="java">int knapsack(int[][] items, int capacity) {
+    int[] dp = new int[capacity + 1];
+    for (int[] item : items) {
+        int weight = item[0], value = item[1];
+        for (int cap = capacity; cap &gt;= weight; cap--) {
+            dp[cap] = Math.max(dp[cap], dp[cap - weight] + value);
+        }
+    }
+    return dp[capacity];
+}</code></pre>
             {% endcall %}
 
             {% call review('method-problem-knapsack-review') %}
@@ -199,16 +268,25 @@ for i in range(rows - 1, -1, -1):
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for coin in coins:
+            <pre><code class="language-python" data-code-language="python">for coin in coins:
     for total in range(coin, amount + 1):
-        dp[total] += dp[total - coin]</code></pre>
+        dp[total] += dp[total - coin]</code><code class="language-java" data-code-language="java">for (int coin : coins) {
+    for (int total = coin; total &lt;= amount; total++) dp[total] += dp[total - coin];
+}</code></pre>
             {% call solution() %}
-              <pre><code>def change_combinations(coins, amount):
+              <pre><code class="language-python" data-code-language="python">def change_combinations(coins, amount):
     dp = [1] + [0] * amount
     for coin in coins:
         for total in range(coin, amount + 1):
             dp[total] += dp[total - coin]
-    return dp[amount]</code></pre>
+    return dp[amount]</code><code class="language-java" data-code-language="java">int change(int amount, int[] coins) {
+    int[] dp = new int[amount + 1];
+    dp[0] = 1;
+    for (int coin : coins) {
+        for (int total = coin; total &lt;= amount; total++) dp[total] += dp[total - coin];
+    }
+    return dp[amount];
+}</code></pre>
             {% endcall %}
 
             {% call review('method-problem-518-review') %}
@@ -240,11 +318,15 @@ for i in range(rows - 1, -1, -1):
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(m, zeros - 1, -1):
+            <pre><code class="language-python" data-code-language="python">for i in range(m, zeros - 1, -1):
     for j in range(n, ones - 1, -1):
-        dp[i][j] = max(dp[i][j], dp[i - zeros][j - ones] + 1)</code></pre>
+        dp[i][j] = max(dp[i][j], dp[i - zeros][j - ones] + 1)</code><code class="language-java" data-code-language="java">for (int i = m; i &gt;= zeros; i--) {
+    for (int j = n; j &gt;= ones; j--) {
+        dp[i][j] = Math.max(dp[i][j], dp[i - zeros][j - ones] + 1);
+    }
+}</code></pre>
             {% call solution() %}
-              <pre><code>def find_max_form(strs, m, n):
+              <pre><code class="language-python" data-code-language="python">def find_max_form(strs, m, n):
     dp = [[0] * (n + 1) for _ in range(m + 1)]
     for word in strs:
         zeros = word.count("0")
@@ -252,7 +334,22 @@ for i in range(rows - 1, -1, -1):
         for i in range(m, zeros - 1, -1):
             for j in range(n, ones - 1, -1):
                 dp[i][j] = max(dp[i][j], dp[i - zeros][j - ones] + 1)
-    return dp[m][n]</code></pre>
+    return dp[m][n]</code><code class="language-java" data-code-language="java">int findMaxForm(String[] strs, int m, int n) {
+    int[][] dp = new int[m + 1][n + 1];
+    for (String word : strs) {
+        int zeros = 0;
+        for (int i = 0; i &lt; word.length(); i++) {
+            if (word.charAt(i) == '0') zeros++;
+        }
+        int ones = word.length() - zeros;
+        for (int i = m; i &gt;= zeros; i--) {
+            for (int j = n; j &gt;= ones; j--) {
+                dp[i][j] = Math.max(dp[i][j], dp[i - zeros][j - ones] + 1);
+            }
+        }
+    }
+    return dp[m][n];
+}</code></pre>
             {% endcall %}
 
             {% call review('method-problem-474-review') %}
@@ -280,11 +377,13 @@ for i in range(rows - 1, -1, -1):
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for num in nums:
+            <pre><code class="language-python" data-code-language="python">for num in nums:
     for value in range(goal, num - 1, -1):
-        dp[value] = dp[value] or dp[value - num]</code></pre>
+        dp[value] = dp[value] or dp[value - num]</code><code class="language-java" data-code-language="java">for (int num : nums) {
+    for (int value = goal; value &gt;= num; value--) dp[value] |= dp[value - num];
+}</code></pre>
             {% call solution() %}
-              <pre><code>def can_partition(nums):
+              <pre><code class="language-python" data-code-language="python">def can_partition(nums):
     total = sum(nums)
     if total % 2:
         return False
@@ -293,7 +392,17 @@ for i in range(rows - 1, -1, -1):
     for num in nums:
         for value in range(goal, num - 1, -1):
             dp[value] = dp[value] or dp[value - num]
-    return dp[goal]</code></pre>
+    return dp[goal]</code><code class="language-java" data-code-language="java">boolean canPartition(int[] nums) {
+    int total = Arrays.stream(nums).sum();
+    if (total % 2 != 0) return false;
+    int goal = total / 2;
+    boolean[] dp = new boolean[goal + 1];
+    dp[0] = true;
+    for (int num : nums) {
+        for (int value = goal; value &gt;= num; value--) dp[value] |= dp[value - num];
+    }
+    return dp[goal];
+}</code></pre>
             {% endcall %}
 
             {% call review('method-problem-416-review') %}
@@ -321,12 +430,15 @@ for i in range(rows - 1, -1, -1):
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for num in nums:
+            <pre><code class="language-python" data-code-language="python">for num in nums:
     delta = 2 * num
     for i in range(goal, delta - 1, -1):
-        dp[i] += dp[i - delta]</code></pre>
+        dp[i] += dp[i - delta]</code><code class="language-java" data-code-language="java">for (int num : nums) {
+    int delta = 2 * num;
+    for (int i = goal; i &gt;= delta; i--) dp[i] += dp[i - delta];
+}</code></pre>
             {% call solution() %}
-              <pre><code>def count_target_sum(nums, target):
+              <pre><code class="language-python" data-code-language="python">def count_target_sum(nums, target):
     total = sum(nums)
     if abs(target) &gt; total:
         return 0
@@ -336,7 +448,18 @@ for i in range(rows - 1, -1, -1):
         delta = 2 * num
         for i in range(goal, delta - 1, -1):
             dp[i] += dp[i - delta]
-    return dp[goal]</code></pre>
+    return dp[goal]</code><code class="language-java" data-code-language="java">int findTargetSumWays(int[] nums, int target) {
+    int total = Arrays.stream(nums).sum();
+    if (target &lt; -total || target &gt; total) return 0;
+    int goal = target + total;
+    int[] dp = new int[goal + 1];
+    dp[0] = 1;
+    for (int num : nums) {
+        int delta = 2 * num;
+        for (int i = goal; i &gt;= delta; i--) dp[i] += dp[i - delta];
+    }
+    return dp[goal];
+}</code></pre>
             {% endcall %}
 
             {% call review('method-problem-494-review') %}

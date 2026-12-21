@@ -12,11 +12,14 @@
               <noscript><p>队列从起点向四个方向扩张，右下的同色格因只有斜向接触而保留。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>if 0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols and image[nr][nc] == old:
+            <pre><code class="language-python" data-code-language="python">if 0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols and image[nr][nc] == old:
     image[nr][nc] = color
-    queue.append((nr, nc))</code></pre>
+    queue.append((nr, nc))</code><code class="language-java" data-code-language="java">if (0 &lt;= nr &amp;&amp; nr &lt; rows &amp;&amp; 0 &lt;= nc &amp;&amp; nc &lt; cols &amp;&amp; image[nr][nc] == old) {
+    image[nr][nc] = color;
+    queue.addLast(new int[] {nr, nc});
+}</code></pre>
             {% call solution() %}
-              <pre><code>from collections import deque
+              <pre><code class="language-python" data-code-language="python">from collections import deque
 
 DIRS = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
@@ -34,7 +37,26 @@ def flood_fill(image, sr, sc, color):
             if 0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols and image[nr][nc] == old:
                 image[nr][nc] = color
                 queue.append((nr, nc))
-    return image</code></pre>
+    return image</code><code class="language-java" data-code-language="java">private static final int[][] DIRECTIONS = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
+
+int[][] floodFill(int[][] image, int sr, int sc, int color) {
+    int rows = image.length, cols = image[0].length, old = image[sr][sc];
+    if (color == old) return image;
+    image[sr][sc] = color;
+    Deque&lt;int[]&gt; queue = new ArrayDeque&lt;&gt;();
+    queue.addLast(new int[] {sr, sc});
+    while (!queue.isEmpty()) {
+        int[] cell = queue.removeFirst();
+        for (int[] d : DIRECTIONS) {
+            int nr = cell[0] + d[0], nc = cell[1] + d[1];
+            if (0 &lt;= nr &amp;&amp; nr &lt; rows &amp;&amp; 0 &lt;= nc &amp;&amp; nc &lt; cols &amp;&amp; image[nr][nc] == old) {
+                image[nr][nc] = color;
+                queue.addLast(new int[] {nr, nc});
+            }
+        }
+    }
+    return image;
+}</code></pre>
             {% endcall %}
             {% call review() %}
               <p>新旧色相同时直接返回，因为改色不会留下访问标记。对角相接的同色格不连通。</p>
@@ -54,12 +76,16 @@ def flood_fill(image, sr, sc, color):
               <noscript><p>上边、左边和下边、右边各自作为多源起点。只从低处向等高或更高处反推。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>if (0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols
+            <pre><code class="language-python" data-code-language="python">if (0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols
         and (nr, nc) not in seen and heights[nr][nc] &gt;= heights[r][c]):
     seen.add((nr, nc))
-    queue.append((nr, nc))</code></pre>
+    queue.append((nr, nc))</code><code class="language-java" data-code-language="java">if (0 &lt;= nr &amp;&amp; nr &lt; rows &amp;&amp; 0 &lt;= nc &amp;&amp; nc &lt; cols
+        &amp;&amp; !seen[nr][nc] &amp;&amp; heights[nr][nc] &gt;= heights[r][c]) {
+    seen[nr][nc] = true;
+    queue.addLast(new int[] {nr, nc});
+}</code></pre>
             {% call solution() %}
-              <pre><code>from collections import deque
+              <pre><code class="language-python" data-code-language="python">from collections import deque
 
 DIRS = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
@@ -82,7 +108,45 @@ def pacific_atlantic(heights):
 
     pacific = [(0, c) for c in range(cols)] + [(r, 0) for r in range(rows)]
     atlantic = [(rows - 1, c) for c in range(cols)] + [(r, cols - 1) for r in range(rows)]
-    return [list(cell) for cell in climb(pacific) &amp; climb(atlantic)]</code></pre>
+    return [list(cell) for cell in climb(pacific) &amp; climb(atlantic)]</code><code class="language-java" data-code-language="java">private static final int[][] DIRECTIONS = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
+
+List&lt;List&lt;Integer&gt;&gt; pacificAtlantic(int[][] heights) {
+    int rows = heights.length, cols = heights[0].length;
+    Deque&lt;int[]&gt; pacific = new ArrayDeque&lt;&gt;(), atlantic = new ArrayDeque&lt;&gt;();
+    for (int c = 0; c &lt; cols; c++) {
+        pacific.addLast(new int[] {0, c});
+        atlantic.addLast(new int[] {rows - 1, c});
+    }
+    for (int r = 1; r &lt; rows; r++) pacific.addLast(new int[] {r, 0});
+    for (int r = 0; r &lt; rows - 1; r++) atlantic.addLast(new int[] {r, cols - 1});
+    boolean[][] fromPacific = climb(heights, pacific), fromAtlantic = climb(heights, atlantic);
+    List&lt;List&lt;Integer&gt;&gt; result = new ArrayList&lt;&gt;();
+    for (int r = 0; r &lt; rows; r++) {
+        for (int c = 0; c &lt; cols; c++) {
+            if (fromPacific[r][c] &amp;&amp; fromAtlantic[r][c]) result.add(List.of(r, c));
+        }
+    }
+    return result;
+}
+
+private boolean[][] climb(int[][] heights, Deque&lt;int[]&gt; queue) {
+    int rows = heights.length, cols = heights[0].length;
+    boolean[][] seen = new boolean[rows][cols];
+    for (int[] seed : queue) seen[seed[0]][seed[1]] = true;
+    while (!queue.isEmpty()) {
+        int[] cell = queue.removeFirst();
+        int r = cell[0], c = cell[1];
+        for (int[] d : DIRECTIONS) {
+            int nr = r + d[0], nc = c + d[1];
+            if (0 &lt;= nr &amp;&amp; nr &lt; rows &amp;&amp; 0 &lt;= nc &amp;&amp; nc &lt; cols
+                    &amp;&amp; !seen[nr][nc] &amp;&amp; heights[nr][nc] &gt;= heights[r][c]) {
+                seen[nr][nc] = true;
+                queue.addLast(new int[] {nr, nc});
+            }
+        }
+    }
+    return seen;
+}</code></pre>
             {% endcall %}
             {% call review() %}
               <p>交集表示从该格分别存在一条正向路径到两片海，两条路径可以不同。逆向 BFS 每片海各做一次，总时间与空间均为 O(mn)。</p>

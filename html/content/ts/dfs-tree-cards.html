@@ -4,18 +4,26 @@
 {% call problem('112', anchor, level=2, toc=true) %}
   <p class="problem-example">目标是 8。沿 5 → 3 时已凑够 8，但还要走到叶子 1，整条路径的和是 9。沿右边的 5 → 2 → 1 才能在叶子凑够 8。</p>
   <h4>核心思路</h4>
-  <p class="problem-callout">把剩余目标传给孩子。只有到达叶子，才能用剩余值判断整条路径。</p>
+  <p class="problem-callout"><code>hasPathSum(node, target)</code> 问从 <code>node</code> 到某个叶子能否凑出 <code>target</code>。扣掉当前节点后，把同一个问题交给左右子树，任一侧返回真即可。</p>
   <figure class="dfs-demo" data-dfs-demo="112">
-    <figcaption>凑够目标时，还要走到叶子</figcaption>
+    <figcaption>扣掉当前值，把剩余目标传给子树</figcaption>
   </figure>
   {% call solution() %}
-  <pre><code class="language-python">def hasPathSum(root, targetSum):
-    if root is None:
-        return False
-    if root.left is None and root.right is None:
-        return targetSum == root.val
-    rest = targetSum - root.val
-    return hasPathSum(root.left, rest) or hasPathSum(root.right, rest)</code></pre>
+  <pre><code class="language-python" data-code-language="python"><span data-dfs-code="contract">def hasPathSum(root, targetSum):</span>
+<span data-dfs-code="empty">    if root is None:
+        return False</span>
+<span data-dfs-code="leaf">    if root.left is None and root.right is None:
+        return targetSum == root.val</span>
+<span data-dfs-code="recurse">    rest = targetSum - root.val
+    return (hasPathSum(root.left, rest)
+            or hasPathSum(root.right, rest))</span></code><code class="language-java" data-code-language="java"><span data-dfs-code="contract">boolean hasPathSum(TreeNode root, int targetSum) {</span>
+<span data-dfs-code="empty">    if (root == null) return false;</span>
+<span data-dfs-code="leaf">    if (root.left == null &amp;&amp; root.right == null) {
+        return targetSum == root.val;
+    }</span>
+<span data-dfs-code="recurse">    int rest = targetSum - root.val;
+    return hasPathSum(root.left, rest) || hasPathSum(root.right, rest);</span>
+}</code></pre>
   {% endcall %}
   {% call review() %}<p>节点值可以为负，剩余目标小于零时仍可能找到答案。最坏访问 n 个节点，递归栈深度为树高 h。</p>{% endcall %}
 {% endcall %}
@@ -30,15 +38,31 @@
     <figcaption>两侧各走一段，在当前节点接成一条路径</figcaption>
   </figure>
   {% call solution() %}
-  <pre><code class="language-python">def diameterOfBinaryTree(root):
-    def visit(node):
-        if node is None:
-            return 0, 0
-        left, lh = visit(node.left)
-        right, rh = visit(node.right)
-        return max(left, right, lh + rh), 1 + max(lh, rh)
+  <pre><code class="language-python" data-code-language="python">def diameterOfBinaryTree(root):
+<span data-dfs-code="contract">    def visit(node):</span>
+<span data-dfs-code="empty">        if node is None:
+            return 0, 0</span>
+<span data-dfs-code="children">        left, lh = visit(node.left)
+        right, rh = visit(node.right)</span>
+<span data-dfs-code="combine">        diameter = max(left, right, lh + rh)
+        height = 1 + max(lh, rh)
+        return diameter, height</span>
 
-    return visit(root)[0]</code></pre>
+    return visit(root)[0]</code><code class="language-java" data-code-language="java">record Diameter(int length, int height) {}
+
+int diameterOfBinaryTree(TreeNode root) {
+    return visit(root).length();
+}
+
+<span data-dfs-code="contract">private Diameter visit(TreeNode node) {</span>
+<span data-dfs-code="empty">    if (node == null) return new Diameter(0, 0);</span>
+<span data-dfs-code="children">    Diameter left = visit(node.left);
+    Diameter right = visit(node.right);</span>
+<span data-dfs-code="combine">    int through = left.height() + right.height();
+    int diameter = Math.max(through, Math.max(left.length(), right.length()));
+    int height = 1 + Math.max(left.height(), right.height());
+    return new Diameter(diameter, height);</span>
+}</code></pre>
   {% endcall %}
   {% call review() %}<p>高度按节点数计，空树高度为 0。从父节点走向最深叶子的边数恰好等于孩子的高度。每个节点合并一次，时间 O(n)，栈空间 O(h)。</p>{% endcall %}
 {% endcall %}
@@ -53,16 +77,30 @@
     <figcaption>孩子都平衡，父节点还要比较两边高度</figcaption>
   </figure>
   {% call solution() %}
-  <pre><code class="language-python">def isBalanced(root):
-    def visit(node):
-        if node is None:
-            return True, 0
-        left, lh = visit(node.left)
-        right, rh = visit(node.right)
-        balanced = left and right and abs(lh - rh) &lt;= 1
-        return balanced, 1 + max(lh, rh)
+  <pre><code class="language-python" data-code-language="python">def isBalanced(root):
+<span data-dfs-code="contract">    def visit(node):</span>
+<span data-dfs-code="empty">        if node is None:
+            return True, 0</span>
+<span data-dfs-code="children">        left, lh = visit(node.left)
+        right, rh = visit(node.right)</span>
+<span data-dfs-code="combine">        close = abs(lh - rh) &lt;= 1
+        height = 1 + max(lh, rh)
+        return left and right and close, height</span>
 
-    return visit(root)[0]</code></pre>
+    return visit(root)[0]</code><code class="language-java" data-code-language="java">record Balance(boolean balanced, int height) {}
+
+boolean isBalanced(TreeNode root) {
+    return visit(root).balanced();
+}
+
+<span data-dfs-code="contract">private Balance visit(TreeNode node) {</span>
+<span data-dfs-code="empty">    if (node == null) return new Balance(true, 0);</span>
+<span data-dfs-code="children">    Balance left = visit(node.left);
+    Balance right = visit(node.right);</span>
+<span data-dfs-code="combine">    boolean close = Math.abs(left.height() - right.height()) &lt;= 1;
+    int height = 1 + Math.max(left.height(), right.height());
+    return new Balance(left.balanced() &amp;&amp; right.balanced() &amp;&amp; close, height);</span>
+}</code></pre>
   {% endcall %}
   {% call review() %}<p>父节点复用孩子返回的高度，避免反复遍历子树计算高度。时间 O(n)，栈空间 O(h)。</p>{% endcall %}
 {% endcall %}
@@ -77,16 +115,30 @@
     <figcaption>右子树最小值会一路传到根</figcaption>
   </figure>
   {% call solution() %}
-  <pre><code class="language-python">def isValidBST(root):
-    def visit(node):
-        if node is None:
-            return True, float(&quot;inf&quot;), float(&quot;-inf&quot;)
-        left, low, left_max = visit(node.left)
-        right, right_min, high = visit(node.right)
-        valid = left and right and left_max &lt; node.val &lt; right_min
-        return valid, min(low, node.val), max(high, node.val)
+  <pre><code class="language-python" data-code-language="python">def isValidBST(root):
+<span data-dfs-code="contract">    def visit(node):</span>
+<span data-dfs-code="empty">        if node is None:
+            return True, float(&quot;inf&quot;), float(&quot;-inf&quot;)</span>
+<span data-dfs-code="children">        left, low, left_max = visit(node.left)
+        right, right_min, high = visit(node.right)</span>
+<span data-dfs-code="combine">        ordered = left_max &lt; node.val &lt; right_min
+        valid = left and right and ordered
+        return valid, min(low, node.val), max(high, node.val)</span>
 
-    return visit(root)[0]</code></pre>
+    return visit(root)[0]</code><code class="language-java" data-code-language="java">record Subtree(boolean valid, long min, long max) {}
+
+boolean isValidBST(TreeNode root) {
+    return visit(root).valid();
+}
+
+<span data-dfs-code="contract">private Subtree visit(TreeNode node) {</span>
+<span data-dfs-code="empty">    if (node == null) return new Subtree(true, Long.MAX_VALUE, Long.MIN_VALUE);</span>
+<span data-dfs-code="children">    Subtree left = visit(node.left);
+    Subtree right = visit(node.right);</span>
+<span data-dfs-code="combine">    boolean ordered = left.max() &lt; node.val &amp;&amp; node.val &lt; right.min();
+    boolean valid = left.valid() &amp;&amp; right.valid() &amp;&amp; ordered;
+    return new Subtree(valid, Math.min(left.min(), node.val), Math.max(right.max(), node.val));</span>
+}</code></pre>
   {% endcall %}
   {% call review() %}<p>空树的两个哨兵使边界比较自然成立。即使一棵子树内部已经违规，也会把失败标记传到根。时间 O(n)，栈空间 O(h)。</p>{% endcall %}
 {% endcall %}

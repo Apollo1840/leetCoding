@@ -12,19 +12,30 @@
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>need = target - x
+            <pre><code class="language-python" data-code-language="python">need = target - x
 if need in index:
     return [index[need], i]
-index[x] = i</code></pre>
+index[x] = i</code><code class="language-java" data-code-language="java">long need = target - x;
+if (index.containsKey(need)) return new int[] {index.get(need), i};
+index.put(x, i);</code></pre>
             {% call solution() %}
-              <pre><code>def two_sum(nums, target):
+              <pre><code class="language-python" data-code-language="python">def two_sum(nums, target):
     index = {}
     for i, x in enumerate(nums):
         need = target - x
         if need in index:
             return [index[need], i]
         index[x] = i
-    return []</code></pre>
+    return []</code><code class="language-java" data-code-language="java">int[] twoSum(int[] nums, int target) {
+    Map&lt;Long, Integer&gt; index = new HashMap&lt;&gt;();
+    for (int i = 0; i &lt; nums.length; i++) {
+        long x = nums[i];
+        long need = target - x;
+        if (index.containsKey(need)) return new int[] {index.get(need), i};
+        index.put(x, i);
+    }
+    return new int[0];
+}</code></pre>
             {% endcall %}
             {% call review() %}
               <p>先查后写。当 target = 6 且只有一个 3 时，当前的 3 不会和自己配对。平均时间和额外空间均为 O(n)。</p>

@@ -14,7 +14,7 @@
               <p class="problem-visual-note" data-pointer-fallback>右端从 15 移到 11，再移到 7。这时 2 + 7 = 9。</p>
             </figure>
             {% call solution() %}
-              <pre><code>def two_sum_sorted(nums, target):
+              <pre><code class="language-python" data-code-language="python">def two_sum_sorted(nums, target):
     left, right = 0, len(nums) - 1
     while left &lt; right:
         total = nums[left] + nums[right]
@@ -24,9 +24,21 @@
             left += 1
         else:
             right -= 1
-    return []</code></pre>
+    return []</code><code class="language-java" data-code-language="java">int[] twoSum(int[] nums, int target) {
+    int left = 0, right = nums.length - 1;
+    while (left &lt; right) {
+        long total = (long) nums[left] + nums[right];
+        if (total == target) return new int[] {left + 1, right + 1};
+        if (total &lt; target) {
+            left++;
+        } else {
+            right--;
+        }
+    }
+    return new int[0];
+}</code></pre>
             {% endcall %}
             {% call review() %}<p>每次移动前，先说明为什么整类候选都可以排除。两指针单向移动，时间 O(n)，额外空间 O(1)。</p>{% endcall %}
           {% endcall %}
         </section>
-        <footer class="source"><a href="../markdown/2pointers_leftRight.md">左右指针原笔记</a> · <a href="#slow-fast">下一篇：SF · 快慢指针</a></footer>
+        <footer class="source"><a href="../markdown/2pointers_leftRight.md">左右指针原笔记</a> · <a href="#binary-search">下一篇 二分法</a></footer>

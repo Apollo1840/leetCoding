@@ -50,7 +50,7 @@
     {% endfor %}
   {% endcall %}
   {% call solution() %}
-  <pre><code class="language-python">class TrieNode:
+  <pre><code class="language-python" data-code-language="python">class TrieNode:
     def __init__(self):
         self.children = {}
         self.suggestions = []
@@ -72,7 +72,30 @@ def suggested_products(products: list[str], search_word: str) -&gt; list[list[st
     for ch in search_word:
         node = node.children.get(ch) if node is not None else None
         result.append(node.suggestions[:] if node is not None else [])
-    return result</code></pre>
+    return result</code><code class="language-java" data-code-language="java">static class TrieNode {
+    final Map&lt;Character, TrieNode&gt; children = new HashMap&lt;&gt;();
+    final List&lt;String&gt; suggestions = new ArrayList&lt;&gt;();
+}
+
+List&lt;List&lt;String&gt;&gt; suggestedProducts(String[] products, String searchWord) {
+    TrieNode root = new TrieNode();
+    String[] sorted = products.clone();
+    Arrays.sort(sorted);
+    for (String product : sorted) {
+        TrieNode node = root;
+        for (char c : product.toCharArray()) {
+            node = node.children.computeIfAbsent(c, ignored -&gt; new TrieNode());
+            if (node.suggestions.size() &lt; 3) node.suggestions.add(product);
+        }
+    }
+    List&lt;List&lt;String&gt;&gt; result = new ArrayList&lt;&gt;();
+    TrieNode node = root;
+    for (char c : searchWord.toCharArray()) {
+        node = node == null ? null : node.children.get(c);
+        result.add(node == null ? new ArrayList&lt;&gt;() : new ArrayList&lt;&gt;(node.suggestions));
+    }
+    return result;
+}</code></pre>
   {% endcall %}
   {% call review() %}
     <p>查询只需访问当前前缀的节点。缺少一条边时，更长的前缀也没有匹配项。完成排序后，建树遍历所有商品字符，每次查询最多返回三个商品。</p>

@@ -12,7 +12,7 @@
               <noscript><p>切换三对节点，分别观察同层异父、同层同父、不同层。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>for _ in range(len(queue)):
+            <pre><code class="language-python" data-code-language="python">for _ in range(len(queue)):
     node = queue.popleft()
     for child in (node.left, node.right):
         if child is None:
@@ -21,9 +21,17 @@
             parents[child.val] = node
         queue.append(child)
 if parents:
-    return len(parents) == 2 and parents[x] is not parents[y]</code></pre>
+    return len(parents) == 2 and parents[x] is not parents[y]</code><code class="language-java" data-code-language="java">for (int width = queue.size(); width &gt; 0; width--) {
+    TreeNode node = queue.removeFirst();
+    for (TreeNode child : new TreeNode[] {node.left, node.right}) {
+        if (child == null) continue;
+        if (child.val == x || child.val == y) parents.put(child.val, node);
+        queue.addLast(child);
+    }
+}
+if (!parents.isEmpty()) return parents.size() == 2 &amp;&amp; parents.get(x) != parents.get(y);</code></pre>
             {% call solution() %}
-              <pre><code>from collections import deque
+              <pre><code class="language-python" data-code-language="python">from collections import deque
 
 def is_cousins(root, x, y):
     if root is None or root.val in (x, y):
@@ -41,7 +49,24 @@ def is_cousins(root, x, y):
                 queue.append(child)
         if parents:
             return len(parents) == 2 and parents[x] is not parents[y]
-    return False</code></pre>
+    return False</code><code class="language-java" data-code-language="java">boolean isCousins(TreeNode root, int x, int y) {
+    if (root == null || root.val == x || root.val == y) return false;
+    Deque&lt;TreeNode&gt; queue = new ArrayDeque&lt;&gt;();
+    queue.addLast(root);
+    while (!queue.isEmpty()) {
+        Map&lt;Integer, TreeNode&gt; parents = new HashMap&lt;&gt;();
+        for (int width = queue.size(); width &gt; 0; width--) {
+            TreeNode node = queue.removeFirst();
+            for (TreeNode child : new TreeNode[] {node.left, node.right}) {
+                if (child == null) continue;
+                if (child.val == x || child.val == y) parents.put(child.val, node);
+                queue.addLast(child);
+            }
+        }
+        if (!parents.isEmpty()) return parents.size() == 2 &amp;&amp; parents.get(x) != parents.get(y);
+    }
+    return false;
+}</code></pre>
             {% endcall %}
             {% call review() %}
               <p>若本层只发现一个目标，另一个无论何时出现都不会同深度，可以直接返回 False。时间 O(n)，队列额外空间与树的最大宽度同阶。</p>

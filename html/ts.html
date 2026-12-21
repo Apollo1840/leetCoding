@@ -4,38 +4,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>概念与基础代码 · TS · 观解 · Guanjie</title>
+  <title>概念与基础代码 · TS-树搜索 · 观解 · Guanjie</title>
   <meta name="description" content="观解算法知识库 · BFS 队列、分层与拓扑排序，DFS 路径、子树汇总与连通区域。">
-  <link rel="stylesheet" href="lantai/static/lantai.css?v=7b620925d116">
+  <link rel="stylesheet" href="lantai/static/lantai.css?v=fd81efe559bd">
   <link rel="stylesheet" href="assets/css/problem-card.css?v=b926d1d37698">
-  <link rel="stylesheet" href="assets/css/code-language-picker.css?v=8e174bc991e9">
+  <link rel="stylesheet" href="assets/css/code-language-picker.css?v=40963b07cb77">
   <link rel="stylesheet" href="assets/css/ts-bfs.css?v=433cb3c159da">
-  <link rel="stylesheet" href="assets/css/ts-dfs.css?v=d35b67036fc2">
-  <script src="lantai/static/lantai.js?v=c9987e027575" defer></script>
+  <link rel="stylesheet" href="assets/css/ts-dfs.css?v=145464d97667">
+  <script src="lantai/static/lantai.js?v=7ad68f801740" defer></script>
   <script src="assets/js/ts-bfs.js?v=7f11e23dbf71" defer></script>
-  <script src="assets/js/ts-dfs.js?v=09de61503c5b" defer></script>
+  <script src="assets/js/ts-dfs.js?v=d246de52fe19" defer></script>
+  <script src="assets/js/code-language.js?v=eba6de0a1ee8"></script>
 </head>
 <body>
   <header class="masthead">
     <div class="shell topbar">
       <a class="brand" href="index.html"><span>观解</span><span class="brand-en">· Guanjie</span></a>
-      <nav aria-label="一级导航">
+      <nav class="primary-nav nav-scroll" aria-label="一级导航">
         <a class="top-link" href="ds.html" aria-current="true">Method</a>
+        <a class="top-link" href="problem-find.html">Problem</a>
       </nav>
+      <details class="masthead-actions code-settings" data-code-settings>
+        <summary>设置</summary>
+        <fieldset>
+          <legend>编程语言</legend>
+          <label><input type="radio" name="code-language" value="python" checked>Python</label>
+          <label><input type="radio" name="code-language" value="java">Java</label>
+        </fieldset>
+      </details>
     </div>
-    <div class="shell">
-      <nav class="method-nav" aria-label="二级导航">
-        <a href="ds.html">DS</a>
-        <a href="ts.html" aria-current="page">TS</a>
-        <a href="2-pointers.html">2-pointers</a>
-        <a href="recursive.html">Recursive</a>
+    <div class="section-bar">
+      <nav class="shell section-nav nav-scroll" aria-label="二级导航">
+        <a href="ds.html">DS-数据结构</a>
+        <a href="ts.html" aria-current="page">TS-树搜索</a>
+        <a href="2-pointers.html">2P-双指针</a>
+        <a href="recursive.html">RE-递归</a>
       </nav>
     </div>
   </header>
   <div class="shell workspace">
-    <aside class="sidebar" aria-label="TS 目录">
+    <aside class="sidebar" aria-label="TS-树搜索 目录">
       <nav aria-label="章节树">
-        <p class="sidebar-title">TS</p>
+        <p class="sidebar-title">TS-树搜索</p>
         <details class="tree">
           <summary><a href="ts.html#bfs"><span class="tree-index">1</span> BFS 广度优先搜索</a></summary>
           <div class="tree-children">
@@ -163,10 +173,10 @@
         <a href="#backtracking-classic-entry">Classic · 经典题</a>
       </nav>
     </aside>
-    <main class="document" data-lesson-title="TS" data-site-title="观解 · Guanjie">
+    <main class="document" data-lesson-title="TS-树搜索" data-site-title="观解 · Guanjie">
       <article id="bfs" data-lesson>
         <header class="chapter">
-          <p class="chapter-path">TS / BFS 广度优先搜索</p>
+          <p class="chapter-path">TS-树搜索 / BFS 广度优先搜索</p>
           <h1>概念与基础代码</h1>
           <p>解法需要从起点按步数一层层扩展时，可以用 BFS。每一步代价相同，先到达的节点就有最少步数。</p>
         </header>
@@ -194,11 +204,6 @@
 
         <section id="bfs-template" class="lesson-section" data-toc>
           <h2>代码基础写法</h2>
-          <fieldset class="code-language-picker">
-            <legend>代码语言</legend>
-            <label><input type="radio" name="bfs-code-language" value="python" checked>Python</label>
-            <label><input type="radio" name="bfs-code-language" value="java">Java</label>
-          </fieldset>
           <div data-code-language="python">
             <h3>初始化、入队、查看队首、出队、判空</h3>
             <pre><code class="language-python">from collections import deque
@@ -293,7 +298,7 @@ static Map&lt;Integer, Integer&gt; bfsDistances(Map&lt;Integer, List&lt;Integer&
       </nav>
       <article id="bfs-components" data-lesson data-lesson-group="bfs-methodology">
         <header class="chapter">
-          <p class="chapter-path">TS / BFS 广度优先搜索 / Methodology</p>
+          <p class="chapter-path">TS-树搜索 / BFS 广度优先搜索 / Methodology</p>
           <h1>连通区域</h1>
           <p>一颗种子占领整个连通区域。外层扫描只在仍没访问的格子上启动下一次搜索。</p>
         </header>
@@ -323,7 +328,7 @@ static Map&lt;Integer, Integer&gt; bfsDistances(Map&lt;Integer, List&lt;Integer&
       </article>
       <article id="bfs-level" data-lesson data-lesson-group="bfs-methodology">
         <header class="chapter">
-          <p class="chapter-path">TS / BFS 广度优先搜索 / Methodology</p>
+          <p class="chapter-path">TS-树搜索 / BFS 广度优先搜索 / Methodology</p>
           <h1>显式分层</h1>
           <p>需要比较同一深度、或用步数解释队列进度时，固定当前层宽，再批量出队。</p>
         </header>
@@ -353,7 +358,7 @@ static Map&lt;Integer, Integer&gt; bfsDistances(Map&lt;Integer, List&lt;Integer&
       </article>
       <article id="bfs-multi" data-lesson data-lesson-group="bfs-methodology">
         <header class="chapter">
-          <p class="chapter-path">TS / BFS 广度优先搜索 / Methodology</p>
+          <p class="chapter-path">TS-树搜索 / BFS 广度优先搜索 / Methodology</p>
           <h1>多源距离</h1>
           <p>把所有起点一起标成第 0 层，波前在同一个时钟下向外扩张。</p>
         </header>
@@ -383,7 +388,7 @@ static Map&lt;Integer, Integer&gt; bfsDistances(Map&lt;Integer, List&lt;Integer&
       </article>
       <article id="bfs-reverse" data-lesson data-lesson-group="bfs-methodology">
         <header class="chapter">
-          <p class="chapter-path">TS / BFS 广度优先搜索 / Methodology</p>
+          <p class="chapter-path">TS-树搜索 / BFS 广度优先搜索 / Methodology</p>
           <h1>逆向可达</h1>
           <p>已知出口或汇点时，可以沿反向边从目标出发，一次找齐所有能到它的位置。</p>
         </header>
@@ -413,7 +418,7 @@ static Map&lt;Integer, Integer&gt; bfsDistances(Map&lt;Integer, List&lt;Integer&
       </article>
       <article id="bfs-topology" data-lesson data-lesson-group="bfs-methodology">
         <header class="chapter">
-          <p class="chapter-path">TS / BFS 广度优先搜索 / Methodology</p>
+          <p class="chapter-path">TS-树搜索 / BFS 广度优先搜索 / Methodology</p>
           <h1>拓扑排序</h1>
           <p>让课程等到所有先修都完成后才入队。队列存的是可执行的课程。</p>
         </header>
@@ -449,7 +454,7 @@ static Map&lt;Integer, Integer&gt; bfsDistances(Map&lt;Integer, List&lt;Integer&
       </nav>
       <article id="bfs-layers" data-lesson data-lesson-group="bfs-classic">
         <header class="chapter">
-          <p class="chapter-path">TS / BFS 广度优先搜索 / Classic</p>
+          <p class="chapter-path">TS-树搜索 / BFS 广度优先搜索 / Classic</p>
           <h1>树遍历</h1>
           <p>用每轮开始时的队长划定一层，在同一深度比较节点和它们的父节点。</p>
         </header>
@@ -469,7 +474,7 @@ static Map&lt;Integer, Integer&gt; bfsDistances(Map&lt;Integer, List&lt;Integer&
               <noscript><p>切换三对节点，分别观察同层异父、同层同父、不同层。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>for _ in range(len(queue)):
+            <pre><code class="language-python" data-code-language="python">for _ in range(len(queue)):
     node = queue.popleft()
     for child in (node.left, node.right):
         if child is None:
@@ -478,10 +483,18 @@ static Map&lt;Integer, Integer&gt; bfsDistances(Map&lt;Integer, List&lt;Integer&
             parents[child.val] = node
         queue.append(child)
 if parents:
-    return len(parents) == 2 and parents[x] is not parents[y]</code></pre>
+    return len(parents) == 2 and parents[x] is not parents[y]</code><code class="language-java" data-code-language="java">for (int width = queue.size(); width &gt; 0; width--) {
+    TreeNode node = queue.removeFirst();
+    for (TreeNode child : new TreeNode[] {node.left, node.right}) {
+        if (child == null) continue;
+        if (child.val == x || child.val == y) parents.put(child.val, node);
+        queue.addLast(child);
+    }
+}
+if (!parents.isEmpty()) return parents.size() == 2 &amp;&amp; parents.get(x) != parents.get(y);</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import deque
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import deque
 
 def is_cousins(root, x, y):
     if root is None or root.val in (x, y):
@@ -499,7 +512,24 @@ def is_cousins(root, x, y):
                 queue.append(child)
         if parents:
             return len(parents) == 2 and parents[x] is not parents[y]
-    return False</code></pre>
+    return False</code><code class="language-java" data-code-language="java">boolean isCousins(TreeNode root, int x, int y) {
+    if (root == null || root.val == x || root.val == y) return false;
+    Deque&lt;TreeNode&gt; queue = new ArrayDeque&lt;&gt;();
+    queue.addLast(root);
+    while (!queue.isEmpty()) {
+        Map&lt;Integer, TreeNode&gt; parents = new HashMap&lt;&gt;();
+        for (int width = queue.size(); width &gt; 0; width--) {
+            TreeNode node = queue.removeFirst();
+            for (TreeNode child : new TreeNode[] {node.left, node.right}) {
+                if (child == null) continue;
+                if (child.val == x || child.val == y) parents.put(child.val, node);
+                queue.addLast(child);
+            }
+        }
+        if (!parents.isEmpty()) return parents.size() == 2 &amp;&amp; parents.get(x) != parents.get(y);
+    }
+    return false;
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -514,7 +544,7 @@ def is_cousins(root, x, y):
       </article>
       <article id="bfs-graphs" data-lesson data-lesson-group="bfs-classic">
         <header class="chapter">
-          <p class="chapter-path">TS / BFS 广度优先搜索 / Classic</p>
+          <p class="chapter-path">TS-树搜索 / BFS 广度优先搜索 / Classic</p>
           <h1>图遍历</h1>
           <p>在无向图中沿边探索可达节点，在依赖图中按入度判断哪些节点可以入队。</p>
         </header>
@@ -534,15 +564,21 @@ def is_cousins(root, x, y):
               <noscript><p>切换目标所在的分量。到不了时，源点所在的连通分量会全部亮起，目标仍在外面。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>for neighbor in graph[node]:
+            <pre><code class="language-python" data-code-language="python">for neighbor in graph[node]:
     if neighbor == destination:
         return True
     if neighbor not in seen:
         seen.add(neighbor)
-        queue.append(neighbor)</code></pre>
+        queue.append(neighbor)</code><code class="language-java" data-code-language="java">for (int neighbor : graph.get(node)) {
+    if (neighbor == destination) return true;
+    if (!seen[neighbor]) {
+        seen[neighbor] = true;
+        queue.addLast(neighbor);
+    }
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import deque
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import deque
 
 def valid_path(n, edges, source, destination):
     if source == destination:
@@ -561,7 +597,30 @@ def valid_path(n, edges, source, destination):
             if neighbor not in seen:
                 seen.add(neighbor)
                 queue.append(neighbor)
-    return False</code></pre>
+    return False</code><code class="language-java" data-code-language="java">boolean validPath(int n, int[][] edges, int source, int destination) {
+    if (source == destination) return true;
+    List&lt;List&lt;Integer&gt;&gt; graph = new ArrayList&lt;&gt;();
+    for (int i = 0; i &lt; n; i++) graph.add(new ArrayList&lt;&gt;());
+    for (int[] edge : edges) {
+        graph.get(edge[0]).add(edge[1]);
+        graph.get(edge[1]).add(edge[0]);
+    }
+    Deque&lt;Integer&gt; queue = new ArrayDeque&lt;&gt;();
+    boolean[] seen = new boolean[n];
+    queue.addLast(source);
+    seen[source] = true;
+    while (!queue.isEmpty()) {
+        int node = queue.removeFirst();
+        for (int neighbor : graph.get(node)) {
+            if (neighbor == destination) return true;
+            if (!seen[neighbor]) {
+                seen[neighbor] = true;
+                queue.addLast(neighbor);
+            }
+        }
+    }
+    return false;
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -589,17 +648,23 @@ def valid_path(n, edges, source, destination):
               <noscript><p>完成前驱后，出边变为虚线，后修课程的剩余入度减一。含环时队列耗尽但仍有锁。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>while q:
+            <pre><code class="language-python" data-code-language="python">while q:
     c = q.popleft()
     for i in graph[c]:
         in_degree[i] -= 1
         if in_degree[i] == 0:
             q.append(i)
 
-return sum(in_degree) == 0</code></pre>
+return sum(in_degree) == 0</code><code class="language-java" data-code-language="java">while (!queue.isEmpty()) {
+    int course = queue.removeFirst();
+    for (int next : graph.get(course)) {
+        if (--inDegree[next] == 0) queue.addLast(next);
+    }
+}
+return Arrays.stream(inDegree).sum() == 0;</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import deque
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import deque
 from typing import List
 
 class Solution:
@@ -621,7 +686,26 @@ class Solution:
                     q.append(i)
 
         # 入度之和等于尚未解除的依赖数
-        return sum(in_degree) == 0</code></pre>
+        return sum(in_degree) == 0</code><code class="language-java" data-code-language="java">boolean canFinish(int numCourses, int[][] prerequisites) {
+    List&lt;List&lt;Integer&gt;&gt; graph = new ArrayList&lt;&gt;();
+    for (int i = 0; i &lt; numCourses; i++) graph.add(new ArrayList&lt;&gt;());
+    int[] inDegree = new int[numCourses];
+    for (int[] edge : prerequisites) {
+        graph.get(edge[1]).add(edge[0]);
+        inDegree[edge[0]]++;
+    }
+    Deque&lt;Integer&gt; queue = new ArrayDeque&lt;&gt;();
+    for (int i = 0; i &lt; numCourses; i++) {
+        if (inDegree[i] == 0) queue.addLast(i);
+    }
+    while (!queue.isEmpty()) {
+        int course = queue.removeFirst();
+        for (int next : graph.get(course)) {
+            if (--inDegree[next] == 0) queue.addLast(next);
+        }
+    }
+    return Arrays.stream(inDegree).sum() == 0;
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -645,15 +729,19 @@ class Solution:
             <p class="problem-callout"><strong>与 207 使用相同的解锁动作，用列表保存每一门课的出队顺序。</strong></p>
 
             <h4>核心代码</h4>
-            <pre><code>take = queue.popleft()
+            <pre><code class="language-python" data-code-language="python">take = queue.popleft()
 order.append(take)
 for course in dependents[take]:
     indegree[course] -= 1
     if indegree[course] == 0:
-        queue.append(course)</code></pre>
+        queue.append(course)</code><code class="language-java" data-code-language="java">int take = queue.removeFirst();
+order[size++] = take;
+for (int course : dependents.get(take)) {
+    if (--inDegree[course] == 0) queue.addLast(course);
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import deque
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import deque
 
 def find_course_order(num_courses, prerequisites):
     dependents = [[] for _ in range(num_courses)]
@@ -670,7 +758,29 @@ def find_course_order(num_courses, prerequisites):
             indegree[course] -= 1
             if indegree[course] == 0:
                 queue.append(course)
-    return order if len(order) == num_courses else []</code></pre>
+    return order if len(order) == num_courses else []</code><code class="language-java" data-code-language="java">int[] findOrder(int numCourses, int[][] prerequisites) {
+    List&lt;List&lt;Integer&gt;&gt; dependents = new ArrayList&lt;&gt;();
+    for (int i = 0; i &lt; numCourses; i++) dependents.add(new ArrayList&lt;&gt;());
+    int[] inDegree = new int[numCourses];
+    for (int[] edge : prerequisites) {
+        dependents.get(edge[1]).add(edge[0]);
+        inDegree[edge[0]]++;
+    }
+    Deque&lt;Integer&gt; queue = new ArrayDeque&lt;&gt;();
+    for (int i = 0; i &lt; numCourses; i++) {
+        if (inDegree[i] == 0) queue.addLast(i);
+    }
+    int[] order = new int[numCourses];
+    int size = 0;
+    while (!queue.isEmpty()) {
+        int take = queue.removeFirst();
+        order[size++] = take;
+        for (int course : dependents.get(take)) {
+            if (--inDegree[course] == 0) queue.addLast(course);
+        }
+    }
+    return size == numCourses ? order : new int[0];
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -685,7 +795,7 @@ def find_course_order(num_courses, prerequisites):
       </article>
       <article id="bfs-grid" data-lesson data-lesson-group="bfs-classic">
         <header class="chapter">
-          <p class="chapter-path">TS / BFS 广度优先搜索 / Classic</p>
+          <p class="chapter-path">TS-树搜索 / BFS 广度优先搜索 / Classic</p>
           <h1>岛屿图</h1>
           <p>把网格视为四邻接图。先判断要统计整座岛、从边界排除陆地，还是计算跨海距离。</p>
         </header>
@@ -696,14 +806,25 @@ def find_course_order(num_courses, prerequisites):
 <section id="bfs-grid-neighbors" class="lesson-section" data-toc>
           <h2>工具代码：四邻接</h2>
           <p>在一个 <code>m</code> 行 <code>n</code> 列的网格里，<code>(x, y)</code> 表示行、列。将 <code>DIRECTIONS</code> 中的四个偏移量逐个加到当前位置，就得到下、上、右、左四个候选邻格。<code>children</code> 用 <code>yield</code> 逐个返回没有越界的坐标。</p>
-          <pre><code>class Solution:
+          <pre><code class="language-python" data-code-language="python">class Solution:
     DIRECTIONS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
 
     def children(self, x, y, m, n):
         for dx, dy in self.DIRECTIONS:
             xn, yn = x + dx, y + dy
             if 0 &lt;= xn &lt; m and 0 &lt;= yn &lt; n:
-                yield xn, yn</code></pre>
+                yield xn, yn</code><code class="language-java" data-code-language="java">private static final int[][] DIRECTIONS = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
+
+private List&lt;int[]&gt; children(int r, int c, int rows, int cols) {
+    List&lt;int[]&gt; neighbors = new ArrayList&lt;&gt;(4);
+    for (int[] d : DIRECTIONS) {
+        int nr = r + d[0], nc = c + d[1];
+        if (0 &lt;= nr &amp;&amp; nr &lt; rows &amp;&amp; 0 &lt;= nc &amp;&amp; nc &lt; cols) {
+            neighbors.add(new int[] {nr, nc});
+        }
+    }
+    return neighbors;
+}</code></pre>
           <p>例如，<code>3 × 3</code> 网格左上角 <code>(0, 0)</code> 只会返回 <code>(1, 0)</code> 和 <code>(0, 1)</code>。DFS 和 BFS 都可以写成 <code>for ni, nj in self.children(i, j, m, n):</code>，再在循环里按题意判断邻格是陆地还是水、是否已访问。</p>
           <p>下面每道题的完整代码都包含这个方法，可以单独复制运行。</p>
         </section>
@@ -724,12 +845,15 @@ def find_course_order(num_courses, prerequisites):
               <noscript><p>外层只在第一次发现某座岛时计数，内层队列覆盖全部连通陆地。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>if grid[r][c] == "1":
+            <pre><code class="language-python" data-code-language="python">if grid[r][c] == "1":
     count += 1
-    erase_island(r, c)</code></pre>
+    erase_island(r, c)</code><code class="language-java" data-code-language="java">if (grid[r][c] == '1') {
+    count++;
+    eraseIsland(grid, r, c);
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import deque
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import deque
 
 class Solution:
     DIRECTIONS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
@@ -761,7 +885,48 @@ class Solution:
                 if grid[r][c] == "1":
                     count += 1
                     erase_island(r, c)
-        return count</code></pre>
+        return count</code><code class="language-java" data-code-language="java">private static final int[][] DIRECTIONS = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
+
+private List&lt;int[]&gt; children(int r, int c, int rows, int cols) {
+    List&lt;int[]&gt; neighbors = new ArrayList&lt;&gt;(4);
+    for (int[] d : DIRECTIONS) {
+        int nr = r + d[0], nc = c + d[1];
+        if (0 &lt;= nr &amp;&amp; nr &lt; rows &amp;&amp; 0 &lt;= nc &amp;&amp; nc &lt; cols) {
+            neighbors.add(new int[] {nr, nc});
+        }
+    }
+    return neighbors;
+}
+
+int numIslands(char[][] grid) {
+    if (grid.length == 0 || grid[0].length == 0) return 0;
+    int rows = grid.length, cols = grid[0].length, count = 0;
+    for (int r = 0; r &lt; rows; r++) {
+        for (int c = 0; c &lt; cols; c++) {
+            if (grid[r][c] == '1') {
+                count++;
+                eraseIsland(grid, r, c);
+            }
+        }
+    }
+    return count;
+}
+
+private void eraseIsland(char[][] grid, int sr, int sc) {
+    int rows = grid.length, cols = grid[0].length;
+    Deque&lt;int[]&gt; queue = new ArrayDeque&lt;&gt;();
+    grid[sr][sc] = '0';
+    queue.addLast(new int[] {sr, sc});
+    while (!queue.isEmpty()) {
+        int[] cell = queue.removeFirst();
+        for (int[] next : children(cell[0], cell[1], rows, cols)) {
+            if (grid[next[0]][next[1]] == '1') {
+                grid[next[0]][next[1]] = '0';
+                queue.addLast(next);
+            }
+        }
+    }
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -782,14 +947,20 @@ class Solution:
             <p class="problem-callout"><strong>和 200 共用同一套扫描思路。每次 BFS 单独记面积，结束后刷新最大值。</strong></p>
 
             <h4>核心代码</h4>
-            <pre><code>for nr, nc in self.children(r, c, rows, cols):
+            <pre><code class="language-python" data-code-language="python">for nr, nc in self.children(r, c, rows, cols):
     if grid[nr][nc] == 1:
         grid[nr][nc] = 0
         area += 1
-        queue.append((nr, nc))</code></pre>
+        queue.append((nr, nc))</code><code class="language-java" data-code-language="java">for (int[] next : children(cell[0], cell[1], rows, cols)) {
+    if (grid[next[0]][next[1]] == 1) {
+        grid[next[0]][next[1]] = 0;
+        area++;
+        queue.addLast(next);
+    }
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import deque
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import deque
 
 class Solution:
     DIRECTIONS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
@@ -820,7 +991,44 @@ class Solution:
                             area += 1
                             queue.append((nr, nc))
                 best = max(best, area)
-        return best</code></pre>
+        return best</code><code class="language-java" data-code-language="java">private static final int[][] DIRECTIONS = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
+
+private List&lt;int[]&gt; children(int r, int c, int rows, int cols) {
+    List&lt;int[]&gt; neighbors = new ArrayList&lt;&gt;(4);
+    for (int[] d : DIRECTIONS) {
+        int nr = r + d[0], nc = c + d[1];
+        if (0 &lt;= nr &amp;&amp; nr &lt; rows &amp;&amp; 0 &lt;= nc &amp;&amp; nc &lt; cols) {
+            neighbors.add(new int[] {nr, nc});
+        }
+    }
+    return neighbors;
+}
+
+int maxAreaOfIsland(int[][] grid) {
+    if (grid.length == 0 || grid[0].length == 0) return 0;
+    int rows = grid.length, cols = grid[0].length, best = 0;
+    for (int sr = 0; sr &lt; rows; sr++) {
+        for (int sc = 0; sc &lt; cols; sc++) {
+            if (grid[sr][sc] != 1) continue;
+            grid[sr][sc] = 0;
+            Deque&lt;int[]&gt; queue = new ArrayDeque&lt;&gt;();
+            queue.addLast(new int[] {sr, sc});
+            int area = 1;
+            while (!queue.isEmpty()) {
+                int[] cell = queue.removeFirst();
+                for (int[] next : children(cell[0], cell[1], rows, cols)) {
+                    if (grid[next[0]][next[1]] == 1) {
+                        grid[next[0]][next[1]] = 0;
+                        area++;
+                        queue.addLast(next);
+                    }
+                }
+            }
+            best = Math.max(best, area);
+        }
+    }
+    return best;
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -844,16 +1052,24 @@ class Solution:
               <noscript><p>共边留在陆地内部。访问过的陆地记为 −1，继续遮住对应的内部边。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>perimeter += 4
+            <pre><code class="language-python" data-code-language="python">perimeter += 4
 for nr, nc in self.children(r, c, rows, cols):
     if grid[nr][nc] != 0:
         perimeter -= 1
     if grid[nr][nc] == 1:
         grid[nr][nc] = -1
-        queue.append((nr, nc))</code></pre>
+        queue.append((nr, nc))</code><code class="language-java" data-code-language="java">perimeter += 4;
+for (int[] next : children(cell[0], cell[1], rows, cols)) {
+    int nr = next[0], nc = next[1];
+    if (grid[nr][nc] != 0) perimeter--;
+    if (grid[nr][nc] == 1) {
+        grid[nr][nc] = -1;
+        queue.addLast(next);
+    }
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import deque
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import deque
 
 class Solution:
     DIRECTIONS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
@@ -885,7 +1101,49 @@ class Solution:
                 if grid[nr][nc] == 1:
                     grid[nr][nc] = -1
                     queue.append((nr, nc))
-        return perimeter</code></pre>
+        return perimeter</code><code class="language-java" data-code-language="java">private static final int[][] DIRECTIONS = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
+
+private List&lt;int[]&gt; children(int r, int c, int rows, int cols) {
+    List&lt;int[]&gt; neighbors = new ArrayList&lt;&gt;(4);
+    for (int[] d : DIRECTIONS) {
+        int nr = r + d[0], nc = c + d[1];
+        if (0 &lt;= nr &amp;&amp; nr &lt; rows &amp;&amp; 0 &lt;= nc &amp;&amp; nc &lt; cols) {
+            neighbors.add(new int[] {nr, nc});
+        }
+    }
+    return neighbors;
+}
+
+int islandPerimeter(int[][] grid) {
+    if (grid.length == 0 || grid[0].length == 0) return 0;
+    int rows = grid.length, cols = grid[0].length;
+    for (int r = 0; r &lt; rows; r++) {
+        for (int c = 0; c &lt; cols; c++) {
+            if (grid[r][c] == 1) return measure(grid, r, c);
+        }
+    }
+    return 0;
+}
+
+private int measure(int[][] grid, int sr, int sc) {
+    int rows = grid.length, cols = grid[0].length, perimeter = 0;
+    Deque&lt;int[]&gt; queue = new ArrayDeque&lt;&gt;();
+    grid[sr][sc] = -1;
+    queue.addLast(new int[] {sr, sc});
+    while (!queue.isEmpty()) {
+        int[] cell = queue.removeFirst();
+        perimeter += 4;
+        for (int[] next : children(cell[0], cell[1], rows, cols)) {
+            int nr = next[0], nc = next[1];
+            if (grid[nr][nc] != 0) perimeter--;
+            if (grid[nr][nc] == 1) {
+                grid[nr][nc] = -1;
+                queue.addLast(next);
+            }
+        }
+    }
+    return perimeter;
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -909,12 +1167,15 @@ class Solution:
               <noscript><p>边界格先亮起，颜色沿陆地向内传。传播停下后，剩下的是无法走出边界的陆地。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>if boundary and grid[r][c] == 1:
+            <pre><code class="language-python" data-code-language="python">if boundary and grid[r][c] == 1:
     grid[r][c] = 0
-    queue.append((r, c))</code></pre>
+    queue.append((r, c))</code><code class="language-java" data-code-language="java">if (boundary &amp;&amp; grid[r][c] == 1) {
+    grid[r][c] = 0;
+    queue.addLast(new int[] {r, c});
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import deque
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import deque
 
 class Solution:
     DIRECTIONS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
@@ -940,7 +1201,47 @@ class Solution:
                 if grid[nr][nc] == 1:
                     grid[nr][nc] = 0
                     queue.append((nr, nc))
-        return sum(map(sum, grid))</code></pre>
+        return sum(map(sum, grid))</code><code class="language-java" data-code-language="java">private static final int[][] DIRECTIONS = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
+
+private List&lt;int[]&gt; children(int r, int c, int rows, int cols) {
+    List&lt;int[]&gt; neighbors = new ArrayList&lt;&gt;(4);
+    for (int[] d : DIRECTIONS) {
+        int nr = r + d[0], nc = c + d[1];
+        if (0 &lt;= nr &amp;&amp; nr &lt; rows &amp;&amp; 0 &lt;= nc &amp;&amp; nc &lt; cols) {
+            neighbors.add(new int[] {nr, nc});
+        }
+    }
+    return neighbors;
+}
+
+int numEnclaves(int[][] grid) {
+    int rows = grid.length, cols = grid[0].length;
+    Deque&lt;int[]&gt; queue = new ArrayDeque&lt;&gt;();
+    for (int r = 0; r &lt; rows; r++) {
+        for (int c = 0; c &lt; cols; c++) {
+            boolean boundary = r == 0 || r == rows - 1 || c == 0 || c == cols - 1;
+            if (boundary &amp;&amp; grid[r][c] == 1) {
+                grid[r][c] = 0;
+                queue.addLast(new int[] {r, c});
+            }
+        }
+    }
+    while (!queue.isEmpty()) {
+        int[] cell = queue.removeFirst();
+        for (int[] next : children(cell[0], cell[1], rows, cols)) {
+            int nr = next[0], nc = next[1];
+            if (grid[nr][nc] == 1) {
+                grid[nr][nc] = 0;
+                queue.addLast(next);
+            }
+        }
+    }
+    int count = 0;
+    for (int[] row : grid) {
+        for (int land : row) count += land;
+    }
+    return count;
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -968,16 +1269,26 @@ class Solution:
               <noscript><p>每个海格上的数字表示它到最近陆地的步数。多个波前会合时不用重写已登记的距离。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>for _ in range(len(queue)):
+            <pre><code class="language-python" data-code-language="python">for _ in range(len(queue)):
     r, c = queue.popleft()
     for nr, nc in self.children(r, c, rows, cols):
         if grid[nr][nc] == 0:
             grid[nr][nc] = 1
             queue.append((nr, nc))
-distance += 1</code></pre>
+distance += 1</code><code class="language-java" data-code-language="java">for (int width = queue.size(); width &gt; 0; width--) {
+    int[] cell = queue.removeFirst();
+    for (int[] next : children(cell[0], cell[1], rows, cols)) {
+        int nr = next[0], nc = next[1];
+        if (grid[nr][nc] == 0) {
+            grid[nr][nc] = 1;
+            queue.addLast(next);
+        }
+    }
+}
+distance++;</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import deque
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import deque
 
 class Solution:
     DIRECTIONS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
@@ -1004,7 +1315,44 @@ class Solution:
                         grid[nr][nc] = 1
                         queue.append((nr, nc))
             distance += 1
-        return distance</code></pre>
+        return distance</code><code class="language-java" data-code-language="java">private static final int[][] DIRECTIONS = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
+
+private List&lt;int[]&gt; children(int r, int c, int rows, int cols) {
+    List&lt;int[]&gt; neighbors = new ArrayList&lt;&gt;(4);
+    for (int[] d : DIRECTIONS) {
+        int nr = r + d[0], nc = c + d[1];
+        if (0 &lt;= nr &amp;&amp; nr &lt; rows &amp;&amp; 0 &lt;= nc &amp;&amp; nc &lt; cols) {
+            neighbors.add(new int[] {nr, nc});
+        }
+    }
+    return neighbors;
+}
+
+int maxDistance(int[][] grid) {
+    int rows = grid.length, cols = grid[0].length;
+    Deque&lt;int[]&gt; queue = new ArrayDeque&lt;&gt;();
+    for (int r = 0; r &lt; rows; r++) {
+        for (int c = 0; c &lt; cols; c++) {
+            if (grid[r][c] == 1) queue.addLast(new int[] {r, c});
+        }
+    }
+    if (queue.isEmpty() || queue.size() == rows * cols) return -1;
+    int distance = -1;
+    while (!queue.isEmpty()) {
+        for (int width = queue.size(); width &gt; 0; width--) {
+            int[] cell = queue.removeFirst();
+            for (int[] next : children(cell[0], cell[1], rows, cols)) {
+                int nr = next[0], nc = next[1];
+                if (grid[nr][nc] == 0) {
+                    grid[nr][nc] = 1;
+                    queue.addLast(next);
+                }
+            }
+        }
+        distance++;
+    }
+    return distance;
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -1028,16 +1376,22 @@ class Solution:
               <noscript><p>先识别第一座岛，再将这些格子同时设为第 0 层，波前触岸后沿前驱找出一条最短桥。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>for ni, nj in self.children(i, j, m, n):
+            <pre><code class="language-python" data-code-language="python">for ni, nj in self.children(i, j, m, n):
     if (ni, nj) in self.visited:
         continue
     elif grid[ni][nj] == 1:
         return height
     self.visited.add((ni, nj))
-    queue.append((ni, nj))</code></pre>
+    queue.append((ni, nj))</code><code class="language-java" data-code-language="java">for (int[] next : children(cell[0], cell[1], rows, cols)) {
+    int nr = next[0], nc = next[1];
+    if (visited[nr][nc]) continue;
+    if (grid[nr][nc] == 1) return height;
+    visited[nr][nc] = true;
+    queue.addLast(next);
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import deque
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import deque
 
 class Solution:
     DIRECTIONS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
@@ -1081,7 +1435,60 @@ class Solution:
         self.visited = set()
         self.dfs(start_i, start_j, grid, m, n)
 
-        return self.bfs_return_height(grid, m, n)</code></pre>
+        return self.bfs_return_height(grid, m, n)</code><code class="language-java" data-code-language="java">private static final int[][] DIRECTIONS = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
+
+private List&lt;int[]&gt; children(int r, int c, int rows, int cols) {
+    List&lt;int[]&gt; neighbors = new ArrayList&lt;&gt;(4);
+    for (int[] d : DIRECTIONS) {
+        int nr = r + d[0], nc = c + d[1];
+        if (0 &lt;= nr &amp;&amp; nr &lt; rows &amp;&amp; 0 &lt;= nc &amp;&amp; nc &lt; cols) {
+            neighbors.add(new int[] {nr, nc});
+        }
+    }
+    return neighbors;
+}
+
+int shortestBridge(int[][] grid) {
+    int rows = grid.length, cols = grid[0].length;
+    for (int r = 0; r &lt; rows; r++) {
+        for (int c = 0; c &lt; cols; c++) {
+            if (grid[r][c] == 1) {
+                boolean[][] visited = new boolean[rows][cols];
+                Deque&lt;int[]&gt; queue = new ArrayDeque&lt;&gt;();
+                collect(grid, r, c, visited, queue);
+                return expand(grid, visited, queue);
+            }
+        }
+    }
+    return -1;
+}
+
+private void collect(int[][] grid, int r, int c, boolean[][] visited, Deque&lt;int[]&gt; queue) {
+    visited[r][c] = true;
+    queue.addLast(new int[] {r, c});
+    for (int[] next : children(r, c, grid.length, grid[0].length)) {
+        int nr = next[0], nc = next[1];
+        if (grid[nr][nc] == 1 &amp;&amp; !visited[nr][nc]) collect(grid, nr, nc, visited, queue);
+    }
+}
+
+private int expand(int[][] grid, boolean[][] visited, Deque&lt;int[]&gt; queue) {
+    int rows = grid.length, cols = grid[0].length, height = 0;
+    while (!queue.isEmpty()) {
+        for (int width = queue.size(); width &gt; 0; width--) {
+            int[] cell = queue.removeFirst();
+            for (int[] next : children(cell[0], cell[1], rows, cols)) {
+                int nr = next[0], nc = next[1];
+                if (visited[nr][nc]) continue;
+                if (grid[nr][nc] == 1) return height;
+                visited[nr][nc] = true;
+                queue.addLast(next);
+            }
+        }
+        height++;
+    }
+    return -1;
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -1105,7 +1512,7 @@ class Solution:
       </article>
       <article id="bfs-grid-flow" data-lesson data-lesson-group="bfs-classic">
         <header class="chapter">
-          <p class="chapter-path">TS / BFS 广度优先搜索 / Classic</p>
+          <p class="chapter-path">TS-树搜索 / BFS 广度优先搜索 / Classic</p>
           <h1>网格流 GridFlow</h1>
           <p>在网格上做 BFS，先选起点，再决定能走进哪些相邻格。图像染色从一个像素向原色区域扩展。逆向水流从两片海岸向等高或更高处反推，再取两组可达位置的交集。</p>
         </header>
@@ -1125,12 +1532,15 @@ class Solution:
               <noscript><p>队列从起点向四个方向扩张，右下的同色格因只有斜向接触而保留。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>if 0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols and image[nr][nc] == old:
+            <pre><code class="language-python" data-code-language="python">if 0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols and image[nr][nc] == old:
     image[nr][nc] = color
-    queue.append((nr, nc))</code></pre>
+    queue.append((nr, nc))</code><code class="language-java" data-code-language="java">if (0 &lt;= nr &amp;&amp; nr &lt; rows &amp;&amp; 0 &lt;= nc &amp;&amp; nc &lt; cols &amp;&amp; image[nr][nc] == old) {
+    image[nr][nc] = color;
+    queue.addLast(new int[] {nr, nc});
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import deque
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import deque
 
 DIRS = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
@@ -1148,7 +1558,26 @@ def flood_fill(image, sr, sc, color):
             if 0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols and image[nr][nc] == old:
                 image[nr][nc] = color
                 queue.append((nr, nc))
-    return image</code></pre>
+    return image</code><code class="language-java" data-code-language="java">private static final int[][] DIRECTIONS = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
+
+int[][] floodFill(int[][] image, int sr, int sc, int color) {
+    int rows = image.length, cols = image[0].length, old = image[sr][sc];
+    if (color == old) return image;
+    image[sr][sc] = color;
+    Deque&lt;int[]&gt; queue = new ArrayDeque&lt;&gt;();
+    queue.addLast(new int[] {sr, sc});
+    while (!queue.isEmpty()) {
+        int[] cell = queue.removeFirst();
+        for (int[] d : DIRECTIONS) {
+            int nr = cell[0] + d[0], nc = cell[1] + d[1];
+            if (0 &lt;= nr &amp;&amp; nr &lt; rows &amp;&amp; 0 &lt;= nc &amp;&amp; nc &lt; cols &amp;&amp; image[nr][nc] == old) {
+                image[nr][nc] = color;
+                queue.addLast(new int[] {nr, nc});
+            }
+        }
+    }
+    return image;
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -1176,13 +1605,17 @@ def flood_fill(image, sr, sc, color):
               <noscript><p>上边、左边和下边、右边各自作为多源起点。只从低处向等高或更高处反推。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>if (0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols
+            <pre><code class="language-python" data-code-language="python">if (0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols
         and (nr, nc) not in seen and heights[nr][nc] &gt;= heights[r][c]):
     seen.add((nr, nc))
-    queue.append((nr, nc))</code></pre>
+    queue.append((nr, nc))</code><code class="language-java" data-code-language="java">if (0 &lt;= nr &amp;&amp; nr &lt; rows &amp;&amp; 0 &lt;= nc &amp;&amp; nc &lt; cols
+        &amp;&amp; !seen[nr][nc] &amp;&amp; heights[nr][nc] &gt;= heights[r][c]) {
+    seen[nr][nc] = true;
+    queue.addLast(new int[] {nr, nc});
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import deque
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import deque
 
 DIRS = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
@@ -1205,7 +1638,45 @@ def pacific_atlantic(heights):
 
     pacific = [(0, c) for c in range(cols)] + [(r, 0) for r in range(rows)]
     atlantic = [(rows - 1, c) for c in range(cols)] + [(r, cols - 1) for r in range(rows)]
-    return [list(cell) for cell in climb(pacific) &amp; climb(atlantic)]</code></pre>
+    return [list(cell) for cell in climb(pacific) &amp; climb(atlantic)]</code><code class="language-java" data-code-language="java">private static final int[][] DIRECTIONS = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
+
+List&lt;List&lt;Integer&gt;&gt; pacificAtlantic(int[][] heights) {
+    int rows = heights.length, cols = heights[0].length;
+    Deque&lt;int[]&gt; pacific = new ArrayDeque&lt;&gt;(), atlantic = new ArrayDeque&lt;&gt;();
+    for (int c = 0; c &lt; cols; c++) {
+        pacific.addLast(new int[] {0, c});
+        atlantic.addLast(new int[] {rows - 1, c});
+    }
+    for (int r = 1; r &lt; rows; r++) pacific.addLast(new int[] {r, 0});
+    for (int r = 0; r &lt; rows - 1; r++) atlantic.addLast(new int[] {r, cols - 1});
+    boolean[][] fromPacific = climb(heights, pacific), fromAtlantic = climb(heights, atlantic);
+    List&lt;List&lt;Integer&gt;&gt; result = new ArrayList&lt;&gt;();
+    for (int r = 0; r &lt; rows; r++) {
+        for (int c = 0; c &lt; cols; c++) {
+            if (fromPacific[r][c] &amp;&amp; fromAtlantic[r][c]) result.add(List.of(r, c));
+        }
+    }
+    return result;
+}
+
+private boolean[][] climb(int[][] heights, Deque&lt;int[]&gt; queue) {
+    int rows = heights.length, cols = heights[0].length;
+    boolean[][] seen = new boolean[rows][cols];
+    for (int[] seed : queue) seen[seed[0]][seed[1]] = true;
+    while (!queue.isEmpty()) {
+        int[] cell = queue.removeFirst();
+        int r = cell[0], c = cell[1];
+        for (int[] d : DIRECTIONS) {
+            int nr = r + d[0], nc = c + d[1];
+            if (0 &lt;= nr &amp;&amp; nr &lt; rows &amp;&amp; 0 &lt;= nc &amp;&amp; nc &lt; cols
+                    &amp;&amp; !seen[nr][nc] &amp;&amp; heights[nr][nc] &gt;= heights[r][c]) {
+                seen[nr][nc] = true;
+                queue.addLast(new int[] {nr, nc});
+            }
+        }
+    }
+    return seen;
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -1220,7 +1691,7 @@ def pacific_atlantic(heights):
       </article>
       <article id="dfs" data-lesson>
         <header class="chapter">
-          <p class="chapter-path">TS / DFS 深度优先搜索</p>
+          <p class="chapter-path">TS-树搜索 / DFS 深度优先搜索</p>
           <h1>概念与基础代码</h1>
           <p>解法需要沿一条路径深入，或等子树处理完再汇总结果时，可以用 DFS。向下走时传入当前路径的信息，返回时把子树的结果交给父节点。</p>
         </header>
@@ -1243,11 +1714,6 @@ def pacific_atlantic(heights):
         <section id="dfs-template" class="lesson-section" data-toc>
           <h2>代码基础写法</h2>
           <p>下面两种图遍历都返回从起点能到达的节点集合。在发现节点时先登记，遇到环也能避免重复处理。</p>
-          <fieldset class="code-language-picker">
-            <legend>代码语言</legend>
-            <label><input type="radio" name="dfs-code-language" value="python" checked>Python</label>
-            <label><input type="radio" name="dfs-code-language" value="java">Java</label>
-          </fieldset>
           <div data-code-language="python">
             <h3>递归 · 登记、深入和返回</h3>
             <pre><code class="language-python">def dfs_recursive(graph, start):
@@ -1375,7 +1841,7 @@ static TreeInfo diameterAndHeight(TreeNode node) {
       </nav>
       <article id="dfs-collect" data-lesson data-lesson-group="dfs-methodology">
         <header class="chapter">
-          <p class="chapter-path">TS / DFS 深度优先搜索 / Methodology</p>
+          <p class="chapter-path">TS-树搜索 / DFS 深度优先搜索 / Methodology</p>
           <h1>DFS to collect</h1>
           <p>把访问记录放在递归外，各个分支共享同一份集合。进入节点就登记，返回时保留记录。这样沿另一条边再次遇到它时，可以直接跳过。</p>
         </header>
@@ -1397,23 +1863,43 @@ static TreeInfo diameterAndHeight(TreeNode node) {
     <figcaption>访问过的城市留在原来的省份里</figcaption>
   </figure>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-  <pre><code class="language-python">def findCircleNum(isConnected):
+  <summary>完整代码</summary>
+  <pre><code class="language-python" data-code-language="python">def findCircleNum(isConnected):
     seen = set()
     count = 0
-    for city in range(len(isConnected)):
+<span data-dfs-code="scan">    for city in range(len(isConnected)):
         if city in seen:
-            continue
-        count += 1
+            continue</span>
+<span data-dfs-code="start">        count += 1
         stack = [city]
-        seen.add(city)
+        seen.add(city)</span>
         while stack:
             current = stack.pop()
-            for other, connected in enumerate(isConnected[current]):
+<span data-dfs-code="neighbor">            for other, connected in enumerate(isConnected[current]):
                 if connected and other not in seen:
                     seen.add(other)
-                    stack.append(other)
-    return count</code></pre>
+                    stack.append(other)</span>
+    return count</code><code class="language-java" data-code-language="java">int findCircleNum(int[][] isConnected) {
+    boolean[] seen = new boolean[isConnected.length];
+    int count = 0;
+<span data-dfs-code="scan">    for (int city = 0; city &lt; isConnected.length; city++) {
+        if (seen[city]) continue;</span>
+<span data-dfs-code="start">        count++;
+        Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
+        stack.push(city);
+        seen[city] = true;</span>
+        while (!stack.isEmpty()) {
+            int current = stack.pop();
+<span data-dfs-code="neighbor">            for (int other = 0; other &lt; isConnected.length; other++) {
+                if (isConnected[current][other] == 1 &amp;&amp; !seen[other]) {
+                    seen[other] = true;
+                    stack.push(other);
+                }
+            }</span>
+        }
+    }
+    return count;
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -1427,20 +1913,13 @@ static TreeInfo diameterAndHeight(TreeNode node) {
       </article>
       <article id="dfs-judge" data-lesson data-lesson-group="dfs-methodology">
         <header class="chapter">
-          <p class="chapter-path">TS / DFS 深度优先搜索 / Methodology</p>
+          <p class="chapter-path">TS-树搜索 / DFS 深度优先搜索 / Methodology</p>
           <h1>DFS to judge</h1>
           <p>把问题写成「从当前节点到某个叶子，能否凑出剩余目标？」空节点返回假，叶子直接比较，内部节点对两个分支取逻辑或。左侧成功就能短路返回。</p>
         </header>
         <section id="dfs-judge-rule" class="lesson-section" data-toc>
           <h2>判断路径是否存在</h2>
-          <pre><code>def exists(node, remaining):
-    if node is None:
-        return False
-    remaining -= node.val
-    if node.left is None and node.right is None:
-        return remaining == 0
-    return exists(node.left, remaining) or exists(node.right, remaining)</code></pre>
-          <p><a href="#dfs-judge-112">路径总和（112）</a>。进入节点时，从剩余目标里减去当前值。如果当前节点是叶子，就判断剩余目标是不是 0。比如目标是 10，沿 <code>5 → 3 → 2</code> 下行，剩余目标依次为 5、2、0。只要左右任一分支找到合格叶子，当前调用就可以返回 <code>True</code>。</p>
+          <p>先定义一次调用回答的问题，再把它交给孩子。在<a href="#dfs-judge-112">路径总和（112）</a>中，根的调用是「从 5 到某个叶子能凑出 8 吗？」扣掉 5 后，左右子树各自回答能否凑出 3。每个子树都能用同一个函数求解。</p>
         </section>
 
 <section id="dfs-judge-112" class="problem-card" aria-labelledby="dfs-judge-112-title" data-toc>
@@ -1450,19 +1929,27 @@ static TreeInfo diameterAndHeight(TreeNode node) {
   </header>
   <p class="problem-example">目标是 8。沿 5 → 3 时已凑够 8，但还要走到叶子 1，整条路径的和是 9。沿右边的 5 → 2 → 1 才能在叶子凑够 8。</p>
   <h4>核心思路</h4>
-  <p class="problem-callout">把剩余目标传给孩子。只有到达叶子，才能用剩余值判断整条路径。</p>
+  <p class="problem-callout"><code>hasPathSum(node, target)</code> 问从 <code>node</code> 到某个叶子能否凑出 <code>target</code>。扣掉当前节点后，把同一个问题交给左右子树，任一侧返回真即可。</p>
   <figure class="dfs-demo" data-dfs-demo="112">
-    <figcaption>凑够目标时，还要走到叶子</figcaption>
+    <figcaption>扣掉当前值，把剩余目标传给子树</figcaption>
   </figure>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-  <pre><code class="language-python">def hasPathSum(root, targetSum):
-    if root is None:
-        return False
-    if root.left is None and root.right is None:
-        return targetSum == root.val
-    rest = targetSum - root.val
-    return hasPathSum(root.left, rest) or hasPathSum(root.right, rest)</code></pre>
+  <summary>完整代码</summary>
+  <pre><code class="language-python" data-code-language="python"><span data-dfs-code="contract">def hasPathSum(root, targetSum):</span>
+<span data-dfs-code="empty">    if root is None:
+        return False</span>
+<span data-dfs-code="leaf">    if root.left is None and root.right is None:
+        return targetSum == root.val</span>
+<span data-dfs-code="recurse">    rest = targetSum - root.val
+    return (hasPathSum(root.left, rest)
+            or hasPathSum(root.right, rest))</span></code><code class="language-java" data-code-language="java"><span data-dfs-code="contract">boolean hasPathSum(TreeNode root, int targetSum) {</span>
+<span data-dfs-code="empty">    if (root == null) return false;</span>
+<span data-dfs-code="leaf">    if (root.left == null &amp;&amp; root.right == null) {
+        return targetSum == root.val;
+    }</span>
+<span data-dfs-code="recurse">    int rest = targetSum - root.val;
+    return hasPathSum(root.left, rest) || hasPathSum(root.right, rest);</span>
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -1480,7 +1967,7 @@ static TreeInfo diameterAndHeight(TreeNode node) {
       </article>
       <article id="dfs-return" data-lesson data-lesson-group="dfs-methodology">
         <header class="chapter">
-          <p class="chapter-path">TS / DFS 深度优先搜索 / Methodology</p>
+          <p class="chapter-path">TS-树搜索 / DFS 深度优先搜索 / Methodology</p>
           <h1>DFS-II</h1>
           <p>先写出父节点需要什么，再确定递归返回值。用一项记录子树自己的答案，另一项保留父节点合并时还要用的信息。空树也要返回相同结构。</p>
         </header>
@@ -1503,16 +1990,32 @@ static TreeInfo diameterAndHeight(TreeNode node) {
     <figcaption>两侧各走一段，在当前节点接成一条路径</figcaption>
   </figure>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-  <pre><code class="language-python">def diameterOfBinaryTree(root):
-    def visit(node):
-        if node is None:
-            return 0, 0
-        left, lh = visit(node.left)
-        right, rh = visit(node.right)
-        return max(left, right, lh + rh), 1 + max(lh, rh)
+  <summary>完整代码</summary>
+  <pre><code class="language-python" data-code-language="python">def diameterOfBinaryTree(root):
+<span data-dfs-code="contract">    def visit(node):</span>
+<span data-dfs-code="empty">        if node is None:
+            return 0, 0</span>
+<span data-dfs-code="children">        left, lh = visit(node.left)
+        right, rh = visit(node.right)</span>
+<span data-dfs-code="combine">        diameter = max(left, right, lh + rh)
+        height = 1 + max(lh, rh)
+        return diameter, height</span>
 
-    return visit(root)[0]</code></pre>
+    return visit(root)[0]</code><code class="language-java" data-code-language="java">record Diameter(int length, int height) {}
+
+int diameterOfBinaryTree(TreeNode root) {
+    return visit(root).length();
+}
+
+<span data-dfs-code="contract">private Diameter visit(TreeNode node) {</span>
+<span data-dfs-code="empty">    if (node == null) return new Diameter(0, 0);</span>
+<span data-dfs-code="children">    Diameter left = visit(node.left);
+    Diameter right = visit(node.right);</span>
+<span data-dfs-code="combine">    int through = left.height() + right.height();
+    int diameter = Math.max(through, Math.max(left.length(), right.length()));
+    int height = 1 + Math.max(left.height(), right.height());
+    return new Diameter(diameter, height);</span>
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -1534,17 +2037,31 @@ static TreeInfo diameterAndHeight(TreeNode node) {
     <figcaption>孩子都平衡，父节点还要比较两边高度</figcaption>
   </figure>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-  <pre><code class="language-python">def isBalanced(root):
-    def visit(node):
-        if node is None:
-            return True, 0
-        left, lh = visit(node.left)
-        right, rh = visit(node.right)
-        balanced = left and right and abs(lh - rh) &lt;= 1
-        return balanced, 1 + max(lh, rh)
+  <summary>完整代码</summary>
+  <pre><code class="language-python" data-code-language="python">def isBalanced(root):
+<span data-dfs-code="contract">    def visit(node):</span>
+<span data-dfs-code="empty">        if node is None:
+            return True, 0</span>
+<span data-dfs-code="children">        left, lh = visit(node.left)
+        right, rh = visit(node.right)</span>
+<span data-dfs-code="combine">        close = abs(lh - rh) &lt;= 1
+        height = 1 + max(lh, rh)
+        return left and right and close, height</span>
 
-    return visit(root)[0]</code></pre>
+    return visit(root)[0]</code><code class="language-java" data-code-language="java">record Balance(boolean balanced, int height) {}
+
+boolean isBalanced(TreeNode root) {
+    return visit(root).balanced();
+}
+
+<span data-dfs-code="contract">private Balance visit(TreeNode node) {</span>
+<span data-dfs-code="empty">    if (node == null) return new Balance(true, 0);</span>
+<span data-dfs-code="children">    Balance left = visit(node.left);
+    Balance right = visit(node.right);</span>
+<span data-dfs-code="combine">    boolean close = Math.abs(left.height() - right.height()) &lt;= 1;
+    int height = 1 + Math.max(left.height(), right.height());
+    return new Balance(left.balanced() &amp;&amp; right.balanced() &amp;&amp; close, height);</span>
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -1566,17 +2083,31 @@ static TreeInfo diameterAndHeight(TreeNode node) {
     <figcaption>右子树最小值会一路传到根</figcaption>
   </figure>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-  <pre><code class="language-python">def isValidBST(root):
-    def visit(node):
-        if node is None:
-            return True, float(&quot;inf&quot;), float(&quot;-inf&quot;)
-        left, low, left_max = visit(node.left)
-        right, right_min, high = visit(node.right)
-        valid = left and right and left_max &lt; node.val &lt; right_min
-        return valid, min(low, node.val), max(high, node.val)
+  <summary>完整代码</summary>
+  <pre><code class="language-python" data-code-language="python">def isValidBST(root):
+<span data-dfs-code="contract">    def visit(node):</span>
+<span data-dfs-code="empty">        if node is None:
+            return True, float(&quot;inf&quot;), float(&quot;-inf&quot;)</span>
+<span data-dfs-code="children">        left, low, left_max = visit(node.left)
+        right, right_min, high = visit(node.right)</span>
+<span data-dfs-code="combine">        ordered = left_max &lt; node.val &lt; right_min
+        valid = left and right and ordered
+        return valid, min(low, node.val), max(high, node.val)</span>
 
-    return visit(root)[0]</code></pre>
+    return visit(root)[0]</code><code class="language-java" data-code-language="java">record Subtree(boolean valid, long min, long max) {}
+
+boolean isValidBST(TreeNode root) {
+    return visit(root).valid();
+}
+
+<span data-dfs-code="contract">private Subtree visit(TreeNode node) {</span>
+<span data-dfs-code="empty">    if (node == null) return new Subtree(true, Long.MAX_VALUE, Long.MIN_VALUE);</span>
+<span data-dfs-code="children">    Subtree left = visit(node.left);
+    Subtree right = visit(node.right);</span>
+<span data-dfs-code="combine">    boolean ordered = left.max() &lt; node.val &amp;&amp; node.val &lt; right.min();
+    boolean valid = left.valid() &amp;&amp; right.valid() &amp;&amp; ordered;
+    return new Subtree(valid, Math.min(left.min(), node.val), Math.max(right.max(), node.val));</span>
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -1598,7 +2129,7 @@ static TreeInfo diameterAndHeight(TreeNode node) {
       </nav>
       <article id="dfs-tree" data-lesson data-lesson-group="dfs-classic">
         <header class="chapter">
-          <p class="chapter-path">TS / DFS 深度优先搜索 / Classic</p>
+          <p class="chapter-path">TS-树搜索 / DFS 深度优先搜索 / Classic</p>
           <h1>Tree</h1>
           <p>路径总和把目标向下传。直径、平衡性与搜索树验证则在返回时把子树信息向上交。</p>
         </header>
@@ -1609,19 +2140,27 @@ static TreeInfo diameterAndHeight(TreeNode node) {
   </header>
   <p class="problem-example">目标是 8。沿 5 → 3 时已凑够 8，但还要走到叶子 1，整条路径的和是 9。沿右边的 5 → 2 → 1 才能在叶子凑够 8。</p>
   <h4>核心思路</h4>
-  <p class="problem-callout">把剩余目标传给孩子。只有到达叶子，才能用剩余值判断整条路径。</p>
+  <p class="problem-callout"><code>hasPathSum(node, target)</code> 问从 <code>node</code> 到某个叶子能否凑出 <code>target</code>。扣掉当前节点后，把同一个问题交给左右子树，任一侧返回真即可。</p>
   <figure class="dfs-demo" data-dfs-demo="112">
-    <figcaption>凑够目标时，还要走到叶子</figcaption>
+    <figcaption>扣掉当前值，把剩余目标传给子树</figcaption>
   </figure>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-  <pre><code class="language-python">def hasPathSum(root, targetSum):
-    if root is None:
-        return False
-    if root.left is None and root.right is None:
-        return targetSum == root.val
-    rest = targetSum - root.val
-    return hasPathSum(root.left, rest) or hasPathSum(root.right, rest)</code></pre>
+  <summary>完整代码</summary>
+  <pre><code class="language-python" data-code-language="python"><span data-dfs-code="contract">def hasPathSum(root, targetSum):</span>
+<span data-dfs-code="empty">    if root is None:
+        return False</span>
+<span data-dfs-code="leaf">    if root.left is None and root.right is None:
+        return targetSum == root.val</span>
+<span data-dfs-code="recurse">    rest = targetSum - root.val
+    return (hasPathSum(root.left, rest)
+            or hasPathSum(root.right, rest))</span></code><code class="language-java" data-code-language="java"><span data-dfs-code="contract">boolean hasPathSum(TreeNode root, int targetSum) {</span>
+<span data-dfs-code="empty">    if (root == null) return false;</span>
+<span data-dfs-code="leaf">    if (root.left == null &amp;&amp; root.right == null) {
+        return targetSum == root.val;
+    }</span>
+<span data-dfs-code="recurse">    int rest = targetSum - root.val;
+    return hasPathSum(root.left, rest) || hasPathSum(root.right, rest);</span>
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -1643,16 +2182,32 @@ static TreeInfo diameterAndHeight(TreeNode node) {
     <figcaption>两侧各走一段，在当前节点接成一条路径</figcaption>
   </figure>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-  <pre><code class="language-python">def diameterOfBinaryTree(root):
-    def visit(node):
-        if node is None:
-            return 0, 0
-        left, lh = visit(node.left)
-        right, rh = visit(node.right)
-        return max(left, right, lh + rh), 1 + max(lh, rh)
+  <summary>完整代码</summary>
+  <pre><code class="language-python" data-code-language="python">def diameterOfBinaryTree(root):
+<span data-dfs-code="contract">    def visit(node):</span>
+<span data-dfs-code="empty">        if node is None:
+            return 0, 0</span>
+<span data-dfs-code="children">        left, lh = visit(node.left)
+        right, rh = visit(node.right)</span>
+<span data-dfs-code="combine">        diameter = max(left, right, lh + rh)
+        height = 1 + max(lh, rh)
+        return diameter, height</span>
 
-    return visit(root)[0]</code></pre>
+    return visit(root)[0]</code><code class="language-java" data-code-language="java">record Diameter(int length, int height) {}
+
+int diameterOfBinaryTree(TreeNode root) {
+    return visit(root).length();
+}
+
+<span data-dfs-code="contract">private Diameter visit(TreeNode node) {</span>
+<span data-dfs-code="empty">    if (node == null) return new Diameter(0, 0);</span>
+<span data-dfs-code="children">    Diameter left = visit(node.left);
+    Diameter right = visit(node.right);</span>
+<span data-dfs-code="combine">    int through = left.height() + right.height();
+    int diameter = Math.max(through, Math.max(left.length(), right.length()));
+    int height = 1 + Math.max(left.height(), right.height());
+    return new Diameter(diameter, height);</span>
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -1674,17 +2229,31 @@ static TreeInfo diameterAndHeight(TreeNode node) {
     <figcaption>孩子都平衡，父节点还要比较两边高度</figcaption>
   </figure>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-  <pre><code class="language-python">def isBalanced(root):
-    def visit(node):
-        if node is None:
-            return True, 0
-        left, lh = visit(node.left)
-        right, rh = visit(node.right)
-        balanced = left and right and abs(lh - rh) &lt;= 1
-        return balanced, 1 + max(lh, rh)
+  <summary>完整代码</summary>
+  <pre><code class="language-python" data-code-language="python">def isBalanced(root):
+<span data-dfs-code="contract">    def visit(node):</span>
+<span data-dfs-code="empty">        if node is None:
+            return True, 0</span>
+<span data-dfs-code="children">        left, lh = visit(node.left)
+        right, rh = visit(node.right)</span>
+<span data-dfs-code="combine">        close = abs(lh - rh) &lt;= 1
+        height = 1 + max(lh, rh)
+        return left and right and close, height</span>
 
-    return visit(root)[0]</code></pre>
+    return visit(root)[0]</code><code class="language-java" data-code-language="java">record Balance(boolean balanced, int height) {}
+
+boolean isBalanced(TreeNode root) {
+    return visit(root).balanced();
+}
+
+<span data-dfs-code="contract">private Balance visit(TreeNode node) {</span>
+<span data-dfs-code="empty">    if (node == null) return new Balance(true, 0);</span>
+<span data-dfs-code="children">    Balance left = visit(node.left);
+    Balance right = visit(node.right);</span>
+<span data-dfs-code="combine">    boolean close = Math.abs(left.height() - right.height()) &lt;= 1;
+    int height = 1 + Math.max(left.height(), right.height());
+    return new Balance(left.balanced() &amp;&amp; right.balanced() &amp;&amp; close, height);</span>
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -1706,17 +2275,31 @@ static TreeInfo diameterAndHeight(TreeNode node) {
     <figcaption>右子树最小值会一路传到根</figcaption>
   </figure>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-  <pre><code class="language-python">def isValidBST(root):
-    def visit(node):
-        if node is None:
-            return True, float(&quot;inf&quot;), float(&quot;-inf&quot;)
-        left, low, left_max = visit(node.left)
-        right, right_min, high = visit(node.right)
-        valid = left and right and left_max &lt; node.val &lt; right_min
-        return valid, min(low, node.val), max(high, node.val)
+  <summary>完整代码</summary>
+  <pre><code class="language-python" data-code-language="python">def isValidBST(root):
+<span data-dfs-code="contract">    def visit(node):</span>
+<span data-dfs-code="empty">        if node is None:
+            return True, float(&quot;inf&quot;), float(&quot;-inf&quot;)</span>
+<span data-dfs-code="children">        left, low, left_max = visit(node.left)
+        right, right_min, high = visit(node.right)</span>
+<span data-dfs-code="combine">        ordered = left_max &lt; node.val &lt; right_min
+        valid = left and right and ordered
+        return valid, min(low, node.val), max(high, node.val)</span>
 
-    return visit(root)[0]</code></pre>
+    return visit(root)[0]</code><code class="language-java" data-code-language="java">record Subtree(boolean valid, long min, long max) {}
+
+boolean isValidBST(TreeNode root) {
+    return visit(root).valid();
+}
+
+<span data-dfs-code="contract">private Subtree visit(TreeNode node) {</span>
+<span data-dfs-code="empty">    if (node == null) return new Subtree(true, Long.MAX_VALUE, Long.MIN_VALUE);</span>
+<span data-dfs-code="children">    Subtree left = visit(node.left);
+    Subtree right = visit(node.right);</span>
+<span data-dfs-code="combine">    boolean ordered = left.max() &lt; node.val &amp;&amp; node.val &lt; right.min();
+    boolean valid = left.valid() &amp;&amp; right.valid() &amp;&amp; ordered;
+    return new Subtree(valid, Math.min(left.min(), node.val), Math.max(right.max(), node.val));</span>
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -1731,7 +2314,7 @@ static TreeInfo diameterAndHeight(TreeNode node) {
       </article>
       <article id="dfs-board" data-lesson data-lesson-group="dfs-classic">
         <header class="chapter">
-          <p class="chapter-path">TS / DFS 深度优先搜索 / Classic</p>
+          <p class="chapter-path">TS-树搜索 / DFS 深度优先搜索 / Classic</p>
           <h1>Board (Matrix)</h1>
           <p>把格子看成节点，四邻接关系看成边。先想清楚从哪里开始搜索，再决定哪些格子要保留。</p>
         </header>
@@ -1747,31 +2330,65 @@ static TreeInfo diameterAndHeight(TreeNode node) {
     <figcaption>从边界沿着 O 走，走到的格子都能保留</figcaption>
   </figure>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-  <pre><code class="language-python">def solve(board):
+  <summary>完整代码</summary>
+  <pre><code class="language-python" data-code-language="python">def solve(board):
     if not board or not board[0]:
         return
     rows, cols = len(board), len(board[0])
     stack = []
 
-    def mark(r, c):
+<span data-dfs-code="mark">    def mark(r, c):
         if 0 &lt;= r &lt; rows and 0 &lt;= c &lt; cols and board[r][c] == &quot;O&quot;:
             board[r][c] = &quot;#&quot;
-            stack.append((r, c))
+            stack.append((r, c))</span>
 
-    for r in range(rows):
+<span data-dfs-code="seed">    for r in range(rows):
         mark(r, 0)
         mark(r, cols - 1)
     for c in range(cols):
         mark(0, c)
-        mark(rows - 1, c)
-    while stack:
+        mark(rows - 1, c)</span>
+<span data-dfs-code="walk">    while stack:
         r, c = stack.pop()
         for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-            mark(r + dr, c + dc)
-    for row in board:
+            mark(r + dr, c + dc)</span>
+<span data-dfs-code="finish">    for row in board:
         for c, value in enumerate(row):
-            row[c] = &quot;O&quot; if value == &quot;#&quot; else &quot;X&quot;</code></pre>
+            row[c] = &quot;O&quot; if value == &quot;#&quot; else &quot;X&quot;</span></code><code class="language-java" data-code-language="java">private static final int[][] DIRECTIONS = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
+
+void solve(char[][] board) {
+    if (board.length == 0 || board[0].length == 0) return;
+    int rows = board.length, cols = board[0].length;
+    Deque&lt;int[]&gt; stack = new ArrayDeque&lt;&gt;();
+
+<span data-dfs-code="seed">    for (int r = 0; r &lt; rows; r++) {
+        mark(board, stack, r, 0);
+        mark(board, stack, r, cols - 1);
+    }
+    for (int c = 0; c &lt; cols; c++) {
+        mark(board, stack, 0, c);
+        mark(board, stack, rows - 1, c);
+    }</span>
+<span data-dfs-code="walk">    while (!stack.isEmpty()) {
+        int[] cell = stack.pop();
+        for (int[] d : DIRECTIONS) {
+            mark(board, stack, cell[0] + d[0], cell[1] + d[1]);
+        }
+    }</span>
+<span data-dfs-code="finish">    for (char[] row : board) {
+        for (int c = 0; c &lt; row.length; c++) {
+            row[c] = row[c] == '#' ? 'O' : 'X';
+        }
+    }</span>
+}
+
+<span data-dfs-code="mark">private void mark(char[][] board, Deque&lt;int[]&gt; stack, int r, int c) {
+    if (0 &lt;= r &amp;&amp; r &lt; board.length &amp;&amp; 0 &lt;= c &amp;&amp; c &lt; board[0].length
+            &amp;&amp; board[r][c] == 'O') {
+        board[r][c] = '#';
+        stack.push(new int[] {r, c});
+    }
+}</span></code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -1785,7 +2402,7 @@ static TreeInfo diameterAndHeight(TreeNode node) {
       </article>
       <article id="backtracking" data-lesson>
         <header class="chapter">
-          <p class="chapter-path">TS / DFS 回溯</p>
+          <p class="chapter-path">TS-树搜索 / DFS 回溯</p>
           <h1>概念与基础代码</h1>
           <p>解法需要反复做选择、沿一条分支试到底，再恢复现场去试其他分支时，可以用回溯。它常用于枚举所有合法方案，也能判断有没有一条合法路径。</p>
         </header>
@@ -1808,11 +2425,6 @@ static TreeInfo diameterAndHeight(TreeNode node) {
         <section id="backtracking-template" class="lesson-section" data-toc>
           <h2>代码基础写法</h2>
           <p>用元素互异的全排列作为例子。初始化时准备路径、占用标记和答案列表。每一层依次做资格检查、选择、递归和撤销。路径凑满时复制一份再保存，后续撤销就不会改动已保存的答案。</p>
-          <fieldset class="code-language-picker">
-            <legend>代码语言</legend>
-            <label><input type="radio" name="backtracking-code-language" value="python" checked>Python</label>
-            <label><input type="radio" name="backtracking-code-language" value="java">Java</label>
-          </fieldset>
           <div data-code-language="python">
             <pre><code class="language-python">def permutations(nums):
     answers, path = [], []

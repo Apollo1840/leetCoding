@@ -4,40 +4,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>概念与基础代码 · DS · 观解 · Guanjie</title>
+  <title>概念与基础代码 · DS-数据结构 · 观解 · Guanjie</title>
   <meta name="description" content="观解算法知识库 · 哈希集合、哈希表与优先队列的概念、方法和经典题型。">
-  <link rel="stylesheet" href="lantai/static/lantai.css?v=7b620925d116">
+  <link rel="stylesheet" href="lantai/static/lantai.css?v=fd81efe559bd">
   <link rel="stylesheet" href="assets/css/problem-card.css?v=b926d1d37698">
-  <link rel="stylesheet" href="assets/css/code-language-picker.css?v=8e174bc991e9">
+  <link rel="stylesheet" href="assets/css/code-language-picker.css?v=40963b07cb77">
   <link rel="stylesheet" href="assets/css/ds-hash.css?v=8d6c49d7c715">
   <link rel="stylesheet" href="assets/css/ds-heap.css?v=5470fe15e25e">
   <link rel="stylesheet" href="assets/css/ds-structure.css?v=f2a01d494ec2">
-  <script src="lantai/static/lantai.js?v=c9987e027575" defer></script>
+  <script src="lantai/static/lantai.js?v=7ad68f801740" defer></script>
   <script src="assets/js/ds-hash-demos.js?v=7f0813103d52" defer></script>
   <script src="assets/js/ds-heap.js?v=968b175d9cea" defer></script>
   <script src="assets/js/ds-structure.js?v=c5c0c64cb304" defer></script>
+  <script src="assets/js/code-language.js?v=eba6de0a1ee8"></script>
 </head>
 <body>
   <header class="masthead">
     <div class="shell topbar">
       <a class="brand" href="index.html"><span>观解</span><span class="brand-en">· Guanjie</span></a>
-      <nav aria-label="一级导航">
+      <nav class="primary-nav nav-scroll" aria-label="一级导航">
         <a class="top-link" href="ds.html" aria-current="true">Method</a>
+        <a class="top-link" href="problem-find.html">Problem</a>
       </nav>
+      <details class="masthead-actions code-settings" data-code-settings>
+        <summary>设置</summary>
+        <fieldset>
+          <legend>编程语言</legend>
+          <label><input type="radio" name="code-language" value="python" checked>Python</label>
+          <label><input type="radio" name="code-language" value="java">Java</label>
+        </fieldset>
+      </details>
     </div>
-    <div class="shell">
-      <nav class="method-nav" aria-label="二级导航">
-        <a href="ds.html" aria-current="page">DS</a>
-        <a href="ts.html">TS</a>
-        <a href="2-pointers.html">2-pointers</a>
-        <a href="recursive.html">Recursive</a>
+    <div class="section-bar">
+      <nav class="shell section-nav nav-scroll" aria-label="二级导航">
+        <a href="ds.html" aria-current="page">DS-数据结构</a>
+        <a href="ts.html">TS-树搜索</a>
+        <a href="2-pointers.html">2P-双指针</a>
+        <a href="recursive.html">RE-递归</a>
       </nav>
     </div>
   </header>
   <div class="shell workspace">
-    <aside class="sidebar" aria-label="DS 目录">
+    <aside class="sidebar" aria-label="DS-数据结构 目录">
       <nav aria-label="章节树">
-        <p class="sidebar-title">DS</p>
+        <p class="sidebar-title">DS-数据结构</p>
         <details class="tree">
           <summary><a href="ds.html#hash"><span class="tree-index">1</span> 哈希集合和哈希表</a></summary>
           <div class="tree-children">
@@ -182,10 +192,10 @@
         <a href="#trie-example">Search Suggestions System · 搜索推荐</a>
       </nav>
     </aside>
-    <main class="document" data-lesson-title="DS" data-site-title="观解 · Guanjie">
+    <main class="document" data-lesson-title="DS-数据结构" data-site-title="观解 · Guanjie">
       <article id="hash" data-lesson>
         <header class="chapter">
-          <p class="chapter-path">DS / 哈希集合和哈希表</p>
+          <p class="chapter-path">DS-数据结构 / 哈希集合和哈希表</p>
           <h1>概念与基础代码</h1>
           <p>如果一道题的解法涉及在过程中反复需要回答「出现过吗」「有几个」或「在哪」，可以把相关信息按键存起来。Hash Set 记成员，Hash Dict 记每个键对应的信息。</p>
         </header>
@@ -207,11 +217,6 @@
 
         <section id="hash-set-map" class="lesson-section" data-toc>
           <h2>代码基础写法</h2>
-          <fieldset class="code-language-picker">
-            <legend>代码语言</legend>
-            <label><input type="radio" name="hash-code-language" value="python" checked>Python</label>
-            <label><input type="radio" name="hash-code-language" value="java">Java</label>
-          </fieldset>
           <div data-code-language="python">
             <h3>Set</h3>
             <pre><code class="language-python">seen = set()                 # 初始化空集合
@@ -273,7 +278,7 @@ map.merge(x, 1, Integer::sum);               // 缺键时写 1，已有计数时
       </nav>
       <article id="hash-visited" data-lesson data-lesson-group="hash-methodology">
         <header class="chapter">
-          <p class="chapter-path">DS / 哈希集合和哈希表 / Methodology</p>
+          <p class="chapter-path">DS-数据结构 / 哈希集合和哈希表 / Methodology</p>
           <h1>Visited</h1>
           <p>记录已访问的节点、计算状态或约束签名。处理当前对象前先查集合，第一次遇到才写入。</p>
         </header>
@@ -293,13 +298,14 @@ map.merge(x, 1, Integer::sum);               // 缺键时写 1，已有计数时
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>if node in seen:
+            <pre><code class="language-python" data-code-language="python">if node in seen:
     return True
 seen.add(node)
-node = node.next</code></pre>
+node = node.next</code><code class="language-java" data-code-language="java">if (!seen.add(node)) return true;
+node = node.next;</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def has_cycle(head):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def has_cycle(head):
     seen = set()
     node = head
     while node is not None:
@@ -307,7 +313,15 @@ node = node.next</code></pre>
             return True
         seen.add(node)
         node = node.next
-    return False</code></pre>
+    return False</code><code class="language-java" data-code-language="java">boolean hasCycle(ListNode head) {
+    Set&lt;ListNode&gt; seen = Collections.newSetFromMap(new IdentityHashMap&lt;&gt;());
+    ListNode node = head;
+    while (node != null) {
+        if (!seen.add(node)) return true;
+        node = node.next;
+    }
+    return false;
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -335,21 +349,43 @@ node = node.next</code></pre>
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>while n != 1:
+            <pre><code class="language-python" data-code-language="python">while n != 1:
     if n in seen:
         return False
     seen.add(n)
-    n = sum(int(digit) ** 2 for digit in str(n))</code></pre>
+    n = sum(int(digit) ** 2 for digit in str(n))</code><code class="language-java" data-code-language="java">while (n != 1) {
+    if (!seen.add(n)) return false;
+    int next = 0;
+    while (n &gt; 0) {
+        int digit = n % 10;
+        next += digit * digit;
+        n /= 10;
+    }
+    n = next;
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def is_happy(n):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def is_happy(n):
     seen = set()
     while n != 1:
         if n in seen:
             return False
         seen.add(n)
         n = sum(int(digit) ** 2 for digit in str(n))
-    return True</code></pre>
+    return True</code><code class="language-java" data-code-language="java">boolean isHappy(int n) {
+    Set&lt;Integer&gt; seen = new HashSet&lt;&gt;();
+    while (n != 1) {
+        if (!seen.add(n)) return false;
+        int next = 0;
+        while (n &gt; 0) {
+            int digit = n % 10;
+            next += digit * digit;
+            n /= 10;
+        }
+        n = next;
+    }
+    return true;
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -377,14 +413,17 @@ node = node.next</code></pre>
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>keys = ((&quot;row&quot;, r, digit), (&quot;col&quot;, c, digit),
+            <pre><code class="language-python" data-code-language="python">keys = ((&quot;row&quot;, r, digit), (&quot;col&quot;, c, digit),
         (&quot;box&quot;, r // 3, c // 3, digit))
 if any(key in seen for key in keys):
     return False
-seen.update(keys)</code></pre>
+seen.update(keys)</code><code class="language-java" data-code-language="java">String row = "row:" + r + ":" + digit;
+String col = "col:" + c + ":" + digit;
+String box = "box:" + (r / 3) + ":" + (c / 3) + ":" + digit;
+if (!seen.add(row) || !seen.add(col) || !seen.add(box)) return false;</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def is_valid_sudoku(board):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def is_valid_sudoku(board):
     seen = set()
     for r, row in enumerate(board):
         for c, digit in enumerate(row):
@@ -395,7 +434,20 @@ seen.update(keys)</code></pre>
             if any(key in seen for key in keys):
                 return False
             seen.update(keys)
-    return True</code></pre>
+    return True</code><code class="language-java" data-code-language="java">boolean isValidSudoku(char[][] board) {
+    Set&lt;String&gt; seen = new HashSet&lt;&gt;();
+    for (int r = 0; r &lt; board.length; r++) {
+        for (int c = 0; c &lt; board[r].length; c++) {
+            char digit = board[r][c];
+            if (digit == '.') continue;
+            String row = "row:" + r + ":" + digit;
+            String col = "col:" + c + ":" + digit;
+            String box = "box:" + (r / 3) + ":" + (c / 3) + ":" + digit;
+            if (!seen.add(row) || !seen.add(col) || !seen.add(box)) return false;
+        }
+    }
+    return true;
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -415,7 +467,7 @@ seen.update(keys)</code></pre>
       </article>
       <article id="hash-existence" data-lesson data-lesson-group="hash-methodology">
         <header class="chapter">
-          <p class="chapter-path">DS / 哈希集合和哈希表 / Methodology</p>
+          <p class="chapter-path">DS-数据结构 / 哈希集合和哈希表 / Methodology</p>
           <h1>Existence</h1>
           <p>先把候选值放入集合，然后在遍历过程中按需查找。</p>
         </header>
@@ -435,16 +487,21 @@ seen.update(keys)</code></pre>
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>for start in values:
+            <pre><code class="language-python" data-code-language="python">for start in values:
     if start - 1 in values:
         continue
     end = start + 1
     while end in values:
         end += 1
-    best = max(best, end - start)</code></pre>
+    best = max(best, end - start)</code><code class="language-java" data-code-language="java">for (long start : values) {
+    if (values.contains(start - 1)) continue;
+    long end = start + 1;
+    while (values.contains(end)) end++;
+    best = Math.max(best, (int) (end - start));
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def longest_consecutive(nums):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def longest_consecutive(nums):
     values = set(nums)
     best = 0
     for start in values:
@@ -454,7 +511,18 @@ seen.update(keys)</code></pre>
         while end in values:
             end += 1
         best = max(best, end - start)
-    return best</code></pre>
+    return best</code><code class="language-java" data-code-language="java">int longestConsecutive(int[] nums) {
+    Set&lt;Long&gt; values = new HashSet&lt;&gt;();
+    for (int num : nums) values.add((long) num);
+    int best = 0;
+    for (long start : values) {
+        if (values.contains(start - 1)) continue;
+        long end = start + 1;
+        while (values.contains(end)) end++;
+        best = Math.max(best, (int) (end - start));
+    }
+    return best;
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -474,7 +542,7 @@ seen.update(keys)</code></pre>
       </article>
       <article id="hash-counter" data-lesson data-lesson-group="hash-methodology">
         <header class="chapter">
-          <p class="chapter-path">DS / 哈希集合和哈希表 / Methodology</p>
+          <p class="chapter-path">DS-数据结构 / 哈希集合和哈希表 / Methodology</p>
           <h1>Counter</h1>
           <p>先确定计数的对象，再决定何时增减。字典里可以放元素频次、剩余库存、节点度数和中间状态的出现次数。</p>
         </header>
@@ -484,11 +552,14 @@ seen.update(keys)</code></pre>
             <figcaption>一个元素进入，只推动对应的计数柱</figcaption>
             <noscript>开启 JavaScript 后可操作演示。</noscript>
           </figure>
-          <pre><code>from collections import Counter
+          <pre><code class="language-python" data-code-language="python">from collections import Counter
 
 counts = Counter(nums)             # 对现有数据一次计数
 counts[x] += 1                     # 也可以在扫描时更新
-counts[x] -= 1                     # 用完一份就减一</code></pre>
+counts[x] -= 1                     # 用完一份就减一</code><code class="language-java" data-code-language="java">Map&lt;Integer, Integer&gt; counts = new HashMap&lt;&gt;();
+for (int num : nums) counts.merge(num, 1, Integer::sum);
+counts.merge(x, 1, Integer::sum);  // 扫描到一个 x
+counts.merge(x, -1, Integer::sum); // 用掉一个 x</code></pre>
         </section>
 
         <section id="hash-inventory" class="lesson-section" data-toc>
@@ -507,12 +578,15 @@ counts[x] -= 1                     # 用完一份就减一</code></pre>
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>if stock[x] &gt; 0:
+            <pre><code class="language-python" data-code-language="python">if stock[x] &gt; 0:
     stock[x] -= 1
-    result.append(x)</code></pre>
+    result.append(x)</code><code class="language-java" data-code-language="java">if (stock.getOrDefault(x, 0) &gt; 0) {
+    stock.merge(x, -1, Integer::sum);
+    result.add(x);
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import Counter
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import Counter
 
 def intersect(nums1, nums2):
     stock = Counter(nums1)
@@ -521,7 +595,18 @@ def intersect(nums1, nums2):
         if stock[x] &gt; 0:
             stock[x] -= 1
             result.append(x)
-    return result</code></pre>
+    return result</code><code class="language-java" data-code-language="java">int[] intersect(int[] nums1, int[] nums2) {
+    Map&lt;Integer, Integer&gt; stock = new HashMap&lt;&gt;();
+    for (int x : nums1) stock.merge(x, 1, Integer::sum);
+    List&lt;Integer&gt; result = new ArrayList&lt;&gt;();
+    for (int x : nums2) {
+        if (stock.getOrDefault(x, 0) &gt; 0) {
+            stock.merge(x, -1, Integer::sum);
+            result.add(x);
+        }
+    }
+    return result.stream().mapToInt(Integer::intValue).toArray();
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -545,11 +630,14 @@ def intersect(nums1, nums2):
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>for char in order:
-    parts.append(char * stock.pop(char, 0))</code></pre>
+            <pre><code class="language-python" data-code-language="python">for char in order:
+    parts.append(char * stock.pop(char, 0))</code><code class="language-java" data-code-language="java">for (char c : order.toCharArray()) {
+    Integer count = stock.remove(c);
+    if (count != null) result.append(String.valueOf(c).repeat(count));
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import Counter
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import Counter
 
 def custom_sort(order, s):
     stock = Counter(s)
@@ -557,7 +645,17 @@ def custom_sort(order, s):
     for char in order:
         parts.append(char * stock.pop(char, 0))
     parts.extend(char * count for char, count in stock.items())
-    return &quot;&quot;.join(parts)</code></pre>
+    return &quot;&quot;.join(parts)</code><code class="language-java" data-code-language="java">String customSortString(String order, String s) {
+    Map&lt;Character, Integer&gt; stock = new LinkedHashMap&lt;&gt;();
+    for (char c : s.toCharArray()) stock.merge(c, 1, Integer::sum);
+    StringBuilder result = new StringBuilder();
+    for (char c : order.toCharArray()) {
+        Integer count = stock.remove(c);
+        if (count != null) result.append(String.valueOf(c).repeat(count));
+    }
+    stock.forEach((c, count) -&gt; result.append(String.valueOf(c).repeat(count)));
+    return result.toString();
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -585,19 +683,32 @@ def custom_sort(order, s):
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>for a, b in trust:
+            <pre><code class="language-python" data-code-language="python">for a, b in trust:
     degree[a] -= 1
-    degree[b] += 1</code></pre>
+    degree[b] += 1</code><code class="language-java" data-code-language="java">for (int[] edge : trust) {
+    degree[edge[0]]--;
+    degree[edge[1]]++;
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import Counter
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import Counter
 
 def find_judge(n, trust):
     degree = Counter()
     for a, b in trust:
         degree[a] -= 1
         degree[b] += 1
-    return next((p for p in range(1, n + 1) if degree[p] == n - 1), -1)</code></pre>
+    return next((p for p in range(1, n + 1) if degree[p] == n - 1), -1)</code><code class="language-java" data-code-language="java">int findJudge(int n, int[][] trust) {
+    int[] degree = new int[n + 1];
+    for (int[] edge : trust) {
+        degree[edge[0]]--;
+        degree[edge[1]]++;
+    }
+    for (int p = 1; p &lt;= n; p++) {
+        if (degree[p] == n - 1) return p;
+    }
+    return -1;
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -625,12 +736,14 @@ def find_judge(n, trust):
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>key = (min(a, b), max(a, b))
+            <pre><code class="language-python" data-code-language="python">key = (min(a, b), max(a, b))
 total += count[key]
-count[key] += 1</code></pre>
+count[key] += 1</code><code class="language-java" data-code-language="java">Domino key = new Domino(Math.min(a, b), Math.max(a, b));
+total += count.getOrDefault(key, 0);
+count.merge(key, 1, Integer::sum);</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import Counter
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import Counter
 
 def equivalent_domino_pairs(dominoes):
     count = Counter()
@@ -639,7 +752,19 @@ def equivalent_domino_pairs(dominoes):
         key = (min(a, b), max(a, b))
         total += count[key]
         count[key] += 1
-    return total</code></pre>
+    return total</code><code class="language-java" data-code-language="java">record Domino(int low, int high) {}
+
+int numEquivDominoPairs(int[][] dominoes) {
+    Map&lt;Domino, Integer&gt; count = new HashMap&lt;&gt;();
+    int total = 0;
+    for (int[] domino : dominoes) {
+        int a = domino[0], b = domino[1];
+        Domino key = new Domino(Math.min(a, b), Math.max(a, b));
+        total += count.getOrDefault(key, 0);
+        count.merge(key, 1, Integer::sum);
+    }
+    return total;
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -671,14 +796,16 @@ def equivalent_domino_pairs(dominoes):
             </figure>
             <h4>先查次数，再登记当前前缀和</h4>
             <p>读入一个数，更新累计和。查表时，没出现过的和按 0 次计算。把查到的次数加进答案后，再把当前前缀和的次数加 1。</p>
-            <pre><code>pre_sum += num
+            <pre><code class="language-python" data-code-language="python">pre_sum += num
 count += counter.get(pre_sum - k, 0)
-counter[pre_sum] = counter.get(pre_sum, 0) + 1</code></pre>
+counter[pre_sum] = counter.get(pre_sum, 0) + 1</code><code class="language-java" data-code-language="java">preSum += num;
+count += counter.getOrDefault(preSum - k, 0);
+counter.merge(preSum, 1, Integer::sum);</code></pre>
             <h4>为什么一开始就有一次 0？</h4>
             <p>还没读入任何数时，累计和已经是 0，所以初始化为 <code>counter = {0: 1}</code>。读完 <code>[2, 1]</code> 时，累计和是 3，查找 <code>3 − 3 = 0</code> 正好得到一次。这就数到了从数组开头开始的那一段。</p>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def subarray_sum(nums, k):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def subarray_sum(nums, k):
     counter = {0: 1}  # pre_sum: count
     count = 0
     pre_sum = 0
@@ -686,7 +813,18 @@ counter[pre_sum] = counter.get(pre_sum, 0) + 1</code></pre>
         pre_sum += num
         count += counter.get(pre_sum - k, 0)
         counter[pre_sum] = counter.get(pre_sum, 0) + 1
-    return count</code></pre>
+    return count</code><code class="language-java" data-code-language="java">int subarraySum(int[] nums, int k) {
+    Map&lt;Long, Integer&gt; counter = new HashMap&lt;&gt;();
+    counter.put(0L, 1);
+    int count = 0;
+    long preSum = 0;
+    for (int num : nums) {
+        preSum += num;
+        count += counter.getOrDefault(preSum - k, 0);
+        counter.merge(preSum, 1, Integer::sum);
+    }
+    return count;
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -707,7 +845,7 @@ counter[pre_sum] = counter.get(pre_sum, 0) + 1</code></pre>
       </article>
       <article id="hash-locator" data-lesson data-lesson-group="hash-methodology">
         <header class="chapter">
-          <p class="chapter-path">DS / 哈希集合和哈希表 / Methodology</p>
+          <p class="chapter-path">DS-数据结构 / 哈希集合和哈希表 / Methodology</p>
           <h1>Locator</h1>
           <p>当答案依赖某个对象的位置时，把对象当键，用字典直接取回下标。</p>
         </header>
@@ -727,20 +865,31 @@ counter[pre_sum] = counter.get(pre_sum, 0) + 1</code></pre>
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>need = target - x
+            <pre><code class="language-python" data-code-language="python">need = target - x
 if need in index:
     return [index[need], i]
-index[x] = i</code></pre>
+index[x] = i</code><code class="language-java" data-code-language="java">long need = target - x;
+if (index.containsKey(need)) return new int[] {index.get(need), i};
+index.put(x, i);</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def two_sum(nums, target):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def two_sum(nums, target):
     index = {}
     for i, x in enumerate(nums):
         need = target - x
         if need in index:
             return [index[need], i]
         index[x] = i
-    return []</code></pre>
+    return []</code><code class="language-java" data-code-language="java">int[] twoSum(int[] nums, int target) {
+    Map&lt;Long, Integer&gt; index = new HashMap&lt;&gt;();
+    for (int i = 0; i &lt; nums.length; i++) {
+        long x = nums[i];
+        long need = target - x;
+        if (index.containsKey(need)) return new int[] {index.get(need), i};
+        index.put(x, i);
+    }
+    return new int[0];
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -780,7 +929,7 @@ index[x] = i</code></pre>
       </nav>
       <article id="hash-anagram" data-lesson data-lesson-group="hash-classic">
         <header class="chapter">
-          <p class="chapter-path">DS / 哈希集合和哈希表 / Classic</p>
+          <p class="chapter-path">DS-数据结构 / 哈希集合和哈希表 / Classic</p>
           <h1>Anagram</h1>
           <p>字母异位词的字符顺序可以不同，但每个字符的出现次数必须相同。用同一份频次签名判断两个词、给一组词分类，再沿字符串滑动窗口找出所有匹配。</p>
         </header>
@@ -804,13 +953,17 @@ index[x] = i</code></pre>
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>for a, b in zip(s, t):
+            <pre><code class="language-python" data-code-language="python">for a, b in zip(s, t):
     balance[a] += 1
     balance[b] -= 1
-return all(value == 0 for value in balance.values())</code></pre>
+return all(value == 0 for value in balance.values())</code><code class="language-java" data-code-language="java">for (int i = 0; i &lt; s.length(); i++) {
+    balance.merge(s.charAt(i), 1, Integer::sum);
+    balance.merge(t.charAt(i), -1, Integer::sum);
+}
+return balance.values().stream().allMatch(value -&gt; value == 0);</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import Counter
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import Counter
 
 def is_anagram(s, t):
     if len(s) != len(t):
@@ -819,7 +972,15 @@ def is_anagram(s, t):
     for a, b in zip(s, t):
         balance[a] += 1
         balance[b] -= 1
-    return all(value == 0 for value in balance.values())</code></pre>
+    return all(value == 0 for value in balance.values())</code><code class="language-java" data-code-language="java">boolean isAnagram(String s, String t) {
+    if (s.length() != t.length()) return false;
+    Map&lt;Character, Integer&gt; balance = new HashMap&lt;&gt;();
+    for (int i = 0; i &lt; s.length(); i++) {
+        balance.merge(s.charAt(i), 1, Integer::sum);
+        balance.merge(t.charAt(i), -1, Integer::sum);
+    }
+    return balance.values().stream().allMatch(value -&gt; value == 0);
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -843,13 +1004,16 @@ def is_anagram(s, t):
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>count = [0] * 26
+            <pre><code class="language-python" data-code-language="python">count = [0] * 26
 for char in word:
     count[ord(char) - ord(&quot;a&quot;)] += 1
-groups[tuple(count)].append(word)</code></pre>
+groups[tuple(count)].append(word)</code><code class="language-java" data-code-language="java">int[] count = new int[26];
+for (char c : word.toCharArray()) count[c - 'a']++;
+String key = Arrays.toString(count);
+groups.computeIfAbsent(key, ignored -&gt; new ArrayList&lt;&gt;()).add(word);</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import defaultdict
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import defaultdict
 
 def group_anagrams(words):
     groups = defaultdict(list)
@@ -858,7 +1022,16 @@ def group_anagrams(words):
         for char in word:
             count[ord(char) - ord(&quot;a&quot;)] += 1
         groups[tuple(count)].append(word)
-    return list(groups.values())</code></pre>
+    return list(groups.values())</code><code class="language-java" data-code-language="java">List&lt;List&lt;String&gt;&gt; groupAnagrams(String[] words) {
+    Map&lt;String, List&lt;String&gt;&gt; groups = new LinkedHashMap&lt;&gt;();
+    for (String word : words) {
+        int[] count = new int[26];
+        for (char c : word.toCharArray()) count[c - 'a']++;
+        String key = Arrays.toString(count);
+        groups.computeIfAbsent(key, ignored -&gt; new ArrayList&lt;&gt;()).add(word);
+    }
+    return new ArrayList&lt;&gt;(groups.values());
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -887,7 +1060,7 @@ def group_anagrams(words):
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>if char in need:
+            <pre><code class="language-python" data-code-language="python">if char in need:
     need[char] -= 1
     if need[char] == 0:
         matched += 1
@@ -897,10 +1070,21 @@ if right &gt;= size and s[right - size] in need:
     if need[old] == 1:
         matched -= 1
 if right &gt;= size - 1 and matched == len(need):
-    result.append(right - size + 1)</code></pre>
+    result.append(right - size + 1)</code><code class="language-java" data-code-language="java">if (need.containsKey(c) &amp;&amp; need.merge(c, -1, Integer::sum) == 0) {
+    matched++;
+}
+if (right &gt;= size) {
+    char old = s.charAt(right - size);
+    if (need.containsKey(old) &amp;&amp; need.merge(old, 1, Integer::sum) == 1) {
+        matched--;
+    }
+}
+if (right &gt;= size - 1 &amp;&amp; matched == need.size()) {
+    result.add(right - size + 1);
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import Counter
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import Counter
 
 def find_anagrams(s, p):
     need = Counter(p)
@@ -921,7 +1105,28 @@ def find_anagrams(s, p):
 
         if right &gt;= size - 1 and matched == len(need):
             result.append(right - size + 1)
-    return result</code></pre>
+    return result</code><code class="language-java" data-code-language="java">List&lt;Integer&gt; findAnagrams(String s, String p) {
+    Map&lt;Character, Integer&gt; need = new HashMap&lt;&gt;();
+    for (char c : p.toCharArray()) need.merge(c, 1, Integer::sum);
+    int size = p.length(), matched = 0;
+    List&lt;Integer&gt; result = new ArrayList&lt;&gt;();
+    for (int right = 0; right &lt; s.length(); right++) {
+        char c = s.charAt(right);
+        if (need.containsKey(c) &amp;&amp; need.merge(c, -1, Integer::sum) == 0) {
+            matched++;
+        }
+        if (right &gt;= size) {
+            char old = s.charAt(right - size);
+            if (need.containsKey(old) &amp;&amp; need.merge(old, 1, Integer::sum) == 1) {
+                matched--;
+            }
+        }
+        if (right &gt;= size - 1 &amp;&amp; matched == need.size()) {
+            result.add(right - size + 1);
+        }
+    }
+    return result;
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -946,7 +1151,7 @@ def find_anagrams(s, p):
       </article>
       <article id="hash-subarray" data-lesson data-lesson-group="hash-classic">
         <header class="chapter">
-          <p class="chapter-path">DS / 哈希集合和哈希表 / Classic</p>
+          <p class="chapter-path">DS-数据结构 / 哈希集合和哈希表 / Classic</p>
           <h1>Subarray</h1>
           <p>寻找连续子数组或子串时，先看约束来自窗口内部、历史累计，还是可以直接由端点确定。</p>
         </header>
@@ -986,7 +1191,7 @@ def find_anagrams(s, p):
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>while matched == len(need):
+            <pre><code class="language-python" data-code-language="python">while matched == len(need):
     if right - left + 1 &lt; best_len:
         best_start, best_len = left, right - left + 1
     old = s[left]
@@ -994,10 +1199,17 @@ def find_anagrams(s, p):
         need[old] += 1
         if need[old] == 1:
             matched -= 1
-    left += 1</code></pre>
+    left += 1</code><code class="language-java" data-code-language="java">while (matched == need.size()) {
+    if (right - left + 1 &lt; bestLength) {
+        bestStart = left;
+        bestLength = right - left + 1;
+    }
+    char old = s.charAt(left++);
+    if (need.containsKey(old) &amp;&amp; need.merge(old, 1, Integer::sum) == 1) matched--;
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import Counter
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import Counter
 
 def min_window(s, t):
     if not t:
@@ -1024,7 +1236,25 @@ def min_window(s, t):
 
     if best_len &gt; len(s):
         return &quot;&quot;
-    return s[best_start:best_start + best_len]</code></pre>
+    return s[best_start:best_start + best_len]</code><code class="language-java" data-code-language="java">String minWindow(String s, String t) {
+    if (t.isEmpty()) return "";
+    Map&lt;Character, Integer&gt; need = new HashMap&lt;&gt;();
+    for (char c : t.toCharArray()) need.merge(c, 1, Integer::sum);
+    int left = 0, matched = 0, bestStart = 0, bestLength = s.length() + 1;
+    for (int right = 0; right &lt; s.length(); right++) {
+        char c = s.charAt(right);
+        if (need.containsKey(c) &amp;&amp; need.merge(c, -1, Integer::sum) == 0) matched++;
+        while (matched == need.size()) {
+            if (right - left + 1 &lt; bestLength) {
+                bestStart = left;
+                bestLength = right - left + 1;
+            }
+            char old = s.charAt(left++);
+            if (need.containsKey(old) &amp;&amp; need.merge(old, 1, Integer::sum) == 1) matched--;
+        }
+    }
+    return bestLength &gt; s.length() ? "" : s.substring(bestStart, bestStart + bestLength);
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -1048,13 +1278,15 @@ def min_window(s, t):
               <noscript>读到第二个 b 时，旧 b 在下标 1，左端从 0 跳到 2。读到第二个 a 时，旧 a 在下标 0，比较 2 和 1 后，左端仍为 2。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>if s[r] in locator:
+            <pre><code class="language-python" data-code-language="python">if s[r] in locator:
     l = max(l, locator[s[r]] + 1)
 locator[s[r]] = r
-maxlen = max(maxlen, r - l + 1)</code></pre>
+maxlen = max(maxlen, r - l + 1)</code><code class="language-java" data-code-language="java">if (locator.containsKey(c)) left = Math.max(left, locator.get(c) + 1);
+locator.put(c, right);
+maxLength = Math.max(maxLength, right - left + 1);</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>class Solution:
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">class Solution:
     def lengthOfLongestSubstring(self, s: str) -&gt; int:
         l = 0
         locator = dict()
@@ -1065,7 +1297,17 @@ maxlen = max(maxlen, r - l + 1)</code></pre>
                 l = max(l, locator[s[r]] + 1)
             locator[s[r]] = r
             maxlen = max(maxlen, r - l + 1)
-        return maxlen</code></pre>
+        return maxlen</code><code class="language-java" data-code-language="java">int lengthOfLongestSubstring(String s) {
+    Map&lt;Character, Integer&gt; locator = new HashMap&lt;&gt;();
+    int left = 0, maxLength = 0;
+    for (int right = 0; right &lt; s.length(); right++) {
+        char c = s.charAt(right);
+        if (locator.containsKey(c)) left = Math.max(left, locator.get(c) + 1);
+        locator.put(c, right);
+        maxLength = Math.max(maxLength, right - left + 1);
+    }
+    return maxLength;
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -1098,14 +1340,16 @@ maxlen = max(maxlen, r - l + 1)</code></pre>
             </figure>
             <h4>先查次数，再登记当前前缀和</h4>
             <p>读入一个数，更新累计和。查表时，没出现过的和按 0 次计算。把查到的次数加进答案后，再把当前前缀和的次数加 1。</p>
-            <pre><code>pre_sum += num
+            <pre><code class="language-python" data-code-language="python">pre_sum += num
 count += counter.get(pre_sum - k, 0)
-counter[pre_sum] = counter.get(pre_sum, 0) + 1</code></pre>
+counter[pre_sum] = counter.get(pre_sum, 0) + 1</code><code class="language-java" data-code-language="java">preSum += num;
+count += counter.getOrDefault(preSum - k, 0);
+counter.merge(preSum, 1, Integer::sum);</code></pre>
             <h4>为什么一开始就有一次 0？</h4>
             <p>还没读入任何数时，累计和已经是 0，所以初始化为 <code>counter = {0: 1}</code>。读完 <code>[2, 1]</code> 时，累计和是 3，查找 <code>3 − 3 = 0</code> 正好得到一次。这就数到了从数组开头开始的那一段。</p>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def subarray_sum(nums, k):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def subarray_sum(nums, k):
     counter = {0: 1}  # pre_sum: count
     count = 0
     pre_sum = 0
@@ -1113,7 +1357,18 @@ counter[pre_sum] = counter.get(pre_sum, 0) + 1</code></pre>
         pre_sum += num
         count += counter.get(pre_sum - k, 0)
         counter[pre_sum] = counter.get(pre_sum, 0) + 1
-    return count</code></pre>
+    return count</code><code class="language-java" data-code-language="java">int subarraySum(int[] nums, int k) {
+    Map&lt;Long, Integer&gt; counter = new HashMap&lt;&gt;();
+    counter.put(0L, 1);
+    int count = 0;
+    long preSum = 0;
+    for (int num : nums) {
+        preSum += num;
+        count += counter.getOrDefault(preSum - k, 0);
+        counter.merge(preSum, 1, Integer::sum);
+    }
+    return count;
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -1138,14 +1393,16 @@ counter[pre_sum] = counter.get(pre_sum, 0) + 1</code></pre>
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>total += 1 if bit == 1 else -1
+            <pre><code class="language-python" data-code-language="python">total += 1 if bit == 1 else -1
 if total in first:
     best = max(best, right - first[total])
 else:
-    first[total] = right</code></pre>
+    first[total] = right</code><code class="language-java" data-code-language="java">total += bit == 1 ? 1 : -1;
+Integer start = first.putIfAbsent(total, right);
+if (start != null) best = Math.max(best, right - start);</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def longest_balanced(nums):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def longest_balanced(nums):
     first = {0: 0}
     total = best = 0
     for right, bit in enumerate(nums, start=1):
@@ -1154,7 +1411,18 @@ else:
             best = max(best, right - first[total])
         else:
             first[total] = right
-    return best</code></pre>
+    return best</code><code class="language-java" data-code-language="java">int findMaxLength(int[] nums) {
+    Map&lt;Integer, Integer&gt; first = new HashMap&lt;&gt;();
+    first.put(0, 0);
+    int total = 0, best = 0;
+    for (int right = 1; right &lt;= nums.length; right++) {
+        int bit = nums[right - 1];
+        total += bit == 1 ? 1 : -1;
+        Integer start = first.putIfAbsent(total, right);
+        if (start != null) best = Math.max(best, right - start);
+    }
+    return best;
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -1182,12 +1450,14 @@ else:
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>record = info.setdefault(value, [0, i, i])
+            <pre><code class="language-python" data-code-language="python">record = info.setdefault(value, [0, i, i])
 record[0] += 1
-record[2] = i</code></pre>
+record[2] = i</code><code class="language-java" data-code-language="java">int[] record = info.computeIfAbsent(value, ignored -&gt; new int[] {0, index, index});
+record[0]++;
+record[2] = i;</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>def shortest_same_degree(nums):
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">def shortest_same_degree(nums):
     info = {}
     for i, value in enumerate(nums):
         record = info.setdefault(value, [0, i, i])
@@ -1196,7 +1466,26 @@ record[2] = i</code></pre>
 
     degree = max((count for count, _, _ in info.values()), default=0)
     return min((last - first + 1 for count, first, last in info.values()
-                if count == degree), default=0)</code></pre>
+                if count == degree), default=0)</code><code class="language-java" data-code-language="java">int findShortestSubArray(int[] nums) {
+    Map&lt;Integer, int[]&gt; info = new HashMap&lt;&gt;();
+    for (int i = 0; i &lt; nums.length; i++) {
+        int value = nums[i], index = i;
+        int[] record = info.computeIfAbsent(value, ignored -&gt; new int[] {0, index, index});
+        record[0]++;
+        record[2] = i;
+    }
+    int degree = 0, best = 0;
+    for (int[] record : info.values()) {
+        int count = record[0], width = record[2] - record[1] + 1;
+        if (count &gt; degree) {
+            degree = count;
+            best = width;
+        } else if (count == degree) {
+            best = Math.min(best, width);
+        }
+    }
+    return best;
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -1222,7 +1511,7 @@ record[2] = i</code></pre>
       </article>
       <article id="heap" data-lesson>
         <header class="chapter">
-          <p class="chapter-path">DS / 优先队列</p>
+          <p class="chapter-path">DS-数据结构 / 优先队列</p>
           <h1>概念与基础代码</h1>
           <p>解法需要反复从一组候选里取出当前最小值或最大值时，可以用优先队列。候选加入或取出后，堆顶会更新为新的极值。</p>
         </header>
@@ -1245,11 +1534,6 @@ record[2] = i</code></pre>
 
         <section id="heap-python" class="lesson-section" data-toc>
           <h2>代码基础写法</h2>
-          <fieldset class="code-language-picker">
-            <legend>代码语言</legend>
-            <label><input type="radio" name="heap-code-language" value="python" checked>Python</label>
-            <label><input type="radio" name="heap-code-language" value="java">Java</label>
-          </fieldset>
           <div data-code-language="python">
             <h3>初始化与建堆</h3>
             <pre><code class="language-python">from heapq import heapify, heappop, heappush
@@ -1313,7 +1597,7 @@ int[] first = tasks.poll();</code></pre>
       </nav>
       <article id="heap-all-in" data-lesson data-lesson-group="heap-methodology">
         <header class="chapter">
-          <p class="chapter-path">DS / 优先队列 / Methodology</p>
+          <p class="chapter-path">DS-数据结构 / 优先队列 / Methodology</p>
           <h1>全量入堆</h1>
           <p>All-in。候选已经全部知道，先一次建堆，再按优先级取出全部或前 K 个。</p>
         </header>
@@ -1339,11 +1623,12 @@ int[] first = tasks.poll();</code></pre>
             <p class="problem-callout"><strong>用 (-score, index) 颁奖，原下标决定奖牌放回哪里。</strong></p>
 
             <h4>核心代码</h4>
-            <pre><code>score, i = heappop(heap)
-answer[i] = medals[rank - 1] if rank &lt;= 3 else str(rank)</code></pre>
+            <pre><code class="language-python" data-code-language="python">score, i = heappop(heap)
+answer[i] = medals[rank - 1] if rank &lt;= 3 else str(rank)</code><code class="language-java" data-code-language="java">int i = heap.remove().index();
+answer[i] = rank &lt;= 3 ? medals[rank - 1] : Integer.toString(rank);</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from heapq import heapify, heappop
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from heapq import heapify, heappop
 
 def relative_ranks(scores):
     heap = [(-score, i) for i, score in enumerate(scores)]
@@ -1353,7 +1638,25 @@ def relative_ranks(scores):
     for rank in range(1, len(scores) + 1):
         _, i = heappop(heap)
         answer[i] = medals[rank - 1] if rank &lt;= 3 else str(rank)
-    return answer</code></pre>
+    return answer</code><code class="language-java" data-code-language="java">record Athlete(int score, int index) implements Comparable&lt;Athlete&gt; {
+    public int compareTo(Athlete other) {
+        int byScore = Integer.compare(other.score, score);
+        return byScore != 0 ? byScore : Integer.compare(index, other.index);
+    }
+}
+
+String[] findRelativeRanks(int[] scores) {
+    List&lt;Athlete&gt; athletes = new ArrayList&lt;&gt;();
+    for (int i = 0; i &lt; scores.length; i++) athletes.add(new Athlete(scores[i], i));
+    PriorityQueue&lt;Athlete&gt; heap = new PriorityQueue&lt;&gt;(athletes);
+    String[] answer = new String[scores.length];
+    String[] medals = {"Gold Medal", "Silver Medal", "Bronze Medal"};
+    for (int rank = 1; rank &lt;= scores.length; rank++) {
+        int i = heap.remove().index();
+        answer[i] = rank &lt;= 3 ? medals[rank - 1] : Integer.toString(rank);
+    }
+    return answer;
+}</code></pre>
 
 </details>
 
@@ -1375,11 +1678,12 @@ def relative_ranks(scores):
             <p class="problem-callout"><strong>把 (-freq, char) 当成票。每弹出一张票，输出整组字符。</strong></p>
 
             <h4>核心代码</h4>
-            <pre><code>freq, char = heappop(heap)
-parts.append(char * -freq)</code></pre>
+            <pre><code class="language-python" data-code-language="python">freq, char = heappop(heap)
+parts.append(char * -freq)</code><code class="language-java" data-code-language="java">Frequency next = heap.remove();
+result.append(String.valueOf(next.letter()).repeat(next.count()));</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import Counter
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import Counter
 from heapq import heapify, heappop
 
 def frequency_sort(s):
@@ -1389,7 +1693,26 @@ def frequency_sort(s):
     while heap:
         freq, char = heappop(heap)
         parts.append(char * -freq)
-    return "".join(parts)</code></pre>
+    return "".join(parts)</code><code class="language-java" data-code-language="java">record Frequency(char letter, int count) implements Comparable&lt;Frequency&gt; {
+    public int compareTo(Frequency other) {
+        int byCount = Integer.compare(other.count, count);
+        return byCount != 0 ? byCount : Character.compare(letter, other.letter);
+    }
+}
+
+String frequencySort(String s) {
+    Map&lt;Character, Integer&gt; counts = new HashMap&lt;&gt;();
+    for (char c : s.toCharArray()) counts.merge(c, 1, Integer::sum);
+    List&lt;Frequency&gt; entries = new ArrayList&lt;&gt;();
+    counts.forEach((letter, count) -&gt; entries.add(new Frequency(letter, count)));
+    PriorityQueue&lt;Frequency&gt; heap = new PriorityQueue&lt;&gt;(entries);
+    StringBuilder result = new StringBuilder();
+    while (!heap.isEmpty()) {
+        Frequency next = heap.remove();
+        result.append(String.valueOf(next.letter()).repeat(next.count()));
+    }
+    return result.toString();
+}</code></pre>
 
 </details>
 
@@ -1415,17 +1738,36 @@ def frequency_sort(s):
             <p class="problem-callout"><strong>先聚合频次，再把 (-频次, 值) 一次建堆。</strong></p>
 
             <h4>核心代码</h4>
-            <pre><code>heapify(heap)
-return [heappop(heap)[1] for _ in range(k)]</code></pre>
+            <pre><code class="language-python" data-code-language="python">heapify(heap)
+return [heappop(heap)[1] for _ in range(k)]</code><code class="language-java" data-code-language="java">PriorityQueue&lt;Frequency&gt; heap = new PriorityQueue&lt;&gt;(entries);
+int[] result = new int[k];
+for (int i = 0; i &lt; k; i++) result[i] = heap.remove().value();
+return result;</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import Counter
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import Counter
 from heapq import heapify, heappop
 
 def top_k_all(nums, k):
     heap = [(-count, value) for value, count in Counter(nums).items()]
     heapify(heap)
-    return [heappop(heap)[1] for _ in range(k)]</code></pre>
+    return [heappop(heap)[1] for _ in range(k)]</code><code class="language-java" data-code-language="java">record Frequency(int value, int count) implements Comparable&lt;Frequency&gt; {
+    public int compareTo(Frequency other) {
+        int byCount = Integer.compare(other.count, count);
+        return byCount != 0 ? byCount : Integer.compare(value, other.value);
+    }
+}
+
+int[] topKFrequent(int[] nums, int k) {
+    Map&lt;Integer, Integer&gt; counts = new HashMap&lt;&gt;();
+    for (int num : nums) counts.merge(num, 1, Integer::sum);
+    List&lt;Frequency&gt; entries = new ArrayList&lt;&gt;();
+    counts.forEach((value, count) -&gt; entries.add(new Frequency(value, count)));
+    PriorityQueue&lt;Frequency&gt; heap = new PriorityQueue&lt;&gt;(entries);
+    int[] result = new int[k];
+    for (int i = 0; i &lt; k; i++) result[i] = heap.remove().value();
+    return result;
+}</code></pre>
 
 </details>
 
@@ -1447,16 +1789,36 @@ def top_k_all(nums, k):
             <p class="problem-callout"><strong>直接用 (士兵数, 行号) 当最小堆的比较键。</strong></p>
 
             <h4>核心代码</h4>
-            <pre><code>heap = [(sum(row), i) for i, row in enumerate(mat)]
-heapify(heap)</code></pre>
+            <pre><code class="language-python" data-code-language="python">heap = [(sum(row), i) for i, row in enumerate(mat)]
+heapify(heap)</code><code class="language-java" data-code-language="java">List&lt;Row&gt; rows = new ArrayList&lt;&gt;();
+for (int i = 0; i &lt; mat.length; i++) {
+    rows.add(new Row(Arrays.stream(mat[i]).sum(), i));
+}
+PriorityQueue&lt;Row&gt; heap = new PriorityQueue&lt;&gt;(rows);</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from heapq import heapify, heappop
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from heapq import heapify, heappop
 
 def weakest_rows_all(mat, k):
     heap = [(sum(row), i) for i, row in enumerate(mat)]
     heapify(heap)
-    return [heappop(heap)[1] for _ in range(k)]</code></pre>
+    return [heappop(heap)[1] for _ in range(k)]</code><code class="language-java" data-code-language="java">record Row(int soldiers, int index) implements Comparable&lt;Row&gt; {
+    public int compareTo(Row other) {
+        int byStrength = Integer.compare(soldiers, other.soldiers);
+        return byStrength != 0 ? byStrength : Integer.compare(index, other.index);
+    }
+}
+
+int[] kWeakestRows(int[][] mat, int k) {
+    List&lt;Row&gt; rows = new ArrayList&lt;&gt;();
+    for (int i = 0; i &lt; mat.length; i++) {
+        rows.add(new Row(Arrays.stream(mat[i]).sum(), i));
+    }
+    PriorityQueue&lt;Row&gt; heap = new PriorityQueue&lt;&gt;(rows);
+    int[] result = new int[k];
+    for (int i = 0; i &lt; k; i++) result[i] = heap.remove().index();
+    return result;
+}</code></pre>
 
 </details>
 
@@ -1477,7 +1839,7 @@ def weakest_rows_all(mat, k):
       </article>
       <article id="heap-replace" data-lesson data-lesson-group="heap-methodology">
         <header class="chapter">
-          <p class="chapter-path">DS / 优先队列 / Methodology</p>
+          <p class="chapter-path">DS-数据结构 / 优先队列 / Methodology</p>
           <h1>取出并回填</h1>
           <p>All-in & Out with Replacement。候选一开始就位，处理堆顶会消耗资源或产生新候选。</p>
         </header>
@@ -1497,12 +1859,13 @@ def weakest_rows_all(mat, k):
             <noscript><p>抽出最重的两张石头牌。差值为 0 时两张牌都消失。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code>a, b = -heappop(heap), -heappop(heap)
+            <pre><code class="language-python" data-code-language="python">a, b = -heappop(heap), -heappop(heap)
 if a != b:
-    heappush(heap, -(a - b))</code></pre>
+    heappush(heap, -(a - b))</code><code class="language-java" data-code-language="java">int a = heap.remove(), b = heap.remove();
+if (a != b) heap.add(a - b);</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from heapq import heapify, heappop, heappush
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from heapq import heapify, heappop, heappush
 
 def last_stone_weight(stones):
     heap = [-weight for weight in stones]
@@ -1511,7 +1874,15 @@ def last_stone_weight(stones):
         a, b = -heappop(heap), -heappop(heap)
         if a != b:
             heappush(heap, -(a - b))
-    return -heap[0] if heap else 0</code></pre>
+    return -heap[0] if heap else 0</code><code class="language-java" data-code-language="java">int lastStoneWeight(int[] stones) {
+    PriorityQueue&lt;Integer&gt; heap = new PriorityQueue&lt;&gt;(Comparator.reverseOrder());
+    for (int stone : stones) heap.add(stone);
+    while (heap.size() &gt; 1) {
+        int a = heap.remove(), b = heap.remove();
+        if (a != b) heap.add(a - b);
+    }
+    return heap.isEmpty() ? 0 : heap.peek();
+}</code></pre>
 
 </details>
 
@@ -1536,13 +1907,16 @@ def last_stone_weight(stones):
             <noscript><p>两种需求可同时各减一，同一种在一秒里只处理一次。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code>take = [heappop(heap) for _ in range(min(2, len(heap)))]
+            <pre><code class="language-python" data-code-language="python">take = [heappop(heap) for _ in range(min(2, len(heap)))]
 for remaining in take:
     if remaining &lt; -1:
-        heappush(heap, remaining + 1)</code></pre>
+        heappush(heap, remaining + 1)</code><code class="language-java" data-code-language="java">int first = heap.remove();
+int second = heap.isEmpty() ? 0 : heap.remove();
+if (first &gt; 1) heap.add(first - 1);
+if (second &gt; 1) heap.add(second - 1);</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from heapq import heapify, heappop, heappush
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from heapq import heapify, heappop, heappush
 
 def fill_cups(amount):
     heap = [-need for need in amount if need]
@@ -1554,7 +1928,21 @@ def fill_cups(amount):
             if remaining &lt; -1:
                 heappush(heap, remaining + 1)
         seconds += 1
-    return seconds</code></pre>
+    return seconds</code><code class="language-java" data-code-language="java">int fillCups(int[] amount) {
+    PriorityQueue&lt;Integer&gt; heap = new PriorityQueue&lt;&gt;(Comparator.reverseOrder());
+    for (int need : amount) {
+        if (need &gt; 0) heap.add(need);
+    }
+    int seconds = 0;
+    while (!heap.isEmpty()) {
+        int first = heap.remove();
+        int second = heap.isEmpty() ? 0 : heap.remove();
+        if (first &gt; 1) heap.add(first - 1);
+        if (second &gt; 1) heap.add(second - 1);
+        seconds++;
+    }
+    return seconds;
+}</code></pre>
 
 </details>
 
@@ -1574,7 +1962,7 @@ def fill_cups(amount):
       </article>
       <article id="heap-deferred" data-lesson data-lesson-group="heap-methodology">
         <header class="chapter">
-          <p class="chapter-path">DS / 优先队列 / Methodology</p>
+          <p class="chapter-path">DS-数据结构 / 优先队列 / Methodology</p>
           <h1>延迟回填</h1>
           <p>堆顶给出当前可用的优先项。刚用过的候选先在堆外等待，满足相邻约束或冷却时间才回堆。</p>
         </header>
@@ -1595,14 +1983,17 @@ def fill_cups(amount):
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>count, char = heappop(heap)
+            <pre><code class="language-python" data-code-language="python">count, char = heappop(heap)
 answer.append(char)
 if hold and hold[0] &lt; 0:
     heappush(heap, hold)
-hold = (count + 1, char)</code></pre>
+hold = (count + 1, char)</code><code class="language-java" data-code-language="java">Letter next = heap.remove();
+answer.append(next.value());
+if (hold != null &amp;&amp; hold.count() &gt; 0) heap.add(hold);
+hold = new Letter(next.value(), next.count() - 1);</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import Counter
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import Counter
 from heapq import heapify, heappop, heappush
 
 def reorganize(s):
@@ -1615,7 +2006,24 @@ def reorganize(s):
         if hold and hold[0] &lt; 0:
             heappush(heap, hold)
         hold = (count + 1, char)
-    return "".join(answer) if len(answer) == len(s) else ""</code></pre>
+    return "".join(answer) if len(answer) == len(s) else ""</code><code class="language-java" data-code-language="java">record Letter(char value, int count) {}
+
+String reorganizeString(String s) {
+    Map&lt;Character, Integer&gt; counts = new HashMap&lt;&gt;();
+    for (char c : s.toCharArray()) counts.merge(c, 1, Integer::sum);
+    PriorityQueue&lt;Letter&gt; heap = new PriorityQueue&lt;&gt;(
+            Comparator.comparingInt(Letter::count).reversed().thenComparingInt(Letter::value));
+    counts.forEach((value, count) -&gt; heap.add(new Letter(value, count)));
+    StringBuilder answer = new StringBuilder();
+    Letter hold = null;
+    while (!heap.isEmpty()) {
+        Letter next = heap.remove();
+        answer.append(next.value());
+        if (hold != null &amp;&amp; hold.count() &gt; 0) heap.add(hold);
+        hold = new Letter(next.value(), next.count() - 1);
+    }
+    return answer.length() == s.length() ? answer.toString() : "";
+}</code></pre>
 
 </details>
 
@@ -1640,13 +2048,16 @@ def reorganize(s):
             <noscript><p>刚执行的任务进入冷却轨，达到解锁时刻时才重新成为堆候选。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code>while waiting and waiting[0][0] &lt;= time:
+            <pre><code class="language-python" data-code-language="python">while waiting and waiting[0][0] &lt;= time:
     _, entry = waiting.popleft()
     heappush(ready, entry)
-count, task = heappop(ready)</code></pre>
+count, task = heappop(ready)</code><code class="language-java" data-code-language="java">while (!waiting.isEmpty() &amp;&amp; waiting.peekFirst().readyTime() &lt;= time) {
+    ready.add(waiting.removeFirst().remaining());
+}
+int count = ready.remove();</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import Counter, deque
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import Counter, deque
 from heapq import heapify, heappop, heappush
 
 def least_interval(tasks, cooldown):
@@ -1664,7 +2075,26 @@ def least_interval(tasks, cooldown):
         if count &lt; -1:
             waiting.append((time + cooldown + 1, (count + 1, task)))
         time += 1
-    return time</code></pre>
+    return time</code><code class="language-java" data-code-language="java">record Cooling(int readyTime, int remaining) {}
+
+int leastInterval(char[] tasks, int cooldown) {
+    Map&lt;Character, Integer&gt; counts = new HashMap&lt;&gt;();
+    for (char task : tasks) counts.merge(task, 1, Integer::sum);
+    PriorityQueue&lt;Integer&gt; ready = new PriorityQueue&lt;&gt;(Comparator.reverseOrder());
+    ready.addAll(counts.values());
+    Deque&lt;Cooling&gt; waiting = new ArrayDeque&lt;&gt;();
+    int time = 0;
+    while (!ready.isEmpty() || !waiting.isEmpty()) {
+        if (ready.isEmpty()) time = Math.max(time, waiting.peekFirst().readyTime());
+        while (!waiting.isEmpty() &amp;&amp; waiting.peekFirst().readyTime() &lt;= time) {
+            ready.add(waiting.removeFirst().remaining());
+        }
+        int count = ready.remove();
+        if (count &gt; 1) waiting.addLast(new Cooling(time + cooldown + 1, count - 1));
+        time++;
+    }
+    return time;
+}</code></pre>
 
 </details>
 
@@ -1685,7 +2115,7 @@ def least_interval(tasks, cooldown):
       </article>
       <article id="heap-top-k" data-lesson data-lesson-group="heap-methodology">
         <header class="chapter">
-          <p class="chapter-path">DS / 优先队列 / Methodology</p>
+          <p class="chapter-path">DS-数据结构 / 优先队列 / Methodology</p>
           <h1>固定容量 Top K</h1>
           <p>Gradually-in & Out。堆只保留目前最好的 K 个，根保存其中最差的那个。</p>
         </header>
@@ -1711,13 +2141,18 @@ def least_interval(tasks, cooldown):
             <p class="problem-callout"><strong>最小堆按 (频次, 值) 比较，堆顶是频次最低的入围者。</strong></p>
 
             <h4>核心代码</h4>
-            <pre><code>if len(heap) &lt; k:
+            <pre><code class="language-python" data-code-language="python">if len(heap) &lt; k:
     heappush(heap, (count, value))
 elif count &gt; heap[0][0]:
-    heapreplace(heap, (count, value))</code></pre>
+    heapreplace(heap, (count, value))</code><code class="language-java" data-code-language="java">if (heap.size() &lt; k) {
+    heap.add(new Frequency(value, count));
+} else if (count &gt; heap.peek().count()) {
+    heap.remove();
+    heap.add(new Frequency(value, count));
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import Counter
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import Counter
 from heapq import heappush, heapreplace
 
 def top_k_bounded(nums, k):
@@ -1729,7 +2164,25 @@ def top_k_bounded(nums, k):
             heappush(heap, (count, value))
         elif count &gt; heap[0][0]:
             heapreplace(heap, (count, value))
-    return [value for _, value in heap]</code></pre>
+    return [value for _, value in heap]</code><code class="language-java" data-code-language="java">record Frequency(int value, int count) {}
+
+int[] topKFrequent(int[] nums, int k) {
+    if (k &lt;= 0) return new int[0];
+    Map&lt;Integer, Integer&gt; counts = new LinkedHashMap&lt;&gt;();
+    for (int num : nums) counts.merge(num, 1, Integer::sum);
+    PriorityQueue&lt;Frequency&gt; heap = new PriorityQueue&lt;&gt;(
+            Comparator.comparingInt(Frequency::count).thenComparingInt(Frequency::value));
+    for (var entry : counts.entrySet()) {
+        int count = entry.getValue(), value = entry.getKey();
+        if (heap.size() &lt; k) {
+            heap.add(new Frequency(value, count));
+        } else if (count &gt; heap.peek().count()) {
+            heap.remove();
+            heap.add(new Frequency(value, count));
+        }
+    }
+    return heap.stream().mapToInt(Frequency::value).toArray();
+}</code></pre>
 
 </details>
 
@@ -1751,14 +2204,20 @@ def top_k_bounded(nums, k):
             <p class="problem-callout"><strong>对士兵数和行号都取负。堆顶是保留行中最强或同行强度下行号最大的行。</strong></p>
 
             <h4>核心代码</h4>
-            <pre><code>entry = (-soldiers, -i)
+            <pre><code class="language-python" data-code-language="python">entry = (-soldiers, -i)
 if len(heap) &lt; k:
     heappush(heap, entry)
 elif entry &gt; heap[0]:
-    heapreplace(heap, entry)</code></pre>
+    heapreplace(heap, entry)</code><code class="language-java" data-code-language="java">Row entry = new Row(soldiers, i);
+if (heap.size() &lt; k) {
+    heap.add(entry);
+} else if (strength.compare(entry, heap.peek()) &lt; 0) {
+    heap.remove();
+    heap.add(entry);
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from heapq import heappop, heappush, heapreplace
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from heapq import heappop, heappush, heapreplace
 
 def weakest_rows_bounded(mat, k):
     if k &lt;= 0:
@@ -1778,7 +2237,36 @@ def weakest_rows_bounded(mat, k):
             heappush(heap, entry)
         elif entry &gt; heap[0]:
             heapreplace(heap, entry)
-    return [-heappop(heap)[1] for _ in range(len(heap))][::-1]</code></pre>
+    return [-heappop(heap)[1] for _ in range(len(heap))][::-1]</code><code class="language-java" data-code-language="java">record Row(int soldiers, int index) {}
+
+int[] kWeakestRows(int[][] mat, int k) {
+    if (k &lt;= 0) return new int[0];
+    Comparator&lt;Row&gt; strength = Comparator.comparingInt(Row::soldiers).thenComparingInt(Row::index);
+    PriorityQueue&lt;Row&gt; heap = new PriorityQueue&lt;&gt;(strength.reversed());
+    for (int i = 0; i &lt; mat.length; i++) {
+        int[] row = mat[i];
+        int lo = 0, hi = row.length;
+        while (lo &lt; hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (row[mid] == 1) {
+                lo = mid + 1;
+            } else {
+                hi = mid;
+            }
+        }
+        int soldiers = lo;
+        Row entry = new Row(soldiers, i);
+        if (heap.size() &lt; k) {
+            heap.add(entry);
+        } else if (strength.compare(entry, heap.peek()) &lt; 0) {
+            heap.remove();
+            heap.add(entry);
+        }
+    }
+    int[] result = new int[heap.size()];
+    for (int i = result.length - 1; i &gt;= 0; i--) result[i] = heap.remove().index();
+    return result;
+}</code></pre>
 
 </details>
 
@@ -1799,7 +2287,7 @@ def weakest_rows_bounded(mat, k):
       </article>
       <article id="heap-frontier" data-lesson data-lesson-group="heap-methodology">
         <header class="chapter">
-          <p class="chapter-path">DS / 优先队列 / Methodology</p>
+          <p class="chapter-path">DS-数据结构 / 优先队列 / Methodology</p>
           <h1>有序前沿</h1>
           <p>Lazy Expansion。只把每条有序候选链最靠前的一项送进堆。</p>
         </header>
@@ -1819,13 +2307,16 @@ def weakest_rows_bounded(mat, k):
             <noscript><p>蓝色格是每行前沿。堆顶从暴露的格子中选最小和。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code>_, i, j = heappop(heap)
+            <pre><code class="language-python" data-code-language="python">_, i, j = heappop(heap)
 result.append([nums1[i], nums2[j]])
 if j + 1 &lt; len(nums2):
-    heappush(heap, (nums1[i] + nums2[j + 1], i, j + 1))</code></pre>
+    heappush(heap, (nums1[i] + nums2[j + 1], i, j + 1))</code><code class="language-java" data-code-language="java">int[] pair = heap.remove();
+int i = pair[0], j = pair[1];
+result.add(List.of(nums1[i], nums2[j]));
+if (j + 1 &lt; nums2.length) heap.add(new int[] {i, j + 1});</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from heapq import heapify, heappop, heappush
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from heapq import heapify, heappop, heappush
 
 def k_smallest_pairs(nums1, nums2, k):
     if not nums1 or not nums2 or k &lt;= 0:
@@ -1838,7 +2329,20 @@ def k_smallest_pairs(nums1, nums2, k):
         result.append([nums1[i], nums2[j]])
         if j + 1 &lt; len(nums2):
             heappush(heap, (nums1[i] + nums2[j + 1], i, j + 1))
-    return result</code></pre>
+    return result</code><code class="language-java" data-code-language="java">List&lt;List&lt;Integer&gt;&gt; kSmallestPairs(int[] nums1, int[] nums2, int k) {
+    List&lt;List&lt;Integer&gt;&gt; result = new ArrayList&lt;&gt;();
+    if (nums1.length == 0 || nums2.length == 0 || k &lt;= 0) return result;
+    PriorityQueue&lt;int[]&gt; heap = new PriorityQueue&lt;&gt;(
+            Comparator.comparingLong(pair -&gt; (long) nums1[pair[0]] + nums2[pair[1]]));
+    for (int i = 0; i &lt; Math.min(k, nums1.length); i++) heap.add(new int[] {i, 0});
+    while (!heap.isEmpty() &amp;&amp; result.size() &lt; k) {
+        int[] pair = heap.remove();
+        int i = pair[0], j = pair[1];
+        result.add(List.of(nums1[i], nums2[j]));
+        if (j + 1 &lt; nums2.length) heap.add(new int[] {i, j + 1});
+    }
+    return result;
+}</code></pre>
 
 </details>
 
@@ -1870,7 +2374,7 @@ def k_smallest_pairs(nums1, nums2, k):
       </nav>
       <article id="heap-classic-sections" data-lesson data-lesson-group="heap-classic">
         <header class="chapter">
-          <p class="chapter-path">DS / 优先队列 / Classic</p>
+          <p class="chapter-path">DS-数据结构 / 优先队列 / Classic</p>
           <h1>Sections</h1>
           <p>堆顶可以是最早释放的资源、最早到达的路径候选，也可以是当前最高的建筑。先明确根表示什么，再确定何时写入、何时丢弃。</p>
         </header>
@@ -1891,13 +2395,14 @@ def k_smallest_pairs(nums1, nums2, k):
             <noscript><p>一条轨道代表一间房。会议结束时刻等于下一场开始时刻时，房间可以复用。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code>if release and release[0] &lt;= start:
+            <pre><code class="language-python" data-code-language="python">if release and release[0] &lt;= start:
     heapreplace(release, end)
 else:
-    heappush(release, end)</code></pre>
+    heappush(release, end)</code><code class="language-java" data-code-language="java">if (!release.isEmpty() &amp;&amp; release.peek() &lt;= start) release.remove();
+release.add(end);</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from heapq import heappush, heapreplace
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from heapq import heappush, heapreplace
 
 def min_meeting_rooms(intervals):
     release = []
@@ -1906,7 +2411,17 @@ def min_meeting_rooms(intervals):
             heapreplace(release, end)
         else:
             heappush(release, end)
-    return len(release)</code></pre>
+    return len(release)</code><code class="language-java" data-code-language="java">int minMeetingRooms(int[][] intervals) {
+    int[][] sorted = intervals.clone();
+    Arrays.sort(sorted, Comparator.comparingInt(interval -&gt; interval[0]));
+    PriorityQueue&lt;Integer&gt; release = new PriorityQueue&lt;&gt;();
+    for (int[] interval : sorted) {
+        int start = interval[0], end = interval[1];
+        if (!release.isEmpty() &amp;&amp; release.peek() &lt;= start) release.remove();
+        release.add(end);
+    }
+    return release.size();
+}</code></pre>
 
 </details>
 
@@ -1932,14 +2447,18 @@ def min_meeting_rooms(intervals):
             <noscript><p>同站下车的人先离开。车内人数是当前活动区间的权重之和。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code>while dropoffs and dropoffs[0][0] &lt;= start:
+            <pre><code class="language-python" data-code-language="python">while dropoffs and dropoffs[0][0] &lt;= start:
     _, leaving = heappop(dropoffs)
     onboard -= leaving
 heappush(dropoffs, (end, passengers))
-onboard += passengers</code></pre>
+onboard += passengers</code><code class="language-java" data-code-language="java">while (!dropoffs.isEmpty() &amp;&amp; dropoffs.peek()[0] &lt;= start) {
+    onboard -= dropoffs.remove()[1];
+}
+dropoffs.add(new int[] {end, passengers});
+onboard += passengers;</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from heapq import heappop, heappush
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from heapq import heappop, heappush
 
 def car_pooling(trips, capacity):
     dropoffs, onboard = [], 0
@@ -1951,7 +2470,22 @@ def car_pooling(trips, capacity):
         onboard += passengers
         if onboard &gt; capacity:
             return False
-    return True</code></pre>
+    return True</code><code class="language-java" data-code-language="java">boolean carPooling(int[][] trips, int capacity) {
+    int[][] sorted = trips.clone();
+    Arrays.sort(sorted, Comparator.comparingInt(trip -&gt; trip[1]));
+    PriorityQueue&lt;int[]&gt; dropoffs = new PriorityQueue&lt;&gt;(Comparator.comparingInt(stop -&gt; stop[0]));
+    int onboard = 0;
+    for (int[] trip : sorted) {
+        int passengers = trip[0], start = trip[1], end = trip[2];
+        while (!dropoffs.isEmpty() &amp;&amp; dropoffs.peek()[0] &lt;= start) {
+            onboard -= dropoffs.remove()[1];
+        }
+        dropoffs.add(new int[] {end, passengers});
+        onboard += passengers;
+        if (onboard &gt; capacity) return false;
+    }
+    return true;
+}</code></pre>
 
 </details>
 
@@ -1971,7 +2505,7 @@ def car_pooling(trips, capacity):
       </article>
       <article id="heap-classic-tree" data-lesson data-lesson-group="heap-classic">
         <header class="chapter">
-          <p class="chapter-path">DS / 优先队列 / Classic</p>
+          <p class="chapter-path">DS-数据结构 / 优先队列 / Classic</p>
           <h1>Tree-based</h1>
         </header>
         <section id="heap-network" class="lesson-section" data-toc>
@@ -1995,16 +2529,22 @@ def car_pooling(trips, capacity):
             <noscript><p>比较 dist 与 visited 的写入时机。绕道可能让同一节点更早收到信号，旧候选留在堆中直到弹出时跳过。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code>time, node = heappop(heap)
+            <pre><code class="language-python" data-code-language="python">time, node = heappop(heap)
 if node in visited:
     continue
 visited[node] = time
 for neighbor, weight in graph[node]:
     if neighbor not in visited:
-        heappush(heap, (time + weight, neighbor))</code></pre>
+        heappush(heap, (time + weight, neighbor))</code><code class="language-java" data-code-language="java">int[] entry = heap.remove();
+int time = entry[0], node = entry[1];
+if (visited.putIfAbsent(node, time) != null) continue;
+for (int[] edge : graph.getOrDefault(node, List.of())) {
+    int neighbor = edge[0], weight = edge[1];
+    if (!visited.containsKey(neighbor)) heap.add(new int[] {time + weight, neighbor});
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import defaultdict
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import defaultdict
 from heapq import heappop, heappush
 
 def network_delay(times, n, source):
@@ -2023,12 +2563,31 @@ def network_delay(times, n, source):
             if neighbor not in visited:
                 heappush(heap, (time + weight, neighbor))
 
-    return max(visited.values()) if len(visited) == n else -1</code></pre>
+    return max(visited.values()) if len(visited) == n else -1</code><code class="language-java" data-code-language="java">int networkDelayTime(int[][] times, int n, int source) {
+    Map&lt;Integer, List&lt;int[]&gt;&gt; graph = new HashMap&lt;&gt;();
+    for (int[] edge : times) {
+        graph.computeIfAbsent(edge[0], ignored -&gt; new ArrayList&lt;&gt;())
+                .add(new int[] {edge[1], edge[2]});
+    }
+    PriorityQueue&lt;int[]&gt; heap = new PriorityQueue&lt;&gt;(Comparator.comparingInt(entry -&gt; entry[0]));
+    heap.add(new int[] {0, source});
+    Map&lt;Integer, Integer&gt; visited = new HashMap&lt;&gt;();
+    while (!heap.isEmpty()) {
+        int[] entry = heap.remove();
+        int time = entry[0], node = entry[1];
+        if (visited.putIfAbsent(node, time) != null) continue;
+        for (int[] edge : graph.getOrDefault(node, List.of())) {
+            int neighbor = edge[0], weight = edge[1];
+            if (!visited.containsKey(neighbor)) heap.add(new int[] {time + weight, neighbor});
+        }
+    }
+    return visited.size() == n ? Collections.max(visited.values()) : -1;
+}</code></pre>
 
 </details>
           <details class="problem-card-details">
              <summary>对照代码 · 标准 dist 松弛版</summary>
-             <pre><code>from collections import defaultdict
+             <pre><code class="language-python" data-code-language="python">from collections import defaultdict
 from heapq import heappop, heappush
 
 def network_delay_relaxation(times, n, source):
@@ -2048,7 +2607,30 @@ def network_delay_relaxation(times, n, source):
                 dist[neighbor] = arrive
                 heappush(heap, (arrive, neighbor))
 
-    return max(dist.values()) if len(dist) == n else -1</code></pre>
+    return max(dist.values()) if len(dist) == n else -1</code><code class="language-java" data-code-language="java">int networkDelayTime(int[][] times, int n, int source) {
+    Map&lt;Integer, List&lt;int[]&gt;&gt; graph = new HashMap&lt;&gt;();
+    for (int[] edge : times) {
+        graph.computeIfAbsent(edge[0], ignored -&gt; new ArrayList&lt;&gt;())
+                .add(new int[] {edge[1], edge[2]});
+    }
+    PriorityQueue&lt;int[]&gt; heap = new PriorityQueue&lt;&gt;(Comparator.comparingInt(entry -&gt; entry[0]));
+    heap.add(new int[] {0, source});
+    Map&lt;Integer, Integer&gt; dist = new HashMap&lt;&gt;();
+    dist.put(source, 0);
+    while (!heap.isEmpty()) {
+        int[] entry = heap.remove();
+        int time = entry[0], node = entry[1];
+        if (time &gt; dist.get(node)) continue;
+        for (int[] edge : graph.getOrDefault(node, List.of())) {
+            int neighbor = edge[0], arrival = time + edge[1];
+            if (arrival &lt; dist.getOrDefault(neighbor, Integer.MAX_VALUE)) {
+                dist.put(neighbor, arrival);
+                heap.add(new int[] {arrival, neighbor});
+            }
+        }
+    }
+    return dist.size() == n ? Collections.max(dist.values()) : -1;
+}</code></pre>
            </details>
 <aside class="problem-card-review">
   <h4>评述</h4>
@@ -2087,17 +2669,24 @@ def network_delay_relaxation(times, n, source):
             <noscript><p>廉价路线可能已经用完航班预算；保留不同的 (城市, 已用航班数) 才能到达终点。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code>if (node, used) in visited:
+            <pre><code class="language-python" data-code-language="python">if (node, used) in visited:
     continue
 if node == dst:
     return cost
 visited.add((node, used))
 if used &lt; k + 1:
     for neighbor, price in graph[node]:
-        heappush(heap, (cost + price, neighbor, used + 1))</code></pre>
+        heappush(heap, (cost + price, neighbor, used + 1))</code><code class="language-java" data-code-language="java">if (visited[node][used]) continue;
+if (node == dst) return cost;
+visited[node][used] = true;
+if (used &lt; k + 1) {
+    for (int[] edge : graph.getOrDefault(node, List.of())) {
+        heap.add(new int[] {cost + edge[1], edge[0], used + 1});
+    }
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import defaultdict
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import defaultdict
 from heapq import heappop, heappush
 
 def cheapest_flight(n, flights, src, dst, k):
@@ -2116,7 +2705,29 @@ def cheapest_flight(n, flights, src, dst, k):
         if used &lt; k + 1:
             for neighbor, price in graph[node]:
                 heappush(heap, (cost + price, neighbor, used + 1))
-    return -1</code></pre>
+    return -1</code><code class="language-java" data-code-language="java">int findCheapestPrice(int n, int[][] flights, int src, int dst, int k) {
+    Map&lt;Integer, List&lt;int[]&gt;&gt; graph = new HashMap&lt;&gt;();
+    for (int[] flight : flights) {
+        graph.computeIfAbsent(flight[0], ignored -&gt; new ArrayList&lt;&gt;())
+                .add(new int[] {flight[1], flight[2]});
+    }
+    PriorityQueue&lt;int[]&gt; heap = new PriorityQueue&lt;&gt;(Comparator.comparingInt(entry -&gt; entry[0]));
+    heap.add(new int[] {0, src, 0});
+    boolean[][] visited = new boolean[n][k + 2];
+    while (!heap.isEmpty()) {
+        int[] entry = heap.remove();
+        int cost = entry[0], node = entry[1], used = entry[2];
+        if (visited[node][used]) continue;
+        if (node == dst) return cost;
+        visited[node][used] = true;
+        if (used &lt; k + 1) {
+            for (int[] edge : graph.getOrDefault(node, List.of())) {
+                heap.add(new int[] {cost + edge[1], edge[0], used + 1});
+            }
+        }
+    }
+    return -1;
+}</code></pre>
 
 </details>
 
@@ -2142,14 +2753,18 @@ def cheapest_flight(n, flights, src, dst, k):
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>next_mask = mask | (1 &lt;&lt; neighbor)
+            <pre><code class="language-python" data-code-language="python">next_mask = mask | (1 &lt;&lt; neighbor)
 state = (neighbor, next_mask)
 if state not in seen:
     seen.add(state)
-    queue.append((neighbor, next_mask, steps + 1))</code></pre>
+    queue.append((neighbor, next_mask, steps + 1))</code><code class="language-java" data-code-language="java">int nextMask = mask | (1 &lt;&lt; neighbor);
+if (!seen[neighbor][nextMask]) {
+    seen[neighbor][nextMask] = true;
+    queue.addLast(new int[] {neighbor, nextMask, steps + 1});
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from collections import deque
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from collections import deque
 
 def shortest_visit_all(graph):
     n = len(graph)
@@ -2168,7 +2783,31 @@ def shortest_visit_all(graph):
             if state not in seen:
                 seen.add(state)
                 queue.append((neighbor, next_mask, steps + 1))
-    return -1</code></pre>
+    return -1</code><code class="language-java" data-code-language="java">int shortestPathLength(int[][] graph) {
+    int n = graph.length;
+    if (n &lt;= 1) return 0;
+    int target = (1 &lt;&lt; n) - 1;
+    Deque&lt;int[]&gt; queue = new ArrayDeque&lt;&gt;();
+    boolean[][] seen = new boolean[n][target + 1];
+    for (int node = 0; node &lt; n; node++) {
+        int mask = 1 &lt;&lt; node;
+        queue.addLast(new int[] {node, mask, 0});
+        seen[node][mask] = true;
+    }
+    while (!queue.isEmpty()) {
+        int[] state = queue.removeFirst();
+        int node = state[0], mask = state[1], steps = state[2];
+        if (mask == target) return steps;
+        for (int neighbor : graph[node]) {
+            int nextMask = mask | (1 &lt;&lt; neighbor);
+            if (!seen[neighbor][nextMask]) {
+                seen[neighbor][nextMask] = true;
+                queue.addLast(new int[] {neighbor, nextMask, steps + 1});
+            }
+        }
+    }
+    return -1;
+}</code></pre>
 
 </details>
 
@@ -2193,13 +2832,17 @@ def shortest_visit_all(graph):
             <noscript><p>当前水位允许通过已淹没地势。堆把所需水位最低的候选格放在前面。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code>candidate = max(level, grid[nr][nc])
+            <pre><code class="language-python" data-code-language="python">candidate = max(level, grid[nr][nc])
 if candidate &lt; dist.get((nr, nc), float("inf")):
     dist[nr, nc] = candidate
-    heappush(heap, (candidate, nr, nc))</code></pre>
+    heappush(heap, (candidate, nr, nc))</code><code class="language-java" data-code-language="java">int candidate = Math.max(level, grid[nr][nc]);
+if (candidate &lt; dist[nr][nc]) {
+    dist[nr][nc] = candidate;
+    heap.add(new int[] {candidate, nr, nc});
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from heapq import heappop, heappush
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from heapq import heappop, heappush
 
 def swim_in_water(grid):
     n = len(grid)
@@ -2217,7 +2860,31 @@ def swim_in_water(grid):
                 candidate = max(level, grid[nr][nc])
                 if candidate &lt; dist.get((nr, nc), float("inf")):
                     dist[nr, nc] = candidate
-                    heappush(heap, (candidate, nr, nc))</code></pre>
+                    heappush(heap, (candidate, nr, nc))</code><code class="language-java" data-code-language="java">int swimInWater(int[][] grid) {
+    int n = grid.length;
+    int[][] dist = new int[n][n];
+    for (int[] row : dist) Arrays.fill(row, Integer.MAX_VALUE);
+    PriorityQueue&lt;int[]&gt; heap = new PriorityQueue&lt;&gt;(Comparator.comparingInt(entry -&gt; entry[0]));
+    dist[0][0] = grid[0][0];
+    heap.add(new int[] {dist[0][0], 0, 0});
+    int[][] directions = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
+    while (!heap.isEmpty()) {
+        int[] entry = heap.remove();
+        int level = entry[0], r = entry[1], c = entry[2];
+        if (level &gt; dist[r][c]) continue;
+        if (r == n - 1 &amp;&amp; c == n - 1) return level;
+        for (int[] direction : directions) {
+            int nr = r + direction[0], nc = c + direction[1];
+            if (nr &lt; 0 || nr &gt;= n || nc &lt; 0 || nc &gt;= n) continue;
+            int candidate = Math.max(level, grid[nr][nc]);
+            if (candidate &lt; dist[nr][nc]) {
+                dist[nr][nc] = candidate;
+                heap.add(new int[] {candidate, nr, nc});
+            }
+        }
+    }
+    return -1;
+}</code></pre>
 
 </details>
 
@@ -2237,7 +2904,7 @@ def swim_in_water(grid):
       </article>
       <article id="heap-classic-others" data-lesson data-lesson-group="heap-classic">
         <header class="chapter">
-          <p class="chapter-path">DS / 优先队列 / Classic</p>
+          <p class="chapter-path">DS-数据结构 / 优先队列 / Classic</p>
           <h1>others</h1>
         </header>
         <section id="heap-other-classics" class="lesson-section" data-toc>
@@ -2256,15 +2923,19 @@ def swim_in_water(grid):
             <noscript><p>资本够用后项目才进入利润堆，每轮取利润最高者。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code>while i &lt; len(projects) and projects[i][0] &lt;= capital:
+            <pre><code class="language-python" data-code-language="python">while i &lt; len(projects) and projects[i][0] &lt;= capital:
     heappush(ready, -projects[i][1])
     i += 1
 if not ready:
     break
-capital -= heappop(ready)</code></pre>
+capital -= heappop(ready)</code><code class="language-java" data-code-language="java">while (i &lt; projects.length &amp;&amp; projects[i][0] &lt;= capital) {
+    ready.add(projects[i++][1]);
+}
+if (ready.isEmpty()) break;
+capital += ready.remove();</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from heapq import heappop, heappush
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from heapq import heappop, heappush
 
 def maximize_capital(k, capital, profits, costs):
     projects = sorted(zip(costs, profits))
@@ -2277,7 +2948,21 @@ def maximize_capital(k, capital, profits, costs):
         if not ready:
             break
         capital -= heappop(ready)
-    return capital</code></pre>
+    return capital</code><code class="language-java" data-code-language="java">int findMaximizedCapital(int k, int capital, int[] profits, int[] costs) {
+    int[][] projects = new int[costs.length][2];
+    for (int i = 0; i &lt; costs.length; i++) projects[i] = new int[] {costs[i], profits[i]};
+    Arrays.sort(projects, Comparator.comparingInt(p -&gt; p[0]));
+    PriorityQueue&lt;Integer&gt; ready = new PriorityQueue&lt;&gt;(Comparator.reverseOrder());
+    int i = 0;
+    for (int run = 0; run &lt; k; run++) {
+        while (i &lt; projects.length &amp;&amp; projects[i][0] &lt;= capital) {
+            ready.add(projects[i++][1]);
+        }
+        if (ready.isEmpty()) break;
+        capital += ready.remove();
+    }
+    return capital;
+}</code></pre>
 
 </details>
 
@@ -2299,12 +2984,15 @@ def maximize_capital(k, capital, profits, costs):
             <p class="problem-callout"><strong>复用 373 的有序前沿。堆保存每行还未取出的最小格，弹出后推进该行。</strong></p>
 
             <h4>核心代码</h4>
-            <pre><code>value, r, c = heappop(heap)
+            <pre><code class="language-python" data-code-language="python">value, r, c = heappop(heap)
 if c + 1 &lt; len(matrix[r]):
-    heappush(heap, (matrix[r][c + 1], r, c + 1))</code></pre>
+    heappush(heap, (matrix[r][c + 1], r, c + 1))</code><code class="language-java" data-code-language="java">int[] cell = heap.remove();
+value = cell[0];
+int r = cell[1], c = cell[2];
+if (c + 1 &lt; matrix[r].length) heap.add(new int[] {matrix[r][c + 1], r, c + 1});</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from heapq import heapify, heappop, heappush
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from heapq import heapify, heappop, heappush
 
 def kth_smallest(matrix, k):
     heap = [(row[0], r, 0) for r, row in enumerate(matrix[:k])]
@@ -2313,7 +3001,20 @@ def kth_smallest(matrix, k):
         value, r, c = heappop(heap)
         if c + 1 &lt; len(matrix[r]):
             heappush(heap, (matrix[r][c + 1], r, c + 1))
-    return value</code></pre>
+    return value</code><code class="language-java" data-code-language="java">int kthSmallest(int[][] matrix, int k) {
+    PriorityQueue&lt;int[]&gt; heap = new PriorityQueue&lt;&gt;(Comparator.comparingInt(cell -&gt; cell[0]));
+    for (int r = 0; r &lt; Math.min(k, matrix.length); r++) {
+        heap.add(new int[] {matrix[r][0], r, 0});
+    }
+    int value = 0;
+    for (int count = 0; count &lt; k; count++) {
+        int[] cell = heap.remove();
+        value = cell[0];
+        int r = cell[1], c = cell[2];
+        if (c + 1 &lt; matrix[r].length) heap.add(new int[] {matrix[r][c + 1], r, c + 1});
+    }
+    return value;
+}</code></pre>
 
 </details>
 
@@ -2338,14 +3039,18 @@ def kth_smallest(matrix, k):
             <noscript><p>扫描线处只读取仍覆盖当前位置的最高楼，最高楼变化才画一个轮廓转折。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code>while heap[0][1] &lt;= x:
+            <pre><code class="language-python" data-code-language="python">while heap[0][1] &lt;= x:
     heappop(heap)
 height = -heap[0][0]
 if not answer or height != answer[-1][1]:
-    answer.append([x, height])</code></pre>
+    answer.append([x, height])</code><code class="language-java" data-code-language="java">while (!heap.isEmpty() &amp;&amp; heap.peek()[1] &lt;= x) heap.remove();
+int height = heap.isEmpty() ? 0 : heap.peek()[0];
+if (answer.isEmpty() || height != answer.get(answer.size() - 1).get(1)) {
+    answer.add(List.of(x, height));
+}</code></pre>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-              <pre><code>from heapq import heappop, heappush
+  <summary>完整代码</summary>
+              <pre><code class="language-python" data-code-language="python">from heapq import heappop, heappush
 
 def skyline(buildings):
     events = [(left, -height, right) for left, right, height in buildings]
@@ -2366,7 +3071,30 @@ def skyline(buildings):
         height = -heap[0][0]
         if not answer or height != answer[-1][1]:
             answer.append([x, height])
-    return answer</code></pre>
+    return answer</code><code class="language-java" data-code-language="java">List&lt;List&lt;Integer&gt;&gt; getSkyline(int[][] buildings) {
+    List&lt;int[]&gt; events = new ArrayList&lt;&gt;();
+    for (int[] b : buildings) {
+        events.add(new int[] {b[0], b[2], b[1]});
+        events.add(new int[] {b[1], 0, 0});
+    }
+    events.sort(Comparator.comparingInt(event -&gt; event[0]));
+    PriorityQueue&lt;int[]&gt; heap = new PriorityQueue&lt;&gt;((a, b) -&gt; Integer.compare(b[0], a[0]));
+    List&lt;List&lt;Integer&gt;&gt; answer = new ArrayList&lt;&gt;();
+    int i = 0;
+    while (i &lt; events.size()) {
+        int x = events.get(i)[0];
+        while (i &lt; events.size() &amp;&amp; events.get(i)[0] == x) {
+            int[] event = events.get(i++);
+            if (event[1] &gt; 0) heap.add(new int[] {event[1], event[2]});
+        }
+        while (!heap.isEmpty() &amp;&amp; heap.peek()[1] &lt;= x) heap.remove();
+        int height = heap.isEmpty() ? 0 : heap.peek()[0];
+        if (answer.isEmpty() || height != answer.get(answer.size() - 1).get(1)) {
+            answer.add(List.of(x, height));
+        }
+    }
+    return answer;
+}</code></pre>
 
 </details>
 
@@ -2394,7 +3122,7 @@ def skyline(buildings):
       </article>
       <article id="others" data-lesson>
         <header class="chapter">
-          <p class="chapter-path">DS / 栈、并查集与 Trie</p>
+          <p class="chapter-path">DS-数据结构 / 栈、并查集与 Trie</p>
           <h1>栈、并查集与 Trie</h1>
           <p>根据题目要维护的关系选择数据结构。</p>
         </header>
@@ -2412,7 +3140,7 @@ def skyline(buildings):
       </article>
       <article id="stack" data-lesson>
         <header class="chapter">
-          <p class="chapter-path">DS / 栈、并查集与 Trie</p>
+          <p class="chapter-path">DS-数据结构 / 栈、并查集与 Trie</p>
           <h1>栈（Stack）</h1>
           <p>栈按后进先出（LIFO）的顺序取元素。读写都发生在同一端，也就是栈顶。</p>
         </header>
@@ -2531,8 +3259,8 @@ def skyline(buildings):
 
 </figure>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-  <pre><code class="language-python">def is_valid(s: str) -&gt; bool:
+  <summary>完整代码</summary>
+  <pre><code class="language-python" data-code-language="python">def is_valid(s: str) -&gt; bool:
     opening = {"(": ")", "[": "]", "{": "}"}
     stack = []
     for ch in s:
@@ -2540,7 +3268,18 @@ def skyline(buildings):
             stack.append(ch)
         elif not stack or opening[stack.pop()] != ch:
             return False
-    return not stack</code></pre>
+    return not stack</code><code class="language-java" data-code-language="java">boolean isValid(String s) {
+    Map&lt;Character, Character&gt; opening = Map.of('(', ')', '[', ']', '{', '}');
+    Deque&lt;Character&gt; stack = new ArrayDeque&lt;&gt;();
+    for (char c : s.toCharArray()) {
+        if (opening.containsKey(c)) {
+            stack.push(c);
+        } else if (stack.isEmpty() || opening.get(stack.pop()) != c) {
+            return false;
+        }
+    }
+    return stack.isEmpty();
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -2554,7 +3293,7 @@ def skyline(buildings):
       </article>
       <article id="monotonic-stack" data-lesson>
         <header class="chapter">
-          <p class="chapter-path">DS / 栈、并查集与 Trie</p>
+          <p class="chapter-path">DS-数据结构 / 栈、并查集与 Trie</p>
           <h1>单调栈（Monotonic Stack）</h1>
           <p>单调栈按普通栈的方式进出，同时让栈内的值从栈底到栈顶保持单调。扫描数组时，可以用它保存还在等待答案的元素。</p>
         </header>
@@ -2719,8 +3458,8 @@ def skyline(buildings):
 
 </figure>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-    <pre><code class="language-python">def next_greater_element(nums1: list[int], nums2: list[int]) -&gt; list[int]:
+  <summary>完整代码</summary>
+    <pre><code class="language-python" data-code-language="python">def next_greater_element(nums1: list[int], nums2: list[int]) -&gt; list[int]:
     stack = []
     next_greater = {}
 
@@ -2730,7 +3469,21 @@ def skyline(buildings):
             next_greater[waiting] = value
         stack.append(value)
 
-    return [next_greater.get(value, -1) for value in nums1]</code></pre>
+    return [next_greater.get(value, -1) for value in nums1]</code><code class="language-java" data-code-language="java">int[] nextGreaterElement(int[] nums1, int[] nums2) {
+    Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
+    Map&lt;Integer, Integer&gt; nextGreater = new HashMap&lt;&gt;();
+    for (int value : nums2) {
+        while (!stack.isEmpty() &amp;&amp; stack.peek() &lt; value) {
+            nextGreater.put(stack.pop(), value);
+        }
+        stack.push(value);
+    }
+    int[] result = new int[nums1.length];
+    for (int i = 0; i &lt; nums1.length; i++) {
+        result[i] = nextGreater.getOrDefault(nums1[i], -1);
+    }
+    return result;
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -2744,7 +3497,7 @@ def skyline(buildings):
       </article>
       <article id="union-find" data-lesson>
         <header class="chapter">
-          <p class="chapter-path">DS / 栈、并查集与 Trie</p>
+          <p class="chapter-path">DS-数据结构 / 栈、并查集与 Trie</p>
           <h1>并查集（Union-Find）</h1>
           <p>并查集把元素分成互不相交的集合，支持查找元素所属的集合，以及合并两个集合。</p>
         </header>
@@ -2855,8 +3608,8 @@ def skyline(buildings):
 
 </figure>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-  <pre><code class="language-python">def find_redundant_connection(edges: list[list[int]]) -&gt; list[int]:
+  <summary>完整代码</summary>
+  <pre><code class="language-python" data-code-language="python">def find_redundant_connection(edges: list[list[int]]) -&gt; list[int]:
     parent = list(range(len(edges) + 1))
     size = [1] * len(parent)
 
@@ -2874,7 +3627,31 @@ def skyline(buildings):
             root_a, root_b = root_b, root_a
         parent[root_b] = root_a
         size[root_a] += size[root_b]
-    return []</code></pre>
+    return []</code><code class="language-java" data-code-language="java">int[] findRedundantConnection(int[][] edges) {
+    int[] parent = new int[edges.length + 1], size = new int[parent.length];
+    for (int i = 0; i &lt; parent.length; i++) parent[i] = i;
+    Arrays.fill(size, 1);
+    for (int[] edge : edges) {
+        int a = find(parent, edge[0]), b = find(parent, edge[1]);
+        if (a == b) return edge.clone();
+        if (size[a] &lt; size[b]) {
+            int swap = a;
+            a = b;
+            b = swap;
+        }
+        parent[b] = a;
+        size[a] += size[b];
+    }
+    return new int[0];
+}
+
+private int find(int[] parent, int node) {
+    while (parent[node] != node) {
+        parent[node] = parent[parent[node]];
+        node = parent[node];
+    }
+    return node;
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">
@@ -2888,7 +3665,7 @@ def skyline(buildings):
       </article>
       <article id="trie" data-lesson>
         <header class="chapter">
-          <p class="chapter-path">DS / 栈、并查集与 Trie</p>
+          <p class="chapter-path">DS-数据结构 / 栈、并查集与 Trie</p>
           <h1>字典树（Trie）</h1>
           <p>字典树按字符存储字符串。拥有共同前缀的词共享同一段从根出发的路径。</p>
         </header>
@@ -3009,8 +3786,8 @@ def skyline(buildings):
 
 </figure>
 <details class="problem-card-details">
-  <summary>完整代码 · Python</summary>
-  <pre><code class="language-python">class TrieNode:
+  <summary>完整代码</summary>
+  <pre><code class="language-python" data-code-language="python">class TrieNode:
     def __init__(self):
         self.children = {}
         self.suggestions = []
@@ -3032,7 +3809,30 @@ def suggested_products(products: list[str], search_word: str) -&gt; list[list[st
     for ch in search_word:
         node = node.children.get(ch) if node is not None else None
         result.append(node.suggestions[:] if node is not None else [])
-    return result</code></pre>
+    return result</code><code class="language-java" data-code-language="java">static class TrieNode {
+    final Map&lt;Character, TrieNode&gt; children = new HashMap&lt;&gt;();
+    final List&lt;String&gt; suggestions = new ArrayList&lt;&gt;();
+}
+
+List&lt;List&lt;String&gt;&gt; suggestedProducts(String[] products, String searchWord) {
+    TrieNode root = new TrieNode();
+    String[] sorted = products.clone();
+    Arrays.sort(sorted);
+    for (String product : sorted) {
+        TrieNode node = root;
+        for (char c : product.toCharArray()) {
+            node = node.children.computeIfAbsent(c, ignored -&gt; new TrieNode());
+            if (node.suggestions.size() &lt; 3) node.suggestions.add(product);
+        }
+    }
+    List&lt;List&lt;String&gt;&gt; result = new ArrayList&lt;&gt;();
+    TrieNode node = root;
+    for (char c : searchWord.toCharArray()) {
+        node = node == null ? null : node.children.get(c);
+        result.add(node == null ? new ArrayList&lt;&gt;() : new ArrayList&lt;&gt;(node.suggestions));
+    }
+    return result;
+}</code></pre>
 
 </details>
 <aside class="problem-card-review">

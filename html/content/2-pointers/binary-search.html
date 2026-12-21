@@ -24,7 +24,7 @@
               <li><code>nums[mid] ≥ target</code>，从 mid 起都合格。右线移到这格<strong>前面</strong>，所以 <code>right = mid</code>。即使相等，左边也可能还有相同的数。</li>
             </ul>
             {% call solution() %}
-              <pre><code>def search_insert(nums, target):
+              <pre><code class="language-python" data-code-language="python">def search_insert(nums, target):
     left, right = 0, len(nums)
     while left &lt; right:
         mid = (left + right) // 2
@@ -32,7 +32,18 @@
             left = mid + 1
         else:
             right = mid
-    return left</code></pre>
+    return left</code><code class="language-java" data-code-language="java">int searchInsert(int[] nums, int target) {
+    int left = 0, right = nums.length;
+    while (left &lt; right) {
+        int mid = left + (right - left) / 2;
+        if (nums[mid] &lt; target) {
+            left = mid + 1;
+        } else {
+            right = mid;
+        }
+    }
+    return left;
+}</code></pre>
             {% endcall %}
             <aside class="problem-card-review"><h4>为什么返回 left？</h4><p>每轮至少排除 mid 这一格。当 <code>left == right</code>，待查元素剩 0 个，插入位置只剩 1 个。返回 left 或 right 都一样。时间 O(log n)，额外空间 O(1)。</p></aside>
           {% endcall %}
@@ -50,7 +61,7 @@
               <p class="problem-visual-note" data-pointer-fallback>速度 3 的耗时为 1 + 2 + 3 + 4 = 10。速度 4 的耗时为 1 + 2 + 2 + 3 = 8。</p>
             </figure>
             {% call solution() %}
-              <pre><code>def min_eating_speed(piles, h):
+              <pre><code class="language-python" data-code-language="python">def min_eating_speed(piles, h):
     left, right = 1, max(piles)
     while left &lt; right:
         speed = (left + right) // 2
@@ -59,9 +70,23 @@
             right = speed
         else:
             left = speed + 1
-    return left</code></pre>
+    return left</code><code class="language-java" data-code-language="java">int minEatingSpeed(int[] piles, int h) {
+    int left = 1, right = 1;
+    for (int pile : piles) right = Math.max(right, pile);
+    while (left &lt; right) {
+        int speed = left + (right - left) / 2;
+        long hours = 0;
+        for (int pile : piles) hours += (pile - 1) / speed + 1;
+        if (hours &lt;= h) {
+            right = speed;
+        } else {
+            left = speed + 1;
+        }
+    }
+    return left;
+}</code></pre>
             {% endcall %}
             {% call review() %}<p>写出可行性判断，再确认可行区间的单调性。设 n 是堆数、M 是最大堆，时间 O(n log M)，额外空间 O(1)。</p>{% endcall %}
           {% endcall %}
         </section>
-        <footer class="source"><a href="../markdown/2pointers_BS.md">二分原笔记</a> · <a href="#two-arrays">下一篇：双序列扫描</a></footer>
+        <footer class="source"><a href="../markdown/2pointers_BS.md">二分原笔记</a> · <a href="#overview">回到综述</a></footer>

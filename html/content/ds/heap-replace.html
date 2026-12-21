@@ -12,11 +12,12 @@
             <noscript><p>抽出最重的两张石头牌。差值为 0 时两张牌都消失。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code>a, b = -heappop(heap), -heappop(heap)
+            <pre><code class="language-python" data-code-language="python">a, b = -heappop(heap), -heappop(heap)
 if a != b:
-    heappush(heap, -(a - b))</code></pre>
+    heappush(heap, -(a - b))</code><code class="language-java" data-code-language="java">int a = heap.remove(), b = heap.remove();
+if (a != b) heap.add(a - b);</code></pre>
             {% call solution() %}
-              <pre><code>from heapq import heapify, heappop, heappush
+              <pre><code class="language-python" data-code-language="python">from heapq import heapify, heappop, heappush
 
 def last_stone_weight(stones):
     heap = [-weight for weight in stones]
@@ -25,7 +26,15 @@ def last_stone_weight(stones):
         a, b = -heappop(heap), -heappop(heap)
         if a != b:
             heappush(heap, -(a - b))
-    return -heap[0] if heap else 0</code></pre>
+    return -heap[0] if heap else 0</code><code class="language-java" data-code-language="java">int lastStoneWeight(int[] stones) {
+    PriorityQueue&lt;Integer&gt; heap = new PriorityQueue&lt;&gt;(Comparator.reverseOrder());
+    for (int stone : stones) heap.add(stone);
+    while (heap.size() &gt; 1) {
+        int a = heap.remove(), b = heap.remove();
+        if (a != b) heap.add(a - b);
+    }
+    return heap.isEmpty() ? 0 : heap.peek();
+}</code></pre>
             {% endcall %}
 
             {% call review() %}
@@ -42,12 +51,15 @@ def last_stone_weight(stones):
             <noscript><p>两种需求可同时各减一，同一种在一秒里只处理一次。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code>take = [heappop(heap) for _ in range(min(2, len(heap)))]
+            <pre><code class="language-python" data-code-language="python">take = [heappop(heap) for _ in range(min(2, len(heap)))]
 for remaining in take:
     if remaining &lt; -1:
-        heappush(heap, remaining + 1)</code></pre>
+        heappush(heap, remaining + 1)</code><code class="language-java" data-code-language="java">int first = heap.remove();
+int second = heap.isEmpty() ? 0 : heap.remove();
+if (first &gt; 1) heap.add(first - 1);
+if (second &gt; 1) heap.add(second - 1);</code></pre>
             {% call solution() %}
-              <pre><code>from heapq import heapify, heappop, heappush
+              <pre><code class="language-python" data-code-language="python">from heapq import heapify, heappop, heappush
 
 def fill_cups(amount):
     heap = [-need for need in amount if need]
@@ -59,7 +71,21 @@ def fill_cups(amount):
             if remaining &lt; -1:
                 heappush(heap, remaining + 1)
         seconds += 1
-    return seconds</code></pre>
+    return seconds</code><code class="language-java" data-code-language="java">int fillCups(int[] amount) {
+    PriorityQueue&lt;Integer&gt; heap = new PriorityQueue&lt;&gt;(Comparator.reverseOrder());
+    for (int need : amount) {
+        if (need &gt; 0) heap.add(need);
+    }
+    int seconds = 0;
+    while (!heap.isEmpty()) {
+        int first = heap.remove();
+        int second = heap.isEmpty() ? 0 : heap.remove();
+        if (first &gt; 1) heap.add(first - 1);
+        if (second &gt; 1) heap.add(second - 1);
+        seconds++;
+    }
+    return seconds;
+}</code></pre>
             {% endcall %}
 
             {% call review() %}

@@ -9,14 +9,20 @@
             <li><strong>求解</strong>。最小规模直接返回。其余子问题的规模必须严格变小。</li>
             <li><strong>合并</strong>。假设子调用都满足返回值定义，说明怎样由它们得到当前答案。</li>
           </ol>
-          <pre><code class="language-text">solve(lo, hi):
+          <pre><code class="language-python" data-code-language="python">solve(lo, hi):
     if hi - lo &lt;= 1:
         return 最小区间的答案
     mid = (lo + hi) // 2
     left = solve(lo, mid)
     right = solve(mid, hi)
     return combine(left, right)
-</code></pre>
+</code><code class="language-java" data-code-language="java">Result solve(int lo, int hi) {
+    if (hi - lo &lt;= 1) return baseCase(lo, hi);
+    int mid = lo + (hi - lo) / 2;
+    Result left = solve(lo, mid);
+    Result right = solve(mid, hi);
+    return combine(left, right);
+}</code></pre>
           <p>平衡拆分的递归深度是 O(log n)。归并排序每层合计扫描 O(n) 个元素，总时间为 O(n log n)。建平衡树时每次调用只花常数时间创建和连接一个节点，总时间为 O(n)。</p>
           <figure class="problem-visual">
             <figcaption>拆分 [5, 2, 3, 1] 后的两条分支</figcaption>
@@ -51,11 +57,13 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>half = power(base, exponent // 2)
+            <pre><code class="language-python" data-code-language="python">half = power(base, exponent // 2)
 square = half * half
-return square * base if exponent % 2 else square</code></pre>
+return square * base if exponent % 2 else square</code><code class="language-java" data-code-language="java">double half = power(base, exponent / 2);
+double square = half * half;
+return exponent % 2 == 0 ? square : square * base;</code></pre>
             {% call solution() %}
-              <pre><code>def my_pow(x, n):
+              <pre><code class="language-python" data-code-language="python">def my_pow(x, n):
     def power(base, exponent):
         if exponent == 0:
             return 1.0
@@ -65,7 +73,17 @@ return square * base if exponent % 2 else square</code></pre>
 
     if n &lt; 0:
         x, n = 1 / x, -n
-    return power(x, n)</code></pre>
+    return power(x, n)</code><code class="language-java" data-code-language="java">double myPow(double x, int n) {
+    long exponent = n;
+    return exponent &lt; 0 ? power(1.0 / x, -exponent) : power(x, exponent);
+}
+
+private double power(double base, long exponent) {
+    if (exponent == 0) return 1.0;
+    double half = power(base, exponent / 2);
+    double square = half * half;
+    return exponent % 2 == 0 ? square : square * base;
+}</code></pre>
             {% endcall %}
 
             {% call review('dc-problem-50-review') %}
@@ -90,10 +108,12 @@ return square * base if exponent % 2 else square</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for digit in digits:
-    result = mod_power(result, 10) * mod_power(a, digit) % modulus</code></pre>
+            <pre><code class="language-python" data-code-language="python">for digit in digits:
+    result = mod_power(result, 10) * mod_power(a, digit) % modulus</code><code class="language-java" data-code-language="java">for (int digit : digits) {
+    result = modPower(result, 10) * modPower(a, digit) % MODULUS;
+}</code></pre>
             {% call solution() %}
-              <pre><code>def super_pow(a, digits):
+              <pre><code class="language-python" data-code-language="python">def super_pow(a, digits):
     modulus = 1337
 
     def mod_power(base, exponent):
@@ -109,7 +129,26 @@ return square * base if exponent % 2 else square</code></pre>
     result = 1
     for digit in digits:
         result = mod_power(result, 10) * mod_power(a, digit) % modulus
-    return result</code></pre>
+    return result</code><code class="language-java" data-code-language="java">private static final int MODULUS = 1337;
+
+int superPow(int a, int[] digits) {
+    int result = 1;
+    for (int digit : digits) {
+        result = modPower(result, 10) * modPower(a, digit) % MODULUS;
+    }
+    return result;
+}
+
+private int modPower(int base, int exponent) {
+    base = Math.floorMod(base, MODULUS);
+    int result = 1;
+    while (exponent &gt; 0) {
+        if (exponent % 2 != 0) result = result * base % MODULUS;
+        base = base * base % MODULUS;
+        exponent /= 2;
+    }
+    return result;
+}</code></pre>
             {% endcall %}
 
             {% call review('dc-problem-372-review') %}
@@ -137,13 +176,16 @@ return square * base if exponent % 2 else square</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>i = 0
+            <pre><code class="language-python" data-code-language="python">i = 0
 limit = min(len(left), len(right))
 while i &lt; limit and left[i] == right[i]:
     i += 1
-return left[:i]</code></pre>
+return left[:i]</code><code class="language-java" data-code-language="java">int i = 0;
+int limit = Math.min(left.length(), right.length());
+while (i &lt; limit &amp;&amp; left.charAt(i) == right.charAt(i)) i++;
+return left.substring(0, i);</code></pre>
             {% call solution() %}
-              <pre><code>def longest_common_prefix(strings):
+              <pre><code class="language-python" data-code-language="python">def longest_common_prefix(strings):
     def solve(lo, hi):
         if hi - lo == 1:
             return strings[lo]
@@ -157,7 +199,20 @@ return left[:i]</code></pre>
             i += 1
         return left[:i]
 
-    return solve(0, len(strings)) if strings else ""</code></pre>
+    return solve(0, len(strings)) if strings else ""</code><code class="language-java" data-code-language="java">String longestCommonPrefix(String[] strings) {
+    return strings.length == 0 ? "" : solve(strings, 0, strings.length);
+}
+
+private String solve(String[] strings, int lo, int hi) {
+    if (hi - lo == 1) return strings[lo];
+    int mid = lo + (hi - lo) / 2;
+    String left = solve(strings, lo, mid);
+    String right = solve(strings, mid, hi);
+    int i = 0;
+    int limit = Math.min(left.length(), right.length());
+    while (i &lt; limit &amp;&amp; left.charAt(i) == right.charAt(i)) i++;
+    return left.substring(0, i);
+}</code></pre>
             {% endcall %}
 
             {% call review('dc-problem-14-review') %}
@@ -211,11 +266,13 @@ return left[:i]</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>mid = len(nums) // 2
+            <pre><code class="language-python" data-code-language="python">mid = len(nums) // 2
 left = self.sortArray(nums[:mid])
-right = self.sortArray(nums[mid:])</code></pre>
+right = self.sortArray(nums[mid:])</code><code class="language-java" data-code-language="java">int mid = nums.length / 2;
+int[] left = sortArray(Arrays.copyOfRange(nums, 0, mid));
+int[] right = sortArray(Arrays.copyOfRange(nums, mid, nums.length));</code></pre>
             {% call solution() %}
-              <pre><code>class Solution:
+              <pre><code class="language-python" data-code-language="python">class Solution:
     def sortArray(self, nums: list[int]) -> list[int]:
         # Base Case
         if len(nums) &lt;= 1:
@@ -242,7 +299,24 @@ right = self.sortArray(nums[mid:])</code></pre>
         # Append remaining elements
         res.extend(left[i:])
         res.extend(right[j:])
-        return res</code></pre>
+        return res</code><code class="language-java" data-code-language="java">int[] sortArray(int[] nums) {
+    if (nums.length &lt;= 1) return nums;
+    int mid = nums.length / 2;
+    int[] left = sortArray(Arrays.copyOfRange(nums, 0, mid));
+    int[] right = sortArray(Arrays.copyOfRange(nums, mid, nums.length));
+    int[] result = new int[nums.length];
+    int i = 0, j = 0, k = 0;
+    while (i &lt; left.length &amp;&amp; j &lt; right.length) {
+        if (left[i] &lt;= right[j]) {
+            result[k++] = left[i++];
+        } else {
+            result[k++] = right[j++];
+        }
+    }
+    while (i &lt; left.length) result[k++] = left[i++];
+    while (j &lt; right.length) result[k++] = right[j++];
+    return result;
+}</code></pre>
             {% endcall %}
 
             {% call review('dc-problem-912-review') %}
@@ -269,7 +343,7 @@ right = self.sortArray(nums[mid:])</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>while left and right:
+            <pre><code class="language-python" data-code-language="python">while left and right:
     if left.val &lt;= right.val:
         tail.next = left
         left = left.next
@@ -277,9 +351,19 @@ right = self.sortArray(nums[mid:])</code></pre>
         tail.next = right
         right = right.next
     tail = tail.next
-tail.next = left if left else right</code></pre>
+tail.next = left if left else right</code><code class="language-java" data-code-language="java">while (left != null &amp;&amp; right != null) {
+    if (left.val &lt;= right.val) {
+        tail.next = left;
+        left = left.next;
+    } else {
+        tail.next = right;
+        right = right.next;
+    }
+    tail = tail.next;
+}
+tail.next = left != null ? left : right;</code></pre>
             {% call solution() %}
-              <pre><code>class ListNode:
+              <pre><code class="language-python" data-code-language="python">class ListNode:
     def __init__(self, val=0, next=None):
         self.val = val
         self.next = next
@@ -307,7 +391,32 @@ def merge_k_lists(lists):
         mid = (lo + hi) // 2
         return merge(solve(lo, mid), solve(mid, hi))
 
-    return solve(0, len(lists))</code></pre>
+    return solve(0, len(lists))</code><code class="language-java" data-code-language="java">ListNode mergeKLists(ListNode[] lists) {
+    return mergeRange(lists, 0, lists.length);
+}
+
+private ListNode mergeRange(ListNode[] lists, int lo, int hi) {
+    if (lo == hi) return null;
+    if (hi - lo == 1) return lists[lo];
+    int mid = lo + (hi - lo) / 2;
+    return merge(mergeRange(lists, lo, mid), mergeRange(lists, mid, hi));
+}
+
+private ListNode merge(ListNode left, ListNode right) {
+    ListNode head = new ListNode(0), tail = head;
+    while (left != null &amp;&amp; right != null) {
+        if (left.val &lt;= right.val) {
+            tail.next = left;
+            left = left.next;
+        } else {
+            tail.next = right;
+            right = right.next;
+        }
+        tail = tail.next;
+    }
+    tail.next = left != null ? left : right;
+    return head.next;
+}</code></pre>
             {% endcall %}
 
             {% call review('dc-problem-23-review') %}
@@ -335,12 +444,14 @@ def merge_k_lists(lists):
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>if lo == hi:
+            <pre><code class="language-python" data-code-language="python">if lo == hi:
     return None
 mid = (lo + hi) // 2
-return TreeNode(nums[mid], build(lo, mid), build(mid + 1, hi))</code></pre>
+return TreeNode(nums[mid], build(lo, mid), build(mid + 1, hi))</code><code class="language-java" data-code-language="java">if (lo == hi) return null;
+int mid = lo + (hi - lo) / 2;
+return new TreeNode(nums[mid], build(nums, lo, mid), build(nums, mid + 1, hi));</code></pre>
             {% call solution() %}
-              <pre><code>class TreeNode:
+              <pre><code class="language-python" data-code-language="python">class TreeNode:
     def __init__(self, val=0, left=None, right=None):
         self.val = val
         self.left = left
@@ -354,7 +465,15 @@ def sorted_array_to_bst(nums):
         mid = (lo + hi) // 2
         return TreeNode(nums[mid], build(lo, mid), build(mid + 1, hi))
 
-    return build(0, len(nums))</code></pre>
+    return build(0, len(nums))</code><code class="language-java" data-code-language="java">TreeNode sortedArrayToBST(int[] nums) {
+    return build(nums, 0, nums.length);
+}
+
+private TreeNode build(int[] nums, int lo, int hi) {
+    if (lo == hi) return null;
+    int mid = lo + (hi - lo) / 2;
+    return new TreeNode(nums[mid], build(nums, lo, mid), build(nums, mid + 1, hi));
+}</code></pre>
             {% endcall %}
 
             {% call review('dc-problem-108-review') %}

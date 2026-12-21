@@ -14,22 +14,42 @@
     <figcaption>访问过的城市留在原来的省份里</figcaption>
   </figure>
   {% call solution() %}
-  <pre><code class="language-python">def findCircleNum(isConnected):
+  <pre><code class="language-python" data-code-language="python">def findCircleNum(isConnected):
     seen = set()
     count = 0
-    for city in range(len(isConnected)):
+<span data-dfs-code="scan">    for city in range(len(isConnected)):
         if city in seen:
-            continue
-        count += 1
+            continue</span>
+<span data-dfs-code="start">        count += 1
         stack = [city]
-        seen.add(city)
+        seen.add(city)</span>
         while stack:
             current = stack.pop()
-            for other, connected in enumerate(isConnected[current]):
+<span data-dfs-code="neighbor">            for other, connected in enumerate(isConnected[current]):
                 if connected and other not in seen:
                     seen.add(other)
-                    stack.append(other)
-    return count</code></pre>
+                    stack.append(other)</span>
+    return count</code><code class="language-java" data-code-language="java">int findCircleNum(int[][] isConnected) {
+    boolean[] seen = new boolean[isConnected.length];
+    int count = 0;
+<span data-dfs-code="scan">    for (int city = 0; city &lt; isConnected.length; city++) {
+        if (seen[city]) continue;</span>
+<span data-dfs-code="start">        count++;
+        Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
+        stack.push(city);
+        seen[city] = true;</span>
+        while (!stack.isEmpty()) {
+            int current = stack.pop();
+<span data-dfs-code="neighbor">            for (int other = 0; other &lt; isConnected.length; other++) {
+                if (isConnected[current][other] == 1 &amp;&amp; !seen[other]) {
+                    seen[other] = true;
+                    stack.push(other);
+                }
+            }</span>
+        }
+    }
+    return count;
+}</code></pre>
   {% endcall %}
   {% call review() %}<p>每座城市只入栈一次，每次扫描一整行。时间 O(n²)，额外空间 O(n)。</p>{% endcall %}
 {% endcall %}

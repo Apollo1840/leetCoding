@@ -41,13 +41,16 @@
             <p>起点可达，令 <code>dp[0] = nums[0]</code>。从下标 1 开始，若 <code>i &gt; dp[i - 1]</code>，就无法到达这一格及其右侧。否则用 <code>dp[i] = max(dp[i - 1], i + nums[i])</code> 更新最远可达下标。</p>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(1, n):
+            <pre><code class="language-python" data-code-language="python">for i in range(1, n):
     if i &gt; dp[i - 1]:
         return False
-    dp[i] = max(dp[i - 1], i + nums[i])</code></pre>
+    dp[i] = max(dp[i - 1], i + nums[i])</code><code class="language-java" data-code-language="java">for (int i = 1; i &lt; n; i++) {
+    if (i &gt; dp[i - 1]) return false;
+    dp[i] = Math.max(dp[i - 1], i + nums[i]);
+}</code></pre>
 
             {% call solution() %}
-              <pre><code>def can_jump(nums: list[int]) -&gt; bool:
+              <pre><code class="language-python" data-code-language="python">def can_jump(nums: list[int]) -&gt; bool:
     if not nums:
         return False
 
@@ -60,7 +63,17 @@
             return False
         dp[i] = max(dp[i - 1], i + nums[i])
 
-    return True</code></pre>
+    return True</code><code class="language-java" data-code-language="java">boolean canJump(int[] nums) {
+    int n = nums.length;
+    if (n == 0) return false;
+    int[] dp = new int[n];
+    dp[0] = nums[0];
+    for (int i = 1; i &lt; n; i++) {
+        if (i &gt; dp[i - 1]) return false;
+        dp[i] = Math.max(dp[i - 1], i + nums[i]);
+    }
+    return true;
+}</code></pre>
             {% endcall %}
 
             {% call review('jump-game-card-review') %}
@@ -108,15 +121,23 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(1, n):
+            <pre><code class="language-python" data-code-language="python">for i in range(1, n):
     if i &gt; end:
         dp[i] = dp[i - 1] + 1
         end = farthest
     else:
         dp[i] = dp[i - 1]
-    farthest = max(farthest, i + nums[i])</code></pre>
+    farthest = max(farthest, i + nums[i])</code><code class="language-java" data-code-language="java">for (int i = 1; i &lt; n; i++) {
+    if (i &gt; end) {
+        dp[i] = dp[i - 1] + 1;
+        end = farthest;
+    } else {
+        dp[i] = dp[i - 1];
+    }
+    farthest = Math.max(farthest, i + nums[i]);
+}</code></pre>
             {% call solution() %}
-              <pre><code>def min_jumps(nums: list[int]) -&gt; int:
+              <pre><code class="language-python" data-code-language="python">def min_jumps(nums: list[int]) -&gt; int:
     n = len(nums)
     if n &lt;= 1:
         return 0
@@ -133,7 +154,22 @@
             dp[i] = dp[i - 1]
         farthest = max(farthest, i + nums[i])
 
-    return dp[-1]</code></pre>
+    return dp[-1]</code><code class="language-java" data-code-language="java">int jump(int[] nums) {
+    int n = nums.length;
+    if (n &lt;= 1) return 0;
+    int[] dp = new int[n];
+    int end = 0, farthest = nums[0];
+    for (int i = 1; i &lt; n; i++) {
+        if (i &gt; end) {
+            dp[i] = dp[i - 1] + 1;
+            end = farthest;
+        } else {
+            dp[i] = dp[i - 1];
+        }
+        farthest = Math.max(farthest, i + nums[i]);
+    }
+    return dp[n - 1];
+}</code></pre>
             {% endcall %}
             {% call review('jump-minimum-review') %}
               <p>终点的最少跳数保存在 <code>dp[-1]</code>。每格只处理一次，时间复杂度和额外空间复杂度均为 <code>O(n)</code>。</p>

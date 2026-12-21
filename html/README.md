@@ -1,10 +1,12 @@
 # 观解站点
 
-观解把常见的 LeetCode 解题方法做成可阅读、可操作、可回看的专题。每个专题围绕一个具体问题展开，例如哈希表里要记什么、BFS 何时将节点入队、回溯返回上一层时要恢复哪些状态。读者可以结合图解、题卡与 Python 实现，观察方法在不同题目里如何应用。[在线阅读观解](https://apollo1840.github.io/leetCoding/)
+观解把常见的 LeetCode 解题方法做成可阅读、可操作、可回看的专题。每个专题围绕一个具体问题展开，例如哈希表里要记什么、BFS 何时将节点入队、回溯返回上一层时要恢复哪些状态。读者可以结合图解、题卡与 Python 或 Java 实现，观察方法在不同题目里如何应用。[在线阅读观解](https://apollo1840.github.io/leetCoding/)
 
 ## 阅读方式
 
-顶部的 Method 导航下有 DS、TS、2-pointers 和 Recursive 四个栏目。进入栏目后，左侧章节和正文上方的专题栏用于切换主题，页内目录可以定位到当前正文的小节。专题和小节都有可分享的链接。
+在任意正文页点击右上角的「设置」，可选 Python（默认）或 Java。设置适用于方法、题型、题卡和演示中的代码，并在本浏览器的后续访问中保留。
+
+顶部的 Method 按解法组织 DS、TS、2-pointers 和 Recursive 四个栏目，Problem 按任务目标组织 Find/Search、Judge、Count 和 Transform。进入栏目后，左侧章节和正文上方的专题栏用于切换主题，页内目录可以定位到当前正文的小节。专题和小节都有可分享的链接。
 
 可以先从 [DFS 回溯互动教程](https://apollo1840.github.io/leetCoding/html/dfs-backtracking.html#backtracking-tutorial) 体验站点的讲解方式。逐步播放电话号码字母组合的例子，观察决策树、当前路径、已收集结果和同步代码。走到 `ad` 后撤销选择 `d`，保留 `a`，就能继续尝试 `ae`。也可以直接从[哈希计数](https://apollo1840.github.io/leetCoding/html/ds.html#hash-counter)或[零钱兑换](https://apollo1840.github.io/leetCoding/html/recursive.html#coins-change)等专题开始。
 
@@ -17,6 +19,7 @@
 | [`site.json`](site.json) | 栏目层次、顺序、正文标题、页面及其使用的资源 |
 | [`content/`](content/README.md) | 专题正文，按 `content/<page>/<article>.html` 存放 Jinja 片段 |
 | [`content/problems.json`](content/problems.json) 和 [`content/problem.html`](content/problem.html) | 题目元数据和可复用的题卡模板 |
+| [`content/problem-types.json`](content/problem-types.json) | Problem 的分类正文、例题提示和已有题卡引用 |
 | [`assets/`](assets/) | 站点专用的 CSS、JavaScript 和图示，分别存放在 `css/`、`js/` 和 `figures/` |
 | [`lantai/`](lantai/README.md) | 通用构建器、页面模板、导航和基础样式，以及构建测试 |
 | [`tests/navigation.html`](tests/navigation.html) | 观解的浏览器检查，覆盖正文、目录、题卡和三种屏幕宽度 |

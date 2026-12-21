@@ -24,7 +24,7 @@
             <div><dt data-resource-label>可用资源</dt><dd data-resource></dd></div>
             <div><dt data-result-label>已收集</dt><dd data-results></dd></div>
           </dl>
-          <details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code"><code><span data-line="scan">for letter in phone[digits[i]]:</span><span data-line="use">    path.append(letter)</span><span data-line="use">    dfs(i + 1)</span><span data-line="free">    path.pop()</span><span data-line="complete">if isComplete(i): 收集 &#x27;&#x27;.join(path)</span></code></pre></details>
+          <details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code"><code class="language-python" data-code-language="python"><span data-line="scan">for letter in phone[digits[i]]:</span><span data-line="use">    path.append(letter)</span><span data-line="use">    dfs(i + 1)</span><span data-line="free">    path.pop()</span><span data-line="complete">if isComplete(i): 收集 &#x27;&#x27;.join(path)</span></code><code class="language-java" data-code-language="java"><span data-line="complete">if (i == digits.length()) {</span><span data-line="complete">    result.add(path.toString());</span><span data-line="complete">    return;</span><span data-line="complete">}</span><span data-line="scan">for (char letter : PHONE[digits.charAt(i) - '2'].toCharArray()) {</span><span data-line="use">    path.append(letter);</span><span data-line="use">    dfs(i + 1);</span><span data-line="free">    path.deleteCharAt(path.length() - 1);</span><span data-line="scan">}</span></code></pre></details>
         </figure>
           <p><strong>收集任务</strong>保存所有合法结果，记录可变列表时要留副本。<strong>判断任务</strong>一旦成功就可以短路，但共享资源依然要恢复。剪枝发生在继续深入之前，比如某元素已被当前路径使用，或下一段字符串根本不是回文。</p>
         </section>
@@ -36,7 +36,7 @@
             <li><strong>候选（Choice）</strong> 只枚举这层可选的下一步，先排除已占用、重复或不合法的候选。</li>
             <li><strong>资源（Resource）</strong> 成对写下 <code>use resource</code> 和 <code>free resource</code>。递归返回后，父层看到的可变状态应与进入分支前一致。</li>
           </ol>
-          <pre><code>def dfs(state, path):
+          <pre><code class="language-python" data-code-language="python">def dfs(state, path):
     if isComplete(state, path):
         result.append(path[:])
         return  # 若完成后仍可扩展，保存后继续
@@ -46,7 +46,19 @@
             continue
         next_state = use_resource(state, path, choice)  # use resource
         dfs(next_state, path)
-        free_resource(state, path, choice)  # free resource</code></pre>
+        free_resource(state, path, choice)  # free resource</code><code class="language-java" data-code-language="java">void dfs(State state, List&lt;Choice&gt; path) {
+    if (isComplete(state, path)) {
+        result.add(new ArrayList&lt;&gt;(path));
+        return; // 若完成后仍可扩展，保存后继续
+    }
+
+    for (Choice choice : getChoices(state)) {
+        if (!isValid(state, choice)) continue;
+        State next = useResource(state, path, choice);
+        dfs(next, path);
+        freeResource(state, path, choice);
+    }
+}</code></pre>
           <p><strong>显式恢复</strong>用 <code>append/pop</code> 或标记／还原修改同一份状态。<strong>隐式恢复</strong>把新下标、字符串切片或 <code>path + [x]</code> 传给子层，父层仍保留原状态。可以混用。试切换下方模式，比较代码中的 <code>path</code> 与 <code>used</code>。</p>
           <figure class="bt-player" data-demo="method">
           <figcaption>用 [1, 2, 3] 对比两种路径管理方式</figcaption>
@@ -68,7 +80,7 @@
             <div><dt data-resource-label>可用资源</dt><dd data-resource></dd></div>
             <div><dt data-result-label>已收集</dt><dd data-results></dd></div>
           </dl>
-          <details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code"><code><span data-line="complete">if isComplete(path): 收集路径副本</span><span data-line="scan">for i, num in enumerate(nums):</span><span data-line="skip">    if used[i]: continue</span><span data-line="use">    used[i] = True  # use resource</span><span data-line="use" data-mutable>    path.append(num)</span><span data-line="use" data-mutable>    dfs(path)</span><span data-line="use" data-copy hidden>    dfs(path + [num])</span><span data-line="free" data-mutable>    path.pop()</span><span data-line="free">    used[i] = False  # free resource</span></code></pre></details>
+          <details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code"><code class="language-python" data-code-language="python"><span data-line="complete">if isComplete(path): 收集路径副本</span><span data-line="scan">for i, num in enumerate(nums):</span><span data-line="skip">    if used[i]: continue</span><span data-line="use">    used[i] = True  # use resource</span><span data-line="use" data-mutable>    path.append(num)</span><span data-line="use" data-mutable>    dfs(path)</span><span data-line="use" data-copy hidden>    dfs(path + [num])</span><span data-line="free" data-mutable>    path.pop()</span><span data-line="free">    used[i] = False  # free resource</span></code><code class="language-java" data-code-language="java"><span data-line="complete">if (isComplete(path)) result.add(new ArrayList&lt;&gt;(path));</span><span data-line="scan">for (int i = 0; i &lt; nums.length; i++) {</span><span data-line="skip">    if (used[i]) continue;</span><span data-line="use">    used[i] = true;</span><span data-line="use" data-mutable>    path.add(nums[i]);</span><span data-line="use" data-mutable>    dfs(path);</span><span data-line="use" data-copy hidden>    List&lt;Integer&gt; next = new ArrayList&lt;&gt;(path);</span><span data-line="use" data-copy hidden>    next.add(nums[i]); dfs(next);</span><span data-line="free" data-mutable>    path.remove(path.size() - 1);</span><span data-line="free">    used[i] = false;</span><span data-line="scan">}</span></code></pre></details>
         </figure>
           <p class="note">一般先估计候选树的规模，再计入剪枝、状态复制和保存输出的成本。排列有 n! 个完整结果，子集有 2ⁿ 个；递归栈随最大深度增长。</p>
         </section>

@@ -2,14 +2,7 @@
 {% set summary %}<p>把问题写成「从当前节点到某个叶子，能否凑出剩余目标？」空节点返回假，叶子直接比较，内部节点对两个分支取逻辑或。左侧成功就能短路返回。</p>{% endset %}
 <section id="dfs-judge-rule" class="lesson-section" data-toc>
           <h2>判断路径是否存在</h2>
-          <pre><code>def exists(node, remaining):
-    if node is None:
-        return False
-    remaining -= node.val
-    if node.left is None and node.right is None:
-        return remaining == 0
-    return exists(node.left, remaining) or exists(node.right, remaining)</code></pre>
-          <p><a href="#dfs-judge-112">路径总和（112）</a>。进入节点时，从剩余目标里减去当前值。如果当前节点是叶子，就判断剩余目标是不是 0。比如目标是 10，沿 <code>5 → 3 → 2</code> 下行，剩余目标依次为 5、2、0。只要左右任一分支找到合格叶子，当前调用就可以返回 <code>True</code>。</p>
+          <p>先定义一次调用回答的问题，再把它交给孩子。在<a href="#dfs-judge-112">路径总和（112）</a>中，根的调用是「从 5 到某个叶子能凑出 8 吗？」扣掉 5 后，左右子树各自回答能否凑出 3。每个子树都能用同一个函数求解。</p>
         </section>
 
 {{ path_sum('dfs-judge-112') }}

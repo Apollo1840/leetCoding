@@ -18,11 +18,6 @@
         <section id="backtracking-template" class="lesson-section" data-toc>
           <h2>代码基础写法</h2>
           <p>用元素互异的全排列作为例子。初始化时准备路径、占用标记和答案列表。每一层依次做资格检查、选择、递归和撤销。路径凑满时复制一份再保存，后续撤销就不会改动已保存的答案。</p>
-          <fieldset class="code-language-picker">
-            <legend>代码语言</legend>
-            <label><input type="radio" name="backtracking-code-language" value="python" checked>Python</label>
-            <label><input type="radio" name="backtracking-code-language" value="java">Java</label>
-          </fieldset>
           <div data-code-language="python">
             <pre><code class="language-python">def permutations(nums):
     answers, path = [], []

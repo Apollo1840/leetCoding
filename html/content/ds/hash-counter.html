@@ -7,11 +7,14 @@
             <figcaption>一个元素进入，只推动对应的计数柱</figcaption>
             <noscript>开启 JavaScript 后可操作演示。</noscript>
           </figure>
-          <pre><code>from collections import Counter
+          <pre><code class="language-python" data-code-language="python">from collections import Counter
 
 counts = Counter(nums)             # 对现有数据一次计数
 counts[x] += 1                     # 也可以在扫描时更新
-counts[x] -= 1                     # 用完一份就减一</code></pre>
+counts[x] -= 1                     # 用完一份就减一</code><code class="language-java" data-code-language="java">Map&lt;Integer, Integer&gt; counts = new HashMap&lt;&gt;();
+for (int num : nums) counts.merge(num, 1, Integer::sum);
+counts.merge(x, 1, Integer::sum);  // 扫描到一个 x
+counts.merge(x, -1, Integer::sum); // 用掉一个 x</code></pre>
         </section>
 
         <section id="hash-inventory" class="lesson-section" data-toc>
@@ -26,11 +29,14 @@ counts[x] -= 1                     # 用完一份就减一</code></pre>
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>if stock[x] &gt; 0:
+            <pre><code class="language-python" data-code-language="python">if stock[x] &gt; 0:
     stock[x] -= 1
-    result.append(x)</code></pre>
+    result.append(x)</code><code class="language-java" data-code-language="java">if (stock.getOrDefault(x, 0) &gt; 0) {
+    stock.merge(x, -1, Integer::sum);
+    result.add(x);
+}</code></pre>
             {% call solution() %}
-              <pre><code>from collections import Counter
+              <pre><code class="language-python" data-code-language="python">from collections import Counter
 
 def intersect(nums1, nums2):
     stock = Counter(nums1)
@@ -39,7 +45,18 @@ def intersect(nums1, nums2):
         if stock[x] &gt; 0:
             stock[x] -= 1
             result.append(x)
-    return result</code></pre>
+    return result</code><code class="language-java" data-code-language="java">int[] intersect(int[] nums1, int[] nums2) {
+    Map&lt;Integer, Integer&gt; stock = new HashMap&lt;&gt;();
+    for (int x : nums1) stock.merge(x, 1, Integer::sum);
+    List&lt;Integer&gt; result = new ArrayList&lt;&gt;();
+    for (int x : nums2) {
+        if (stock.getOrDefault(x, 0) &gt; 0) {
+            stock.merge(x, -1, Integer::sum);
+            result.add(x);
+        }
+    }
+    return result.stream().mapToInt(Integer::intValue).toArray();
+}</code></pre>
             {% endcall %}
             {% call review() %}
               <p>可优先统计较短的数组。两次扫描的平均时间为 O(n + m)。</p>
@@ -55,10 +72,13 @@ def intersect(nums1, nums2):
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>for char in order:
-    parts.append(char * stock.pop(char, 0))</code></pre>
+            <pre><code class="language-python" data-code-language="python">for char in order:
+    parts.append(char * stock.pop(char, 0))</code><code class="language-java" data-code-language="java">for (char c : order.toCharArray()) {
+    Integer count = stock.remove(c);
+    if (count != null) result.append(String.valueOf(c).repeat(count));
+}</code></pre>
             {% call solution() %}
-              <pre><code>from collections import Counter
+              <pre><code class="language-python" data-code-language="python">from collections import Counter
 
 def custom_sort(order, s):
     stock = Counter(s)
@@ -66,7 +86,17 @@ def custom_sort(order, s):
     for char in order:
         parts.append(char * stock.pop(char, 0))
     parts.extend(char * count for char, count in stock.items())
-    return &quot;&quot;.join(parts)</code></pre>
+    return &quot;&quot;.join(parts)</code><code class="language-java" data-code-language="java">String customSortString(String order, String s) {
+    Map&lt;Character, Integer&gt; stock = new LinkedHashMap&lt;&gt;();
+    for (char c : s.toCharArray()) stock.merge(c, 1, Integer::sum);
+    StringBuilder result = new StringBuilder();
+    for (char c : order.toCharArray()) {
+        Integer count = stock.remove(c);
+        if (count != null) result.append(String.valueOf(c).repeat(count));
+    }
+    stock.forEach((c, count) -&gt; result.append(String.valueOf(c).repeat(count)));
+    return result.toString();
+}</code></pre>
             {% endcall %}
             {% call review() %}
               <p>相同字符一次输出完，再输出字典中的其余字符。平均时间为 O(len(order) + len(s))。</p>
@@ -86,18 +116,31 @@ def custom_sort(order, s):
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>for a, b in trust:
+            <pre><code class="language-python" data-code-language="python">for a, b in trust:
     degree[a] -= 1
-    degree[b] += 1</code></pre>
+    degree[b] += 1</code><code class="language-java" data-code-language="java">for (int[] edge : trust) {
+    degree[edge[0]]--;
+    degree[edge[1]]++;
+}</code></pre>
             {% call solution() %}
-              <pre><code>from collections import Counter
+              <pre><code class="language-python" data-code-language="python">from collections import Counter
 
 def find_judge(n, trust):
     degree = Counter()
     for a, b in trust:
         degree[a] -= 1
         degree[b] += 1
-    return next((p for p in range(1, n + 1) if degree[p] == n - 1), -1)</code></pre>
+    return next((p for p in range(1, n + 1) if degree[p] == n - 1), -1)</code><code class="language-java" data-code-language="java">int findJudge(int n, int[][] trust) {
+    int[] degree = new int[n + 1];
+    for (int[] edge : trust) {
+        degree[edge[0]]--;
+        degree[edge[1]]++;
+    }
+    for (int p = 1; p &lt;= n; p++) {
+        if (degree[p] == n - 1) return p;
+    }
+    return -1;
+}</code></pre>
             {% endcall %}
             {% call review() %}
               <p>信任关系无重复且没有自环，入度最多 n − 1。净入度达到 n − 1 时，出度只能是 0。平均时间 O(n + m)，m 为边数。</p>
@@ -117,11 +160,13 @@ def find_judge(n, trust):
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code>key = (min(a, b), max(a, b))
+            <pre><code class="language-python" data-code-language="python">key = (min(a, b), max(a, b))
 total += count[key]
-count[key] += 1</code></pre>
+count[key] += 1</code><code class="language-java" data-code-language="java">Domino key = new Domino(Math.min(a, b), Math.max(a, b));
+total += count.getOrDefault(key, 0);
+count.merge(key, 1, Integer::sum);</code></pre>
             {% call solution() %}
-              <pre><code>from collections import Counter
+              <pre><code class="language-python" data-code-language="python">from collections import Counter
 
 def equivalent_domino_pairs(dominoes):
     count = Counter()
@@ -130,7 +175,19 @@ def equivalent_domino_pairs(dominoes):
         key = (min(a, b), max(a, b))
         total += count[key]
         count[key] += 1
-    return total</code></pre>
+    return total</code><code class="language-java" data-code-language="java">record Domino(int low, int high) {}
+
+int numEquivDominoPairs(int[][] dominoes) {
+    Map&lt;Domino, Integer&gt; count = new HashMap&lt;&gt;();
+    int total = 0;
+    for (int[] domino : dominoes) {
+        int a = domino[0], b = domino[1];
+        Domino key = new Domino(Math.min(a, b), Math.max(a, b));
+        total += count.getOrDefault(key, 0);
+        count.merge(key, 1, Integer::sum);
+    }
+    return total;
+}</code></pre>
             {% endcall %}
             {% call review() %}
               <p>每一对只在后出现的骨牌入场时算一次。对同组 m 张骨牌统一计算，也可用 m(m−1)/2。</p>

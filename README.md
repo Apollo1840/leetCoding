@@ -1,6 +1,6 @@
 # 观解 · Guanjie
 
-观解是一个用图解、交互演示和 Python 代码讲解 LeetCode 常见算法的中文知识库。它按解题方法组织内容，让你在读完一道题后，能认出哪些题可以沿用同一个思路，以及题目条件变了以后，状态或代码要怎么改。
+观解是一个用图解、交互演示和 Python、Java 代码讲解 LeetCode 常见算法的中文知识库。它按解题方法组织内容，让你在读完一道题后，能认出哪些题可以沿用同一个思路，以及题目条件变了以后，状态或代码要怎么改。
 
 [打开观解](https://apollo1840.github.io/leetCoding/) · [浏览 Markdown 笔记](markdown/README.md) · [查看站点维护指南](html/README.md)
 

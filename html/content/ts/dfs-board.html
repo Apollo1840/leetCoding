@@ -8,30 +8,64 @@
     <figcaption>从边界沿着 O 走，走到的格子都能保留</figcaption>
   </figure>
   {% call solution() %}
-  <pre><code class="language-python">def solve(board):
+  <pre><code class="language-python" data-code-language="python">def solve(board):
     if not board or not board[0]:
         return
     rows, cols = len(board), len(board[0])
     stack = []
 
-    def mark(r, c):
+<span data-dfs-code="mark">    def mark(r, c):
         if 0 &lt;= r &lt; rows and 0 &lt;= c &lt; cols and board[r][c] == &quot;O&quot;:
             board[r][c] = &quot;#&quot;
-            stack.append((r, c))
+            stack.append((r, c))</span>
 
-    for r in range(rows):
+<span data-dfs-code="seed">    for r in range(rows):
         mark(r, 0)
         mark(r, cols - 1)
     for c in range(cols):
         mark(0, c)
-        mark(rows - 1, c)
-    while stack:
+        mark(rows - 1, c)</span>
+<span data-dfs-code="walk">    while stack:
         r, c = stack.pop()
         for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-            mark(r + dr, c + dc)
-    for row in board:
+            mark(r + dr, c + dc)</span>
+<span data-dfs-code="finish">    for row in board:
         for c, value in enumerate(row):
-            row[c] = &quot;O&quot; if value == &quot;#&quot; else &quot;X&quot;</code></pre>
+            row[c] = &quot;O&quot; if value == &quot;#&quot; else &quot;X&quot;</span></code><code class="language-java" data-code-language="java">private static final int[][] DIRECTIONS = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
+
+void solve(char[][] board) {
+    if (board.length == 0 || board[0].length == 0) return;
+    int rows = board.length, cols = board[0].length;
+    Deque&lt;int[]&gt; stack = new ArrayDeque&lt;&gt;();
+
+<span data-dfs-code="seed">    for (int r = 0; r &lt; rows; r++) {
+        mark(board, stack, r, 0);
+        mark(board, stack, r, cols - 1);
+    }
+    for (int c = 0; c &lt; cols; c++) {
+        mark(board, stack, 0, c);
+        mark(board, stack, rows - 1, c);
+    }</span>
+<span data-dfs-code="walk">    while (!stack.isEmpty()) {
+        int[] cell = stack.pop();
+        for (int[] d : DIRECTIONS) {
+            mark(board, stack, cell[0] + d[0], cell[1] + d[1]);
+        }
+    }</span>
+<span data-dfs-code="finish">    for (char[] row : board) {
+        for (int c = 0; c &lt; row.length; c++) {
+            row[c] = row[c] == '#' ? 'O' : 'X';
+        }
+    }</span>
+}
+
+<span data-dfs-code="mark">private void mark(char[][] board, Deque&lt;int[]&gt; stack, int r, int c) {
+    if (0 &lt;= r &amp;&amp; r &lt; board.length &amp;&amp; 0 &lt;= c &amp;&amp; c &lt; board[0].length
+            &amp;&amp; board[r][c] == 'O') {
+        board[r][c] = '#';
+        stack.push(new int[] {r, c});
+    }
+}</span></code></pre>
   {% endcall %}
   {% call review() %}<p>只沿上下左右移动。入栈时立即标记，角落格子也只会入栈一次。对 m × n 的棋盘，时间和最坏栈空间均为 O(mn)。</p>{% endcall %}
 {% endcall %}

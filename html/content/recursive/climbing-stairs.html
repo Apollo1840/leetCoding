@@ -36,17 +36,23 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(2, n + 1):
-    dp[i] = dp[i - 1] + dp[i - 2]</code></pre>
+            <pre><code class="language-python" data-code-language="python">for i in range(2, n + 1):
+    dp[i] = dp[i - 1] + dp[i - 2]</code><code class="language-java" data-code-language="java">for (int i = 2; i &lt;= n; i++) dp[i] = dp[i - 1] + dp[i - 2];</code></pre>
 
             {% call solution() %}
-              <pre><code>def climb_stairs(n: int) -&gt; int:
+              <pre><code class="language-python" data-code-language="python">def climb_stairs(n: int) -&gt; int:
     dp = [1] * (n + 1)
 
     for i in range(2, n + 1):
         dp[i] = dp[i - 1] + dp[i - 2]
 
-    return dp[n]</code></pre>
+    return dp[n]</code><code class="language-java" data-code-language="java">int climbStairs(int n) {
+    if (n &lt; 2) return 1;
+    int[] dp = new int[n + 1];
+    dp[0] = dp[1] = 1;
+    for (int i = 2; i &lt;= n; i++) dp[i] = dp[i - 1] + dp[i - 2];
+    return dp[n];
+}</code></pre>
             {% endcall %}
 
             {% call review('climbing-stairs-card-review') %}
@@ -99,17 +105,26 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(2, n + 1):
-    dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2])</code></pre>
+            <pre><code class="language-python" data-code-language="python">for i in range(2, n + 1):
+    dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2])</code><code class="language-java" data-code-language="java">for (int i = 2; i &lt;= n; i++) {
+    dp[i] = Math.min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2]);
+}</code></pre>
             {% call solution() %}
-              <pre><code>def min_cost_climbing_stairs(cost: list[int]) -&gt; int:
+              <pre><code class="language-python" data-code-language="python">def min_cost_climbing_stairs(cost: list[int]) -&gt; int:
     n = len(cost)
     dp = [0] * (n + 1)
 
     for i in range(2, n + 1):
         dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2])
 
-    return dp[n]</code></pre>
+    return dp[n]</code><code class="language-java" data-code-language="java">int minCostClimbingStairs(int[] cost) {
+    int n = cost.length;
+    int[] dp = new int[n + 1];
+    for (int i = 2; i &lt;= n; i++) {
+        dp[i] = Math.min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2]);
+    }
+    return dp[n];
+}</code></pre>
             {% endcall %}
             {% call review('stairs-cost-review') %}
               <p>楼顶在最后一个台阶之后，答案取 <code>dp[len(cost)]</code>。费用发生在出发的位置，因此转移读取 <code>cost[i - 1]</code> 或 <code>cost[i - 2]</code>。</p>
@@ -154,10 +169,12 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code>for i in range(2, n + 1):
-    dp[i] = max(dp[i - 2] + nums[i - 1], dp[i - 1])</code></pre>
+            <pre><code class="language-python" data-code-language="python">for i in range(2, n + 1):
+    dp[i] = max(dp[i - 2] + nums[i - 1], dp[i - 1])</code><code class="language-java" data-code-language="java">for (int i = 2; i &lt;= n; i++) {
+    dp[i] = Math.max(dp[i - 1], dp[i - 2] + nums[i - 1]);
+}</code></pre>
             {% call solution() %}
-              <pre><code>def rob(nums: list[int]) -&gt; int:
+              <pre><code class="language-python" data-code-language="python">def rob(nums: list[int]) -&gt; int:
     n = len(nums)
     if n == 0:
         return 0
@@ -168,7 +185,16 @@
     for i in range(2, n + 1):
         dp[i] = max(dp[i - 2] + nums[i - 1], dp[i - 1])
 
-    return dp[n]</code></pre>
+    return dp[n]</code><code class="language-java" data-code-language="java">int rob(int[] nums) {
+    int n = nums.length;
+    if (n == 0) return 0;
+    int[] dp = new int[n + 1];
+    dp[1] = nums[0];
+    for (int i = 2; i &lt;= n; i++) {
+        dp[i] = Math.max(dp[i - 1], dp[i - 2] + nums[i - 1]);
+    }
+    return dp[n];
+}</code></pre>
             {% endcall %}
             {% call review('stairs-robber-review') %}
               <p>第 <code>i</code> 间房屋对应数组下标 <code>i - 1</code>。每轮只依赖前两个状态，也可以用两个滚动变量保存。</p>

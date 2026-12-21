@@ -35,7 +35,7 @@
     {% endfor %}
   {% endcall %}
   {% call solution() %}
-    <pre><code class="language-python">def next_greater_element(nums1: list[int], nums2: list[int]) -&gt; list[int]:
+    <pre><code class="language-python" data-code-language="python">def next_greater_element(nums1: list[int], nums2: list[int]) -&gt; list[int]:
     stack = []
     next_greater = {}
 
@@ -45,7 +45,21 @@
             next_greater[waiting] = value
         stack.append(value)
 
-    return [next_greater.get(value, -1) for value in nums1]</code></pre>
+    return [next_greater.get(value, -1) for value in nums1]</code><code class="language-java" data-code-language="java">int[] nextGreaterElement(int[] nums1, int[] nums2) {
+    Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
+    Map&lt;Integer, Integer&gt; nextGreater = new HashMap&lt;&gt;();
+    for (int value : nums2) {
+        while (!stack.isEmpty() &amp;&amp; stack.peek() &lt; value) {
+            nextGreater.put(stack.pop(), value);
+        }
+        stack.push(value);
+    }
+    int[] result = new int[nums1.length];
+    for (int i = 0; i &lt; nums1.length; i++) {
+        result[i] = nextGreater.getOrDefault(nums1[i], -1);
+    }
+    return result;
+}</code></pre>
   {% endcall %}
   {% call review() %}
     <p>每个值只入栈一次，最多出栈一次。虽然遇到 5 时会连续出栈，整个扫描的出栈次数仍至多为 <code>len(nums2)</code>。设 <code>m = len(nums1)</code>、<code>n = len(nums2)</code>，平均时间 O(m + n)，辅助空间 O(n)。题目保证元素互不相同，所以字典可以用值作为键。</p>
