@@ -167,3 +167,17 @@
   .bfs-lane { padding-inline: .33rem; }
   .bfs-chip { padding-inline: .25rem; }
 }
+.bfs-topic-illustration { width: min(100%, 30rem); margin: 1rem auto 1.25rem; }
+.bfs-topic-illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+}
+.bfs-topic-illustration figcaption {
+  margin-block-start: .45rem;
+  color: var(--muted);
+  font-size: .85rem;
+  text-align: center;
+}

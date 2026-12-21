@@ -498,6 +498,9 @@ function mountPlayer(player) {
     }, 790);
   });
 
+  window.addEventListener("hashchange", () => {
+    if (player.closest("[data-lesson]").hidden) stop();
+  });
   load();
   new ResizeObserver(() => render(false)).observe(tree);
 }

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="220" viewBox="0 0 480 220">
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#fbfaf7"/>
+      <stop offset="1" stop-color="#f1edf5"/>
+    </linearGradient>
+    <linearGradient id="green" x2="0" y2="1">
+      <stop stop-color="#f3faf5"/>
+      <stop offset="1" stop-color="#cce7d8"/>
+    </linearGradient>
+    <linearGradient id="purple" x2="0" y2="1">
+      <stop stop-color="#fbf7fe"/>
+      <stop offset="1" stop-color="#e2d3ef"/>
+    </linearGradient>
+    <marker id="parent-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="m1 1 6 3-6 3" fill="none" stroke="#7c6e8f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <g id="node">
+      <circle cy="2" r="15" fill="#433954" opacity=".12"/>
+      <circle r="15" stroke="#827490" stroke-opacity=".48"/>
+    </g>
+  </defs>
+  <rect width="480" height="220" rx="16" fill="url(#paper)"/>
+  <rect x="14" y="18" width="180" height="184" rx="13" fill="#fffcf7" stroke="#ddd5e4"/>
+  <rect x="286" y="18" width="180" height="184" rx="13" fill="#fffcf7" stroke="#ddd5e4"/>
+  <rect x="42" y="55" width="52" height="111" rx="24" fill="#edf6ee"/>
+  <rect x="114" y="55" width="52" height="111" rx="24" fill="#f2e9f8"/>
+
+  <g fill="none" stroke="#7c6e8f" stroke-width="2" marker-end="url(#parent-arrow)">
+    <path d="M68 124V96"/>
+    <path d="M140 124V96"/>
+    <path d="m349 110 16-25"/>
+    <path d="m403 110-16-25"/>
+    <path d="M412 161v-18"/>
+  </g>
+  <path d="M213 106h54m-9-7 9 7-9 7" fill="none" stroke="#9075ab" stroke-width="2.6"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g text-anchor="middle" font-family="system-ui, 'Noto Sans CJK SC', sans-serif" fill="#41364e">
+    <text x="104" y="43" font-size="15" font-weight="650">合并前</text>
+    <text x="376" y="43" font-size="15" font-weight="650">合并后</text>
+    <text x="240" y="133" font-family="monospace" font-size="12">union(2, 4)</text>
+    <g font-size="16" font-weight="700">
+      <g transform="translate(68 79)"><use href="#node" fill="url(#green)"/><text y="5">1</text></g>
+      <g transform="translate(68 141)"><use href="#node" fill="url(#green)"/><text y="5">2</text></g>
+      <g transform="translate(140 79)"><use href="#node" fill="url(#purple)"/><text y="5">3</text></g>
+      <g transform="translate(140 141)"><use href="#node" fill="url(#purple)"/><text y="5">4</text></g>
+      <g transform="translate(376 71)"><use href="#node" fill="url(#green)"/><text y="5">1</text></g>
+      <g transform="translate(340 126)"><use href="#node" fill="url(#green)"/><text y="5">2</text></g>
+      <g transform="translate(412 126)"><use href="#node" fill="url(#purple)"/><text y="5">3</text></g>
+      <g transform="translate(412 177)"><use href="#node" fill="url(#purple)"/><text y="5">4</text></g>
+    </g>
+  </g>
+</svg>

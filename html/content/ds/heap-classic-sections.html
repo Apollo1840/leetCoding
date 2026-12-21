@@ -1,0 +1,77 @@
+{% from "problem.html" import problem, solution, review %}
+{% set summary %}<p>堆顶可以是最早释放的资源、最早到达的路径候选，也可以是当前最高的建筑。先明确根表示什么，再确定何时写入、何时丢弃。</p>{% endset %}
+<section id="heap-sections" class="lesson-section" data-toc>
+          <h2>Sections · 先释放，再占用</h2>
+          <p>把区间看成半开区间 <code>[start, end)</code>。按 <code>start</code> 排序，堆用 <code>end</code> 决定最先释放谁。会议的权重是 1 间房，拼车的权重是一组人的人数。<a href="../markdown/special_topics/sections.md">更多区间题型</a></p>
+          {% call problem('253', 'heap-problem-253') %}
+            <p>给定会议区间，计算安排全部会议所需的最少房间数。</p>
+            <p class="problem-example">[0, 3) 和 [3, 6) 首尾相接，只需 1 间会议室。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>按开始时间扫描。最早能空出的房间在堆顶，结束时间不晚于当前开始时间时可以复用。</strong></p>
+          <figure class="pq-demo" data-pq-demo="rooms">
+            <figcaption>同一条时间线 · 对照已分配房间和正在开的会议</figcaption>
+            <noscript><p>一条轨道代表一间房。会议结束时刻等于下一场开始时刻时，房间可以复用。</p></noscript>
+          </figure>
+            <h4>核心代码</h4>
+            <pre><code>if release and release[0] &lt;= start:
+    heapreplace(release, end)
+else:
+    heappush(release, end)</code></pre>
+            {% call solution() %}
+              <pre><code>from heapq import heappush, heapreplace
+
+def min_meeting_rooms(intervals):
+    release = []
+    for start, end in sorted(intervals):
+        if release and release[0] &lt;= start:
+            heapreplace(release, end)
+        else:
+            heappush(release, end)
+    return len(release)</code></pre>
+            {% endcall %}
+
+            {% call review() %}
+              <p>堆里每个条目代表一间已分配房间的可用时刻。此法每次只复用一间，保留别的已空房间仍正确。如果改成清空所有结束的会议，堆的语义是活跃会议，答案须取历史最大堆大小。时间 O(n log n)。</p>
+              <p>也可以把开始和结束时间分别排序，用双指针按时间扫描。开始一场加 1，结束一场减 1，同一时刻先减后加。计数的峰值就是最少房间数。<a href="2-pointers.html#pointer-253">查看双指针演示与代码</a></p>
+            {% endcall %}
+          {% endcall %}
+          {% call problem('1094', 'heap-problem-1094') %}
+            <p>每组 passengers 人从 start 上车、在 end 下车，判断是否超过容量。</p>
+            <p class="problem-example">两名乘客从 1 坐到 5，另三名从 3 坐到 7，容量 4 无法满足。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>堆存 (下车点, 人数)。来到上车点，先释放所有已结束的行程，再把这一组加进去。</strong></p>
+          <figure class="pq-demo" data-pq-demo="carpool">
+            <figcaption>车辆容量 · 一整组人先下车，车座再接下一组</figcaption>
+            <noscript><p>同站下车的人先离开。车内人数是当前活动区间的权重之和。</p></noscript>
+          </figure>
+            <h4>核心代码</h4>
+            <pre><code>while dropoffs and dropoffs[0][0] &lt;= start:
+    _, leaving = heappop(dropoffs)
+    onboard -= leaving
+heappush(dropoffs, (end, passengers))
+onboard += passengers</code></pre>
+            {% call solution() %}
+              <pre><code>from heapq import heappop, heappush
+
+def car_pooling(trips, capacity):
+    dropoffs, onboard = [], 0
+    for passengers, start, end in sorted(trips, key=lambda trip: trip[1]):
+        while dropoffs and dropoffs[0][0] &lt;= start:
+            _, leaving = heappop(dropoffs)
+            onboard -= leaving
+        heappush(dropoffs, (end, passengers))
+        onboard += passengers
+        if onboard &gt; capacity:
+            return False
+    return True</code></pre>
+            {% endcall %}
+
+            {% call review() %}
+              <p>每段是带权区间 [start, end)，同位置先下后上。把 p 人拆成 p 段等价于会议室问题，但一张 (end, p) 就能保存全部权重，避免按乘客数扩张。时间 O(n log n)。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+
+        <footer class="source hash-sources">
+          <a href="../markdown/DS_priority_queue.md">查看 Markdown 原笔记</a>
+        </footer>

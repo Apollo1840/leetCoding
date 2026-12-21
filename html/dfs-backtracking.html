@@ -4,13 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>互动教程 · TS · 观解 · Guanjie</title>
+  <title>回溯方法与基础代码 · TS · 观解 · Guanjie</title>
   <meta name="description" content="用决策树、动态路径和八道经典题学习 DFS 回溯。">
   <link rel="stylesheet" href="lantai/static/lantai.css?v=7b620925d116">
   <link rel="stylesheet" href="assets/css/problem-card.css?v=b926d1d37698">
   <link rel="stylesheet" href="assets/css/dfs-backtracking.css?v=63f8e5f7c370">
   <script src="lantai/static/lantai.js?v=c9987e027575" defer></script>
-  <script src="assets/js/dfs-backtracking.js?v=75c2767dce3d" defer></script>
+  <script src="assets/js/dfs-backtracking.js?v=4e7fe71d265a" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -36,42 +36,61 @@
         <details class="tree">
           <summary><a href="ts.html#bfs"><span class="tree-index">1</span> BFS 广度优先搜索</a></summary>
           <div class="tree-children">
-            <a class="tree-link" href="ts.html#bfs" data-chapter-link><span class="tree-index">1.1</span> 概念与基础代码</a>
-            <a class="tree-link" href="ts.html#bfs-methodology" data-chapter-link><span class="tree-index">1.2</span> Methodology</a>
-            <a class="tree-link" href="ts.html#bfs-classic" data-chapter-link><span class="tree-index">1.3</span> Classic</a>
+            <a class="tree-link" href="ts.html#bfs" data-chapter-link>综述</a>
+            <a class="tree-link" href="ts.html#bfs-methodology" data-chapter-link><span class="tree-index">1.1</span> Methodology</a>
+            <a class="tree-link" href="ts.html#bfs-classic" data-chapter-link><span class="tree-index">1.2</span> Classic</a>
           </div>
         </details>
-        <a class="tree-link" href="ts.html#dfs" data-chapter-link><span class="tree-index">2</span> 深度优先搜索</a>
+        <details class="tree">
+          <summary><a href="ts.html#dfs"><span class="tree-index">2</span> DFS 深度优先搜索</a></summary>
+          <div class="tree-children">
+            <a class="tree-link" href="ts.html#dfs" data-chapter-link>综述</a>
+            <a class="tree-link" href="ts.html#dfs-methodology" data-chapter-link><span class="tree-index">2.1</span> Methodology</a>
+            <a class="tree-link" href="ts.html#dfs-classic" data-chapter-link><span class="tree-index">2.2</span> Classic</a>
+          </div>
+        </details>
         <details class="tree">
           <summary><a href="ts.html#backtracking"><span class="tree-index">3</span> DFS 回溯</a></summary>
           <div class="tree-children">
-            <a class="tree-link" href="ts.html#backtracking" data-chapter-link><span class="tree-index">3.1</span> 综述</a>
-            <a class="tree-link" href="dfs-backtracking.html#backtracking-tutorial" data-chapter-link><span class="tree-index">3.2</span> 互动教程</a>
+            <a class="tree-link" href="ts.html#backtracking" data-chapter-link>综述</a>
+            <a class="tree-link" href="dfs-backtracking.html#backtracking-tutorial" data-chapter-link><span class="tree-index">3.1</span> Methodology</a>
+            <a class="tree-link" href="dfs-backtracking.html#backtracking-classic" data-chapter-link><span class="tree-index">3.2</span> Classic</a>
           </div>
         </details>
       </nav>
     </aside>
     <aside class="page-toc">
-      <nav data-lesson-toc="backtracking-tutorial" aria-label="互动教程 目录">
+      <nav data-lesson-toc="backtracking-tutorial" aria-label="回溯方法与基础代码 目录">
         <p>本页目录</p>
         <a href="#concept">概念介绍</a>
         <a href="#method">方法介绍</a>
-        <a href="#classic">经典重复题型</a>
-        <a href="#problem-17">Phone Letters · 电话号码的字母组合</a>
+      </nav>
+      <nav data-lesson-toc="bt-array" aria-label="On Array 目录">
+        <p>本页目录</p>
+        <a href="#classic">数组与字符串</a>
+        <a href="#problem-17">Phone Letters · 按键字母</a>
         <a href="#problem-78">Subsets · 子集</a>
         <a href="#problem-46">Permutations · 全排列</a>
-        <a href="#problem-90">Subsets II · 子集 II</a>
-        <a href="#problem-131">Palindrome Partitioning · 分割回文串</a>
+        <a href="#problem-90">Subsets II · 去重子集</a>
+        <a href="#problem-131">Palindrome Partitioning · 回文分割</a>
+        <a href="#problem-126">Word Ladder II · 单词接龙</a>
+      </nav>
+      <nav data-lesson-toc="bt-grid" aria-label="On Grid 目录">
+        <p>本页目录</p>
+        <a href="#bt-grid-search">网格搜索</a>
         <a href="#problem-79">Word Search · 单词搜索</a>
-        <a href="#problem-797">All Paths · 所有可能的路径</a>
-        <a href="#problem-126">Word Ladder II · 单词接龙 II</a>
+      </nav>
+      <nav data-lesson-toc="bt-graph" aria-label="On Graph 目录">
+        <p>本页目录</p>
+        <a href="#bt-graph-search">图上的路径</a>
+        <a href="#problem-797">All Paths · 全部路径</a>
       </nav>
     </aside>
     <main class="document" data-lesson-title="TS" data-site-title="观解 · Guanjie">
       <article id="backtracking-tutorial" data-lesson class="bt-lesson">
         <header class="chapter">
           <p class="chapter-path">TS / DFS 回溯</p>
-          <h1>互动教程</h1>
+          <h1>回溯方法与基础代码</h1>
           <p>沿着一组选择走到底，再恢复状态，试下一组选择。</p>
         </header>
         <noscript><p>开启 JavaScript 后可播放演示，讲解和 Python 代码可直接阅读。</p></noscript>
@@ -146,12 +165,26 @@
         </figure>
           <p class="note">一般先估计候选树的规模，再计入剪枝、状态复制和保存输出的成本。排列有 n! 个完整结果，子集有 2ⁿ 个；递归栈随最大深度增长。</p>
         </section>
+        <footer class="source"><a href="#classic">进入经典题型</a> · <a href="../markdown/TS_dfs_backtracking.md">查看 Markdown 原笔记</a></footer>
+
+      </article>
+      <nav class="badges" id="backtracking-classic" data-lesson-topics aria-label="Classic 专题">
+        <a href="dfs-backtracking.html#bt-array">On Array</a>
+        <a href="dfs-backtracking.html#bt-grid">On Grid</a>
+        <a href="dfs-backtracking.html#bt-graph">On Graph</a>
+      </nav>
+      <article id="bt-array" data-lesson class="bt-lesson" data-lesson-group="backtracking-classic">
+        <header class="chapter">
+          <p class="chapter-path">TS / DFS 回溯 / Classic</p>
+          <h1>On Array</h1>
+          <p>用下标、已用集合或剩余字符串表示下一层可选的资源。比较每道题进入分支时改了什么，返回时又恢复了什么。</p>
+        </header>
         <section id="classic" class="lesson-section" data-toc>
-          <h2>经典重复题型</h2>
-          <nav class="badges" data-local-links aria-label="快速跳转至例题"><a href="#problem-17">Phone Letters · 电话号码的字母组合</a><a href="#problem-78">Subsets · 子集</a><a href="#problem-46">Permutations · 全排列</a><a href="#problem-90">Subsets II · 子集 II</a><a href="#problem-131">Palindrome Partitioning · 分割回文串</a><a href="#problem-79">Word Search · 单词搜索</a><a href="#problem-797">All Paths · 所有可能的路径</a><a href="#problem-126">Word Ladder II · 单词接龙 II</a></nav>
+          <h2>数组与字符串</h2>
+          <nav class="badges" data-local-links aria-label="快速跳转至例题"><a href="#problem-17">Phone Letters · 按键字母</a><a href="#problem-78">Subsets · 子集</a><a href="#problem-46">Permutations · 全排列</a><a href="#problem-90">Subsets II · 去重子集</a><a href="#problem-131">Palindrome Partitioning · 回文分割</a><a href="#problem-126">Word Ladder II · 单词接龙</a></nav>
 <section id="problem-17" class="problem-card bt-case" aria-labelledby="problem-17-title" data-toc>
   <header class="problem-card-header">
-    <h3 id="problem-17-title"><span lang="en">Phone Letters</span> · 电话号码的字母组合</h3>
+    <h3 id="problem-17-title"><span lang="en">Phone Letters</span> · 按键字母</h3>
     <a href="https://leetcode.com/problems/letter-combinations-of-a-phone-number/">LeetCode 17</a>
   </header>
           <p class="problem-example">输入 "2"，得到 ["a", "b", "c"]。</p>
@@ -341,7 +374,7 @@ def letter_combinations(digits, copy_path=False):
 </section>
 <section id="problem-90" class="problem-card bt-case" aria-labelledby="problem-90-title" data-toc>
   <header class="problem-card-header">
-    <h3 id="problem-90-title"><span lang="en">Subsets II</span> · 子集 II</h3>
+    <h3 id="problem-90-title"><span lang="en">Subsets II</span> · 去重子集</h3>
     <a href="https://leetcode.com/problems/subsets-ii/">LeetCode 90</a>
   </header>
           <p class="problem-example">[1, 1] 只有 []、[1]、[1, 1] 三个不同子集。</p>
@@ -412,7 +445,7 @@ def letter_combinations(digits, copy_path=False):
 </section>
 <section id="problem-131" class="problem-card bt-case" aria-labelledby="problem-131-title" data-toc>
   <header class="problem-card-header">
-    <h3 id="problem-131-title"><span lang="en">Palindrome Partitioning</span> · 分割回文串</h3>
+    <h3 id="problem-131-title"><span lang="en">Palindrome Partitioning</span> · 回文分割</h3>
     <a href="https://leetcode.com/problems/palindrome-partitioning/">LeetCode 131</a>
   </header>
           <p class="problem-example">"aab" 有两种回文切法，a | a | b 和 aa | b。</p>
@@ -475,131 +508,9 @@ def letter_combinations(digits, copy_path=False):
 </aside>
 
 </section>
-<section id="problem-79" class="problem-card bt-case" aria-labelledby="problem-79-title" data-toc>
-  <header class="problem-card-header">
-    <h3 id="problem-79-title"><span lang="en">Word Search</span> · 单词搜索</h3>
-    <a href="https://leetcode.com/problems/word-search/">LeetCode 79</a>
-  </header>
-          <p class="problem-example">网格的两行分别为 AB 和 CD，可以沿右、下找到 ABD。</p>
-          <h4>核心思路</h4>
-          <p class="problem-callout"><strong>网格资源与布尔短路</strong></p>
-          <p>格子只在当前路径上被禁用。<code>ABCCED</code> 能匹配，<code>ABCB</code> 需要重复使用格子才可能完成。观察 <code>True</code> 如何逐层传回，以及棋盘如何恢复。越界方向直接排除，演示会停在棋盘内的失败候选。</p>
-          <figure class="bt-player" data-demo="79">
-          <figcaption>右 → 下 → 左 → 上 · # 表示当前路径已占用</figcaption>
-          <div class="bt-controls">
-            <button type="button" data-play aria-pressed="false">播放</button>
-            <button type="button" data-prev aria-label="上一步">← <span>上一步</span></button>
-            <button type="button" data-next aria-label="下一步"><span>下一步</span> →</button>
-            <label>模式 <select aria-label="演示选项"><option value="0">默认</option></select></label>
-          </div>
-          <div class="bt-timeline">
-            <input type="range" min="0" value="0" aria-label="演示进度">
-            <output class="bt-readout" aria-live="off"></output>
-          </div>
-          <div class="bt-event"><span class="bt-stage"></span><span class="bt-status" aria-live="polite"></span></div>
-          <div class="bt-input"></div>
-          <div class="bt-tree" tabindex="0" aria-label="可横向滚动的决策树"></div>
-          <dl class="bt-state">
-            <div><dt>当前路径</dt><dd data-path></dd></div>
-            <div><dt data-resource-label>可用资源</dt><dd data-resource></dd></div>
-            <div><dt data-result-label>已收集</dt><dd data-results></dd></div>
-          </dl>
-          <details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code"><code><span data-line="scan skip">检查坐标、占用状态和字符是否匹配</span><span data-line="use">board[r][c] = &#x27;#&#x27;  # use resource</span><span data-line="complete">到达最后一个字符，或某个邻居成功</span><span data-line="free">board[r][c] = saved  # free resource</span><span data-line="free done">return found</span></code></pre></details>
-        </figure>
-          <details class="bt-python problem-card-details"><summary>完整代码 · Python · 原地标记，返回前恢复</summary><p>也可以像原笔记一样传 <code>word[1:]</code>，并在确认最后一个字符匹配时直接返回；那一层还没有修改棋盘。其他层仍须先恢复再返回。<code>#</code> 要选在输入字母表之外。</p><pre><code>def exist(board, word):
-    if not word:
-        return True
-    if not board or not board[0]:
-        return False
-    rows, cols = len(board), len(board[0])
-    directions = ((0, 1), (1, 0), (0, -1), (-1, 0))
-
-    def isComplete(i):
-        return i + 1 == len(word)
-
-    def dfs(r, c, i):
-        if not (0 &lt;= r &lt; rows and 0 &lt;= c &lt; cols):
-            return False
-        if board[r][c] == &quot;#&quot; or board[r][c] != word[i]:
-            return False
-
-        saved = board[r][c]
-        board[r][c] = &quot;#&quot;  # use resource
-        found = isComplete(i) or any(
-            dfs(r + dr, c + dc, i + 1) for dr, dc in directions
-        )
-        board[r][c] = saved  # free resource
-        return found
-
-    return any(
-        dfs(r, c, 0) for r in range(rows) for c in range(cols)
-        if board[r][c] == word[0]
-    )</code></pre></details>
-<aside class="problem-card-review">
-  <h4>评述</h4>
-<p>当前路径用过的格子在回退时要恢复，其他起点才能再次使用该格。</p>
-</aside>
-
-</section>
-<section id="problem-797" class="problem-card bt-case" aria-labelledby="problem-797-title" data-toc>
-  <header class="problem-card-header">
-    <h3 id="problem-797-title"><span lang="en">All Paths</span> · 所有可能的路径</h3>
-    <a href="https://leetcode.com/problems/all-paths-from-source-to-target/">LeetCode 797</a>
-  </header>
-          <p class="problem-example">图 0 → 1 → 3 和 0 → 2 → 3 共有两条从 0 到 3 的路径。</p>
-          <h4>核心思路</h4>
-          <p class="problem-callout"><strong>枚举 DAG 中的路径</strong></p>
-          <p>同一个图顶点 3 在决策树里出现两次，分别代表两条不同路径。DAG 没有环；若换成含环图并要求简单路径，应在当前路径上占用和释放顶点。</p>
-          <figure class="bt-player" data-demo="797">
-          <figcaption>graph = [[1, 2], [3], [3], []] · 终点是 n − 1</figcaption>
-          <div class="bt-controls">
-            <button type="button" data-play aria-pressed="false">播放</button>
-            <button type="button" data-prev aria-label="上一步">← <span>上一步</span></button>
-            <button type="button" data-next aria-label="下一步"><span>下一步</span> →</button>
-            <label>模式 <select aria-label="演示选项"><option value="0">默认</option></select></label>
-          </div>
-          <div class="bt-timeline">
-            <input type="range" min="0" value="0" aria-label="演示进度">
-            <output class="bt-readout" aria-live="off"></output>
-          </div>
-          <div class="bt-event"><span class="bt-stage"></span><span class="bt-status" aria-live="polite"></span></div>
-          <div class="bt-input"></div>
-          <div class="bt-tree" tabindex="0" aria-label="可横向滚动的决策树"></div>
-          <dl class="bt-state">
-            <div><dt>当前路径</dt><dd data-path></dd></div>
-            <div><dt data-resource-label>可用资源</dt><dd data-resource></dd></div>
-            <div><dt data-result-label>已收集</dt><dd data-results></dd></div>
-          </dl>
-          <details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code"><code><span data-line="scan">dfs(0)</span><span data-line="use">for next_node in graph[node]: 加入节点并递归</span><span data-line="complete">if node == len(graph) - 1: 收集路径副本</span><span data-line="free">path.pop()</span></code></pre></details>
-        </figure>
-          <details class="bt-python problem-card-details"><summary>完整代码 · Python · 沿邻接表枚举</summary><pre><code>def all_paths_source_target(graph):
-    result = []
-    path = [0]
-    target = len(graph) - 1
-
-    def isComplete(node):
-        return node == target
-
-    def dfs(node):
-        if isComplete(node):
-            result.append(path[:])
-            return
-        for next_node in graph[node]:
-            path.append(next_node)  # use resource
-            dfs(next_node)
-            path.pop()  # free resource
-
-    dfs(0)
-    return result</code></pre></details>
-<aside class="problem-card-review">
-  <h4>评述</h4>
-<p>题设保证有向无环，因此可以沿边直接枚举。不同路径可以经过同一节点，全局去重会漏解。</p>
-</aside>
-
-</section>
 <section id="problem-126" class="problem-card bt-case" aria-labelledby="problem-126-title" data-toc>
   <header class="problem-card-header">
-    <h3 id="problem-126-title"><span lang="en">Word Ladder II</span> · 单词接龙 II</h3>
+    <h3 id="problem-126-title"><span lang="en">Word Ladder II</span> · 单词接龙</h3>
     <a href="https://leetcode.com/problems/word-ladder-ii/">LeetCode 126</a>
   </header>
           <p class="problem-example">从 hit 到 cog，若词表只有 hot、dot、dog、cog，最短路径依次经过这四个词。</p>
@@ -685,6 +596,152 @@ def find_ladders(begin, end, word_list, reverse=True):
 <aside class="problem-card-review">
   <h4>评述</h4>
 <p>同一层可能有多个前驱到达同一个词。保留所有最短前驱，才能枚举全部最短路径。</p>
+</aside>
+
+</section>
+          <p class="note bt-sources">参考 <a href="../markdown/TS_dfs_backtracking.md">DFS Backtracking 原笔记</a></p>
+        </section>
+
+      </article>
+      <article id="bt-grid" data-lesson class="bt-lesson" data-lesson-group="backtracking-classic">
+        <header class="chapter">
+          <p class="chapter-path">TS / DFS 回溯 / Classic</p>
+          <h1>On Grid</h1>
+          <p>沿上下左右四个方向匹配单词。当前路径占用的格子在返回后可以再次使用。</p>
+        </header>
+        <section id="bt-grid-search" class="lesson-section" data-toc>
+          <h2>网格搜索</h2>
+<section id="problem-79" class="problem-card bt-case" aria-labelledby="problem-79-title" data-toc>
+  <header class="problem-card-header">
+    <h3 id="problem-79-title"><span lang="en">Word Search</span> · 单词搜索</h3>
+    <a href="https://leetcode.com/problems/word-search/">LeetCode 79</a>
+  </header>
+          <p class="problem-example">网格的两行分别为 AB 和 CD，可以沿右、下找到 ABD。</p>
+          <h4>核心思路</h4>
+          <p class="problem-callout"><strong>网格资源与布尔短路</strong></p>
+          <p>格子只在当前路径上被禁用。<code>ABCCED</code> 能匹配，<code>ABCB</code> 需要重复使用格子才可能完成。观察 <code>True</code> 如何逐层传回，以及棋盘如何恢复。越界方向直接排除，演示会停在棋盘内的失败候选。</p>
+          <figure class="bt-player" data-demo="79">
+          <figcaption>右 → 下 → 左 → 上 · # 表示当前路径已占用</figcaption>
+          <div class="bt-controls">
+            <button type="button" data-play aria-pressed="false">播放</button>
+            <button type="button" data-prev aria-label="上一步">← <span>上一步</span></button>
+            <button type="button" data-next aria-label="下一步"><span>下一步</span> →</button>
+            <label>模式 <select aria-label="演示选项"><option value="0">默认</option></select></label>
+          </div>
+          <div class="bt-timeline">
+            <input type="range" min="0" value="0" aria-label="演示进度">
+            <output class="bt-readout" aria-live="off"></output>
+          </div>
+          <div class="bt-event"><span class="bt-stage"></span><span class="bt-status" aria-live="polite"></span></div>
+          <div class="bt-input"></div>
+          <div class="bt-tree" tabindex="0" aria-label="可横向滚动的决策树"></div>
+          <dl class="bt-state">
+            <div><dt>当前路径</dt><dd data-path></dd></div>
+            <div><dt data-resource-label>可用资源</dt><dd data-resource></dd></div>
+            <div><dt data-result-label>已收集</dt><dd data-results></dd></div>
+          </dl>
+          <details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code"><code><span data-line="scan skip">检查坐标、占用状态和字符是否匹配</span><span data-line="use">board[r][c] = &#x27;#&#x27;  # use resource</span><span data-line="complete">到达最后一个字符，或某个邻居成功</span><span data-line="free">board[r][c] = saved  # free resource</span><span data-line="free done">return found</span></code></pre></details>
+        </figure>
+          <details class="bt-python problem-card-details"><summary>完整代码 · Python · 原地标记，返回前恢复</summary><p>也可以像原笔记一样传 <code>word[1:]</code>，并在确认最后一个字符匹配时直接返回；那一层还没有修改棋盘。其他层仍须先恢复再返回。<code>#</code> 要选在输入字母表之外。</p><pre><code>def exist(board, word):
+    if not word:
+        return True
+    if not board or not board[0]:
+        return False
+    rows, cols = len(board), len(board[0])
+    directions = ((0, 1), (1, 0), (0, -1), (-1, 0))
+
+    def isComplete(i):
+        return i + 1 == len(word)
+
+    def dfs(r, c, i):
+        if not (0 &lt;= r &lt; rows and 0 &lt;= c &lt; cols):
+            return False
+        if board[r][c] == &quot;#&quot; or board[r][c] != word[i]:
+            return False
+
+        saved = board[r][c]
+        board[r][c] = &quot;#&quot;  # use resource
+        found = isComplete(i) or any(
+            dfs(r + dr, c + dc, i + 1) for dr, dc in directions
+        )
+        board[r][c] = saved  # free resource
+        return found
+
+    return any(
+        dfs(r, c, 0) for r in range(rows) for c in range(cols)
+        if board[r][c] == word[0]
+    )</code></pre></details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>当前路径用过的格子在回退时要恢复，其他起点才能再次使用该格。</p>
+</aside>
+
+</section>
+          <p class="note bt-sources">参考 <a href="../markdown/TS_dfs_backtracking.md">DFS Backtracking 原笔记</a></p>
+        </section>
+
+      </article>
+      <article id="bt-graph" data-lesson class="bt-lesson" data-lesson-group="backtracking-classic">
+        <header class="chapter">
+          <p class="chapter-path">TS / DFS 回溯 / Classic</p>
+          <h1>On Graph</h1>
+          <p>把当前节点的邻接表当作候选列表。不同路径可以经过同一个节点，因此每条路径都要单独保存。</p>
+        </header>
+        <section id="bt-graph-search" class="lesson-section" data-toc>
+          <h2>图上的路径</h2>
+<section id="problem-797" class="problem-card bt-case" aria-labelledby="problem-797-title" data-toc>
+  <header class="problem-card-header">
+    <h3 id="problem-797-title"><span lang="en">All Paths</span> · 全部路径</h3>
+    <a href="https://leetcode.com/problems/all-paths-from-source-to-target/">LeetCode 797</a>
+  </header>
+          <p class="problem-example">图 0 → 1 → 3 和 0 → 2 → 3 共有两条从 0 到 3 的路径。</p>
+          <h4>核心思路</h4>
+          <p class="problem-callout"><strong>枚举 DAG 中的路径</strong></p>
+          <p>同一个图顶点 3 在决策树里出现两次，分别代表两条不同路径。DAG 没有环；若换成含环图并要求简单路径，应在当前路径上占用和释放顶点。</p>
+          <figure class="bt-player" data-demo="797">
+          <figcaption>graph = [[1, 2], [3], [3], []] · 终点是 n − 1</figcaption>
+          <div class="bt-controls">
+            <button type="button" data-play aria-pressed="false">播放</button>
+            <button type="button" data-prev aria-label="上一步">← <span>上一步</span></button>
+            <button type="button" data-next aria-label="下一步"><span>下一步</span> →</button>
+            <label>模式 <select aria-label="演示选项"><option value="0">默认</option></select></label>
+          </div>
+          <div class="bt-timeline">
+            <input type="range" min="0" value="0" aria-label="演示进度">
+            <output class="bt-readout" aria-live="off"></output>
+          </div>
+          <div class="bt-event"><span class="bt-stage"></span><span class="bt-status" aria-live="polite"></span></div>
+          <div class="bt-input"></div>
+          <div class="bt-tree" tabindex="0" aria-label="可横向滚动的决策树"></div>
+          <dl class="bt-state">
+            <div><dt>当前路径</dt><dd data-path></dd></div>
+            <div><dt data-resource-label>可用资源</dt><dd data-resource></dd></div>
+            <div><dt data-result-label>已收集</dt><dd data-results></dd></div>
+          </dl>
+          <details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code"><code><span data-line="scan">dfs(0)</span><span data-line="use">for next_node in graph[node]: 加入节点并递归</span><span data-line="complete">if node == len(graph) - 1: 收集路径副本</span><span data-line="free">path.pop()</span></code></pre></details>
+        </figure>
+          <details class="bt-python problem-card-details"><summary>完整代码 · Python · 沿邻接表枚举</summary><pre><code>def all_paths_source_target(graph):
+    result = []
+    path = [0]
+    target = len(graph) - 1
+
+    def isComplete(node):
+        return node == target
+
+    def dfs(node):
+        if isComplete(node):
+            result.append(path[:])
+            return
+        for next_node in graph[node]:
+            path.append(next_node)  # use resource
+            dfs(next_node)
+            path.pop()  # free resource
+
+    dfs(0)
+    return result</code></pre></details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>题设保证有向无环，因此可以沿边直接枚举。不同路径可以经过同一节点，全局去重会漏解。</p>
 </aside>
 
 </section>

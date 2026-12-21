@@ -1,75 +1,77 @@
-{% set summary %}<p>优先队列让优先级最高的项目先出队。二叉堆只维护父子之间的次序，就能随时交出当前最小值或最大值。</p>{% endset %}
+{% set summary %}<p>解法需要反复从一组候选里取出当前最小值或最大值时，可以用优先队列。候选加入或取出后，堆顶会更新为新的极值。</p>{% endset %}
 <section id="heap-overview" class="lesson-section" data-toc>
-          <h2>堆顶为什么是最小值</h2>
-          <p>普通队列按进入顺序取出。优先队列按优先级取出。这里用的二叉最小堆按层从左到右填满，每个父节点都不大于自己的孩子。因此沿任意路径向下都不会变小，根自然是全局最小值。</p>
-          <p>用同一个数组存这棵树。下标 <code>i</code> 的孩子在 <code>2*i+1</code> 和 <code>2*i+2</code>，非根节点的父亲在 <code>(i-1)//2</code>。左右子树之间可以交错，数组里的元素也无需全部有序。</p>
-          <figure class="pq-demo" data-pq-demo="heap">
-            <figcaption>追踪一个值 · 看它怎样沿父子边移动</figcaption>
-            <noscript><p>上浮时同父亲比较，下沉时先选较小的孩子。数组下标与树中位置一一对应。</p></noscript>
-          </figure>
-          <p>插入时先放在数组尾部，再向上修复。弹出时先保存根，把末尾元素补到根，再和较小的孩子比较并下沉。建堆从最后一个有孩子的节点开始，向前逐个下沉。</p>
-        </section>
-
-        <section id="heap-python" class="lesson-section" data-toc>
-          <h2>Python heapq 基础代码</h2>
-          <pre><code>from heapq import heapify, heappop, heappush
-
-heap = [3, 2, 5, 1]
-heapify(heap)          # 原地建堆
-heappush(heap, 0)
-print(heap[0])         # 0，查看堆顶
-print(heappop(heap))   # 0，弹出并修复
-print(heap[0])         # 1</code></pre>
-          <div class="pq-table-wrap" role="region" aria-label="二叉堆常用操作" tabindex="0">
-            <table class="pq-table">
-              <caption>二叉堆常用操作</caption>
-              <thead><tr><th scope="col">操作</th><th scope="col">时间</th><th scope="col">含义</th></tr></thead>
-              <tbody>
-                <tr><td><code>heapify(h)</code></td><td><code>O(n)</code></td><td>原地建堆。多数节点靠近底层，可以下沉的高度很小。</td></tr>
-                <tr><td><code>h[0]</code></td><td><code>O(1)</code></td><td>读非空堆的根。</td></tr>
-                <tr><td><code>heappush(h, item)</code></td><td><code>O(log n)</code></td><td>末尾加入，沿父链上浮。</td></tr>
-                <tr><td><code>heappop(h)</code></td><td><code>O(log n)</code></td><td>弹出根，修复父子顺序。</td></tr>
-                <tr><td><code>heapreplace(h, item)</code></td><td><code>O(log n)</code></td><td>非空堆先弹根再插入，适合先比较后决定替换。</td></tr>
-                <tr><td><code>heappushpop(h, item)</code></td><td><code>O(log n)</code></td><td>先考虑新值再弹出较小者，可用于保留较大的候选。</td></tr>
-              </tbody>
-            </table>
-          </div><p><a href="https://docs.python.org/3/library/heapq.html">Python heapq 文档</a></p>
-        </section>
-
-        <section id="heap-tuples" class="lesson-section" data-toc>
-          <h2>先决定比较键，再装业务信息</h2>
-          <p>Python 比较元组时从左到右。<code>(value, index)</code> 先比值，同值时用下标打破平局。<code>(-freq, char)</code> 让高频字符先出堆；同频时，字符按字典序比较。对不可比较的业务对象，可使用 <code>(priority, sequence, item)</code>，用唯一的入队序号打破平局。</p>
-          <figure class="pq-demo" data-pq-demo="tuple">
-            <figcaption>比较器 · 切换优先级，看哪张票获得堆顶</figcaption>
-            <noscript><p>频次最高先取可使用 (-freq, char)。数值最小先取可使用 (value, index)。</p></noscript>
-          </figure>
-          <pre><code>from collections import Counter
-from heapq import heapify, heappop
-
-by_frequency = [(-freq, char) for char, freq in Counter("baabccc").items()]
-heapify(by_frequency)
-assert heappop(by_frequency) == (-3, "c")
-assert heappop(by_frequency) == (-2, "a")  # 同频先比较字符
-
-by_value = [(value, i) for i, value in enumerate([4, 1, 1])]
-heapify(by_value)
-assert heappop(by_value) == (1, 1)</code></pre>
+          <h2>什么时候用优先队列</h2>
+          <p>先看取出一个候选后，下一步还要不要从剩余候选里继续挑最小或最大。比如合并 <code>k</code> 条有序链表，每次取出当前最小的链表头，再补入这条链表的下一个节点。每轮扫描所有链表头要花 <code>O(k)</code>。用最小堆维护这些候选，每轮弹出和补入各花 <code>O(log k)</code>，堆中最多保留 <code>k</code> 个候选。</p>
+          <p>每次优先取小的，就用<strong>最小堆</strong>。每次优先取大的，就用<strong>最大堆</strong>。查看堆顶只花 <code>O(1)</code>，插入和弹出的成本取决于当前堆的大小。</p>
         </section>
 
         <section id="heap-patterns" class="lesson-section" data-toc>
-          <h2>先看候选从哪里来</h2>
+          <h2>优先队列的典型用法</h2>
           <nav class="standard-map" aria-label="优先队列学习路线">
-            <a href="#heap-all-in"><strong>全量入堆</strong><span>候选已齐，依次取出前几名。</span><code>heapify → pop</code></a>
+            <a href="#heap-all-in"><strong>全量入堆</strong><span>候选一开始就齐了。一次建堆，再按优先级取出所需的候选。</span><code>heapify → pop</code></a>
             <a href="#heap-replace"><strong>取出并回填</strong><span>处理当前极值后产生新候选。</span><code>pop → process → push</code></a>
-            <a href="#heap-deferred"><strong>延迟回填</strong><span>刚取出的候选要等到再次可用。</span><code>pop → wait → push</code></a>
-            <a href="#heap-top-k"><strong>固定容量 Top K</strong><span>候选依次到来，堆顶是淘汰门槛。</span><code>peek → replace</code></a>
-            <a href="#heap-frontier"><strong>有序前沿</strong><span>只留每一路下一位候选。</span><code>pop → advance</code></a>
-            <a href="#heap-classic"><strong>Classic</strong><span>区间按释放时间，图按累计代价或状态优先级。</span></a>
+            <a href="#heap-deferred"><strong>延迟回填</strong><span>取出的候选暂时不可用，等满足条件后再放回堆。</span><code>pop → wait → push</code></a>
+            <a href="#heap-top-k"><strong>固定容量 Top K</strong><span>只保留最大的 K 个值，用最小堆的堆顶当作淘汰门槛。</span><code>peek → replace</code></a>
+            <a href="#heap-frontier"><strong>有序前沿</strong><span>合并多路有序数据时，堆里只放每一路的下一位候选。</span><code>pop → advance</code></a>
           </nav>
         </section>
 
-        <footer class="source hash-sources">
-          <a href="../markdown/DS_priority_queue.md">查看 Markdown 原笔记</a>
-          <a href="https://chatgpt.com/share/6b19368f-d9cc-83eb-9090-032b4fced511">查看共享讲解</a>
+        <section id="heap-python" class="lesson-section" data-toc>
+          <h2>代码基础写法</h2>
+          <fieldset class="code-language-picker">
+            <legend>代码语言</legend>
+            <label><input type="radio" name="heap-code-language" value="python" checked>Python</label>
+            <label><input type="radio" name="heap-code-language" value="java">Java</label>
+          </fieldset>
+          <div data-code-language="python">
+            <h3>初始化与建堆</h3>
+            <pre><code class="language-python">from heapq import heapify, heappop, heappush
 
-        </footer>
+heap = []                     # 初始化空堆
+heap = [3, 2, 5, 1]
+heapify(heap)                 # 原地建最小堆，O(n)</code></pre>
+            <h3>入堆、判空、查看和弹出堆顶</h3>
+            <pre><code class="language-python">heappush(heap, 0)             # 入堆
+is_empty = not heap           # 判空
+top = heap[0] if heap else None
+smallest = heappop(heap) if heap else None</code></pre>
+            <h3>取最大值与自定义优先级</h3>
+            <pre><code class="language-python">max_heap = [-x for x in [3, 2, 5, 1]]
+heapify(max_heap)
+largest = -heappop(max_heap)  # 取最大值，并恢复原来的符号
+
+tasks = []
+heappush(tasks, (2, 10))      # (优先级, 任务编号)
+heappush(tasks, (1, 20))
+priority, task_id = heappop(tasks)</code></pre>
+            <p>最小堆用负数存整数时，入堆和取出都要取反。元组先比较优先级，优先级相同再比较任务编号。</p>
+          </div>
+          <div data-code-language="java">
+            <p>把导入语句放在文件开头，其余代码放进方法体。</p>
+            <h3>初始化与建堆</h3>
+            <pre><code class="language-java">import java.util.Arrays;
+import java.util.Comparator;
+import java.util.PriorityQueue;
+
+PriorityQueue&lt;Integer&gt; minHeap = new PriorityQueue&lt;&gt;();
+minHeap = new PriorityQueue&lt;&gt;(Arrays.asList(3, 2, 5, 1));</code></pre>
+            <h3>入堆、判空、查看和弹出堆顶</h3>
+            <pre><code class="language-java">minHeap.offer(0);                    // 入堆
+boolean isEmpty = minHeap.isEmpty();  // 判空
+Integer top = minHeap.peek();        // 查看堆顶
+Integer smallest = minHeap.poll();   // 弹出堆顶</code></pre>
+            <p>空队列的 <code>peek()</code> 和 <code>poll()</code> 都返回 <code>null</code>。</p>
+            <h3>取最大值与自定义优先级</h3>
+            <pre><code class="language-java">PriorityQueue&lt;Integer&gt; maxHeap = new PriorityQueue&lt;&gt;(Comparator.reverseOrder());
+maxHeap.addAll(Arrays.asList(3, 2, 5, 1));
+Integer largest = maxHeap.poll();
+
+PriorityQueue&lt;int[]&gt; tasks = new PriorityQueue&lt;&gt;(
+    Comparator.&lt;int[]&gt;comparingInt(task -&gt; task[0])
+        .thenComparingInt(task -&gt; task[1])
+);
+tasks.offer(new int[]{2, 10});        // [优先级, 任务编号]
+tasks.offer(new int[]{1, 20});
+int[] first = tasks.poll();</code></pre>
+          </div>
+        </section>

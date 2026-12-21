@@ -1,46 +1,110 @@
-{% set summary %}<p>从起点向外一圈一圈搜索。先发现的节点先扩展，后来发现的邻居排到队尾。</p>{% endset %}
+{% set summary %}<p>解法需要从起点按步数一层层扩展时，可以用 BFS。每一步代价相同，先到达的节点就有最少步数。</p>{% endset %}
 <section id="bfs-queue" class="lesson-section" data-toc>
-          <h2>队列像一道可移动的层边界</h2>
-          <p>FIFO 意味着先入队的先出队。从一个起点出发时，起点在第 0 层。每条边耗费一步，距离为 <code>d</code> 的节点只会首次发现下一层的节点。固定本轮开始时的 <code>len(q)</code>，就能把本层与新加入的下一层分开。</p>
+          <h2>什么时候需要按层扩展</h2>
+          <p>比如走迷宫，每次只能向相邻格走一步。先检查走一步能到的格，再检查走两步能到的格。第一次走到出口时，本层的步数就是答案。同一层的节点也可以一起比较，例如找二叉树每一层的最大值。</p>
+          <p><strong>队列把待处理的节点按发现顺序排好。</strong> 起点是第 0 层，当前层发现的新邻居排到队尾。每轮开始时记下队列长度，这一轮只处理这么多个节点。</p>
+          <p>只求可达范围或面积时，可以一直出队到队列为空，也可以用 <a href="#dfs">DFS</a> 收集可达点。边的代价不同时，最短路可以参考 <a href="ds.html#heap-network">Dijkstra</a>。</p>
           <figure class="bfs-demo" data-bfs-demo="queue">
             <figcaption>两条路汇到同一格 · 观察 D 在什么时候被标记</figcaption>
             <noscript><p>B 与 C 都会检查 D。入队前标记只产生一张 D 票；出队时才标记可能临时出现两张。</p></noscript>
           </figure>
-          <p>只问可达性、面积或总数时，队列弹到空即可。需要比较同层节点或数步数时，保存层长，或在入队时附上距离。不等权的最短路则看 <a href="ds.html#heap-network">Dijkstra</a>。</p>
-        </section>
-
-        <section id="bfs-template" class="lesson-section" data-toc>
-          <h2>Hard-in / Easy-out</h2>
-          <p><strong>入队关口</strong>检查邻居是否合法，发现时就登记访问状态、染色或计数，再入队。<strong>出队</strong>后可以直接扩展邻居。模型允许在出队时计算某些结果，例如统计面积；只要每格只入队一次，就只会出队一次。</p>
-          <pre><code>from collections import deque
-
-def bfs_distances(graph, start):
-    distance = {start: 0}       # 距离表也记录已发现的节点
-    queue = deque([start])
-    depth = 0
-    while queue:
-        width = len(queue)      # 这一轮固定，只处理当前层
-        for _ in range(width):
-            node = queue.popleft()
-            for neighbor in graph.get(node, ()):
-                if neighbor not in distance:
-                    distance[neighbor] = depth + 1
-                    queue.append(neighbor)
-        depth += 1
-    return distance</code></pre>
-          <p>邻接表上的时间复杂度为 <code>O(V + E)</code>，队列和登记表共 <code>O(V)</code> 额外空间。四邻接网格最多检查每格四次邻接关系，时间为 <code>O(mn)</code>。</p>
         </section>
 
         <section id="bfs-roadmap" class="lesson-section" data-toc>
-          <h2>题目在问哪一种扩展</h2>
-          <nav class="standard-map" aria-label="BFS 学习路线">
-            <a href="#bfs-components"><strong>连通区域</strong><span>找到整个色块或连通分量。</span><code>资格：同色或未访问陆地</code></a>
-            <a href="#bfs-level"><strong>显式分层</strong><span>比较同一深度，或读取最少步数。</span><code>边界：本轮起始队长</code></a>
-            <a href="#bfs-multi"><strong>多源距离</strong><span>求它到最近的一块陆地或区域。</span><code>起点：所有来源同在第 0 层</code></a>
+          <h2>BFS 的典型用法</h2>
+          <nav class="standard-map" aria-label="BFS 的典型用法">
+            <a href="#bfs-components"><strong>连通区域</strong><span>找出一个起点能到达的整个色块或连通分量。</span><code>资格：同色或未访问陆地</code></a>
+            <a href="#bfs-level"><strong>显式分层</strong><span>比较同一深度的节点，或读取到目标的最少步数。</span><code>边界：本轮起始队长</code></a>
+            <a href="#bfs-multi"><strong>多源距离</strong><span>求每个位置到最近来源的距离。</span><code>起点：所有来源同在第 0 层</code></a>
             <a href="#bfs-reverse"><strong>逆向可达</strong><span>目标已知，反过来找所有能到它的位置。</span><code>邻居：沿反向边扩展</code></a>
-            <a href="#bfs-topology"><strong>拓扑排序</strong><span>只有先修条件全部满足才能进入队列。</span><code>资格：入度减到 0</code></a>
-            <a href="#bfs-classic"><strong>Classic</strong><span>把同一套队列结构放回题目。</span><code>12 道题 · 树、网格、图</code></a>
+            <a href="#bfs-topology"><strong>拓扑排序</strong><span>按依赖顺序处理，先修条件全部满足的节点才入队。</span><code>资格：入度减到 0</code></a>
           </nav>
+        </section>
+
+        <section id="bfs-template" class="lesson-section" data-toc>
+          <h2>代码基础写法</h2>
+          <fieldset class="code-language-picker">
+            <legend>代码语言</legend>
+            <label><input type="radio" name="bfs-code-language" value="python" checked>Python</label>
+            <label><input type="radio" name="bfs-code-language" value="java">Java</label>
+          </fieldset>
+          <div data-code-language="python">
+            <h3>初始化、入队、查看队首、出队、判空</h3>
+            <pre><code class="language-python">from collections import deque
+
+queue = deque([0])                 # 初始化，起点入队
+queue.append(1)                    # 加到队尾
+front = queue[0] if queue else None
+node = queue.popleft() if queue else None
+is_empty = not queue</code></pre>
+            <h3>分层扩展与访问登记</h3>
+            <pre><code class="language-python">from collections import deque
+
+def bfs_distances(graph, start):
+    distance = {start: 0}          # 距离表也记录已发现的节点
+    queue = deque([start])
+    depth = 0
+    while queue:
+        width = len(queue)         # 固定本层的节点数
+        for _ in range(width):
+            node = queue.popleft()
+            for neighbor in graph.get(node, ()):
+                if neighbor in distance:
+                    continue
+                distance[neighbor] = depth + 1
+                queue.append(neighbor)
+        depth += 1
+    return distance</code></pre>
+          </div>
+          <div data-code-language="java">
+            <p>把导入语句放在文件开头，队列操作写在方法体里，遍历方法写在类里。</p>
+            <h3>初始化、入队、查看队首、出队、判空</h3>
+            <pre><code class="language-java">import java.util.ArrayDeque;
+import java.util.Deque;
+
+Deque&lt;Integer&gt; queue = new ArrayDeque&lt;&gt;();
+queue.offerLast(0);                // 起点入队
+queue.offerLast(1);                // 加到队尾
+Integer front = queue.peekFirst(); // 空队列返回 null
+Integer node = queue.pollFirst();  // 空队列返回 null
+boolean isEmpty = queue.isEmpty();</code></pre>
+            <h3>分层扩展与访问登记</h3>
+            <pre><code class="language-java">import java.util.ArrayDeque;
+import java.util.Collections;
+import java.util.Deque;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+static Map&lt;Integer, Integer&gt; bfsDistances(Map&lt;Integer, List&lt;Integer&gt;&gt; graph, int start) {
+    Map&lt;Integer, Integer&gt; distance = new HashMap&lt;&gt;();
+    distance.put(start, 0);         // 距离表也记录已发现的节点
+    Deque&lt;Integer&gt; queue = new ArrayDeque&lt;&gt;();
+    queue.offerLast(start);
+    int depth = 0;
+    while (!queue.isEmpty()) {
+        int width = queue.size();   // 固定本层的节点数
+        for (int i = 0; i &lt; width; i++) {
+            int node = queue.removeFirst();
+            for (int neighbor : graph.getOrDefault(node, Collections.emptyList())) {
+                if (distance.containsKey(neighbor)) {
+                    continue;
+                }
+                distance.put(neighbor, depth + 1);
+                queue.offerLast(neighbor);
+            }
+        }
+        depth++;
+    }
+    return distance;
+}</code></pre>
+          </div>
+          <p>邻居首次被发现时，先登记再入队，每个节点就只会入队一次。用邻接表遍历时，时间为 <code>O(V + E)</code>，队列和距离表使用 <code>O(V)</code> 额外空间。</p>
+        </section>
+
+        <section id="bfs-classic-entry" class="lesson-section" data-toc>
+          <h2>Classic · 经典题</h2>
+          <p><a href="#bfs-classic">查看 BFS 经典题</a>，在树、网格和图上练习判断起点、扩展规则和停止条件。</p>
         </section>
 
         <footer class="source bfs-sources">

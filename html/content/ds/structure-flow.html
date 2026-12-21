@@ -1,0 +1,24 @@
+{% macro flow(title) %}
+<figure class="problem-visual ds-flow" data-structure-flow>
+  <figcaption>{{ title }}</figcaption>
+  {{ caller() }}
+</figure>
+{% endmacro %}
+
+{% macro step(title, note) %}
+<section class="ds-flow-step" aria-label="{{ title }}">
+  <p class="ds-flow-title"><strong>{{ title }}</strong></p>
+  <div class="ds-flow-picture">
+    {{ caller() }}
+  </div>
+  <p class="problem-visual-note">{{ note }}</p>
+</section>
+{% endmacro %}
+
+{% macro tokens(values, current=-1, label='') %}
+<div class="ds-flow-tokens" role="group" aria-label="{{ label }}">
+  {% for value in values %}
+  <span class="ds-flow-token{% if loop.index0 == current %} is-current{% endif %}"{% if loop.index0 == current %} aria-current="true"{% endif %}>{{ value }}</span>
+  {% endfor %}
+</div>
+{% endmacro %}

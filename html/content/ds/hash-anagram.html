@@ -1,5 +1,9 @@
 {% from "problem.html" import problem, solution, review %}
 {% set summary %}<p>字母异位词的字符顺序可以不同，但每个字符的出现次数必须相同。用同一份频次签名判断两个词、给一组词分类，再沿字符串滑动窗口找出所有匹配。</p>{% endset %}
+<figure class="ds-topic-illustration">
+  <img src="assets/figures/hash-classic/anagram.svg" width="480" height="200" alt="EAT、TEA、ATE 三组字母牌摆在桌上。同一个字母在三组里用同一种颜色。">
+  <figcaption>同样的 E、A、T，换个顺序就能拼成 EAT、TEA 或 ATE。</figcaption>
+</figure>
 <section id="hash-anagrams" class="lesson-section" data-toc>
           <h2>字母异位词 · 频次签名</h2>
           {% call problem('242', 'hash-classic-242') %}

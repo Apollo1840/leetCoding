@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="200" viewBox="0 0 480 200">
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#fefcf7"/>
+      <stop offset="1" stop-color="#f3ede5"/>
+    </linearGradient>
+    <g id="tile">
+      <rect y="3" width="34" height="38" rx="6" fill="#604c38" opacity=".18"/>
+      <rect width="34" height="38" rx="6" fill="currentColor" stroke="#584838" stroke-opacity=".23"/>
+      <path d="M6 5h22" stroke="#fff" stroke-opacity=".65" stroke-linecap="round"/>
+    </g>
+    <g id="e">
+      <use href="#tile" color="#e4eee2"/>
+      <text x="17" y="27">E</text>
+    </g>
+    <g id="a">
+      <use href="#tile" color="#f9e8bd"/>
+      <text x="17" y="27">A</text>
+    </g>
+    <g id="t">
+      <use href="#tile" color="#e8ddf2"/>
+      <text x="17" y="27">T</text>
+    </g>
+    <g id="rack">
+      <rect y="3" width="132" height="64" rx="10" fill="#77624b" opacity=".12"/>
+      <rect width="132" height="64" rx="10" fill="#fffaf0" stroke="#d4c4af"/>
+      <path d="M9 54h114" stroke="#e4d6c4" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="480" height="200" rx="16" fill="url(#paper)"/>
+  <ellipse cx="240" cy="154" rx="207" ry="19" fill="#cbb697" opacity=".17"/>
+  <g fill="none" stroke="#9680ae" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M122 74q34-48 79-22m-11-1 11 1-4-10"/>
+    <path d="M277 58q42-22 74 12m-10-2 10 2-2-10"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#45354b">
+    <g transform="translate(28 91) rotate(-6 66 32)">
+      <use href="#rack"/>
+      <use href="#e" x="11" y="10"/>
+      <use href="#a" x="49" y="10"/>
+      <use href="#t" x="87" y="10"/>
+    </g>
+    <g transform="translate(173 75) rotate(3 66 32)">
+      <use href="#rack"/>
+      <use href="#t" x="11" y="10"/>
+      <use href="#e" x="49" y="10"/>
+      <use href="#a" x="87" y="10"/>
+    </g>
+    <g transform="translate(320 92) rotate(6 66 32)">
+      <use href="#rack"/>
+      <use href="#a" x="11" y="10"/>
+      <use href="#t" x="49" y="10"/>
+      <use href="#e" x="87" y="10"/>
+    </g>
+  </g>
+</svg>

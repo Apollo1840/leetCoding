@@ -1,0 +1,93 @@
+{% from "problem.html" import problem, solution, review %}
+
+{% macro path_sum(anchor='dfs-problem-112') %}
+{% call problem('112', anchor, level=2, toc=true) %}
+  <p class="problem-example">目标是 8。沿 5 → 3 时已凑够 8，但还要走到叶子 1，整条路径的和是 9。沿右边的 5 → 2 → 1 才能在叶子凑够 8。</p>
+  <h4>核心思路</h4>
+  <p class="problem-callout">把剩余目标传给孩子。只有到达叶子，才能用剩余值判断整条路径。</p>
+  <figure class="dfs-demo" data-dfs-demo="112">
+    <figcaption>凑够目标时，还要走到叶子</figcaption>
+  </figure>
+  {% call solution() %}
+  <pre><code class="language-python">def hasPathSum(root, targetSum):
+    if root is None:
+        return False
+    if root.left is None and root.right is None:
+        return targetSum == root.val
+    rest = targetSum - root.val
+    return hasPathSum(root.left, rest) or hasPathSum(root.right, rest)</code></pre>
+  {% endcall %}
+  {% call review() %}<p>节点值可以为负，剩余目标小于零时仍可能找到答案。最坏访问 n 个节点，递归栈深度为树高 h。</p>{% endcall %}
+{% endcall %}
+{% endmacro %}
+
+{% macro diameter(anchor='dfs-problem-543') %}
+{% call problem('543', anchor, level=2, toc=true) %}
+  <p class="problem-example">树 [1, 2, 3, 4, 5] 中，路径 4 → 2 → 1 → 3 有 3 条边。</p>
+  <h4>核心思路</h4>
+  <p class="problem-callout">每次返回子树直径和高度。比较左子树直径、右子树直径与穿过当前节点的路径长度。</p>
+  <figure class="dfs-demo" data-dfs-demo="543">
+    <figcaption>两侧各走一段，在当前节点接成一条路径</figcaption>
+  </figure>
+  {% call solution() %}
+  <pre><code class="language-python">def diameterOfBinaryTree(root):
+    def visit(node):
+        if node is None:
+            return 0, 0
+        left, lh = visit(node.left)
+        right, rh = visit(node.right)
+        return max(left, right, lh + rh), 1 + max(lh, rh)
+
+    return visit(root)[0]</code></pre>
+  {% endcall %}
+  {% call review() %}<p>高度按节点数计，空树高度为 0。从父节点走向最深叶子的边数恰好等于孩子的高度。每个节点合并一次，时间 O(n)，栈空间 O(h)。</p>{% endcall %}
+{% endcall %}
+{% endmacro %}
+
+{% macro balanced_tree(anchor='dfs-problem-110') %}
+{% call problem('110', anchor, level=2, toc=true) %}
+  <p class="problem-example">一条向左延伸的三节点链，根的左右子树高度分别为 2 和 0，返回 False。</p>
+  <h4>核心思路</h4>
+  <p class="problem-callout">返回平衡标记和高度。左右子树都平衡，且高度差至多为 1，当前子树才平衡。</p>
+  <figure class="dfs-demo" data-dfs-demo="110">
+    <figcaption>孩子都平衡，父节点还要比较两边高度</figcaption>
+  </figure>
+  {% call solution() %}
+  <pre><code class="language-python">def isBalanced(root):
+    def visit(node):
+        if node is None:
+            return True, 0
+        left, lh = visit(node.left)
+        right, rh = visit(node.right)
+        balanced = left and right and abs(lh - rh) &lt;= 1
+        return balanced, 1 + max(lh, rh)
+
+    return visit(root)[0]</code></pre>
+  {% endcall %}
+  {% call review() %}<p>父节点复用孩子返回的高度，避免反复遍历子树计算高度。时间 O(n)，栈空间 O(h)。</p>{% endcall %}
+{% endcall %}
+{% endmacro %}
+
+{% macro valid_bst(anchor='dfs-problem-98') %}
+{% call problem('98', anchor, level=2, toc=true) %}
+  <p class="problem-example">树 [5, 1, 7, null, null, 4, 8] 中，4 位于 5 的右子树，却小于 5，返回 False。</p>
+  <h4>核心思路</h4>
+  <p class="problem-callout">把子树是否合法、最小值和最大值一起返回。检查左子树最大值和右子树最小值是否严格分居当前值两侧。</p>
+  <figure class="dfs-demo" data-dfs-demo="98">
+    <figcaption>右子树最小值会一路传到根</figcaption>
+  </figure>
+  {% call solution() %}
+  <pre><code class="language-python">def isValidBST(root):
+    def visit(node):
+        if node is None:
+            return True, float(&quot;inf&quot;), float(&quot;-inf&quot;)
+        left, low, left_max = visit(node.left)
+        right, right_min, high = visit(node.right)
+        valid = left and right and left_max &lt; node.val &lt; right_min
+        return valid, min(low, node.val), max(high, node.val)
+
+    return visit(root)[0]</code></pre>
+  {% endcall %}
+  {% call review() %}<p>空树的两个哨兵使边界比较自然成立。即使一棵子树内部已经违规，也会把失败标记传到根。时间 O(n)，栈空间 O(h)。</p>{% endcall %}
+{% endcall %}
+{% endmacro %}

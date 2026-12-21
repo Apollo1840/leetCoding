@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="232" viewBox="0 0 480 232">
+  <defs>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#eff8fb"/>
+      <stop offset="1" stop-color="#d9ecf1"/>
+    </linearGradient>
+    <linearGradient id="grass" x2="0" y2="1">
+      <stop stop-color="#dcebc9"/>
+      <stop offset="1" stop-color="#bad9b5"/>
+    </linearGradient>
+    <path id="west" d="M62 36h87q7 0 7 7v34h45q8 0 8 8v20q0 7-7 7H62q-7 0-7-7V43q0-7 7-7z"/>
+    <path id="south" d="M224 120h86q8 0 8 8v61q0 7-7 7h-34q-7 0-7-7v-35h-46q-7 0-7-7v-20q0-7 7-7z"/>
+    <path id="east" d="M333 36h86q7 0 7 7v62q0 7-7 7h-35q-7 0-7-7V70h-44q-8 0-8-8V44q0-8 8-8z"/>
+    <g id="wave" fill="none" stroke="#78aabd" stroke-width="1.6" stroke-linecap="round">
+      <path d="M0 0q4-3 8 0t8 0"/>
+      <path d="M6 5q4-3 8 0t8 0" opacity=".55"/>
+    </g>
+    <g id="tree" stroke-linecap="round">
+      <ellipse cy="11" rx="8" ry="2.8" fill="#4d705a" opacity=".18"/>
+      <path d="M0 10 1-2" stroke="#86694f" stroke-width="2"/>
+      <path d="M1-2q-8-5-12 0m12 0q-5-9-9-7m9 7q4-10 9-7m-9 7q8-6 12-1"
+            fill="none" stroke="#4c8467" stroke-width="2.2"/>
+    </g>
+  </defs>
+  <rect width="480" height="232" rx="16" fill="url(#sea)"/>
+  <rect x="51" y="32" width="378" height="168" rx="5" fill="#b4d8e5" fill-opacity=".22" stroke="#84b3c5" stroke-opacity=".45"/>
+  <g opacity=".68">
+    <use href="#wave" x="179" y="55"/><use href="#wave" x="256" y="57"/>
+    <use href="#wave" x="289" y="99"/><use href="#wave" x="347" y="101"/>
+    <use href="#wave" x="77" y="140"/><use href="#wave" x="108" y="179"/>
+    <use href="#wave" x="162" y="150"/><use href="#wave" x="343" y="146"/>
+    <use href="#wave" x="387" y="180"/>
+  </g>
+  <g fill="#659caa" opacity=".28" transform="translate(0 3)">
+    <use href="#west"/><use href="#south"/><use href="#east"/>
+  </g>
+  <g fill="url(#grass)" stroke="#f6e8bf" stroke-width="3.5">
+    <use href="#west"/><use href="#south"/><use href="#east"/>
+  </g>
+  <path d="M105 32v168m54-168v168m54-168v168m54-168v168m54-168v168m54-168v168M51 74h378m-378 42h378m-378 42h378"
+        fill="none" stroke="#648a91" stroke-opacity=".34"/>
+  <use href="#tree" x="83" y="60"/>
+  <use href="#tree" x="131" y="93"/>
+  <use href="#tree" x="293" y="172"/>
+  <use href="#tree" x="401" y="91"/>
+  <g fill="#6e9f78" opacity=".6">
+    <circle cx="126" cy="51" r="2.5"/><circle cx="177" cy="92" r="2.5"/>
+    <circle cx="240" cy="138" r="2.5"/><circle cx="346" cy="53" r="2.5"/>
+  </g>
+</svg>

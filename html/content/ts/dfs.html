@@ -1,7 +1,143 @@
-{% set summary %}<p>沿一条路径深入，再返回处理其他分支。可以用递归或显式栈，也可以让递归函数返回子树信息，供父节点汇总。</p>{% endset %}
+{% set summary %}<p>解法需要沿一条路径深入，或等子树处理完再汇总结果时，可以用 DFS。向下走时传入当前路径的信息，返回时把子树的结果交给父节点。</p>{% endset %}
 <section id="dfs-overview" class="lesson-section" data-toc>
-          <h2>概览</h2>
-          <p>求二叉树直径时，递归返回子树高度，并用左右子树的高度之和更新最长路径。</p>
-          <p class="examples"><strong>例题</strong> 112 路径总和、543 二叉树的直径、110 平衡二叉树</p>
-          <p><a href="../markdown/TS_dfs.md">查看 深度优先搜索（DFS） 的 Markdown 笔记</a></p>
+          <h2>什么时候用 DFS</h2>
+          <p><strong>沿着路径找结果。</strong> 比如判断树上有没有一条从根到叶子的路径，路径和等于目标。沿当前分支走时维护剩余目标，走到叶子再判断。一个分支返回后，可以接着试另一个分支。</p>
+          <p><strong>等子树返回信息。</strong> 比如求二叉树直径，父节点要先知道左右子树的高度，才能算出穿过自己的路径有多长。递归先处理孩子，返回时再合并左右结果。</p>
+          <p>只求从起点能到哪里时，DFS 和 BFS 都能收集可达节点。问无权图的最少步数时，用 <a href="#bfs">BFS</a> 按距离逐层扩展。需要枚举多种选择并恢复当前状态时，可以把 DFS 扩展成 <a href="#backtracking">回溯</a>。</p>
         </section>
+
+        <section id="dfs-patterns" class="lesson-section" data-toc>
+          <h2>DFS 的典型用法</h2>
+          <nav class="standard-map" aria-label="DFS 的典型用法">
+            <a href="#dfs-collect"><strong>收集可达节点</strong><span>从一个起点深入，登记这一趟能到的所有节点。</span></a>
+            <a href="#dfs-judge"><strong>判断路径是否存在</strong><span>带着路径状态往下走，遇到合法终点就返回。</span></a>
+            <a href="#dfs-return"><strong>汇总子树信息（DFS-II）</strong><span>让孩子返回高度、范围等信息，父节点拿来计算自己的结果。</span></a>
+          </nav>
+        </section>
+
+        <section id="dfs-template" class="lesson-section" data-toc>
+          <h2>代码基础写法</h2>
+          <p>下面两种图遍历都返回从起点能到达的节点集合。在发现节点时先登记，遇到环也能避免重复处理。</p>
+          <fieldset class="code-language-picker">
+            <legend>代码语言</legend>
+            <label><input type="radio" name="dfs-code-language" value="python" checked>Python</label>
+            <label><input type="radio" name="dfs-code-language" value="java">Java</label>
+          </fieldset>
+          <div data-code-language="python">
+            <h3>递归 · 登记、深入和返回</h3>
+            <pre><code class="language-python">def dfs_recursive(graph, start):
+    seen = set()
+
+    def visit(node):
+        seen.add(node)
+        for neighbor in graph.get(node, ()):
+            if neighbor not in seen:
+                visit(neighbor)
+
+    visit(start)
+    return seen</code></pre>
+            <h3>显式栈 · 初始化、入栈和出栈</h3>
+            <pre><code class="language-python">def dfs_iterative(graph, start):
+    seen = {start}
+    stack = [start]
+
+    while stack:
+        node = stack.pop()
+        for neighbor in graph.get(node, ()):
+            if neighbor not in seen:
+                seen.add(neighbor)
+                stack.append(neighbor)
+    return seen</code></pre>
+            <h3>从子树返回 · 高度和直径</h3>
+            <pre><code class="language-python">def diameter_and_height(node):
+    if node is None:
+        return 0, 0
+
+    left_diameter, left_height = diameter_and_height(node.left)
+    right_diameter, right_height = diameter_and_height(node.right)
+
+    diameter = max(left_diameter, right_diameter, left_height + right_height)
+    height = 1 + max(left_height, right_height)
+    return diameter, height</code></pre>
+          </div>
+          <div data-code-language="java">
+            <p>把导入语句放在文件开头，方法和辅助类放在同一个类里。</p>
+            <h3>递归 · 登记、深入和返回</h3>
+            <pre><code class="language-java">import java.util.ArrayDeque;
+import java.util.Collections;
+import java.util.Deque;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+static Set&lt;Integer&gt; dfsRecursive(Map&lt;Integer, List&lt;Integer&gt;&gt; graph, int start) {
+    Set&lt;Integer&gt; seen = new HashSet&lt;&gt;();
+    visit(graph, start, seen);
+    return seen;
+}
+
+static void visit(Map&lt;Integer, List&lt;Integer&gt;&gt; graph, int node, Set&lt;Integer&gt; seen) {
+    seen.add(node);
+    for (int neighbor : graph.getOrDefault(node, Collections.emptyList())) {
+        if (!seen.contains(neighbor)) {
+            visit(graph, neighbor, seen);
+        }
+    }
+}</code></pre>
+            <h3>显式栈 · 初始化、入栈和出栈</h3>
+            <pre><code class="language-java">static Set&lt;Integer&gt; dfsIterative(Map&lt;Integer, List&lt;Integer&gt;&gt; graph, int start) {
+    Set&lt;Integer&gt; seen = new HashSet&lt;&gt;();
+    Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
+    seen.add(start);
+    stack.push(start);
+
+    while (!stack.isEmpty()) {
+        int node = stack.pop();
+        for (int neighbor : graph.getOrDefault(node, Collections.emptyList())) {
+            if (seen.add(neighbor)) {
+                stack.push(neighbor);
+            }
+        }
+    }
+    return seen;
+}</code></pre>
+            <h3>从子树返回 · 高度和直径</h3>
+            <pre><code class="language-java">static class TreeNode {
+    TreeNode left;
+    TreeNode right;
+}
+
+static class TreeInfo {
+    final int diameter;
+    final int height;
+
+    TreeInfo(int diameter, int height) {
+        this.diameter = diameter;
+        this.height = height;
+    }
+}
+
+static TreeInfo diameterAndHeight(TreeNode node) {
+    if (node == null) {
+        return new TreeInfo(0, 0);
+    }
+
+    TreeInfo left = diameterAndHeight(node.left);
+    TreeInfo right = diameterAndHeight(node.right);
+    int diameter = Math.max(Math.max(left.diameter, right.diameter), left.height + right.height);
+    int height = 1 + Math.max(left.height, right.height);
+    return new TreeInfo(diameter, height);
+}</code></pre>
+          </div>
+          <p>两种图遍历都用 <code>O(V + E)</code> 时间和 <code>O(V)</code> 额外空间。显式栈先处理最后压入的节点，访问顺序可能与递归不同。用显式栈汇总子树时，还要记录节点处于首次进入还是孩子已处理完的阶段。</p>
+        </section>
+
+        <section id="dfs-classic-entry" class="lesson-section" data-toc>
+          <h2>Classic · 经典题</h2>
+          <p><a href="#dfs-tree">树</a>用来练习路径判定和子树回传。<a href="#dfs-board">网格</a>用来练习怎样登记并收集可达区域。</p>
+        </section>
+
+        <footer class="source">
+          <a href="../markdown/TS_dfs.md">查看 Markdown 原笔记</a>
+        </footer>

@@ -25,7 +25,8 @@ def prepare(node, site, depth=1, page=None, parents=()):
         raise ValueError(f"Invalid or empty section at {path}")
     if "article" in node and children:
         overview = {key: node.pop(key) for key in ("article", "title", "style") if key in node}
-        children.insert(0, dict(overview, label=site["overview"]))
+        children.insert(0, dict(overview, label=site["overview"],
+                                unnumbered=not node.get("number_overview", True)))
     if children:
         for child in children:
             prepare(child, site, depth + 1, page, (*parents, label))
@@ -77,7 +78,7 @@ def render_article(env, article):
 
 
 def number_nodes(nodes, site, prefix="", depth=1):
-    """Count siblings independently, reserving zero for a leading overview."""
+    """Count siblings, with special numbering for a leading overview."""
     mode = site["numbering"]
     position = 0
     for index, node in enumerate(nodes):
@@ -87,7 +88,11 @@ def number_nodes(nodes, site, prefix="", depth=1):
                 position += 1
             number = f"{prefix}.{position}" if prefix else str(position)
         elif mode == "local" and depth in (3, 4):
-            number = str(index + 1) if depth == 3 else f"{prefix}.{index + 1}"
+            if node.get("unnumbered"):
+                number = ""
+            else:
+                position += 1
+                number = str(position) if depth == 3 else f"{prefix}.{position}"
         else:
             number = ""
         node["number"] = number

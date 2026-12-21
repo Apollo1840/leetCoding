@@ -1,5 +1,9 @@
 {% from "problem.html" import problem, solution, review %}
 {% set summary %}<p>把网格视为四邻接图。先判断要统计整座岛、从边界排除陆地，还是计算跨海距离。</p>{% endset %}
+<figure class="bfs-topic-illustration">
+  <img src="assets/figures/bfs-grid/islands.svg" width="480" height="232" alt="海面网格里有三座岛。左上和中间两座岛最近的陆地只在对角相邻，右上那座被水隔开。">
+  <figcaption>图中有三座岛。陆地要上下左右相连才算同一座，左上和中间两块陆地在对角相邻，仍各算一座。</figcaption>
+</figure>
 <section id="bfs-grid-neighbors" class="lesson-section" data-toc>
           <h2>工具代码：四邻接</h2>
           <p>在一个 <code>m</code> 行 <code>n</code> 列的网格里，<code>(x, y)</code> 表示行、列。将 <code>DIRECTIONS</code> 中的四个偏移量逐个加到当前位置，就得到下、上、右、左四个候选邻格。<code>children</code> 用 <code>yield</code> 逐个返回没有越界的坐标。</p>

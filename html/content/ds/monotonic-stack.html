@@ -1,0 +1,53 @@
+{% from "problem.html" import problem, example, solution, review %}
+{% from "ds/structure-flow.html" import flow, step, tokens %}
+{% set summary %}<p>单调栈按普通栈的方式进出，同时让栈内的值从栈底到栈顶保持单调。扫描数组时，可以用它保存还在等待答案的元素。</p>{% endset %}
+<section id="monotonic-stack-rule" class="lesson-section" data-toc>
+  <h2>什么是单调栈</h2>
+  <p>以从左向右找下一个更大元素为例，栈存的是已经扫过、还没遇到更大值的元素，从栈底到栈顶保持非递增。读到新值时，只要它比栈顶大，就弹出栈顶并记下答案。处理完所有能弹出的元素，再把新值入栈。</p>
+  <p>每个弹出的元素都在等右侧第一个比它大的值。此前扫过的值都没让它出栈，所以当前值就是第一个。要找右侧第一个更小值时，将出栈条件改成当前值严格小于栈顶，栈从底到顶保持非递减。</p>
+</section>
+<section id="monotonic-stack-use" class="lesson-section" data-toc>
+  <h2>什么时候用单调栈</h2>
+  <p>题目要求为许多元素寻找左右两侧最近的更大或更小元素时，可以一次扫描批量得到答案。若还要算位置差，或输入可能有重复值，通常存下标，通过 <code>nums[stack[-1]]</code> 比较数值。</p>
+</section>
+{% call problem('496', 'monotonic-stack-example', level=2, toc=True) %}
+  <p><code>nums2</code> 的元素互不相同，<code>nums1</code> 是它的子集。对 <code>nums1</code> 的每个值，找出该值在 <code>nums2</code> 中右侧第一个比它大的元素。找不到就填 <code>-1</code>。</p>
+  {% call example() %}
+    <p><code>nums1 = [2, 4, 3]</code>，<code>nums2 = [4, 1, 2, 5, 3]</code>，返回 <code>[5, 5, -1]</code>。</p>
+  {% endcall %}
+  <h4>核心思路</h4>
+  <p class="problem-callout">只扫描一次 <code>nums2</code>。当前值每弹出一个栈顶，就为它确定一个答案。最后按 <code>nums1</code> 的顺序从字典里取值。</p>
+  {% call flow('下一个更大的值出现时，栈里的等待项出栈') %}
+    {% for active, title, note, stack, answers in [
+      (0, '读到 4 · 入栈', '目前只扫到 4，把它放进栈里等待。', [4], ['暂无']),
+      (1, '读到 1 · 入栈', '1 比栈顶 4 小，4 继续等待。', [4, 1], ['暂无']),
+      (2, '读到 2 · 弹出 1', '2 比 1 大，所以 1 的答案是 2。栈顶变成 4，2 比 4 小，随后把 2 入栈。', [4, 2], ['1 → 2']),
+      (3, '读到 5 · 连续弹出 2 和 4', '5 先为 2 确定答案，再为 4 确定答案。两次弹出后，将 5 入栈。', [5], ['1 → 2', '2 → 5', '4 → 5']),
+      (4, '读到 3 · 入栈并结束', '扫描结束时 5 和 3 仍在栈中，右侧都没有更大的值。按 nums1 的顺序返回 [5, 5, -1]。', [5, 3], ['1 → 2', '2 → 5', '4 → 5', '5 → -1', '3 → -1'])
+    ] %}
+      {% call step(title, note) %}
+        <div><small>nums2 · 当前元素高亮</small>{{ tokens([4, 1, 2, 5, 3], active, '输入数组 nums2') }}</div>
+        <div class="ds-flow-grid">
+          <div><small>操作后的栈 · 栈顶在右</small>{{ tokens(stack, (stack | length) - 1, '操作后等待中的元素，栈顶在右') }}</div>
+          <div><small>下一个更大元素</small>{{ tokens(answers, label='已确定的答案') }}</div>
+        </div>
+      {% endcall %}
+    {% endfor %}
+  {% endcall %}
+  {% call solution() %}
+    <pre><code class="language-python">def next_greater_element(nums1: list[int], nums2: list[int]) -&gt; list[int]:
+    stack = []
+    next_greater = {}
+
+    for value in nums2:
+        while stack and stack[-1] &lt; value:
+            waiting = stack.pop()
+            next_greater[waiting] = value
+        stack.append(value)
+
+    return [next_greater.get(value, -1) for value in nums1]</code></pre>
+  {% endcall %}
+  {% call review() %}
+    <p>每个值只入栈一次，最多出栈一次。虽然遇到 5 时会连续出栈，整个扫描的出栈次数仍至多为 <code>len(nums2)</code>。设 <code>m = len(nums1)</code>、<code>n = len(nums2)</code>，平均时间 O(m + n)，辅助空间 O(n)。题目保证元素互不相同，所以字典可以用值作为键。</p>
+  {% endcall %}
+{% endcall %}

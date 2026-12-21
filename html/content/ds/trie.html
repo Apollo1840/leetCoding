@@ -1,0 +1,80 @@
+{% from "problem.html" import problem, example, solution, review %}
+{% from "ds/structure-flow.html" import flow, step, tokens %}
+{% set summary %}<p>字典树按字符存储字符串。拥有共同前缀的词共享同一段从根出发的路径。</p>{% endset %}
+<section id="trie-operations" class="lesson-section" data-toc>
+  <h2>节点、字符和词尾</h2>
+  <p>根表示空前缀。每条边对应一个字符，从根走到某个节点就读出了一个前缀。插入时复用已有边，缺少哪条就创建哪条。完整词的末尾要标记，例如同时插入 <code>app</code> 和 <code>apple</code> 时，<code>app</code> 对应的节点既是词尾，也有子节点。</p>
+  <ul>
+    <li><code>insert(word)</code> 逐字符插入，在最后一个节点设置词尾标记。</li>
+    <li><code>search(word)</code> 要求整条路径存在，而且最后一个节点是词尾。</li>
+    <li><code>starts_with(prefix)</code> 只要求路径存在。例如只插入 <code>apple</code> 后，<code>app</code> 是已有前缀，完整词查询仍返回 <code>False</code>。</li>
+  </ul>
+  <p>用字典存子节点时，对长度为 L 的字符串，以上操作平均需要 O(L) 时间。每个不同的非空前缀最多占一个新节点。</p>
+</section>
+<section id="trie-use" class="lesson-section" data-toc>
+  <h2>什么时候用字典树</h2>
+  <p>自动补全、前缀检索和词典中的逐字符匹配都适合用 Trie。连续输入时可以从当前节点直接走下一条边。若只需判断完整词是否存在，用集合即可。静态词表也可以先排序再用二分查找定位前缀范围。</p>
+</section>
+{% call problem('1268', 'trie-example', level=2, toc=True) %}
+  <p>每输入一个字符，返回与当前前缀匹配、字典序最小的至多三个商品。</p>
+  {% call example() %}
+    <p>商品为 <code>mobile</code>、<code>moneypot</code>、<code>monitor</code>、<code>mouse</code>，搜索词为 <code>mou</code>。前两步推荐前三个商品，最后一步只推荐 <code>mouse</code>。</p>
+  {% endcall %}
+  <h4>核心思路</h4>
+  <p class="problem-callout">按字典序插入商品，让每个前缀节点只记住最先经过的三个商品。输入每多一个字符，就从当前节点往下走一步并读取推荐。</p>
+  {% call flow('从根沿输入字符下行，查看当前前缀的推荐') %}
+    {% for active, prefix, note, suggestions in [
+      (1, 'm', '从根走 m，读取 m 节点保存的前三个商品。', ['mobile', 'moneypot', 'monitor']),
+      (2, 'mo', '追加 o 后到达 mo。其下有 b、n、u 三个方向。', ['mobile', 'moneypot', 'monitor']),
+      (3, 'mou', '追加 u 后到达 mou，只剩 mouse 匹配。', ['mouse'])
+    ] %}
+      {% call step('当前前缀 ' ~ prefix, note) %}
+        <div class="ds-flow-grid">
+          <div>
+            <small>字典树 · 保留与示例相关的节点</small>
+            <ul class="ds-flow-trie" aria-label="根节点经过 m 到 mo，mo 下分出 mob、mon、mou">
+              <li><span class="ds-flow-token">根</span><ul>
+                <li><span class="ds-flow-token{% if active == 1 %} is-current{% endif %}">m</span><ul>
+                  <li><span class="ds-flow-token{% if active == 2 %} is-current{% endif %}">mo</span><ul>
+                    <li><span class="ds-flow-token">mob</span></li>
+                    <li><span class="ds-flow-token">mon</span></li>
+                    <li><span class="ds-flow-token{% if active == 3 %} is-current{% endif %}">mou</span></li>
+                  </ul></li>
+                </ul></li>
+              </ul></li>
+            </ul>
+          </div>
+          <div><small>当前节点的推荐</small>{{ tokens(suggestions, label='字典序推荐结果') }}</div>
+        </div>
+      {% endcall %}
+    {% endfor %}
+  {% endcall %}
+  {% call solution() %}
+  <pre><code class="language-python">class TrieNode:
+    def __init__(self):
+        self.children = {}
+        self.suggestions = []
+
+
+def suggested_products(products: list[str], search_word: str) -&gt; list[list[str]]:
+    root = TrieNode()
+    for product in sorted(products):
+        node = root
+        for ch in product:
+            if ch not in node.children:
+                node.children[ch] = TrieNode()
+            node = node.children[ch]
+            if len(node.suggestions) &lt; 3:
+                node.suggestions.append(product)
+
+    result = []
+    node = root
+    for ch in search_word:
+        node = node.children.get(ch) if node is not None else None
+        result.append(node.suggestions[:] if node is not None else [])
+    return result</code></pre>
+  {% endcall %}
+  {% call review() %}
+    <p>查询只需访问当前前缀的节点。缺少一条边时，更长的前缀也没有匹配项。完成排序后，建树遍历所有商品字符，每次查询最多返回三个商品。</p>
+  {% endcall %}
+{% endcall %}

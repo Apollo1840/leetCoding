@@ -1,8 +1,50 @@
 {% from "problem.html" import problem, solution, review %}
-{% set summary %}<p>从两片海岸分别逆推哪些格子可以流到那里，再找同时属于两组的格子。</p>{% endset %}
-<section class="lesson-section">
-          <h2>反向搜索与交集</h2>
-          {% call problem('417', 'bfs-417', toc=True) %}
+{% set summary %}<p>在网格上做 BFS，先选起点，再决定能走进哪些相邻格。图像染色从一个像素向原色区域扩展。逆向水流从两片海岸向等高或更高处反推，再取两组可达位置的交集。</p>{% endset %}
+<section id="bfs-fill" class="lesson-section" data-toc>
+          <h2>图像染色 · 从像素扩展</h2>
+          {% call problem('733', 'bfs-733') %}
+            <p>将和起点同色、且与它四方向连通的格子染成新颜色。</p>
+            <p class="problem-example">[[1, 0], [0, 1]] 从左上角染成 2，右下角仍为 1。</p>
+            <h4>核心思路</h4>
+            <p class="problem-callout"><strong>在入队时改色，后续邻居检查会自动跳过已经染过的格子。</strong></p>
+            <figure class="bfs-demo" data-bfs-demo="fill">
+              <figcaption>染色波前 · 斜角外的同色格始终留在原色</figcaption>
+              <noscript><p>队列从起点向四个方向扩张，右下的同色格因只有斜向接触而保留。</p></noscript>
+            </figure>
+            <h4>核心代码</h4>
+            <pre><code>if 0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols and image[nr][nc] == old:
+    image[nr][nc] = color
+    queue.append((nr, nc))</code></pre>
+            {% call solution() %}
+              <pre><code>from collections import deque
+
+DIRS = ((1, 0), (-1, 0), (0, 1), (0, -1))
+
+def flood_fill(image, sr, sc, color):
+    rows, cols = len(image), len(image[0])
+    old = image[sr][sc]
+    if color == old:
+        return image
+    image[sr][sc] = color
+    queue = deque([(sr, sc)])
+    while queue:
+        r, c = queue.popleft()
+        for dr, dc in DIRS:
+            nr, nc = r + dr, c + dc
+            if 0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols and image[nr][nc] == old:
+                image[nr][nc] = color
+                queue.append((nr, nc))
+    return image</code></pre>
+            {% endcall %}
+            {% call review() %}
+              <p>新旧色相同时直接返回，因为改色不会留下访问标记。对角相接的同色格不连通。</p>
+            {% endcall %}
+          {% endcall %}
+        </section>
+
+<section id="bfs-water" class="lesson-section" data-toc>
+          <h2>逆向水流 · 从海岸反推</h2>
+          {% call problem('417', 'bfs-417') %}
             <p>雨水沿四邻接只能往等高或更低处流。求既能流入左、上侧太平洋，又能流入右、下侧大西洋的格子。</p>
             <p class="problem-example">单格地图同时接触两片海，返回 [[0, 0]]。</p>
             <h4>核心思路</h4>

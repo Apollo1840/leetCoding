@@ -47,21 +47,21 @@
       </nav>
       <nav data-lesson-toc="left-right" aria-label="LR · 左右指针 目录">
         <p>本页目录</p>
-        <a href="#pointer-167">Two Sum II · 有序数组的两数之和</a>
+        <a href="#pointer-167">Two Sum II · 两数和Ⅱ</a>
       </nav>
       <nav data-lesson-toc="slow-fast" aria-label="SF · 快慢指针 目录">
         <p>本页目录</p>
         <a href="#pointer-26">Remove Duplicates · 数组去重</a>
-        <a href="#pointer-3">Longest Substring · 最长无重串</a>
+        <a href="#pointer-3">Longest Substring · 无重子串</a>
       </nav>
       <nav data-lesson-toc="binary-search" aria-label="BS · 二分 目录">
         <p>本页目录</p>
-        <a href="#pointer-35">Search Insert · 搜索插入位置</a>
-        <a href="#pointer-875">Koko Eating Bananas · 爱吃香蕉的珂珂</a>
+        <a href="#pointer-35">Search Insert · 插入位置</a>
+        <a href="#pointer-875">Koko Eating Bananas · 珂珂吃蕉</a>
       </nav>
       <nav data-lesson-toc="two-arrays" aria-label="双序列扫描 目录">
         <p>本页目录</p>
-        <a href="#pointer-253">Meeting Rooms II · 会议室 II</a>
+        <a href="#pointer-253">Meeting Rooms II · 会议室数</a>
       </nav>
     </aside>
     <main class="document" data-lesson-title="2-pointers" data-site-title="观解 · Guanjie">
@@ -75,7 +75,7 @@
           <h2>六题速览</h2>
           <ol class="pointer-roadmap">
           <li>
-            <p><a href="#pointer-167"><strong>Two Sum II · 有序数组的两数之和</strong> <span>LR · 167</span></a></p>
+            <p><a href="#pointer-167"><strong>Two Sum II · 两数和Ⅱ</strong> <span>LR · 167</span></a></p>
             <p><code>2 + 15 = 17，大于 9</code></p>
             <p>右端 15 和最小候选 2 都太大，右指针左移。最后找到 2 + 7 = 9。</p>
           </li>
@@ -85,22 +85,22 @@
             <p>快指针跳过这个 1，慢指针留在下一个写入位置。读到 2 时才写入并推进慢指针。</p>
           </li>
           <li>
-            <p><a href="#pointer-3"><strong>Longest Substring · 最长无重串</strong> <span>SF · 3</span></a></p>
+            <p><a href="#pointer-3"><strong>Longest Substring · 无重子串</strong> <span>SF · 3</span></a></p>
             <p><code>窗口是 abc，下一位是 b</code></p>
             <p>右针停在新的 b，左针先移出 a，再移出旧的 b。收进新的 b 后，窗口变成 cb。</p>
           </li>
           <li>
-            <p><a href="#pointer-35"><strong>Search Insert · 搜索插入位置</strong> <span>BS · 35</span></a></p>
+            <p><a href="#pointer-35"><strong>Search Insert · 插入位置</strong> <span>BS · 35</span></a></p>
             <p><code>在 [1, 3, 5, 6] 里插入 4</code></p>
             <p>中点 5 已经够大，保留它作为答案边界。最后左右边界在下标 2 相遇。</p>
           </li>
           <li>
-            <p><a href="#pointer-875"><strong>Koko Eating Bananas · 爱吃香蕉的珂珂</strong> <span>BS · 875</span></a></p>
+            <p><a href="#pointer-875"><strong>Koko Eating Bananas · 珂珂吃蕉</strong> <span>BS · 875</span></a></p>
             <p><code>每小时吃 3 根要 10 小时，吃 4 根只需 8 小时</code></p>
             <p>速度越快，总耗时只会下降。找第一个能在 8 小时内完成的速度，答案是 4。</p>
           </li>
           <li>
-            <p><a href="#pointer-253"><strong>Meeting Rooms II · 会议室 II</strong> <span>双序列扫描 · 253</span></a></p>
+            <p><a href="#pointer-253"><strong>Meeting Rooms II · 会议室数</strong> <span>双序列扫描 · 253</span></a></p>
             <p><code>[0, 3) 和 [3, 6) 在 3 点交接</code></p>
             <p>开始和结束各排一列。两指针指向同一时刻时先处理结束，下一场就能复用这间房。</p>
           </li>
@@ -124,7 +124,7 @@
         <section class="lesson-section" id="pointer-167" data-toc>
 <section id="pointer-167-card" class="problem-card" aria-labelledby="pointer-167-title">
   <header class="problem-card-header">
-    <h2 id="pointer-167-title"><span lang="en">Two Sum II</span> · 有序数组的两数之和</h2>
+    <h2 id="pointer-167-title"><span lang="en">Two Sum II</span> · 两数和Ⅱ</h2>
     <a href="https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/">LeetCode 167</a>
   </header>
             <p>在非递减数组中找到两个不同位置，使对应元素之和等于目标值。</p>
@@ -206,7 +206,7 @@
         <section class="lesson-section" id="pointer-3" data-toc>
 <section id="pointer-3-card" class="problem-card" aria-labelledby="pointer-3-title">
   <header class="problem-card-header">
-    <h2 id="pointer-3-title"><span lang="en">Longest Substring</span> · 最长无重串</h2>
+    <h2 id="pointer-3-title"><span lang="en">Longest Substring</span> · 无重子串</h2>
     <a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/">LeetCode 3</a>
   </header>
             <p class="problem-prompt">右边来了一个重复字符，左边要退掉哪些字符？</p>
@@ -269,7 +269,7 @@
         <section class="lesson-section" id="pointer-35" data-toc>
 <section id="pointer-35-card" class="problem-card" aria-labelledby="pointer-35-title">
   <header class="problem-card-header">
-    <h2 id="pointer-35-title"><span lang="en">Search Insert</span> · 搜索插入位置</h2>
+    <h2 id="pointer-35-title"><span lang="en">Search Insert</span> · 插入位置</h2>
     <a href="https://leetcode.com/problems/search-insert-position/">LeetCode 35</a>
   </header>
             <p class="problem-prompt">怎么找到第一个大于等于目标的位置？</p>
@@ -313,7 +313,7 @@
         <section class="lesson-section" id="pointer-875" data-toc>
 <section id="pointer-875-card" class="problem-card" aria-labelledby="pointer-875-title">
   <header class="problem-card-header">
-    <h2 id="pointer-875-title"><span lang="en">Koko Eating Bananas</span> · 爱吃香蕉的珂珂</h2>
+    <h2 id="pointer-875-title"><span lang="en">Koko Eating Bananas</span> · 珂珂吃蕉</h2>
     <a href="https://leetcode.com/problems/koko-eating-bananas/">LeetCode 875</a>
   </header>
             <p class="problem-prompt">哪个速度是第一个能按时完成的？</p>
@@ -359,7 +359,7 @@
         <section class="lesson-section" id="pointer-253" data-toc>
 <section id="pointer-253-card" class="problem-card" aria-labelledby="pointer-253-title">
   <header class="problem-card-header">
-    <h2 id="pointer-253-title"><span lang="en">Meeting Rooms II</span> · 会议室 II</h2>
+    <h2 id="pointer-253-title"><span lang="en">Meeting Rooms II</span> · 会议室数</h2>
     <a href="https://leetcode.com/problems/meeting-rooms-ii/">LeetCode 253</a>
   </header>
             <p class="problem-prompt">一场刚结束，另一场同时开始，要多开一间房吗？</p>
@@ -390,7 +390,7 @@
 <aside class="problem-card-review">
   <h4>评述</h4>
               <p>最后一场开始后，只会有会议结束，峰值不会再增加。两个指针各走至多 n 步，扫描用时 O(n)。排序使总时间为 O(n log n)，两个时间数组占用 O(n) 额外空间。</p>
-              <p>优先队列解法按开始时间安排会议，用最小堆保存每间房的可用时刻。若堆顶不晚于新会议的开始时间，就复用那间房并更新堆顶，否则新增一间房。最终堆大小等于这里的占用峰值。<a href="ds.html#heap-problem-253">查看会议室 II 的最小堆演示与代码</a></p>
+              <p>优先队列解法按开始时间安排会议，用最小堆保存每间房的可用时刻。若堆顶不晚于新会议的开始时间，就复用那间房并更新堆顶，否则新增一间房。最终堆大小等于这里的占用峰值。<a href="ds.html#heap-problem-253">查看最小堆演示与代码</a></p>
 
 </aside>
 

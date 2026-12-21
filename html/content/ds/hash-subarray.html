@@ -1,6 +1,10 @@
 {% from "ds/hash-560.html" import subarray_sum %}
 {% from "problem.html" import problem, solution, review %}
 {% set summary %}<p>寻找连续子数组或子串时，先看约束来自窗口内部、历史累计，还是可以直接由端点确定。</p>{% endset %}
+<figure class="ds-topic-illustration">
+  <img src="assets/figures/hash-classic/subarray.svg" width="480" height="200" alt="一排数字 8、2、4、1、6、3，中间相邻的 4、1、6 被同一个框圈出。">
+  <figcaption>从一排数字里连续截出 4、1、6，就得到一个子数组。</figcaption>
+</figure>
 <section id="hash-regions" class="lesson-section" data-toc>
           <h2>连续区间 · 先选思路</h2>
           <div class="hash-table-scroll" role="region" aria-label="三种方法对应三种约束" tabindex="0">

@@ -1,0 +1,69 @@
+{% from "problem.html" import problem, example, solution, review %}
+{% from "ds/structure-flow.html" import flow, step, tokens %}
+{% set summary %}<p>并查集把元素分成互不相交的集合，支持查找元素所属的集合，以及合并两个集合。</p>{% endset %}
+<figure class="ds-topic-illustration">
+  <img src="assets/figures/union-find/merge.svg" width="480" height="220" alt="合并前，2 的父节点是 1，4 的父节点是 3。合并 2 和 4 后，根 3 接到根 1 下，四个节点都能沿父指针到达根 1。">
+  <figcaption>合并 2 和 4 时，先找到各自的根 1 和 3，再把根 3 接到根 1 下。四个节点现在都属于根 1 代表的集合。</figcaption>
+</figure>
+<section id="union-find-operations" class="lesson-section" data-toc>
+  <h2>查找与合并</h2>
+  <p>初始化时每个元素都是自己集合的根。<code>find(x)</code> 顺着父指针找到根，根就是集合的代表。两个元素的根相同，表示它们属于同一个集合。<code>union(a, b)</code> 先查两边的根，根不同时将一个根接到另一个根下。</p>
+  <ul>
+    <li><strong>路径压缩</strong>。查找时缩短沿途节点到根的路径，后续查找会更快。</li>
+    <li><strong>按大小合并</strong>。将较小集合的根接到较大集合的根下，降低树长得过高的风险。</li>
+  </ul>
+  <p>两种优化合用时，初始化 n 个节点需要 O(n) 时间和空间，单次查找或合并的摊还时间为 O(α(n))，其中 α 是反阿克曼函数，实际增长极慢。</p>
+</section>
+<section id="union-find-use" class="lesson-section" data-toc>
+  <h2>什么时候用并查集</h2>
+  <p>关系列表逐步加入，每次只需判断两点是否连通，或维护连通分量数。典型场景包括无向图加边、合并账户、逐步添加陆地。每次成功合并，连通分量数减 1。</p>
+  <p>静态图只需遍历一次时，可以用 BFS 或 DFS。需要给出具体路径时，要保留图的边。普通并查集只支持集合合并，删除一条边后是否应拆开集合，需要其他方法。</p>
+</section>
+{% call problem('684', 'union-find-example', level=2, toc=True) %}
+  <p>一棵无向树多了一条边。找出一条可以删除的边，使剩余图成为一棵树。</p>
+  {% call example() %}
+    <p>依次加入 <code>[[1, 2], [1, 3], [2, 3]]</code>，返回 <code>[2, 3]</code>。</p>
+  {% endcall %}
+  <h4>核心思路</h4>
+  <p class="problem-callout">先查边的两个端点。如果根不同，合并两个集合。如果根相同，两点已有路径，新边会闭合成环。</p>
+  {% call flow('按顺序加边，比较两端的根') %}
+    {% for active, title, note, roots, edges in [
+      (0, '尝试 [1, 2] · 根不同', 'find(1) = 1，find(2) = 2。将根 2 接到根 1。', ['1 ← 2', '3'], ['1 — 2']),
+      (1, '尝试 [1, 3] · 根不同', 'find(1) = 1，find(3) = 3。将根 3 接到根 1。', ['2 → 1 ← 3'], ['1 — 2', '1 — 3']),
+      (2, '尝试 [2, 3] · 根相同', 'find(2) = find(3) = 1。沿现有路径 2 — 1 — 3 已能连通，返回 [2, 3]。', ['2 → 1 ← 3'], ['2 — 1 — 3'])
+    ] %}
+      {% call step(title, note) %}
+        {{ tokens(['[1, 2]', '[1, 3]', '[2, 3]'], active, '候选边，按输入顺序') }}
+        <div class="ds-flow-grid">
+          <div><small>已加入的无向边</small>{{ tokens(edges, label='已加入的边') }}</div>
+          <div><small>并查集 · 箭头指向父节点</small>{{ tokens(roots, label='合并后的父指针') }}</div>
+        </div>
+        {% if active == 2 %}<p class="ds-flow-reject">候选边 2 — 3 会闭合成环</p>{% endif %}
+      {% endcall %}
+    {% endfor %}
+  {% endcall %}
+  {% call solution() %}
+  <pre><code class="language-python">def find_redundant_connection(edges: list[list[int]]) -&gt; list[int]:
+    parent = list(range(len(edges) + 1))
+    size = [1] * len(parent)
+
+    def find(node):
+        while parent[node] != node:
+            parent[node] = parent[parent[node]]
+            node = parent[node]
+        return node
+
+    for a, b in edges:
+        root_a, root_b = find(a), find(b)
+        if root_a == root_b:
+            return [a, b]
+        if size[root_a] &lt; size[root_b]:
+            root_a, root_b = root_b, root_a
+        parent[root_b] = root_a
+        size[root_a] += size[root_b]
+    return []</code></pre>
+  {% endcall %}
+  {% call review() %}
+    <p>并查集的父指针用于找集合代表，图中的边用于描述原有连接。按大小合并与路径压缩合用时，总时间为 O(n α(n))，额外空间 O(n)。</p>
+  {% endcall %}
+{% endcall %}

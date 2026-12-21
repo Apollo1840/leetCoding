@@ -1,0 +1,36 @@
+{% set summary %}<p>把访问记录放在递归外，各个分支共享同一份集合。进入节点就登记，返回时保留记录。这样沿另一条边再次遇到它时，可以直接跳过。</p>{% endset %}
+{% from "problem.html" import problem, solution, review %}
+<section id="dfs-collect-rule" class="lesson-section" data-toc>
+          <h2>收集可达节点</h2>
+          <p><strong>省份数量（547）</strong>。城市是节点，直接相连的城市是邻居。每碰到一座还没访问的城市，就从那里搜完整个连通分量，把省份数加一。网格也可以用同样的思路，只要把邻居换成合法的相邻格。</p>
+          <p><a href="#dfs-problem-130">被围绕的区域（130）</a>。从边界的 <code>O</code> 出发，先标记所有能连到边界的 <code>O</code>。最后翻转那些没有被标记的 <code>O</code>。</p>
+        </section>
+
+{% call problem('547', 'dfs-problem-547', level=2, toc=true) %}
+  <p class="problem-example">城市 0 和 1 相连，城市 2 独立。第一次搜索收集 {0, 1}，第二次收集 {2}，共两个省份。</p>
+  <h4>核心思路</h4>
+  <p class="problem-callout">扫描邻接矩阵，每从一个未访问城市出发，就发现一个新的连通分量。</p>
+  <figure class="dfs-demo" data-dfs-demo="547">
+    <figcaption>访问过的城市留在原来的省份里</figcaption>
+  </figure>
+  {% call solution() %}
+  <pre><code class="language-python">def findCircleNum(isConnected):
+    seen = set()
+    count = 0
+    for city in range(len(isConnected)):
+        if city in seen:
+            continue
+        count += 1
+        stack = [city]
+        seen.add(city)
+        while stack:
+            current = stack.pop()
+            for other, connected in enumerate(isConnected[current]):
+                if connected and other not in seen:
+                    seen.add(other)
+                    stack.append(other)
+    return count</code></pre>
+  {% endcall %}
+  {% call review() %}<p>每座城市只入栈一次，每次扫描一整行。时间 O(n²)，额外空间 O(n)。</p>{% endcall %}
+{% endcall %}
+<footer class="source"><a href="../markdown/TS_dfs.md">查看 Markdown 原笔记</a></footer>

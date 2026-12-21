@@ -1,0 +1,376 @@
+{% from "problem.html" import problem, review %}
+{% set summary %}<p>用下标、已用集合或剩余字符串表示下一层可选的资源。比较每道题进入分支时改了什么，返回时又恢复了什么。</p>{% endset %}
+<section id="classic" class="lesson-section" data-toc>
+          <h2>数组与字符串</h2>
+          <nav class="badges" data-local-links aria-label="快速跳转至例题"></nav>
+        {% call problem('17', 'problem-17', style='bt-case', toc=True) %}
+          <p class="problem-example">输入 "2"，得到 ["a", "b", "c"]。</p>
+          <h4>核心思路</h4>
+          <p class="problem-callout"><strong>固定层取一项</strong></p>
+          <p>每层只看当前按键。选择一个字母后，下标前进一位，按键用完就收集。切换到 <code>27</code> 可观察每层分支数不同；切换到 <code>7</code> 时一层就能完成。</p>
+          <figure class="bt-player" data-demo="17">
+          <figcaption>按键 2 → a、b、c，按键 3 → d、e、f</figcaption>
+          <div class="bt-controls">
+            <button type="button" data-play aria-pressed="false">播放</button>
+            <button type="button" data-prev aria-label="上一步">← <span>上一步</span></button>
+            <button type="button" data-next aria-label="下一步"><span>下一步</span> →</button>
+            <label>模式 <select aria-label="演示选项"><option value="0">默认</option></select></label>
+          </div>
+          <div class="bt-timeline">
+            <input type="range" min="0" value="0" aria-label="演示进度">
+            <output class="bt-readout" aria-live="off"></output>
+          </div>
+          <div class="bt-event"><span class="bt-stage"></span><span class="bt-status" aria-live="polite"></span></div>
+          <div class="bt-input"></div>
+          <div class="bt-tree" tabindex="0" aria-label="可横向滚动的决策树"></div>
+          <dl class="bt-state">
+            <div><dt>当前路径</dt><dd data-path></dd></div>
+            <div><dt data-resource-label>可用资源</dt><dd data-resource></dd></div>
+            <div><dt data-result-label>已收集</dt><dd data-results></dd></div>
+          </dl>
+          <details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code"><code><span data-line="scan">for letter in phone[digits[i]]:</span><span data-line="use">    path.append(letter)</span><span data-line="use">    dfs(i + 1)</span><span data-line="free">    path.pop()</span><span data-line="complete">if isComplete(i): 收集 &#x27;&#x27;.join(path)</span></code></pre></details>
+        </figure>
+          <details class="bt-python problem-card-details"><summary>完整代码 · Python · 显式恢复与隐式回溯</summary><p>原笔记用 <code>digits[1:]</code> 将剩余按键交给子调用，演示用 <code>i + 1</code> 表达同一件事。共享列表用 <code>append/pop</code> 配对；使用 <code>path + [letter]</code> 时，子调用拿到独立列表。</p><pre><code>PHONE = dict(zip(&quot;23456789&quot;, (
+    &quot;abc&quot;, &quot;def&quot;, &quot;ghi&quot;, &quot;jkl&quot;, &quot;mno&quot;, &quot;pqrs&quot;, &quot;tuv&quot;, &quot;wxyz&quot;
+)))
+
+def letter_combinations(digits, copy_path=False):
+    if not digits:
+        return []
+    result = []
+
+    def isComplete(remaining):
+        return not remaining
+
+    def dfs(remaining, path):
+        if isComplete(remaining):
+            result.append(&quot;&quot;.join(path))
+            return
+        for letter in PHONE[remaining[0]]:
+            if copy_path:
+                dfs(remaining[1:], path + [letter])
+            else:
+                path.append(letter)  # use resource
+                dfs(remaining[1:], path)
+                path.pop()  # free resource
+
+    dfs(digits, [])
+    return result</code></pre></details>
+          {% call review() %}<p>每层只消费一个数字。共享路径需要在返回时弹出刚选的字母，复制路径时由各分支保存自己的内容。</p>{% endcall %}
+        {% endcall %}
+        {% call problem('78', 'problem-78', style='bt-case', toc=True) %}
+          <p class="problem-example">[1, 2] 的子集为 []、[1]、[2] 和 [1, 2]。</p>
+          <h4>核心思路</h4>
+          <p class="problem-callout"><strong>对每项作二选一，或枚举下一项</strong></p>
+          <p>「选或不选」在所有下标处理完时收集叶节点。「枚举下一项」在每个节点收集，然后从 <code>start</code> 起寻找下一个元素。下方演示使用三个元素，两种写法都得到 8 个子集。</p>
+          <figure class="bt-player" data-demo="78">
+          <figcaption>nums = [1, 2, 3]</figcaption>
+          <div class="bt-controls">
+            <button type="button" data-play aria-pressed="false">播放</button>
+            <button type="button" data-prev aria-label="上一步">← <span>上一步</span></button>
+            <button type="button" data-next aria-label="下一步"><span>下一步</span> →</button>
+            <label>模式 <select aria-label="演示选项"><option value="0">默认</option></select></label>
+          </div>
+          <div class="bt-timeline">
+            <input type="range" min="0" value="0" aria-label="演示进度">
+            <output class="bt-readout" aria-live="off"></output>
+          </div>
+          <div class="bt-event"><span class="bt-stage"></span><span class="bt-status" aria-live="polite"></span></div>
+          <div class="bt-input"></div>
+          <div class="bt-tree" tabindex="0" aria-label="可横向滚动的决策树"></div>
+          <dl class="bt-state">
+            <div><dt>当前路径</dt><dd data-path></dd></div>
+            <div><dt data-resource-label>可用资源</dt><dd data-resource></dd></div>
+            <div><dt data-result-label>已收集</dt><dd data-results></dd></div>
+          </dl>
+          <details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code"><code><span data-line="complete">收集路径副本：二选一在叶节点，循环写法在每个节点</span><span data-line="use">选择元素并递归，或直接跳到下一项</span><span data-line="free">返回这一层；若加入过元素，则移出</span></code></pre></details>
+        </figure>
+          <details class="bt-python problem-card-details"><summary>完整代码 · Python · 二选一和循环枚举</summary><pre><code>def subsets(nums, enumerate_next=False):
+    result = []
+    path = []
+
+    def isComplete(i):
+        return i == len(nums)
+
+    def binary(i):
+        if isComplete(i):
+            result.append(path[:])
+            return
+        path.append(nums[i])  # use resource
+        binary(i + 1)
+        path.pop()  # free resource
+        binary(i + 1)  # 不选
+
+    def enumerate_choices(start):
+        result.append(path[:])  # 当前节点已经是合法子集
+        for i in range(start, len(nums)):
+            path.append(nums[i])  # use resource
+            enumerate_choices(i + 1)
+            path.pop()  # free resource
+
+    if enumerate_next:
+        enumerate_choices(0)
+    else:
+        binary(0)
+    return result</code></pre></details>
+          {% call review() %}<p>二选一的写法在叶子收集，循环枚举在每个节点收集。把两种收集时机混用会漏掉或重复一些子集。</p>{% endcall %}
+        {% endcall %}
+        {% call problem('46', 'problem-46', style='bt-case', toc=True) %}
+          <p class="problem-example">[1, 2] 有两种排列，分别是 [1, 2] 和 [2, 1]。</p>
+          <h4>核心思路</h4>
+          <p class="problem-callout"><strong>按下标占用与释放</strong></p>
+          <p>每层都从头检查候选，<code>used[i]</code> 只约束当前路径。完成 <code>[1, 2, 3]</code> 后，逐层释放下标，才能从 <code>[1]</code> 走出 <code>[1, 3, 2]</code>。</p>
+          <figure class="bt-player" data-demo="46">
+          <figcaption>nums = [1, 2, 3]</figcaption>
+          <div class="bt-controls">
+            <button type="button" data-play aria-pressed="false">播放</button>
+            <button type="button" data-prev aria-label="上一步">← <span>上一步</span></button>
+            <button type="button" data-next aria-label="下一步"><span>下一步</span> →</button>
+            <label>模式 <select aria-label="演示选项"><option value="0">默认</option></select></label>
+          </div>
+          <div class="bt-timeline">
+            <input type="range" min="0" value="0" aria-label="演示进度">
+            <output class="bt-readout" aria-live="off"></output>
+          </div>
+          <div class="bt-event"><span class="bt-stage"></span><span class="bt-status" aria-live="polite"></span></div>
+          <div class="bt-input"></div>
+          <div class="bt-tree" tabindex="0" aria-label="可横向滚动的决策树"></div>
+          <dl class="bt-state">
+            <div><dt>当前路径</dt><dd data-path></dd></div>
+            <div><dt data-resource-label>可用资源</dt><dd data-resource></dd></div>
+            <div><dt data-result-label>已收集</dt><dd data-results></dd></div>
+          </dl>
+          <details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code"><code><span data-line="complete">if isComplete(path): 收集路径副本</span><span data-line="scan">for i, num in enumerate(nums):</span><span data-line="skip">    if used[i]: continue</span><span data-line="use">    used[i] = True  # use resource</span><span data-line="use" data-mutable>    path.append(num)</span><span data-line="use" data-mutable>    dfs(path)</span><span data-line="free" data-mutable>    path.pop()</span><span data-line="free">    used[i] = False  # free resource</span></code></pre></details>
+        </figure>
+          <details class="bt-python problem-card-details"><summary>完整代码 · Python · 显式与隐式路径管理</summary><pre><code>def permute(nums, copy_path=False):
+    result = []
+    used = [False] * len(nums)
+
+    def isComplete(path):
+        return len(path) == len(nums)
+
+    def dfs(path):
+        if isComplete(path):
+            result.append(path[:])
+            return
+        for i, num in enumerate(nums):
+            if used[i]:
+                continue
+            used[i] = True  # use resource
+            if copy_path:
+                dfs(path + [num])
+            else:
+                path.append(num)
+                dfs(path)
+                path.pop()
+            used[i] = False  # free resource
+
+    dfs([])
+    return result</code></pre></details>
+          {% call review() %}<p>退出分支时要同时恢复路径和下标占用标记，否则后续排列会漏选元素。</p>{% endcall %}
+        {% endcall %}
+        {% call problem('90', 'problem-90', style='bt-case', toc=True) %}
+          <p class="problem-example">[1, 1] 只有 []、[1]、[1, 1] 三个不同子集。</p>
+          <h4>核心思路</h4>
+          <p class="problem-callout"><strong>去重剪枝</strong></p>
+          <p>先排序。二选一写法中，选第一个 2 后仍可以选第二个；走「不选 2」时跳过余下同值元素。切到「逐个跳过」可直接看到重复的 <code>[2]</code> 和 <code>[1, 2]</code>，再对比循环写法如何只跳同层重复。</p>
+          <figure class="bt-player" data-demo="90">
+          <figcaption>nums = [1, 2, 2]（状态栏用下标区分两个 2）</figcaption>
+          <div class="bt-controls">
+            <button type="button" data-play aria-pressed="false">播放</button>
+            <button type="button" data-prev aria-label="上一步">← <span>上一步</span></button>
+            <button type="button" data-next aria-label="下一步"><span>下一步</span> →</button>
+            <label>模式 <select aria-label="演示选项"><option value="0">默认</option></select></label>
+          </div>
+          <div class="bt-timeline">
+            <input type="range" min="0" value="0" aria-label="演示进度">
+            <output class="bt-readout" aria-live="off"></output>
+          </div>
+          <div class="bt-event"><span class="bt-stage"></span><span class="bt-status" aria-live="polite"></span></div>
+          <div class="bt-input"></div>
+          <div class="bt-tree" tabindex="0" aria-label="可横向滚动的决策树"></div>
+          <dl class="bt-state">
+            <div><dt>当前路径</dt><dd data-path></dd></div>
+            <div><dt data-resource-label>可用资源</dt><dd data-resource></dd></div>
+            <div><dt data-result-label>已收集</dt><dd data-results></dd></div>
+          </dl>
+          <details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code"><code><span data-line="scan">nums = sorted(nums)</span><span data-line="use">选择当前元素，下一层仍可选择相同值</span><span data-line="skip">二选一：不选时越过同值段；循环：跳过同层的同值候选</span><span data-line="free">撤销刚才的选择</span><span data-line="complete">收集路径副本</span></code></pre></details>
+        </figure>
+          <details class="bt-python problem-card-details"><summary>完整代码 · Python · 排序跳段与循环同层去重</summary><pre><code>def subsets_with_dup(nums, enumerate_next=False):
+    nums = sorted(nums)
+    result = []
+    path = []
+
+    def isComplete(i):
+        return i == len(nums)
+
+    def binary(i):
+        if isComplete(i):
+            result.append(path[:])
+            return
+        path.append(nums[i])  # use resource
+        binary(i + 1)
+        path.pop()  # free resource
+        next_i = i + 1
+        while next_i &lt; len(nums) and nums[next_i] == nums[i]:
+            next_i += 1
+        binary(next_i)
+
+    def enumerate_choices(start):
+        result.append(path[:])
+        for i in range(start, len(nums)):
+            if i &gt; start and nums[i] == nums[i - 1]:
+                continue
+            path.append(nums[i])  # use resource
+            enumerate_choices(i + 1)
+            path.pop()  # free resource
+
+    if enumerate_next:
+        enumerate_choices(0)
+    else:
+        binary(0)
+    return result</code></pre></details>
+          {% call review() %}<p>排序让相同元素相邻。只跳过同一层的重复选择，下一层仍然可以再选一个相同值。</p>{% endcall %}
+        {% endcall %}
+        {% call problem('131', 'problem-131', style='bt-case', toc=True) %}
+          <p class="problem-example">"aab" 有两种回文切法，a | a | b 和 aa | b。</p>
+          <h4>核心思路</h4>
+          <p class="problem-callout"><strong>连续区间与合法性剪枝</strong></p>
+          <p>固定 <code>start</code>，枚举 <code>end</code>。合法切片是 <code>s[start:end + 1]</code>，下一层从 <code>end + 1</code> 开始。跳过 <code>ab</code> 或 <code>aab</code> 时，本轮没有加入路径。</p>
+          <figure class="bt-player" data-demo="131">
+          <figcaption>s = “aab” · 字符下方是下标</figcaption>
+          <div class="bt-controls">
+            <button type="button" data-play aria-pressed="false">播放</button>
+            <button type="button" data-prev aria-label="上一步">← <span>上一步</span></button>
+            <button type="button" data-next aria-label="下一步"><span>下一步</span> →</button>
+            <label>模式 <select aria-label="演示选项"><option value="0">默认</option></select></label>
+          </div>
+          <div class="bt-timeline">
+            <input type="range" min="0" value="0" aria-label="演示进度">
+            <output class="bt-readout" aria-live="off"></output>
+          </div>
+          <div class="bt-event"><span class="bt-stage"></span><span class="bt-status" aria-live="polite"></span></div>
+          <div class="bt-input"></div>
+          <div class="bt-tree" tabindex="0" aria-label="可横向滚动的决策树"></div>
+          <dl class="bt-state">
+            <div><dt>当前路径</dt><dd data-path></dd></div>
+            <div><dt data-resource-label>可用资源</dt><dd data-resource></dd></div>
+            <div><dt data-result-label>已收集</dt><dd data-results></dd></div>
+          </dl>
+          <details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code"><code><span data-line="scan">for end in range(start, len(s)):</span><span data-line="skip">    if not palindrome[start][end]: continue</span><span data-line="use">    path.append(s[start:end + 1]); dfs(end + 1)</span><span data-line="free">    path.pop()</span><span data-line="complete">if start == len(s): 收集路径副本</span></code></pre></details>
+        </figure>
+          <details class="bt-python problem-card-details"><summary>完整代码 · Python · 预计算回文表，再回溯枚举</summary><p>回文判断也可以写成 <code>is_palindrome(start, end)</code>。预计算把每次查询降为常数时间，预处理用时和空间均为 O(n²)。</p><pre><code>def partition(s):
+    n = len(s)
+    palindrome = [[False] * n for _ in range(n)]
+    for start in range(n - 1, -1, -1):
+        for end in range(start, n):
+            palindrome[start][end] = (
+                s[start] == s[end]
+                and (end - start &lt; 2 or palindrome[start + 1][end - 1])
+            )
+    result = []
+    path = []
+
+    def isComplete(start):
+        return start == n
+
+    def dfs(start):
+        if isComplete(start):
+            result.append(path[:])
+            return
+        for end in range(start, n):
+            if not palindrome[start][end]:
+                continue
+            path.append(s[start:end + 1])  # use resource
+            dfs(end + 1)
+            path.pop()  # free resource
+
+    dfs(0)
+    return result</code></pre></details>
+          {% call review() %}<p>先确定下一段是回文，再递归处理剩余后缀。只有切到字符串末尾才收集整条路径。</p>{% endcall %}
+        {% endcall %}
+        {% call problem('126', 'problem-126', style='bt-case', toc=True) %}
+          <p class="problem-example">从 hit 到 cog，若词表只有 hot、dot、dog、cog，最短路径依次经过这四个词。</p>
+          <h4>核心思路</h4>
+          <p class="problem-callout"><strong>BFS 分层，再 DFS 收集最短路径</strong></p>
+          <p>先看 127 单词接龙的 BFS 最短距离思路。126 还要记录所有相邻且距离差为 1 的前驱；首次发现 <code>cog</code> 后仍要处理完当前 BFS 层。切换 DFS 方向，对比分层图正向搜索遇到的死路，以及从终点反向追溯时的搜索范围。</p>
+          <figure class="bt-player" data-demo="126">
+          <figcaption>hit → cog · 单步只改一个字母</figcaption>
+          <div class="bt-controls">
+            <button type="button" data-play aria-pressed="false">播放</button>
+            <button type="button" data-prev aria-label="上一步">← <span>上一步</span></button>
+            <button type="button" data-next aria-label="下一步"><span>下一步</span> →</button>
+            <label>模式 <select aria-label="演示选项"><option value="0">默认</option></select></label>
+          </div>
+          <div class="bt-timeline">
+            <input type="range" min="0" value="0" aria-label="演示进度">
+            <output class="bt-readout" aria-live="off"></output>
+          </div>
+          <div class="bt-event"><span class="bt-stage"></span><span class="bt-status" aria-live="polite"></span></div>
+          <div class="bt-input"></div>
+          <div class="bt-tree" tabindex="0" aria-label="可横向滚动的决策树"></div>
+          <dl class="bt-state">
+            <div><dt>当前路径</dt><dd data-path></dd></div>
+            <div><dt data-resource-label>可用资源</dt><dd data-resource></dd></div>
+            <div><dt data-result-label>已收集</dt><dd data-results></dd></div>
+          </dl>
+          <details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code"><code><span data-line="bfs">BFS：dist[next] == dist[word] + 1 时记录层间边</span><span data-line="scan">完成当前 BFS 层，再启动 DFS</span><span data-line="skip">正向分支到不了终点时返回</span><span data-line="use">将下一层单词或上一层前驱加入路径</span><span data-line="complete">收集 hit → cog；反向构造时倒序保存</span><span data-line="free">path.pop()</span></code></pre></details>
+        </figure>
+          <details class="bt-python problem-card-details"><summary>完整代码 · Python · BFS 建前驱表，支持正向与反向 DFS</summary><p>原笔记用 <code>self.nodes[level]</code> 存层，再用 <code>areNeighbors</code> 在相邻层筛选。正向每次前进一层，反向每次退一层；需要明确层下标并留意终点层和边界。先保存前驱或子节点可省去 DFS 中重复的相邻检查。若正向也预先删去所有到不了终点的边，两种方向都只枚举有效序列。</p><pre><code>from collections import defaultdict, deque
+from string import ascii_lowercase
+
+def find_ladders(begin, end, word_list, reverse=True):
+    if begin == end:
+        return [[begin]]
+    words = set(word_list)
+    if end not in words:
+        return []
+    queue = deque([begin])
+    dist = {begin: 0}
+    parents = defaultdict(list)
+    children = defaultdict(list)
+
+    def neighbors(word):
+        for i, old in enumerate(word):
+            for ch in ascii_lowercase:
+                if old != ch:
+                    candidate = word[:i] + ch + word[i + 1:]
+                    if candidate in words:
+                        yield candidate
+
+    while queue and end not in dist:
+        for _ in range(len(queue)):
+            word = queue.popleft()
+            for other in neighbors(word):
+                if other not in dist:
+                    dist[other] = dist[word] + 1
+                    queue.append(other)
+                if dist[other] == dist[word] + 1:
+                    parents[other].append(word)
+                    children[word].append(other)
+    if end not in dist:
+        return []
+
+    start, goal = (end, begin) if reverse else (begin, end)
+    edges = parents if reverse else children
+    path = [start]
+    result = []
+
+    def isComplete(word):
+        return word == goal
+
+    def dfs(word):
+        if isComplete(word):
+            result.append(path[::-1] if reverse else path[:])
+            return
+        for other in edges[word]:
+            path.append(other)  # use resource
+            dfs(other)
+            path.pop()  # free resource
+
+    dfs(start)
+    return result</code></pre></details>
+          {% call review() %}<p>同一层可能有多个前驱到达同一个词。保留所有最短前驱，才能枚举全部最短路径。</p>{% endcall %}
+        {% endcall %}
+          <p class="note bt-sources">参考 <a href="../markdown/TS_dfs_backtracking.md">DFS Backtracking 原笔记</a></p>
+        </section>

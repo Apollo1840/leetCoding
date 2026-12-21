@@ -1,39 +1,75 @@
-{% set summary %}<p>遍历到当前元素时，下一步会问过去什么问题？集合回答“有没有”，字典还能回答“有多少”“在哪里”。</p>{% endset %}
-<section id="hash-buckets" class="lesson-section" data-toc>
-          <h2>键是怎样找到位置的</h2>
-          <p>哈希函数先把键映射到槽位，再在槽内核对键。不同键可能落到同一个槽位，这叫<strong>哈希冲突</strong>。下面用整数 <code>key % 5</code> 和槽内链表展示这一过程。</p>
-          <figure class="hash-demo" data-hash-demo="buckets">
-            <figcaption>哈希路由台 · 选一个键，追踪它落到哪里</figcaption>
-            <noscript>开启 JavaScript 后可操作演示。</noscript>
-          </figure>
-          <p>键可哈希才能用于集合或字典。例如整数、字符串和元素均可哈希的元组。一次查找平均需要 <code>O(1)</code> 次槽内操作，严重冲突时可能退化到 <code>O(n)</code>。计算长键哈希值本身也有成本。</p>
-        </section>
-
-        <section id="hash-set-map" class="lesson-section" data-toc>
-          <h2>同一份输入，两种记法</h2>
-          <p>输入 <code>[2, 5, 2, 8, 5]</code>。让同一个元素同时流入 Set 和 Dict，观察重复的 <code>2</code> 会分别改变什么。</p>
-          <figure class="hash-demo" data-hash-demo="compare">
-            <figcaption>并排试验 · 同一个 2 进入集合和频次表</figcaption>
-            <noscript>开启 JavaScript 后可操作演示。</noscript>
-          </figure>
-          <pre><code>seen = set()
-counts = {}
-for x in nums:
-    seen.add(x)
-    counts[x] = counts.get(x, 0) + 1</code></pre>
+{% set summary %}<p>如果一道题的解法涉及在过程中反复需要回答「出现过吗」「有几个」或「在哪」，可以把相关信息按键存起来。Hash Set 记成员，Hash Dict 记每个键对应的信息。</p>{% endset %}
+<section id="hash-use-cases" class="lesson-section" data-toc>
+          <h2>什么时候用 Set 和 Dict</h2>
+          <p>先看题目是否需要反复查找。比如两数之和，扫到 <code>x</code> 时，需要知道前面有没有 <code>target - x</code>，以及它的下标。每次回头扫描，最坏要做 <code>O(n²)</code> 次比较。用字典记下「值 → 下标」，每个元素平均只需 <code>O(1)</code> 时间查询和记录，整趟扫描平均是 <code>O(n)</code>，额外空间是 <code>O(n)</code>。</p>
+          <p><strong>只要知道有没有，就用 Hash Set。</strong> 还需要取回数量、下标等信息时，就用 <strong>Hash Dict</strong>。在 Python 里分别用 <code>set</code> 和 <code>dict</code>。</p>
         </section>
 
         <section id="hash-roadmap" class="lesson-section" data-toc>
-          <h2>从要问的问题选方法</h2>
-          <nav class="standard-map hash-roadmap" aria-label="哈希学习路线">
-            <a href="#hash-visited"><strong>Visited · 遍历时记录</strong><span>现在这个节点或状态以前来过吗？</span><code>seen.add(state)</code></a>
-            <a href="#hash-existence"><strong>Existence · 预先建立集合</strong><span>前驱、后继或某个候选值是否存在？</span><code>x + 1 in values</code></a>
-            <a href="#hash-counter"><strong>Counter · 记数量</strong><span>元素剩几个、历史状态出现过几次？</span><code>key → count</code></a>
-            <a href="#hash-locator"><strong>Locator · 记位置</strong><span>配对对象在哪，区间左端点在哪里？</span><code>key → index</code></a>
+          <h2>四种常见用法</h2>
+          <nav class="standard-map hash-roadmap" aria-label="哈希的四种常见用法">
+            <a href="#hash-visited"><strong>Set · Visited（记录已访问）</strong><span>边遍历边记录，问「这个节点或状态以前来过吗？」例如判断链表有没有环。</span><code>node in seen</code></a>
+            <a href="#hash-existence"><strong>Set · Existence（判断是否存在）</strong><span>先把候选值放进集合，再问「我要找的值在里面吗？」例如找最长连续序列时，查 x − 1 是否存在。</span><code>x - 1 in values</code></a>
+            <a href="#hash-counter"><strong>Dict · Counter（记录数量）</strong><span>问「这个键出现了几次？」例如判断两个词是不是字母异位词，就比较每个字母的频次。</span><code>key → count</code></a>
+            <a href="#hash-locator"><strong>Dict · Locator（记录位置）</strong><span>问「我要找的值在哪？」例如两数之和，用补数查到之前存下的下标。</span><code>key → index</code></a>
           </nav>
         </section>
 
-        <footer class="source hash-sources">
-          <a href="../markdown/DS_hash.md">查看 Markdown 原笔记</a>
-          <a href="https://chatgpt.com/share/6b182947-cb8c-83eb-9bb5-efdcc47bd327">查看共享讲解</a>
-        </footer>
+        <section id="hash-set-map" class="lesson-section" data-toc>
+          <h2>代码基础写法</h2>
+          <fieldset class="code-language-picker">
+            <legend>代码语言</legend>
+            <label><input type="radio" name="hash-code-language" value="python" checked>Python</label>
+            <label><input type="radio" name="hash-code-language" value="java">Java</label>
+          </fieldset>
+          <div data-code-language="python">
+            <h3>Set</h3>
+            <pre><code class="language-python">seen = set()                 # 初始化空集合
+values = {2, 5}              # 用已有元素初始化，也可以用 set(nums)
+
+seen.add(2)                  # 加一个元素
+seen.update([5, 8])          # 批量加入元素
+exists = 2 in seen           # 判断元素是否存在</code></pre>
+            <h3>Dict</h3>
+            <pre><code class="language-python">from collections import defaultdict
+
+x = 2
+d = {}                       # 初始化空字典，也可以用 dict()
+d[x] = 1                     # 写入或覆盖一个键
+d.update({5: 3, 8: 4})       # 批量写入或覆盖
+exists = x in d              # 判断键是否存在
+value = d.get(x)             # 键不存在时返回 None
+fallback = d.get(9, 0)       # 键不存在时返回 0
+d[x] = d.get(x, 0) + 1       # 用普通字典计数
+
+counts = defaultdict(int)    # 用下标读取缺失键时，自动存入 0
+counts[x] += 1                # 第一次出现时，从 0 加到 1</code></pre>
+            <p><code>d.update({x: value})</code> 会写入键值对。<code>d.get(x, default)</code> 只读取值，缺键时返回 <code>default</code>。<code>defaultdict</code> 的 <code>get()</code> 也遵循这条规则。</p>
+          </div>
+          <div data-code-language="java">
+            <p>把导入语句放在文件开头，其余代码放进方法体。</p>
+            <h3>Set</h3>
+            <pre><code class="language-java">import java.util.Arrays;
+import java.util.HashSet;
+
+HashSet&lt;Integer&gt; seen = new HashSet&lt;&gt;();  // 初始化空集合
+HashSet&lt;Integer&gt; values = new HashSet&lt;&gt;(Arrays.asList(2, 5));
+
+seen.add(2);                             // 加一个元素
+seen.addAll(Arrays.asList(5, 8));         // 批量加入元素
+boolean exists = seen.contains(2);       // 判断元素是否存在</code></pre>
+            <h3>Map</h3>
+            <pre><code class="language-java">import java.util.Collections;
+import java.util.HashMap;
+
+int x = 2;
+HashMap&lt;Integer, Integer&gt; map = new HashMap&lt;&gt;();
+map.put(x, 1);                               // 写入或覆盖一个键
+map.putAll(Collections.singletonMap(5, 3));  // 批量写入或覆盖
+boolean hasKey = map.containsKey(x);         // 判断键是否存在
+Integer value = map.get(x);                  // 键不存在时返回 null
+int fallback = map.getOrDefault(9, 0);       // 键不存在时返回 0
+map.put(x, map.getOrDefault(x, 0) + 1);      // 读取后加一，再写回
+map.merge(x, 1, Integer::sum);               // 缺键时写 1，已有计数时加 1</code></pre>
+          </div>
+        </section>

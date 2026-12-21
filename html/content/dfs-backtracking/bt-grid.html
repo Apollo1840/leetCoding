@@ -1,0 +1,64 @@
+{% from "problem.html" import problem, review %}
+{% set summary %}<p>沿上下左右四个方向匹配单词。当前路径占用的格子在返回后可以再次使用。</p>{% endset %}
+<section id="bt-grid-search" class="lesson-section" data-toc>
+          <h2>网格搜索</h2>
+        {% call problem('79', 'problem-79', style='bt-case', toc=True) %}
+          <p class="problem-example">网格的两行分别为 AB 和 CD，可以沿右、下找到 ABD。</p>
+          <h4>核心思路</h4>
+          <p class="problem-callout"><strong>网格资源与布尔短路</strong></p>
+          <p>格子只在当前路径上被禁用。<code>ABCCED</code> 能匹配，<code>ABCB</code> 需要重复使用格子才可能完成。观察 <code>True</code> 如何逐层传回，以及棋盘如何恢复。越界方向直接排除，演示会停在棋盘内的失败候选。</p>
+          <figure class="bt-player" data-demo="79">
+          <figcaption>右 → 下 → 左 → 上 · # 表示当前路径已占用</figcaption>
+          <div class="bt-controls">
+            <button type="button" data-play aria-pressed="false">播放</button>
+            <button type="button" data-prev aria-label="上一步">← <span>上一步</span></button>
+            <button type="button" data-next aria-label="下一步"><span>下一步</span> →</button>
+            <label>模式 <select aria-label="演示选项"><option value="0">默认</option></select></label>
+          </div>
+          <div class="bt-timeline">
+            <input type="range" min="0" value="0" aria-label="演示进度">
+            <output class="bt-readout" aria-live="off"></output>
+          </div>
+          <div class="bt-event"><span class="bt-stage"></span><span class="bt-status" aria-live="polite"></span></div>
+          <div class="bt-input"></div>
+          <div class="bt-tree" tabindex="0" aria-label="可横向滚动的决策树"></div>
+          <dl class="bt-state">
+            <div><dt>当前路径</dt><dd data-path></dd></div>
+            <div><dt data-resource-label>可用资源</dt><dd data-resource></dd></div>
+            <div><dt data-result-label>已收集</dt><dd data-results></dd></div>
+          </dl>
+          <details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code"><code><span data-line="scan skip">检查坐标、占用状态和字符是否匹配</span><span data-line="use">board[r][c] = &#x27;#&#x27;  # use resource</span><span data-line="complete">到达最后一个字符，或某个邻居成功</span><span data-line="free">board[r][c] = saved  # free resource</span><span data-line="free done">return found</span></code></pre></details>
+        </figure>
+          <details class="bt-python problem-card-details"><summary>完整代码 · Python · 原地标记，返回前恢复</summary><p>也可以像原笔记一样传 <code>word[1:]</code>，并在确认最后一个字符匹配时直接返回；那一层还没有修改棋盘。其他层仍须先恢复再返回。<code>#</code> 要选在输入字母表之外。</p><pre><code>def exist(board, word):
+    if not word:
+        return True
+    if not board or not board[0]:
+        return False
+    rows, cols = len(board), len(board[0])
+    directions = ((0, 1), (1, 0), (0, -1), (-1, 0))
+
+    def isComplete(i):
+        return i + 1 == len(word)
+
+    def dfs(r, c, i):
+        if not (0 &lt;= r &lt; rows and 0 &lt;= c &lt; cols):
+            return False
+        if board[r][c] == &quot;#&quot; or board[r][c] != word[i]:
+            return False
+
+        saved = board[r][c]
+        board[r][c] = &quot;#&quot;  # use resource
+        found = isComplete(i) or any(
+            dfs(r + dr, c + dc, i + 1) for dr, dc in directions
+        )
+        board[r][c] = saved  # free resource
+        return found
+
+    return any(
+        dfs(r, c, 0) for r in range(rows) for c in range(cols)
+        if board[r][c] == word[0]
+    )</code></pre></details>
+          {% call review() %}<p>当前路径用过的格子在回退时要恢复，其他起点才能再次使用该格。</p>{% endcall %}
+        {% endcall %}
+          <p class="note bt-sources">参考 <a href="../markdown/TS_dfs_backtracking.md">DFS Backtracking 原笔记</a></p>
+        </section>

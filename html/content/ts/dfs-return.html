@@ -1,0 +1,16 @@
+{% from "ts/dfs-tree-cards.html" import diameter, balanced_tree, valid_bst %}
+{% set summary %}<p>先写出父节点需要什么，再确定递归返回值。用一项记录子树自己的答案，另一项保留父节点合并时还要用的信息。空树也要返回相同结构。</p>{% endset %}
+<section id="dfs-return-rule" class="lesson-section" data-toc>
+          <h2>汇总子树信息（DFS-II）</h2>
+          <p><a href="#dfs-return-543">二叉树的直径（543）</a>。每个节点收到左右子树各自的最长路径和高度。比较三条候选：完全在左子树内、完全在右子树内、穿过当前节点。最后一种的边数是左右高度之和。例如两边向下分别有 2 条边和 1 条边，穿过当前节点的候选就是 3 条边。<a href="#dfs-template">综述中的代码</a>对空树返回高度 0，每往上一层高度加 1。</p>
+          <p><a href="#dfs-return-110">平衡二叉树（110）</a>。每棵子树返回「是否平衡」和高度。左右都平衡，且高度差不超过 1，当前子树才平衡。</p>
+          <p><a href="#dfs-return-98">验证二叉搜索树（98）</a>。每棵子树返回「是否合法」及其最小、最大值。左子树最大值必须小于当前节点，右子树最小值必须大于当前节点。空子树省略对应的比较。</p>
+        </section>
+
+{{ diameter('dfs-return-543') }}
+{{ balanced_tree('dfs-return-110') }}
+{{ valid_bst('dfs-return-98') }}
+
+        <footer class="source">
+          <a href="../markdown/TS_dfs.md">查看 Markdown 原笔记</a>
+        </footer>

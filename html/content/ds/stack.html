@@ -1,0 +1,58 @@
+{% from "problem.html" import problem, example, solution, review %}
+{% from "ds/structure-flow.html" import flow, step, tokens %}
+{% set summary %}<p>栈按后进先出（LIFO）的顺序取元素。读写都发生在同一端，也就是栈顶。</p>{% endset %}
+<section id="stack-operations" class="lesson-section" data-toc>
+  <h2>栈存什么，怎么操作</h2>
+  <p>从左到右处理数据时，栈通常保存还没处理完的项。用 Python 列表的末尾作为栈顶，<code>append(x)</code> 入栈，<code>pop()</code> 弹出栈顶，<code>stack[-1]</code> 只查看栈顶。查看或弹出前先判空。入栈和出栈的摊还时间均为 O(1)。</p>
+</section>
+<section id="stack-use" class="lesson-section" data-toc>
+  <h2>什么时候用栈</h2>
+  <ul>
+    <li><strong>嵌套匹配</strong>。20 有效的括号中，右括号只和最近未匹配的左括号配对。<code>([)]</code> 读到 <code>)</code> 时，栈顶是 <code>[</code>，立即判定失败。</li>
+    <li><strong>撤销最近一步</strong>。71 简化路径中，普通目录名入栈，<code>..</code> 弹出最近的目录。如果栈已空，就留在根目录。</li>
+    <li><strong>倒序取用</strong>。143 重排链表可以将后半段节点入栈，再边遍历前半段边弹栈交错连接，得到 <code>L0 → Ln → L1 → Ln-1 → …</code>。这种写法需要 O(n) 辅助空间。</li>
+  </ul>
+  <p>原笔记还记了「Leftmost Smallest」和多栈。当题目有多组独立的后进先出状态时，可以分别维护每组的栈顶。</p>
+</section>
+{% call problem('20', 'stack-example', level=2, toc=True) %}
+  <p>判断括号串是否配对，且每组括号都按正确的嵌套顺序闭合。</p>
+  {% call example() %}
+    <p><code>([])</code> 返回 <code>True</code>。<code>([)]</code> 返回 <code>False</code>。</p>
+  {% endcall %}
+  <h4>核心思路</h4>
+  <p class="problem-callout">左括号入栈。右括号只匹配栈顶，匹配后弹出。输入读完时，栈应为空。</p>
+  {% call flow('逐字符匹配，观察最近入栈的括号何时弹出') %}
+    {% for active, title, note, stack in [
+      (0, '读到 ( · 入栈', '左括号暂时保存，等待对应的右括号。', ['(']),
+      (1, '读到 [ · 入栈', '[ 成为新的栈顶，( 在它下面等待。', ['[', '(']),
+      (2, '读到 ] · 匹配并弹出', '] 和栈顶 [ 配对，弹出后 ( 回到栈顶。', ['(']),
+      (3, '读到 ) · 匹配并弹出', '最后一对匹配，输入读完且栈为空，返回 True。', [])
+    ] %}
+      {% call step(title, note) %}
+        <div class="ds-flow-grid">
+          <div><small>输入 · 当前字符高亮</small>{{ tokens(['(', '[', ']', ')'], active, '输入字符') }}</div>
+          <div><small>操作后的栈 · 栈顶在上</small>
+            <div class="ds-flow-stack" role="group" aria-label="栈中元素，栈顶在上">
+              {% for symbol in stack %}<span class="ds-flow-token{% if loop.first %} is-current{% endif %}">{{ symbol }}</span>
+              {% else %}<span class="ds-flow-empty">空栈</span>{% endfor %}
+            </div>
+          </div>
+        </div>
+      {% endcall %}
+    {% endfor %}
+  {% endcall %}
+  {% call solution() %}
+  <pre><code class="language-python">def is_valid(s: str) -&gt; bool:
+    opening = {"(": ")", "[": "]", "{": "}"}
+    stack = []
+    for ch in s:
+        if ch in opening:
+            stack.append(ch)
+        elif not stack or opening[stack.pop()] != ch:
+            return False
+    return not stack</code></pre>
+  {% endcall %}
+  {% call review() %}
+    <p>栈保存尚未匹配的左括号。遇到右括号时要先判空，匹配完还要检查是否遗留左括号。时间 O(n)，最坏辅助空间 O(n)。</p>
+  {% endcall %}
+{% endcall %}

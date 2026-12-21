@@ -1,5 +1,22 @@
 .hash-sources { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; }
 .hash-roadmap a code { justify-self: start; color: #584681; }
+.ds-topic-illustration {
+  width: min(100%, 30rem);
+  margin: 1rem auto 1.25rem;
+}
+.ds-topic-illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+}
+.ds-topic-illustration figcaption {
+  margin-block-start: .45rem;
+  color: var(--muted);
+  font-size: .85rem;
+  text-align: center;
+}
 .hash-table-scroll { margin-block: 1rem; overflow: auto; }
 .hash-table { width: 100%; min-width: 28rem; border-collapse: collapse; font-size: .91rem; }
 .hash-table caption { text-align: left; color: var(--muted); padding-bottom: .45rem; }

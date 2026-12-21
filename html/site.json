@@ -15,11 +15,10 @@
             {
               "id": "hash-branch",
               "label": "哈希集合和哈希表",
+              "article": "hash",
+              "title": "概念与基础代码",
+              "number_overview": false,
               "children": [
-                {
-                  "article": "hash",
-                  "title": "概念"
-                },
                 {
                   "id": "hash-methodology",
                   "label": "Methodology",
@@ -61,11 +60,10 @@
             {
               "id": "heap-branch",
               "label": "优先队列",
+              "article": "heap",
+              "title": "概念与基础代码",
+              "number_overview": false,
               "children": [
-                {
-                  "article": "heap",
-                  "title": "概念与基础代码"
-                },
                 {
                   "id": "heap-methodology",
                   "label": "Methodology",
@@ -93,14 +91,49 @@
                   ]
                 },
                 {
-                  "article": "heap-classic",
-                  "title": "Classic"
+                  "id": "heap-classic",
+                  "label": "Classic",
+                  "children": [
+                    {
+                      "article": "heap-classic-sections",
+                      "title": "Sections"
+                    },
+                    {
+                      "article": "heap-classic-tree",
+                      "title": "Tree-based"
+                    },
+                    {
+                      "article": "heap-classic-others",
+                      "title": "others"
+                    }
+                  ]
                 }
               ]
             },
             {
+              "id": "others-branch",
+              "label": "栈、并查集与 Trie",
               "article": "others",
-              "title": "栈、并查集与 Trie"
+              "title": "栈、并查集与 Trie",
+              "number_overview": false,
+              "children": [
+                {
+                  "article": "stack",
+                  "title": "栈（Stack）"
+                },
+                {
+                  "article": "monotonic-stack",
+                  "title": "单调栈（Monotonic Stack）"
+                },
+                {
+                  "article": "union-find",
+                  "title": "并查集（Union-Find）"
+                },
+                {
+                  "article": "trie",
+                  "title": "字典树（Trie）"
+                }
+              ]
             }
           ]
         },
@@ -112,10 +145,6 @@
               "id": "bfs-branch",
               "label": "BFS 广度优先搜索",
               "children": [
-                {
-                  "article": "bfs",
-                  "title": "概念与基础代码"
-                },
                 {
                   "id": "bfs-methodology",
                   "label": "Methodology",
@@ -147,55 +176,105 @@
                   "label": "Classic",
                   "children": [
                     {
+                      "article": "bfs-layers",
+                      "title": "树遍历"
+                    },
+                    {
+                      "article": "bfs-graphs",
+                      "title": "图遍历"
+                    },
+                    {
                       "article": "bfs-grid",
                       "title": "岛屿图"
                     },
                     {
-                      "article": "bfs-fill",
-                      "title": "图像染色"
+                      "article": "bfs-grid-flow",
+                      "title": "网格流 GridFlow"
+                    }
+                  ]
+                }
+              ],
+              "article": "bfs",
+              "title": "概念与基础代码",
+              "number_overview": false
+            },
+            {
+              "article": "dfs",
+              "title": "概念与基础代码",
+              "label": "DFS 深度优先搜索",
+              "number_overview": false,
+              "children": [
+                {
+                  "id": "dfs-methodology",
+                  "label": "Methodology",
+                  "children": [
+                    {
+                      "article": "dfs-collect",
+                      "title": "DFS to collect"
                     },
                     {
-                      "article": "bfs-layers",
-                      "title": "树的层序遍历"
+                      "article": "dfs-judge",
+                      "title": "DFS to judge"
                     },
                     {
-                      "article": "bfs-graphs",
-                      "title": "图可达性与拓扑"
+                      "article": "dfs-return",
+                      "title": "DFS-II"
+                    }
+                  ]
+                },
+                {
+                  "id": "dfs-classic",
+                  "label": "Classic",
+                  "children": [
+                    {
+                      "article": "dfs-tree",
+                      "title": "Tree"
                     },
                     {
-                      "article": "bfs-water",
-                      "title": "逆向水流"
-                    },
-                    {
-                      "article": "bfs-review",
-                      "title": "总结与自测"
+                      "article": "dfs-board",
+                      "title": "Board (Matrix)"
                     }
                   ]
                 }
               ]
             },
             {
-              "article": "dfs",
-              "title": "深度优先搜索（DFS）",
-              "label": "深度优先搜索"
-            },
-            {
               "id": "backtracking-branch",
               "label": "DFS 回溯",
               "children": [
                 {
-                  "article": "backtracking",
-                  "title": "综述",
-                  "label": "综述"
-                },
-                {
                   "article": "backtracking-tutorial",
-                  "title": "互动教程",
-                  "label": "互动教程",
+                  "title": "回溯方法与基础代码",
+                  "label": "Methodology",
                   "page": "dfs-backtracking",
                   "style": "bt-lesson"
+                },
+                {
+                  "id": "backtracking-classic",
+                  "label": "Classic",
+                  "children": [
+                    {
+                      "article": "bt-array",
+                      "title": "On Array",
+                      "style": "bt-lesson"
+                    },
+                    {
+                      "article": "bt-grid",
+                      "title": "On Grid",
+                      "style": "bt-lesson"
+                    },
+                    {
+                      "article": "bt-graph",
+                      "title": "On Graph",
+                      "style": "bt-lesson"
+                    }
+                  ],
+                  "page": "dfs-backtracking"
                 }
-              ]
+              ],
+              "article": "backtracking",
+              "title": "概念与基础代码",
+              "number_overview": false
             }
           ]
         },
@@ -312,21 +391,27 @@
     },
     "ts": {
       "styles": [
-        "assets/css/ts-bfs.css"
+        "assets/css/code-language-picker.css",
+        "assets/css/ts-bfs.css",
+        "assets/css/ts-dfs.css"
       ],
       "scripts": [
-        "assets/js/ts-bfs.js"
+        "assets/js/ts-bfs.js",
+        "assets/js/ts-dfs.js"
       ],
-      "description": "观解算法知识库 · BFS 队列、分层、多源距离、逆向搜索与拓扑排序。"
+      "description": "观解算法知识库 · BFS 队列、分层与拓扑排序，DFS 路径、子树汇总与连通区域。"
     },
     "ds": {
       "styles": [
+        "assets/css/code-language-picker.css",
         "assets/css/ds-hash.css",
-        "assets/css/ds-heap.css"
+        "assets/css/ds-heap.css",
+        "assets/css/ds-structure.css"
       ],
       "scripts": [
         "assets/js/ds-hash-demos.js",
-        "assets/js/ds-heap.js"
+        "assets/js/ds-heap.js",
+        "assets/js/ds-structure.js"
       ],
       "description": "观解算法知识库 · 哈希集合、哈希表与优先队列的概念、方法和经典题型。"
     },

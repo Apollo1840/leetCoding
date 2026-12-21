@@ -1,0 +1,54 @@
+{% from "problem.html" import problem, review %}
+{% set summary %}<p>把当前节点的邻接表当作候选列表。不同路径可以经过同一个节点，因此每条路径都要单独保存。</p>{% endset %}
+<section id="bt-graph-search" class="lesson-section" data-toc>
+          <h2>图上的路径</h2>
+        {% call problem('797', 'problem-797', style='bt-case', toc=True) %}
+          <p class="problem-example">图 0 → 1 → 3 和 0 → 2 → 3 共有两条从 0 到 3 的路径。</p>
+          <h4>核心思路</h4>
+          <p class="problem-callout"><strong>枚举 DAG 中的路径</strong></p>
+          <p>同一个图顶点 3 在决策树里出现两次，分别代表两条不同路径。DAG 没有环；若换成含环图并要求简单路径，应在当前路径上占用和释放顶点。</p>
+          <figure class="bt-player" data-demo="797">
+          <figcaption>graph = [[1, 2], [3], [3], []] · 终点是 n − 1</figcaption>
+          <div class="bt-controls">
+            <button type="button" data-play aria-pressed="false">播放</button>
+            <button type="button" data-prev aria-label="上一步">← <span>上一步</span></button>
+            <button type="button" data-next aria-label="下一步"><span>下一步</span> →</button>
+            <label>模式 <select aria-label="演示选项"><option value="0">默认</option></select></label>
+          </div>
+          <div class="bt-timeline">
+            <input type="range" min="0" value="0" aria-label="演示进度">
+            <output class="bt-readout" aria-live="off"></output>
+          </div>
+          <div class="bt-event"><span class="bt-stage"></span><span class="bt-status" aria-live="polite"></span></div>
+          <div class="bt-input"></div>
+          <div class="bt-tree" tabindex="0" aria-label="可横向滚动的决策树"></div>
+          <dl class="bt-state">
+            <div><dt>当前路径</dt><dd data-path></dd></div>
+            <div><dt data-resource-label>可用资源</dt><dd data-resource></dd></div>
+            <div><dt data-result-label>已收集</dt><dd data-results></dd></div>
+          </dl>
+          <details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code"><code><span data-line="scan">dfs(0)</span><span data-line="use">for next_node in graph[node]: 加入节点并递归</span><span data-line="complete">if node == len(graph) - 1: 收集路径副本</span><span data-line="free">path.pop()</span></code></pre></details>
+        </figure>
+          <details class="bt-python problem-card-details"><summary>完整代码 · Python · 沿邻接表枚举</summary><pre><code>def all_paths_source_target(graph):
+    result = []
+    path = [0]
+    target = len(graph) - 1
+
+    def isComplete(node):
+        return node == target
+
+    def dfs(node):
+        if isComplete(node):
+            result.append(path[:])
+            return
+        for next_node in graph[node]:
+            path.append(next_node)  # use resource
+            dfs(next_node)
+            path.pop()  # free resource
+
+    dfs(0)
+    return result</code></pre></details>
+          {% call review() %}<p>题设保证有向无环，因此可以沿边直接枚举。不同路径可以经过同一节点，全局去重会漏解。</p>{% endcall %}
+        {% endcall %}
+          <p class="note bt-sources">参考 <a href="../markdown/TS_dfs_backtracking.md">DFS Backtracking 原笔记</a></p>
+        </section>

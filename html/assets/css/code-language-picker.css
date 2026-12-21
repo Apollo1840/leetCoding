@@ -1,0 +1,22 @@
+.code-language-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: .65rem 0;
+  padding: 0;
+  border: 0;
+}
+.code-language-picker legend { padding: 0; color: var(--muted); font-size: .85rem; }
+.code-language-picker label {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .2rem .55rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  cursor: pointer;
+}
+.code-language-picker input { margin: 0; accent-color: #17634f; }
+.code-language-picker label:has(:checked) { border-color: #a6ceba; background: #ebf7ef; color: #225843; }
+.code-language-picker:has(input[value="python"]:checked) ~ [data-code-language="java"],
+.code-language-picker:has(input[value="java"]:checked) ~ [data-code-language="python"] { display: none; }

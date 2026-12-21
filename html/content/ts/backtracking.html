@@ -1,8 +1,91 @@
-{% set summary %}<p>把每次选择当作搜索树的一条边。选择后递归，返回后撤销选择。遇到无法产生合法答案的分支时提前结束。</p>{% endset %}
+{% set summary %}<p>解法需要反复做选择、沿一条分支试到底，再恢复现场去试其他分支时，可以用回溯。它常用于枚举所有合法方案，也能判断有没有一条合法路径。</p>{% endset %}
 <section id="backtracking-overview" class="lesson-section" data-toc>
-          <h2>概览</h2>
-          <p>枚举排列时，记录当前路径与已用元素。每次返回上一层时恢复这两项，方便尝试其他分支。</p>
-          <p class="examples"><strong>例题</strong> 17 电话号码的字母组合、78 子集、46 全排列、90 子集 II、131 分割回文串、79 单词搜索、797 所有可能的路径、126 单词接龙 II</p>
-          <p><a href="dfs-backtracking.html#backtracking-tutorial"><strong>进入 DFS 回溯互动教程</strong></a></p>
-          <p><a href="../markdown/TS_dfs_backtracking.md">查看 DFS 回溯 的 Markdown 笔记</a></p>
+          <h2>什么时候需要回溯</h2>
+          <p>例如枚举 <code>[1, 2, 3]</code> 的排列。选了 1 和 2 之后，当前分支只能再选 3。记录 <code>[1, 2, 3]</code> 后逐步撤销选择，就能回到只选了 1 的状态，继续尝试先选 3 的分支。</p>
+          <p>写题前先定三件事：当前路径存什么，这一步有哪些可选项，什么时候记录答案或停止。当前分支临时占用的元素或格子，要在返回时释放，其他分支才能继续使用。</p>
         </section>
+
+        <section id="backtracking-patterns" class="lesson-section" data-toc>
+          <h2>回溯的典型用法</h2>
+          <ul>
+            <li><strong>枚举全部方案。</strong> 全排列每层挑一个未用元素，子集对当前元素分别尝试选和不选，切分题则枚举下一段的终点。找到一个合法方案就保存，然后继续搜索。</li>
+            <li><strong>判断是否存在合法路径。</strong> 单词搜索在当前路径内占用格子，返回时释放。找到一条拼出单词的路径就可以结束。</li>
+            <li><strong>提前剪枝。</strong> 当前分支已经无法得到合法答案时就停。例如分割回文串时，只递归处理回文的下一段。</li>
+          </ul>
+          <p><a href="dfs-backtracking.html#backtracking-tutorial">查看回溯方法演示</a>，跟着一条路径看选择、递归和撤销各发生在哪一步。</p>
+        </section>
+
+        <section id="backtracking-template" class="lesson-section" data-toc>
+          <h2>代码基础写法</h2>
+          <p>用元素互异的全排列作为例子。初始化时准备路径、占用标记和答案列表。每一层依次做资格检查、选择、递归和撤销。路径凑满时复制一份再保存，后续撤销就不会改动已保存的答案。</p>
+          <fieldset class="code-language-picker">
+            <legend>代码语言</legend>
+            <label><input type="radio" name="backtracking-code-language" value="python" checked>Python</label>
+            <label><input type="radio" name="backtracking-code-language" value="java">Java</label>
+          </fieldset>
+          <div data-code-language="python">
+            <pre><code class="language-python">def permutations(nums):
+    answers, path = [], []
+    used = [False] * len(nums)       # 初始化占用标记
+
+    def visit():
+        if len(path) == len(nums):  # 终止：收集当前方案
+            answers.append(path.copy())
+            return
+
+        for i, value in enumerate(nums):
+            if used[i]:             # 检查这一项能不能选
+                continue
+            used[i] = True          # 选择并占用
+            path.append(value)
+            visit()                 # 递归处理下一层
+            path.pop()              # 撤销选择
+            used[i] = False
+
+    visit()
+    return answers</code></pre>
+          </div>
+          <div data-code-language="java">
+            <p>把导入语句放在文件开头，方法放进同一个类。</p>
+            <pre><code class="language-java">import java.util.ArrayList;
+import java.util.List;
+
+static List&lt;List&lt;Integer&gt;&gt; permutations(int[] nums) {
+    List&lt;List&lt;Integer&gt;&gt; answers = new ArrayList&lt;&gt;();
+    visit(nums, new boolean[nums.length], new ArrayList&lt;&gt;(), answers);
+    return answers;
+}
+
+static void visit(int[] nums, boolean[] used, List&lt;Integer&gt; path,
+                  List&lt;List&lt;Integer&gt;&gt; answers) {
+    if (path.size() == nums.length) {             // 终止：复制当前方案
+        answers.add(new ArrayList&lt;&gt;(path));
+        return;
+    }
+
+    for (int i = 0; i &lt; nums.length; i++) {
+        if (used[i]) {                            // 检查这一项能不能选
+            continue;
+        }
+        used[i] = true;                           // 选择并占用
+        path.add(nums[i]);
+        visit(nums, used, path, answers);         // 递归处理下一层
+        path.remove(path.size() - 1);             // 撤销选择
+        used[i] = false;
+    }
+}</code></pre>
+          </div>
+        </section>
+
+        <section id="backtracking-classic-entry" class="lesson-section" data-toc>
+          <h2>Classic · 经典题</h2>
+          <nav class="standard-map" aria-label="回溯经典题">
+            <a href="dfs-backtracking.html#bt-array"><strong>数组与字符串</strong><span>全排列、子集、回文切分和单词接龙。</span></a>
+            <a href="dfs-backtracking.html#bt-grid"><strong>网格</strong><span>在当前路径上占用格子，返回时恢复。</span></a>
+            <a href="dfs-backtracking.html#bt-graph"><strong>图</strong><span>沿有向边枚举从起点到终点的路径。</span></a>
+          </nav>
+        </section>
+
+        <footer class="source">
+          <a href="../markdown/TS_dfs_backtracking.md">查看 Markdown 原笔记</a>
+        </footer>
