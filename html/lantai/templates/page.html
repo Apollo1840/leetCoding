@@ -85,7 +85,9 @@
           <p class="chapter-path">{% if site.numbering == "hierarchical" and article.number %}{{ article.number }} {% endif %}{{ article.path }}</p>
           {% endif %}
           <h1>{{ article.title }}</h1>
+          {% if article.summary %}
           {{ article.summary }}
+          {% endif %}
         </header>
         {{ article.body | safe }}
       </article>
