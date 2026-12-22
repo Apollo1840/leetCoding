@@ -1,3 +1,4 @@
+{% from "code.html" import code_variant %}
 {% set summary %}<p>把访问记录放在递归外，各个分支共享同一份集合。进入节点就登记，返回时保留记录。这样沿另一条边再次遇到它时，可以直接跳过。</p>{% endset %}
 {% from "problem.html" import problem, solution, review %}
 <section id="dfs-collect-rule" class="lesson-section" data-toc>
@@ -7,14 +8,15 @@
         </section>
 
 {% call problem('547', 'dfs-problem-547', level=2, toc=true) %}
-  <p class="problem-example">城市 0 和 1 相连，城市 2 独立。第一次搜索收集 {0, 1}，第二次收集 {2}，共两个省份。</p>
+  <p data-problem-part="example" class="problem-example">城市 0 和 1 相连，城市 2 独立。第一次搜索收集 {0, 1}，第二次收集 {2}，共两个省份。</p>
   <h4>核心思路</h4>
-  <p class="problem-callout">扫描邻接矩阵，每从一个未访问城市出发，就发现一个新的连通分量。</p>
-  <figure class="dfs-demo" data-dfs-demo="547">
+  <p data-problem-part="idea" class="problem-callout">扫描邻接矩阵，每从一个未访问城市出发，就发现一个新的连通分量。</p>
+  <h4>算法演示</h4>
+  <figure data-problem-part="demo" class="dfs-demo" data-dfs-demo="547">
     <figcaption>访问过的城市留在原来的省份里</figcaption>
   </figure>
   {% call solution() %}
-  <pre><code class="language-python" data-code-language="python">def findCircleNum(isConnected):
+  <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python") %}def findCircleNum(isConnected):
     seen = set()
     count = 0
 <span data-dfs-code="scan">    for city in range(len(isConnected)):
@@ -29,7 +31,7 @@
                 if connected and other not in seen:
                     seen.add(other)
                     stack.append(other)</span>
-    return count</code><code class="language-java" data-code-language="java">int findCircleNum(int[][] isConnected) {
+    return count{% endcall %}{% call code_variant("java") %}int findCircleNum(int[][] isConnected) {
     boolean[] seen = new boolean[isConnected.length];
     int count = 0;
 <span data-dfs-code="scan">    for (int city = 0; city &lt; isConnected.length; city++) {
@@ -49,8 +51,19 @@
         }
     }
     return count;
-}</code></pre>
+}{% endcall %}</pre>
   {% endcall %}
   {% call review() %}<p>每座城市只入栈一次，每次扫描一整行。时间 O(n²)，额外空间 O(n)。</p>{% endcall %}
 {% endcall %}
-<footer class="source"><a href="../markdown/TS_dfs.md">查看 Markdown 原笔记</a></footer>
+
+        <section id="dfs-collect-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. DFS 收集普通图的连通分量时，每进入一个未见节点即标记，回到父节点后<span class="exercise-fill"><strong>保留标记</strong></span>。</summary>
+            <p>访问状态表示全局已经收集过的节点，经由其他路径再次到达时可以跳过。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 统计省份数量时，外层每从一个未标记的城市启动 DFS，就将省份数<span class="exercise-fill"><strong>加 1</strong></span>。</summary>
+            <p>一次搜索会覆盖该城市所在的连通分量，外层随后跳过其中其他城市。</p>
+          </details>
+        </section>

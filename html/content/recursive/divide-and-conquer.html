@@ -1,3 +1,4 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, review, solution, example %}
 {% set summary %}<p lang="en">Divide and Conquer</p>
           <p>把问题拆成规模更小、定义相同的子问题。先递归解决子问题，再用它们的返回值构造当前答案。</p>{% endset %}
@@ -9,20 +10,20 @@
             <li><strong>求解</strong>。最小规模直接返回。其余子问题的规模必须严格变小。</li>
             <li><strong>合并</strong>。假设子调用都满足返回值定义，说明怎样由它们得到当前答案。</li>
           </ol>
-          <pre><code class="language-python" data-code-language="python">solve(lo, hi):
-    if hi - lo &lt;= 1:
+          <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}solve(lo, hi):
+    if hi - lo <= 1:
         return 最小区间的答案
     mid = (lo + hi) // 2
     left = solve(lo, mid)
     right = solve(mid, hi)
     return combine(left, right)
-</code><code class="language-java" data-code-language="java">Result solve(int lo, int hi) {
-    if (hi - lo &lt;= 1) return baseCase(lo, hi);
+{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}Result solve(int lo, int hi) {
+    if (hi - lo <= 1) return baseCase(lo, hi);
     int mid = lo + (hi - lo) / 2;
     Result left = solve(lo, mid);
     Result right = solve(mid, hi);
     return combine(left, right);
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
           <p>平衡拆分的递归深度是 O(log n)。归并排序每层合计扫描 O(n) 个元素，总时间为 O(n log n)。建平衡树时每次调用只花常数时间创建和连接一个节点，总时间为 O(n)。</p>
           <figure class="problem-visual">
             <figcaption>拆分 [5, 2, 3, 1] 后的两条分支</figcaption>
@@ -41,11 +42,12 @@
           {% call problem('50', 'dc-problem-50') %}
             <p>给定底数和整数指数，求 <code>xⁿ</code>。</p>
             {% call example() %}
-              <p>示例 <code>x = 2, n = 5</code>，返回 <code>32</code>。</p>
+              <p data-problem-part="example">示例 <code>x = 2, n = 5</code>，返回 <code>32</code>。</p>
             {% endcall %}
 
             <h4>核心思路</h4>
-            <p class="problem-callout">令 <code>half = power(x, n // 2)</code>。偶次幂等于 <code>half * half</code>，奇次幂再乘一个 <code>x</code>。指数为零时返回 1。负指数先把底数取倒数、指数取正。</p>
+            <p data-problem-part="idea" class="problem-callout">令 <code>half = power(x, n // 2)</code>。偶次幂等于 <code>half * half</code>，奇次幂再乘一个 <code>x</code>。指数为零时返回 1。负指数先把底数取倒数、指数取正。</p>
+            <h4>算法演示</h4>
             <figure class="problem-visual" data-recursive-trace>
               <figcaption>示例推演</figcaption>
               <ol class="dp-example-steps">
@@ -57,13 +59,13 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">half = power(base, exponent // 2)
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}half = power(base, exponent // 2)
 square = half * half
-return square * base if exponent % 2 else square</code><code class="language-java" data-code-language="java">double half = power(base, exponent / 2);
+return square * base if exponent % 2 else square{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}double half = power(base, exponent / 2);
 double square = half * half;
-return exponent % 2 == 0 ? square : square * base;</code></pre>
+return exponent % 2 == 0 ? square : square * base;{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def my_pow(x, n):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def my_pow(x, n):
     def power(base, exponent):
         if exponent == 0:
             return 1.0
@@ -71,11 +73,11 @@ return exponent % 2 == 0 ? square : square * base;</code></pre>
         square = half * half
         return square * base if exponent % 2 else square
 
-    if n &lt; 0:
+    if n < 0:
         x, n = 1 / x, -n
-    return power(x, n)</code><code class="language-java" data-code-language="java">double myPow(double x, int n) {
+    return power(x, n){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}double myPow(double x, int n) {
     long exponent = n;
-    return exponent &lt; 0 ? power(1.0 / x, -exponent) : power(x, exponent);
+    return exponent < 0 ? power(1.0 / x, -exponent) : power(x, exponent);
 }
 
 private double power(double base, long exponent) {
@@ -83,7 +85,7 @@ private double power(double base, long exponent) {
     double half = power(base, exponent / 2);
     double square = half * half;
     return exponent % 2 == 0 ? square : square * base;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('dc-problem-50-review') %}
@@ -98,6 +100,7 @@ private double power(double base, long exponent) {
 
             <h4>核心思路</h4>
             <p class="problem-callout">已读前缀表示指数 <code>p</code>，读入下一位 <code>d</code> 后变成 <code>10p + d</code>。设 <code>result = aᵖ mod 1337</code>，新余数就是 <code>result¹⁰ × aᵈ mod 1337</code>。两个小幂用模快速幂求出。</p>
+            <h4>算法演示</h4>
             <figure class="problem-visual" data-recursive-trace>
               <figcaption>示例推演</figcaption>
               <ol class="dp-example-steps">
@@ -108,12 +111,12 @@ private double power(double base, long exponent) {
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for digit in digits:
-    result = mod_power(result, 10) * mod_power(a, digit) % modulus</code><code class="language-java" data-code-language="java">for (int digit : digits) {
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}for digit in digits:
+    result = mod_power(result, 10) * mod_power(a, digit) % modulus{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int digit : digits) {
     result = modPower(result, 10) * modPower(a, digit) % MODULUS;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def super_pow(a, digits):
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def super_pow(a, digits):
     modulus = 1337
 
     def mod_power(base, exponent):
@@ -129,7 +132,7 @@ private double power(double base, long exponent) {
     result = 1
     for digit in digits:
         result = mod_power(result, 10) * mod_power(a, digit) % modulus
-    return result</code><code class="language-java" data-code-language="java">private static final int MODULUS = 1337;
+    return result{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}private static final int MODULUS = 1337;
 
 int superPow(int a, int[] digits) {
     int result = 1;
@@ -142,13 +145,13 @@ int superPow(int a, int[] digits) {
 private int modPower(int base, int exponent) {
     base = Math.floorMod(base, MODULUS);
     int result = 1;
-    while (exponent &gt; 0) {
+    while (exponent > 0) {
         if (exponent % 2 != 0) result = result * base % MODULUS;
         base = base * base % MODULUS;
         exponent /= 2;
     }
     return result;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('dc-problem-372-review') %}
@@ -161,11 +164,12 @@ private int modPower(int base, int exponent) {
           {% call problem('14', 'dc-problem-14') %}
             <p>求一组字符串的最长公共前缀。</p>
             {% call example() %}
-              <p>示例 <code>["flower", "flow", "flower", "flute"]</code> 返回 <code>"fl"</code>。</p>
+              <p data-problem-part="example">示例 <code>["flower", "flow", "flower", "flute"]</code> 返回 <code>"fl"</code>。</p>
             {% endcall %}
 
             <h4>核心思路</h4>
-            <p class="problem-callout"><code>solve(lo, hi)</code> 返回该组字符串的最长公共前缀。一个前缀要被两组共享，它必须同时是左右两组结果的前缀。比较两个结果直到首次不同的位置。</p>
+            <p data-problem-part="idea" class="problem-callout"><code>solve(lo, hi)</code> 返回该组字符串的最长公共前缀。一个前缀要被两组共享，它必须同时是左右两组结果的前缀。比较两个结果直到首次不同的位置。</p>
+            <h4>算法演示</h4>
             <figure class="problem-visual" data-recursive-trace>
               <figcaption>示例推演</figcaption>
               <ol class="dp-example-steps">
@@ -176,16 +180,16 @@ private int modPower(int base, int exponent) {
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">i = 0
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}i = 0
 limit = min(len(left), len(right))
-while i &lt; limit and left[i] == right[i]:
+while i < limit and left[i] == right[i]:
     i += 1
-return left[:i]</code><code class="language-java" data-code-language="java">int i = 0;
+return left[:i]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int i = 0;
 int limit = Math.min(left.length(), right.length());
-while (i &lt; limit &amp;&amp; left.charAt(i) == right.charAt(i)) i++;
-return left.substring(0, i);</code></pre>
+while (i < limit && left.charAt(i) == right.charAt(i)) i++;
+return left.substring(0, i);{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def longest_common_prefix(strings):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def longest_common_prefix(strings):
     def solve(lo, hi):
         if hi - lo == 1:
             return strings[lo]
@@ -195,11 +199,11 @@ return left.substring(0, i);</code></pre>
 
         i = 0
         limit = min(len(left), len(right))
-        while i &lt; limit and left[i] == right[i]:
+        while i < limit and left[i] == right[i]:
             i += 1
         return left[:i]
 
-    return solve(0, len(strings)) if strings else ""</code><code class="language-java" data-code-language="java">String longestCommonPrefix(String[] strings) {
+    return solve(0, len(strings)) if strings else ""{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}String longestCommonPrefix(String[] strings) {
     return strings.length == 0 ? "" : solve(strings, 0, strings.length);
 }
 
@@ -210,9 +214,9 @@ private String solve(String[] strings, int lo, int hi) {
     String right = solve(strings, mid, hi);
     int i = 0;
     int limit = Math.min(left.length(), right.length());
-    while (i &lt; limit &amp;&amp; left.charAt(i) == right.charAt(i)) i++;
+    while (i < limit && left.charAt(i) == right.charAt(i)) i++;
     return left.substring(0, i);
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('dc-problem-14-review') %}
@@ -227,9 +231,10 @@ private String solve(String[] strings, int lo, int hi) {
 
             <h4>核心思路</h4>
             <p class="problem-callout">把数组切成两半，递归得到排好序的 <code>left</code> 和 <code>right</code>。用两个指针比较两边的首个待选元素，把较小的追加到 <code>res</code>。一边用完后，另一边剩下的元素已经有序，可以直接接到末尾。</p>
+            <h4>算法演示</h4>
             <figure class="problem-visual" data-merge-demo aria-labelledby="merge-demo-title">
               <div class="reachability-header">
-                <h5 id="merge-demo-title">图像演示</h5>
+                <p class="visual-title" id="merge-demo-title">图像演示</p>
                 <div class="reachability-controls" role="group" aria-label="归并动画控件" hidden>
                   <button type="button" data-slide-previous aria-label="上一步">‹</button>
                   <button type="button" data-slide-play>播放</button>
@@ -266,16 +271,16 @@ private String solve(String[] strings, int lo, int hi) {
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">mid = len(nums) // 2
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}mid = len(nums) // 2
 left = self.sortArray(nums[:mid])
-right = self.sortArray(nums[mid:])</code><code class="language-java" data-code-language="java">int mid = nums.length / 2;
+right = self.sortArray(nums[mid:]){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int mid = nums.length / 2;
 int[] left = sortArray(Arrays.copyOfRange(nums, 0, mid));
-int[] right = sortArray(Arrays.copyOfRange(nums, mid, nums.length));</code></pre>
+int[] right = sortArray(Arrays.copyOfRange(nums, mid, nums.length));{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">class Solution:
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}class Solution:
     def sortArray(self, nums: list[int]) -> list[int]:
         # Base Case
-        if len(nums) &lt;= 1:
+        if len(nums) <= 1:
             return nums
 
         # Divide
@@ -288,8 +293,8 @@ int[] right = sortArray(Arrays.copyOfRange(nums, mid, nums.length));</code></pre
         # Combine: Two Pointers
         res = []
         i, j = 0, 0
-        while i &lt; len(left) and j &lt; len(right):
-            if left[i] &lt;= right[j]:
+        while i < len(left) and j < len(right):
+            if left[i] <= right[j]:
                 res.append(left[i])
                 i += 1
             else:
@@ -299,24 +304,24 @@ int[] right = sortArray(Arrays.copyOfRange(nums, mid, nums.length));</code></pre
         # Append remaining elements
         res.extend(left[i:])
         res.extend(right[j:])
-        return res</code><code class="language-java" data-code-language="java">int[] sortArray(int[] nums) {
-    if (nums.length &lt;= 1) return nums;
+        return res{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int[] sortArray(int[] nums) {
+    if (nums.length <= 1) return nums;
     int mid = nums.length / 2;
     int[] left = sortArray(Arrays.copyOfRange(nums, 0, mid));
     int[] right = sortArray(Arrays.copyOfRange(nums, mid, nums.length));
     int[] result = new int[nums.length];
     int i = 0, j = 0, k = 0;
-    while (i &lt; left.length &amp;&amp; j &lt; right.length) {
-        if (left[i] &lt;= right[j]) {
+    while (i < left.length && j < right.length) {
+        if (left[i] <= right[j]) {
             result[k++] = left[i++];
         } else {
             result[k++] = right[j++];
         }
     }
-    while (i &lt; left.length) result[k++] = left[i++];
-    while (j &lt; right.length) result[k++] = right[j++];
+    while (i < left.length) result[k++] = left[i++];
+    while (j < right.length) result[k++] = right[j++];
     return result;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('dc-problem-912-review') %}
@@ -328,11 +333,12 @@ int[] right = sortArray(Arrays.copyOfRange(nums, mid, nums.length));</code></pre
           {% call problem('23', 'dc-problem-23') %}
             <p>将 <code>k</code> 条升序链表合并成一条升序链表。</p>
             {% call example() %}
-              <p>示例 <code>[1 → 4]</code>、<code>[2 → 5]</code>、<code>[3]</code> 合并为 <code>1 → 2 → 3 → 4 → 5</code>。</p>
+              <p data-problem-part="example">示例 <code>[1 → 4]</code>、<code>[2 → 5]</code>、<code>[3]</code> 合并为 <code>1 → 2 → 3 → 4 → 5</code>。</p>
             {% endcall %}
 
             <h4>核心思路</h4>
-            <p class="problem-callout">切分链表头节点的数组。每个子调用返回一条有序链表。合并两个返回值时，反复将较小的头节点接到结果末尾。一侧耗尽后，直接接上另一侧的剩余链条。</p>
+            <p data-problem-part="idea" class="problem-callout">切分链表头节点的数组。每个子调用返回一条有序链表。合并两个返回值时，反复将较小的头节点接到结果末尾。一侧耗尽后，直接接上另一侧的剩余链条。</p>
+            <h4>算法演示</h4>
             <figure class="problem-visual" data-recursive-trace>
               <figcaption>示例推演</figcaption>
               <ol class="dp-example-steps">
@@ -343,16 +349,16 @@ int[] right = sortArray(Arrays.copyOfRange(nums, mid, nums.length));</code></pre
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">while left and right:
-    if left.val &lt;= right.val:
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}while left and right:
+    if left.val <= right.val:
         tail.next = left
         left = left.next
     else:
         tail.next = right
         right = right.next
     tail = tail.next
-tail.next = left if left else right</code><code class="language-java" data-code-language="java">while (left != null &amp;&amp; right != null) {
-    if (left.val &lt;= right.val) {
+tail.next = left if left else right{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}while (left != null && right != null) {
+    if (left.val <= right.val) {
         tail.next = left;
         left = left.next;
     } else {
@@ -361,9 +367,9 @@ tail.next = left if left else right</code><code class="language-java" data-code-
     }
     tail = tail.next;
 }
-tail.next = left != null ? left : right;</code></pre>
+tail.next = left != null ? left : right;{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">class ListNode:
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}class ListNode:
     def __init__(self, val=0, next=None):
         self.val = val
         self.next = next
@@ -373,7 +379,7 @@ def merge_k_lists(lists):
     def merge(left, right):
         head = tail = ListNode()
         while left and right:
-            if left.val &lt;= right.val:
+            if left.val <= right.val:
                 tail.next = left
                 left = left.next
             else:
@@ -391,7 +397,7 @@ def merge_k_lists(lists):
         mid = (lo + hi) // 2
         return merge(solve(lo, mid), solve(mid, hi))
 
-    return solve(0, len(lists))</code><code class="language-java" data-code-language="java">ListNode mergeKLists(ListNode[] lists) {
+    return solve(0, len(lists)){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}ListNode mergeKLists(ListNode[] lists) {
     return mergeRange(lists, 0, lists.length);
 }
 
@@ -404,8 +410,8 @@ private ListNode mergeRange(ListNode[] lists, int lo, int hi) {
 
 private ListNode merge(ListNode left, ListNode right) {
     ListNode head = new ListNode(0), tail = head;
-    while (left != null &amp;&amp; right != null) {
-        if (left.val &lt;= right.val) {
+    while (left != null && right != null) {
+        if (left.val <= right.val) {
             tail.next = left;
             left = left.next;
         } else {
@@ -416,7 +422,7 @@ private ListNode merge(ListNode left, ListNode right) {
     }
     tail.next = left != null ? left : right;
     return head.next;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('dc-problem-23-review') %}
@@ -429,11 +435,12 @@ private ListNode merge(ListNode left, ListNode right) {
           {% call problem('108', 'dc-problem-108') %}
             <p>把严格递增的数组转成高度平衡的二叉搜索树。</p>
             {% call example() %}
-              <p>示例 <code>[-3, -1, 0, 2, 4]</code> 可以用 0 作根。</p>
+              <p data-problem-part="example">示例 <code>[-3, -1, 0, 2, 4]</code> 可以用 0 作根。</p>
             {% endcall %}
 
             <h4>核心思路</h4>
-            <p class="problem-callout"><code>build(lo, hi)</code> 返回该区间构造出的树根。中点作为根，左区间 <code>[lo, mid)</code> 的元素都比它小，右区间 <code>[mid + 1, hi)</code> 的元素都比它大。两个区间大小最多相差一，递归地取中点使两棵子树的高度也最多相差一。</p>
+            <p data-problem-part="idea" class="problem-callout"><code>build(lo, hi)</code> 返回该区间构造出的树根。中点作为根，左区间 <code>[lo, mid)</code> 的元素都比它小，右区间 <code>[mid + 1, hi)</code> 的元素都比它大。两个区间大小最多相差一，递归地取中点使两棵子树的高度也最多相差一。</p>
+            <h4>算法演示</h4>
             <figure class="problem-visual" data-recursive-trace>
               <figcaption>示例推演</figcaption>
               <ol class="dp-example-steps">
@@ -444,14 +451,14 @@ private ListNode merge(ListNode left, ListNode right) {
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">if lo == hi:
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}if lo == hi:
     return None
 mid = (lo + hi) // 2
-return TreeNode(nums[mid], build(lo, mid), build(mid + 1, hi))</code><code class="language-java" data-code-language="java">if (lo == hi) return null;
+return TreeNode(nums[mid], build(lo, mid), build(mid + 1, hi)){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}if (lo == hi) return null;
 int mid = lo + (hi - lo) / 2;
-return new TreeNode(nums[mid], build(nums, lo, mid), build(nums, mid + 1, hi));</code></pre>
+return new TreeNode(nums[mid], build(nums, lo, mid), build(nums, mid + 1, hi));{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">class TreeNode:
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}class TreeNode:
     def __init__(self, val=0, left=None, right=None):
         self.val = val
         self.left = left
@@ -465,7 +472,7 @@ def sorted_array_to_bst(nums):
         mid = (lo + hi) // 2
         return TreeNode(nums[mid], build(lo, mid), build(mid + 1, hi))
 
-    return build(0, len(nums))</code><code class="language-java" data-code-language="java">TreeNode sortedArrayToBST(int[] nums) {
+    return build(0, len(nums)){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}TreeNode sortedArrayToBST(int[] nums) {
     return build(nums, 0, nums.length);
 }
 
@@ -473,7 +480,7 @@ private TreeNode build(int[] nums, int lo, int hi) {
     if (lo == hi) return null;
     int mid = lo + (hi - lo) / 2;
     return new TreeNode(nums[mid], build(nums, lo, mid), build(nums, mid + 1, hi));
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('dc-problem-108-review') %}
@@ -481,7 +488,7 @@ private TreeNode build(int[] nums, int lo, int hi) {
             {% endcall %}
           {% endcall %}
         </section>
-        <section id="dc-practice" class="lesson-section" data-toc>
+        <section id="dc-practice" class="lesson-section" data-toc data-no-heading-number>
           <h2>总结与练习</h2>
           <table>
             <thead>
@@ -540,4 +547,3 @@ private TreeNode build(int[] nums, int lo, int hi) {
           </details>
           <p>只有一个更小的子问题时，可以沿 <a href="#reduce-and-conquer">1.2 减治</a> 的单条处理链推导。多个分支反复求同一个状态时，可以参考 <a href="#dp-reuse">1.3 动态规划</a> 保存中间结果。</p>
         </section>
-        <footer class="source"><a href="../markdown/recursive_DC.md">查看 Markdown 原笔记</a></footer>

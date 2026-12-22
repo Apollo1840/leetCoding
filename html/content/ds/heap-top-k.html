@@ -1,3 +1,4 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, solution, review %}
 {% set summary %}<p>Gradually-in & Out。堆只保留目前最好的 K 个，根保存其中最差的那个。</p>{% endset %}
 <section id="heap-gate" class="lesson-section" data-toc>
@@ -18,47 +19,47 @@
             <p class="problem-callout"><strong>最小堆按 (频次, 值) 比较，堆顶是频次最低的入围者。</strong></p>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">if len(heap) &lt; k:
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}if len(heap) < k:
     heappush(heap, (count, value))
-elif count &gt; heap[0][0]:
-    heapreplace(heap, (count, value))</code><code class="language-java" data-code-language="java">if (heap.size() &lt; k) {
+elif count > heap[0][0]:
+    heapreplace(heap, (count, value)){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}if (heap.size() < k) {
     heap.add(new Frequency(value, count));
-} else if (count &gt; heap.peek().count()) {
+} else if (count > heap.peek().count()) {
     heap.remove();
     heap.add(new Frequency(value, count));
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from collections import Counter
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}from collections import Counter
 from heapq import heappush, heapreplace
 
 def top_k_bounded(nums, k):
-    if k &lt;= 0:
+    if k <= 0:
         return []
     heap = []
     for value, count in Counter(nums).items():
-        if len(heap) &lt; k:
+        if len(heap) < k:
             heappush(heap, (count, value))
-        elif count &gt; heap[0][0]:
+        elif count > heap[0][0]:
             heapreplace(heap, (count, value))
-    return [value for _, value in heap]</code><code class="language-java" data-code-language="java">record Frequency(int value, int count) {}
+    return [value for _, value in heap]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}record Frequency(int value, int count) {}
 
 int[] topKFrequent(int[] nums, int k) {
-    if (k &lt;= 0) return new int[0];
-    Map&lt;Integer, Integer&gt; counts = new LinkedHashMap&lt;&gt;();
+    if (k <= 0) return new int[0];
+    Map<Integer, Integer> counts = new LinkedHashMap<>();
     for (int num : nums) counts.merge(num, 1, Integer::sum);
-    PriorityQueue&lt;Frequency&gt; heap = new PriorityQueue&lt;&gt;(
+    PriorityQueue<Frequency> heap = new PriorityQueue<>(
             Comparator.comparingInt(Frequency::count).thenComparingInt(Frequency::value));
     for (var entry : counts.entrySet()) {
         int count = entry.getValue(), value = entry.getKey();
-        if (heap.size() &lt; k) {
+        if (heap.size() < k) {
             heap.add(new Frequency(value, count));
-        } else if (count &gt; heap.peek().count()) {
+        } else if (count > heap.peek().count()) {
             heap.remove();
             heap.add(new Frequency(value, count));
         }
     }
     return heap.stream().mapToInt(Frequency::value).toArray();
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review() %}
@@ -72,27 +73,27 @@ int[] topKFrequent(int[] nums, int k) {
             <p class="problem-callout"><strong>对士兵数和行号都取负。堆顶是保留行中最强或同行强度下行号最大的行。</strong></p>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">entry = (-soldiers, -i)
-if len(heap) &lt; k:
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}entry = (-soldiers, -i)
+if len(heap) < k:
     heappush(heap, entry)
-elif entry &gt; heap[0]:
-    heapreplace(heap, entry)</code><code class="language-java" data-code-language="java">Row entry = new Row(soldiers, i);
-if (heap.size() &lt; k) {
+elif entry > heap[0]:
+    heapreplace(heap, entry){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}Row entry = new Row(soldiers, i);
+if (heap.size() < k) {
     heap.add(entry);
-} else if (strength.compare(entry, heap.peek()) &lt; 0) {
+} else if (strength.compare(entry, heap.peek()) < 0) {
     heap.remove();
     heap.add(entry);
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from heapq import heappop, heappush, heapreplace
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}from heapq import heappop, heappush, heapreplace
 
 def weakest_rows_bounded(mat, k):
-    if k &lt;= 0:
+    if k <= 0:
         return []
     heap = []
     for i, row in enumerate(mat):
         lo, hi = 0, len(row)
-        while lo &lt; hi:
+        while lo < hi:
             mid = (lo + hi) // 2
             if row[mid] == 1:
                 lo = mid + 1
@@ -100,20 +101,20 @@ def weakest_rows_bounded(mat, k):
                 hi = mid
         soldiers = lo
         entry = (-soldiers, -i)
-        if len(heap) &lt; k:
+        if len(heap) < k:
             heappush(heap, entry)
-        elif entry &gt; heap[0]:
+        elif entry > heap[0]:
             heapreplace(heap, entry)
-    return [-heappop(heap)[1] for _ in range(len(heap))][::-1]</code><code class="language-java" data-code-language="java">record Row(int soldiers, int index) {}
+    return [-heappop(heap)[1] for _ in range(len(heap))][::-1]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}record Row(int soldiers, int index) {}
 
 int[] kWeakestRows(int[][] mat, int k) {
-    if (k &lt;= 0) return new int[0];
-    Comparator&lt;Row&gt; strength = Comparator.comparingInt(Row::soldiers).thenComparingInt(Row::index);
-    PriorityQueue&lt;Row&gt; heap = new PriorityQueue&lt;&gt;(strength.reversed());
-    for (int i = 0; i &lt; mat.length; i++) {
+    if (k <= 0) return new int[0];
+    Comparator<Row> strength = Comparator.comparingInt(Row::soldiers).thenComparingInt(Row::index);
+    PriorityQueue<Row> heap = new PriorityQueue<>(strength.reversed());
+    for (int i = 0; i < mat.length; i++) {
         int[] row = mat[i];
         int lo = 0, hi = row.length;
-        while (lo &lt; hi) {
+        while (lo < hi) {
             int mid = lo + (hi - lo) / 2;
             if (row[mid] == 1) {
                 lo = mid + 1;
@@ -123,17 +124,17 @@ int[] kWeakestRows(int[][] mat, int k) {
         }
         int soldiers = lo;
         Row entry = new Row(soldiers, i);
-        if (heap.size() &lt; k) {
+        if (heap.size() < k) {
             heap.add(entry);
-        } else if (strength.compare(entry, heap.peek()) &lt; 0) {
+        } else if (strength.compare(entry, heap.peek()) < 0) {
             heap.remove();
             heap.add(entry);
         }
     }
     int[] result = new int[heap.size()];
-    for (int i = result.length - 1; i &gt;= 0; i--) result[i] = heap.remove().index();
+    for (int i = result.length - 1; i >= 0; i--) result[i] = heap.remove().index();
     return result;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review() %}
@@ -142,7 +143,18 @@ int[] kWeakestRows(int[][] mat, int k) {
           {% endcall %}
         </section>
 
-        <footer class="source hash-sources">
-          <a href="../markdown/DS_priority_queue.md">查看 Markdown 原笔记</a>
-
-        </footer>
+        <section id="heap-top-k-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 流式保留最大的 k 项时，应使用<span class="exercise-fill"><strong>最小堆</strong></span>。堆满后仅当新值<span class="exercise-fill"><strong>大于堆顶</strong></span>时，才有必要换掉堆顶。</summary>
+            <p>堆顶是已入围的最差者，淘汰它后能保持前 k 大。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 反过来，要保留最弱的 k 行，应该让这 k 行里<span class="exercise-fill"><strong>最强的一行</strong></span>留在堆顶。</summary>
+            <p>先比较士兵数，再按行号比较。新行更弱时替换最强的入围者。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 堆最多保留 k 个元素，扫描 n 项并维护入围集合的最坏时间为<span class="exercise-fill"><strong>O(n log(k + 1))</strong></span>。</summary>
+            <p>每项先与堆顶比较，发生插入或替换时更新至多一条堆路径。加 1 让 k 为 1 时仍能表达线性扫描。</p>
+          </details>
+        </section>

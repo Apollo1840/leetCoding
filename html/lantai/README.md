@@ -68,6 +68,8 @@ python3 -B -m unittest discover -s lantai/tests
 - [通用生成器](build.py)和[页面模板](templates/page.html)负责栏目、导航、页首和目录。修改模板或资源后重新生成。使用 `--output public` 可将页面、框架静态资源与站点 assets 导出到单独目录。使用 `--output public --check` 校验该目录。
 - [导航脚本](static/lantai.js)和[基础样式](static/lantai.css)供各领域复用。站点级样式通过 `styles` 添加，页面级脚本和样式通过 `pages` 配置。额外 JSON 数据由 `data` 按名称注入模板，路径相对 `content/`。
 - 页面可用 `pages.<page>.article_template` 指定共享正文模板。模板通过 `article.article` 读取当前正文标识，也可用 `content_element("page/article#id")` 读取其他普通正文模板中的指定元素。
+- 多个页面可通过 `pages.<page>.bundle` 引用 `asset_bundles` 中同一组样式和脚本。共用资源先于页面自己的资源加载，列表内的重复资源只加载一次。
+- 站点可用 `masthead_actions` 指定页眉操作区的模板，模板路径相对 `content/`。`head_scripts` 用于需要在正文解析之前执行的站点脚本。
 - [摄影手册测试](tests/test_lantai.py)覆盖混合栏目、五级专题、重排和超深路径及独立目录导出。
 
 ## 课程站点配置
@@ -76,6 +78,8 @@ python3 -B -m unittest discover -s lantai/tests
 
 - `homepage` 指向一个独立一级正文的 `page` 值。该页仍从 `content/overview/<article>.html` 读取，直接输出为 `index.html`。首页模板可遍历 `site.sections`，使用各节点的 `href` 生成课程图。省略配置时保留跳转首页。
 - `numbering` 默认为 `local`，按二级栏目重置侧栏编号。`hierarchical` 按栏目顺序从一级逐层编号，独立首页不占序号，每组首项名称与 `overview` 匹配时从 0 开始。侧栏显示完整编号，正文路径显示到当前层级，顶部导航与专题选项只显示名称。`none` 隐藏编号。
+
+- 设置 `"number_headings": true` 可在正文小节和页内目录显示层级编号。每篇正文的小节从 `1` 开始，子小节延续正文内部的层级。页首标题直接显示文章名。
 
 站点脚本可在顶层监听正文切换。首次通知在 DOMContentLoaded 时发出，之后仅在当前文档内切换到另一篇正文时发出。小节定位不会重复触发。跨页加载时新文档的 `previousLesson` 为 `null`。
 

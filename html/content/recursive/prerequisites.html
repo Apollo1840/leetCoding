@@ -34,4 +34,19 @@
           <p>典型的时间复杂度估算是「求值的状态数 × 每个状态的转移开销」。存表需要额外空间。若后续只依赖少量状态，就可以滚动保存，例如 Fibonacci 只需要保留前两项。</p>
           <p><a href="#methodology">进入 Methodology</a></p>
         </section>
-        <footer class="source"><a href="../markdown/recursive_DP.md#prerequisites">查看 Markdown 原笔记</a></footer>
+
+        <section id="prerequisites-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 定义 DP 状态时，要写清每个下标或参数代表什么，并为无需继续求解的情况给出<span class="exercise-fill"><strong>边界初值</strong></span>。</summary>
+            <p>状态决定递推可以读取哪些结果。没有递推前驱的状态需要直接确定其值。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 自顶向下记忆化时，缓存的键必须包含<span class="exercise-fill"><strong>决定子问题结果的全部参数</strong></span>。再次遇到同一状态时直接<span class="exercise-fill"><strong>读取缓存</strong></span>。</summary>
+            <p>只要键相同，子问题及答案就应该相同。漏掉参数会把不同状态合并。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 自底向上计算某状态前，必须先求出<span class="exercise-fill"><strong>它依赖的状态</strong></span>。若第 i 项只依赖前两项，可以用<span class="exercise-fill"><strong>两个变量滚动保存</strong></span>。</summary>
+            <p>填表顺序由依赖决定。确定后续不再读取旧值时，才能覆盖相应的存储。</p>
+          </details>
+        </section>

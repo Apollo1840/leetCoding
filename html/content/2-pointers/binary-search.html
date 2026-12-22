@@ -1,14 +1,16 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, solution, review %}
 {% set summary %}<p>先找到从「不满足」到「满足」的分界。这个分界可以是数组下标，也可以是一个可行的答案值。</p>{% endset %}
 <section class="lesson-section" id="pointer-35" data-toc>
           {% call problem('35', 'pointer-35-card', title_id='pointer-35-title', level=2) %}
             <p class="problem-prompt">怎么找到第一个大于等于目标的位置？</p>
-            <p class="problem-example">在 [1, 3, 5, 7] 中插入 4，返回下标 2。</p>
+            <p data-problem-part="example" class="problem-example">在 [1, 3, 5, 7] 中插入 4，返回下标 2。</p>
             <h4>核心思路</h4>
             <p><strong>为什么用左闭右开 [left, right)？</strong></p>
             <p>在有序数组里找一条分界线，让左边都 <code>&lt; target</code>，右边都 <code>≥ target</code>。例如找 3，分界线应落在第一个 3 前面。</p>
-            <p class="problem-callout"><strong>看元素用 [left, right)，看插入位置用 [left, right]。</strong> 6 个元素有 7 个空隙，编号从 0 到 6。最右边也能插入，所以初始 <code>right = len(nums)</code>。</p>
-            <figure class="problem-visual" data-pointer-demo="pointer-35">
+            <p data-problem-part="idea" class="problem-callout"><strong>看元素用 [left, right)，看插入位置用 [left, right]。</strong> 6 个元素有 7 个空隙，编号从 0 到 6。最右边也能插入，所以初始 <code>right = len(nums)</code>。</p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="problem-visual" data-pointer-demo="pointer-35">
               <figcaption>把左右两条线移到同一个空隙</figcaption>
               <div class="pointer-controls" data-targets hidden>
                 <span>target</span>
@@ -24,26 +26,26 @@
               <li><code>nums[mid] ≥ target</code>，从 mid 起都合格。右线移到这格<strong>前面</strong>，所以 <code>right = mid</code>。即使相等，左边也可能还有相同的数。</li>
             </ul>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def search_insert(nums, target):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def search_insert(nums, target):
     left, right = 0, len(nums)
-    while left &lt; right:
+    while left < right:
         mid = (left + right) // 2
-        if nums[mid] &lt; target:
+        if nums[mid] < target:
             left = mid + 1
         else:
             right = mid
-    return left</code><code class="language-java" data-code-language="java">int searchInsert(int[] nums, int target) {
+    return left{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int searchInsert(int[] nums, int target) {
     int left = 0, right = nums.length;
-    while (left &lt; right) {
+    while (left < right) {
         int mid = left + (right - left) / 2;
-        if (nums[mid] &lt; target) {
+        if (nums[mid] < target) {
             left = mid + 1;
         } else {
             right = mid;
         }
     }
     return left;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             <aside class="problem-card-review"><h4>为什么返回 left？</h4><p>每轮至少排除 mid 这一格。当 <code>left == right</code>，待查元素剩 0 个，插入位置只剩 1 个。返回 left 或 right 都一样。时间 O(log n)，额外空间 O(1)。</p></aside>
           {% endcall %}
@@ -51,42 +53,59 @@
         <section class="lesson-section" id="pointer-875" data-toc>
           {% call problem('875', 'pointer-875-card', title_id='pointer-875-title', level=2) %}
             <p class="problem-prompt">哪个速度是第一个能按时完成的？</p>
-            <p class="problem-example"><code>piles = [3, 6, 7, 11]</code>，<code>h = 8</code>。最小合格速度是 <code>4</code>。</p>
+            <p data-problem-part="example" class="problem-example"><code>piles = [3, 6, 7, 11]</code>，<code>h = 8</code>。最小合格速度是 <code>4</code>。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout">用 <code>[left, right]</code> 夹住最小可行速度。用整数向上取整算每堆耗时，再相加。</p>
+            <p data-problem-part="idea" class="problem-callout">用 <code>[left, right]</code> 夹住最小可行速度。用整数向上取整算每堆耗时，再相加。</p>
             <h4>为什么可以移动</h4>
             <p>速度越快，总耗时不会增加。中点超时就排除中点和更慢的速度。中点能按时吃完，就保留它并尝试更慢的速度。</p>
-            <figure class="problem-visual" data-pointer-demo="pointer-875">
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="problem-visual" data-pointer-demo="pointer-875">
               <figcaption>指针移动演示</figcaption>
               <p class="problem-visual-note" data-pointer-fallback>速度 3 的耗时为 1 + 2 + 3 + 4 = 10。速度 4 的耗时为 1 + 2 + 2 + 3 = 8。</p>
             </figure>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def min_eating_speed(piles, h):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def min_eating_speed(piles, h):
     left, right = 1, max(piles)
-    while left &lt; right:
+    while left < right:
         speed = (left + right) // 2
         hours = sum((pile + speed - 1) // speed for pile in piles)
-        if hours &lt;= h:
+        if hours <= h:
             right = speed
         else:
             left = speed + 1
-    return left</code><code class="language-java" data-code-language="java">int minEatingSpeed(int[] piles, int h) {
+    return left{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int minEatingSpeed(int[] piles, int h) {
     int left = 1, right = 1;
     for (int pile : piles) right = Math.max(right, pile);
-    while (left &lt; right) {
+    while (left < right) {
         int speed = left + (right - left) / 2;
         long hours = 0;
         for (int pile : piles) hours += (pile - 1) / speed + 1;
-        if (hours &lt;= h) {
+        if (hours <= h) {
             right = speed;
         } else {
             left = speed + 1;
         }
     }
     return left;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             {% call review() %}<p>写出可行性判断，再确认可行区间的单调性。设 n 是堆数、M 是最大堆，时间 O(n log M)，额外空间 O(1)。</p>{% endcall %}
           {% endcall %}
+        </section>
+
+        <section id="binary-search-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 查找第一个大于等于 target 的位置，初始 right 为<span class="exercise-fill"><strong>数组长度</strong></span>。若 <code>nums[mid] &lt; target</code>，令 left 等于<span class="exercise-fill"><strong><code>mid + 1</code></strong></span>。</summary>
+            <p>中点及其左边的值都太小。允许返回数组长度才能表示插在末尾。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 查找第一个合格位置时，若中点恰好等于目标，更新<span class="exercise-fill"><strong><code>right = mid</code></strong></span>。</summary>
+            <p>中点是可行插入位置，它左边也可能还有同值，因此继续缩小右边界。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 珂珂以 speed 吃掉一堆 pile，耗时应将 pile 除以 speed 后<span class="exercise-fill"><strong>向上取整</strong></span>。总耗时不超过 h 时，保留当前速度作为<span class="exercise-fill"><strong>右边界</strong></span>。</summary>
+            <p>一小时只能吃同一堆，余下不足 speed 仍需一小时。当前速度可行时可以继续试更慢的速度。</p>
+          </details>
         </section>
         <footer class="source"><a href="../markdown/2pointers_BS.md">二分原笔记</a> · <a href="#overview">回到综述</a></footer>

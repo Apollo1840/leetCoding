@@ -1,3 +1,4 @@
+{% from "code.html" import code_variant %}
 {% from "ds/hash-560.html" import subarray_sum %}
 {% from "problem.html" import problem, solution, review %}
 {% set summary %}<p>寻找连续子数组或子串时，先看约束来自窗口内部、历史累计，还是可以直接由端点确定。</p>{% endset %}
@@ -25,36 +26,37 @@
           <h2>滑动窗口 · 维护当前区间</h2>
           {% call problem('76', 'hash-classic-76') %}
             <p>在 s 中找最短的连续子串，要求覆盖 t 中各字符的全部出现次数。</p>
-            <p class="problem-example">在 "ADOBECODEBANC" 中覆盖 "ABC" 的最短子串是 "BANC"。</p>
+            <p data-problem-part="example" class="problem-example">在 "ADOBECODEBANC" 中覆盖 "ABC" 的最短子串是 "BANC"。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>右端吸入字符直到达标，左端持续释放字符，找到仍合法的最短窗口。</strong></p>
-            <figure class="hash-demo" data-hash-demo="minimum">
+            <p data-problem-part="idea" class="problem-callout"><strong>右端吸入字符直到达标，左端持续释放字符，找到仍合法的最短窗口。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="hash-demo" data-hash-demo="minimum">
               <figcaption>可伸缩的取景框 · 集齐才收缩，缺一项就停</figcaption>
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">while matched == len(need):
-    if right - left + 1 &lt; best_len:
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}while matched == len(need):
+    if right - left + 1 < best_len:
         best_start, best_len = left, right - left + 1
     old = s[left]
     if old in need:
         need[old] += 1
         if need[old] == 1:
             matched -= 1
-    left += 1</code><code class="language-java" data-code-language="java">while (matched == need.size()) {
-    if (right - left + 1 &lt; bestLength) {
+    left += 1{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}while (matched == need.size()) {
+    if (right - left + 1 < bestLength) {
         bestStart = left;
         bestLength = right - left + 1;
     }
     char old = s.charAt(left++);
-    if (need.containsKey(old) &amp;&amp; need.merge(old, 1, Integer::sum) == 1) matched--;
-}</code></pre>
+    if (need.containsKey(old) && need.merge(old, 1, Integer::sum) == 1) matched--;
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from collections import Counter
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from collections import Counter
 
 def min_window(s, t):
     if not t:
-        return &quot;&quot;
+        return ""
     need = Counter(t)
     left = matched = 0
     best_start, best_len = 0, len(s) + 1
@@ -66,7 +68,7 @@ def min_window(s, t):
                 matched += 1
 
         while matched == len(need):
-            if right - left + 1 &lt; best_len:
+            if right - left + 1 < best_len:
                 best_start, best_len = left, right - left + 1
             old = s[left]
             if old in need:
@@ -75,27 +77,27 @@ def min_window(s, t):
                     matched -= 1
             left += 1
 
-    if best_len &gt; len(s):
-        return &quot;&quot;
-    return s[best_start:best_start + best_len]</code><code class="language-java" data-code-language="java">String minWindow(String s, String t) {
+    if best_len > len(s):
+        return ""
+    return s[best_start:best_start + best_len]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}String minWindow(String s, String t) {
     if (t.isEmpty()) return "";
-    Map&lt;Character, Integer&gt; need = new HashMap&lt;&gt;();
+    Map<Character, Integer> need = new HashMap<>();
     for (char c : t.toCharArray()) need.merge(c, 1, Integer::sum);
     int left = 0, matched = 0, bestStart = 0, bestLength = s.length() + 1;
-    for (int right = 0; right &lt; s.length(); right++) {
+    for (int right = 0; right < s.length(); right++) {
         char c = s.charAt(right);
-        if (need.containsKey(c) &amp;&amp; need.merge(c, -1, Integer::sum) == 0) matched++;
+        if (need.containsKey(c) && need.merge(c, -1, Integer::sum) == 0) matched++;
         while (matched == need.size()) {
-            if (right - left + 1 &lt; bestLength) {
+            if (right - left + 1 < bestLength) {
                 bestStart = left;
                 bestLength = right - left + 1;
             }
             char old = s.charAt(left++);
-            if (need.containsKey(old) &amp;&amp; need.merge(old, 1, Integer::sum) == 1) matched--;
+            if (need.containsKey(old) && need.merge(old, 1, Integer::sum) == 1) matched--;
         }
     }
-    return bestLength &gt; s.length() ? "" : s.substring(bestStart, bestStart + bestLength);
-}</code></pre>
+    return bestLength > s.length() ? "" : s.substring(bestStart, bestStart + bestLength);
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             {% call review() %}
               <p>缺额跨过 1→0 时新增一种已满足字符，跨过 0→1 时失去一种。t = "AABC" 要求两份 A，但 A 仍只占一种。两个端点各最多走 n 步，平均时间 O(n + m)。</p>
@@ -106,20 +108,21 @@ def min_window(s, t):
             <p class="problem-example">"abcb" 的最长无重复子串是 "abc"，长度为 3。</p>
             <h4>核心思路</h4>
             <p class="problem-callout"><strong><code>locator</code> 记录每个字符最近一次出现的下标。读到重复字符时，在当前 <code>l</code> 和旧位置的下一格之间取较大值，再更新这条记录。</strong></p>
+            <h4>算法演示</h4>
             <figure class="hash-demo" data-hash-demo="unique">
               <figcaption><code>abcba</code> · 比较当前左端和旧位置的下一格</figcaption>
               <noscript>读到第二个 b 时，旧 b 在下标 1，左端从 0 跳到 2。读到第二个 a 时，旧 a 在下标 0，比较 2 和 1 后，左端仍为 2。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">if s[r] in locator:
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}if s[r] in locator:
     l = max(l, locator[s[r]] + 1)
 locator[s[r]] = r
-maxlen = max(maxlen, r - l + 1)</code><code class="language-java" data-code-language="java">if (locator.containsKey(c)) left = Math.max(left, locator.get(c) + 1);
+maxlen = max(maxlen, r - l + 1){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}if (locator.containsKey(c)) left = Math.max(left, locator.get(c) + 1);
 locator.put(c, right);
-maxLength = Math.max(maxLength, right - left + 1);</code></pre>
+maxLength = Math.max(maxLength, right - left + 1);{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">class Solution:
-    def lengthOfLongestSubstring(self, s: str) -&gt; int:
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}class Solution:
+    def lengthOfLongestSubstring(self, s: str) -> int:
         l = 0
         locator = dict()
         maxlen = 0
@@ -129,17 +132,17 @@ maxLength = Math.max(maxLength, right - left + 1);</code></pre>
                 l = max(l, locator[s[r]] + 1)
             locator[s[r]] = r
             maxlen = max(maxlen, r - l + 1)
-        return maxlen</code><code class="language-java" data-code-language="java">int lengthOfLongestSubstring(String s) {
-    Map&lt;Character, Integer&gt; locator = new HashMap&lt;&gt;();
+        return maxlen{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int lengthOfLongestSubstring(String s) {
+    Map<Character, Integer> locator = new HashMap<>();
     int left = 0, maxLength = 0;
-    for (int right = 0; right &lt; s.length(); right++) {
+    for (int right = 0; right < s.length(); right++) {
         char c = s.charAt(right);
         if (locator.containsKey(c)) left = Math.max(left, locator.get(c) + 1);
         locator.put(c, right);
         maxLength = Math.max(maxLength, right - left + 1);
     }
     return maxLength;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             {% call review() %}
               <p><code>max</code> 保证左端只向右移动。以 <code>abcba</code> 为例，读到第二个 <code>b</code> 时左端从 0 跳到 2。读到第二个 <code>a</code> 时，旧下标 0 已在窗外，左端留在 2。平均时间 O(n)，额外空间 O(字符种类数)。</p>
@@ -154,23 +157,24 @@ maxLength = Math.max(maxLength, right - left + 1);</code></pre>
           {{ subarray_sum('hash-classic-560') }}
           {% call problem('525', 'hash-classic-525') %}
             <p>找含相同数量 0 和 1 的最长连续子数组。</p>
-            <p class="problem-example">[0, 1, 0] 中，0 和 1 等量的最长子数组长度为 2。</p>
+            <p data-problem-part="example" class="problem-example">[0, 1, 0] 中，0 和 1 等量的最长子数组长度为 2。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>把 0 记为 −1。两条边界的前缀和相同时，中间的 0 和 1 一样多。</strong></p>
-            <figure class="hash-demo" data-hash-demo="prefix-first">
+            <p data-problem-part="idea" class="problem-callout"><strong>把 0 记为 −1。两条边界的前缀和相同时，中间的 0 和 1 一样多。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="hash-demo" data-hash-demo="prefix-first">
               <figcaption>同一高度对齐 · 将左端钉在首次出现的位置</figcaption>
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">total += 1 if bit == 1 else -1
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}total += 1 if bit == 1 else -1
 if total in first:
     best = max(best, right - first[total])
 else:
-    first[total] = right</code><code class="language-java" data-code-language="java">total += bit == 1 ? 1 : -1;
+    first[total] = right{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}total += bit == 1 ? 1 : -1;
 Integer start = first.putIfAbsent(total, right);
-if (start != null) best = Math.max(best, right - start);</code></pre>
+if (start != null) best = Math.max(best, right - start);{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def longest_balanced(nums):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def longest_balanced(nums):
     first = {0: 0}
     total = best = 0
     for right, bit in enumerate(nums, start=1):
@@ -179,18 +183,18 @@ if (start != null) best = Math.max(best, right - start);</code></pre>
             best = max(best, right - first[total])
         else:
             first[total] = right
-    return best</code><code class="language-java" data-code-language="java">int findMaxLength(int[] nums) {
-    Map&lt;Integer, Integer&gt; first = new HashMap&lt;&gt;();
+    return best{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int findMaxLength(int[] nums) {
+    Map<Integer, Integer> first = new HashMap<>();
     first.put(0, 0);
     int total = 0, best = 0;
-    for (int right = 1; right &lt;= nums.length; right++) {
+    for (int right = 1; right <= nums.length; right++) {
         int bit = nums[right - 1];
         total += bit == 1 ? 1 : -1;
         Integer start = first.putIfAbsent(total, right);
         if (start != null) best = Math.max(best, right - start);
     }
     return best;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             {% call review() %}
               <p>这里记录的是边界下标，所以空前缀在 0。若记录的是元素下标，空前缀的位置就是 −1。每个和只记第一次，才能让固定右端对应的区间最长。平均时间与额外空间均为 O(n)。</p>
@@ -202,21 +206,22 @@ if (start != null) best = Math.max(best, right - start);</code></pre>
           <h2>边界定位 · 直接读取区间端点</h2>
           {% call problem('697', 'hash-classic-697') %}
             <p>找与原数组度相同的最短子数组。度是出现最多的元素的频次。</p>
-            <p class="problem-example">[1, 2, 2, 3, 1] 的度为 2，最短保留该度的区间是 [2, 2]。</p>
+            <p data-problem-part="example" class="problem-example">[1, 2, 2, 3, 1] 的度为 2，最短保留该度的区间是 [2, 2]。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>要带齐某个值的全部出现，最短区间就是它的首次与末次位置之间。</strong></p>
-            <figure class="hash-demo" data-hash-demo="degree">
+            <p data-problem-part="idea" class="problem-callout"><strong>要带齐某个值的全部出现，最短区间就是它的首次与末次位置之间。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="hash-demo" data-hash-demo="degree">
               <figcaption>把相同元素钉在尺上 · 读取首尾之间的最短跨度</figcaption>
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">record = info.setdefault(value, [0, i, i])
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}record = info.setdefault(value, [0, i, i])
 record[0] += 1
-record[2] = i</code><code class="language-java" data-code-language="java">int[] record = info.computeIfAbsent(value, ignored -&gt; new int[] {0, index, index});
+record[2] = i{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int[] record = info.computeIfAbsent(value, ignored -> new int[] {0, index, index});
 record[0]++;
-record[2] = i;</code></pre>
+record[2] = i;{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def shortest_same_degree(nums):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def shortest_same_degree(nums):
     info = {}
     for i, value in enumerate(nums):
         record = info.setdefault(value, [0, i, i])
@@ -225,18 +230,18 @@ record[2] = i;</code></pre>
 
     degree = max((count for count, _, _ in info.values()), default=0)
     return min((last - first + 1 for count, first, last in info.values()
-                if count == degree), default=0)</code><code class="language-java" data-code-language="java">int findShortestSubArray(int[] nums) {
-    Map&lt;Integer, int[]&gt; info = new HashMap&lt;&gt;();
-    for (int i = 0; i &lt; nums.length; i++) {
+                if count == degree), default=0){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int findShortestSubArray(int[] nums) {
+    Map<Integer, int[]> info = new HashMap<>();
+    for (int i = 0; i < nums.length; i++) {
         int value = nums[i], index = i;
-        int[] record = info.computeIfAbsent(value, ignored -&gt; new int[] {0, index, index});
+        int[] record = info.computeIfAbsent(value, ignored -> new int[] {0, index, index});
         record[0]++;
         record[2] = i;
     }
     int degree = 0, best = 0;
     for (int[] record : info.values()) {
         int count = record[0], width = record[2] - record[1] + 1;
-        if (count &gt; degree) {
+        if (count > degree) {
             degree = count;
             best = width;
         } else if (count == degree) {
@@ -244,7 +249,7 @@ record[2] = i;</code></pre>
         }
     }
     return best;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             {% call review() %}
               <p>若多个元素并列最高频，分别量它们首末位置之间的跨度，取最短。平均时间 O(n)，额外空间 O(不同元素数量)。</p>
@@ -252,13 +257,8 @@ record[2] = i;</code></pre>
           {% endcall %}
         </section>
 
-        <section id="hash-practice" class="lesson-section" data-toc>
+        <section id="hash-practice" class="lesson-section" data-toc data-no-heading-number>
           <h2>练习</h2>
           <details class="exercise"><summary>数组 [0, 0, 0] 中有几个和为 0 的非空子数组？</summary><p>6 个。依次查历史前缀 0，每次获得 1、2、3 个左端。前缀和的频次表一开始就有空前缀的 1 次。</p></details>
           <details class="exercise"><summary>输入 [1, 2, 1, 2, 2, 1]，哪些值达到数组的度？最短同度区间有多长？</summary><p>1 和 2 都出现三次。1 的跨度为 6，2 的跨度为 4，所以返回 4。</p></details>
         </section>
-
-        <footer class="source hash-sources">
-          <a href="../markdown/DS_hash.md">查看 Markdown 原笔记</a>
-          <a href="https://chatgpt.com/share/6b182947-cb8c-83eb-9bb5-efdcc47bd327">查看共享讲解</a>
-        </footer>

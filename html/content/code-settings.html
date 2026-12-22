@@ -1,0 +1,9 @@
+<details class="masthead-actions code-settings" data-code-settings>
+  <summary>设置</summary>
+  <fieldset>
+    <legend>编程语言</legend>
+    {% for language in site.code_languages %}
+    <label><input type="radio" name="code-language" value="{{ language.id }}"{% if loop.first %} checked{% endif %}>{{ language.label }}</label>
+    {% endfor %}
+  </fieldset>
+</details>

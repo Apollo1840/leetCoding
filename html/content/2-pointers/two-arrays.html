@@ -1,40 +1,42 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, solution, review %}
 {% set summary %}<p>两个有序序列各有一个指针。每轮比较两边尚未处理的第一项，先处理时间更早的事件，只移动对应的指针。</p>{% endset %}
 <section class="lesson-section" id="pointer-253" data-toc>
           {% call problem('253', 'pointer-253-card', title_id='pointer-253-title', level=2) %}
             <p class="problem-prompt">一场刚结束，另一场同时开始，要多开一间房吗？</p>
-            <p class="problem-example">给定会议区间 <code>[[0, 3], [1, 5], [3, 6], [4, 7], [8, 10]]</code>，求最少会议室数量。时刻 4 有三场会议同时进行，答案为 <code>3</code>。</p>
+            <p data-problem-part="example" class="problem-example">给定会议区间 <code>[[0, 3], [1, 5], [3, 6], [4, 7], [8, 10]]</code>，求最少会议室数量。时刻 4 有三场会议同时进行，答案为 <code>3</code>。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout">把开始时间和结束时间分别排序。<code>i</code> 指向下一场开始，<code>j</code> 指向下一场结束。已开始的场数减去已结束的场数，恰好是当前占用的房间数 <code>i - j</code>。</p>
+            <p data-problem-part="idea" class="problem-callout">把开始时间和结束时间分别排序。<code>i</code> 指向下一场开始，<code>j</code> 指向下一场结束。已开始的场数减去已结束的场数，恰好是当前占用的房间数 <code>i - j</code>。</p>
             <h4>为什么可以移动</h4>
             <p>若 <code>starts[i] &lt; ends[j]</code>，下一场开始前没有房间释放，推进 <code>i</code> 并更新峰值。否则先推进 <code>j</code>。会议占用区间为 <code>[start, end)</code>，所以时刻 3 先结束旧会议，再开始新会议，房间数从 2 降到 1 又回到 2。</p>
-            <figure class="problem-visual" data-pointer-demo="pointer-253">
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="problem-visual" data-pointer-demo="pointer-253">
               <figcaption>两列时间同步扫描 · 看时刻 3 如何交接</figcaption>
               <p class="problem-visual-note" data-pointer-fallback>开始时间为 0、1、3、4、8，结束时间为 3、5、6、7、10。时刻 4 达到峰值 3。时刻 8 只剩一场会议。</p>
             </figure>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def min_meeting_rooms(intervals):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def min_meeting_rooms(intervals):
     starts = sorted(start for start, end in intervals)
     ends = sorted(end for start, end in intervals)
     i = j = peak = 0
-    while i &lt; len(starts):
-        if starts[i] &lt; ends[j]:
+    while i < len(starts):
+        if starts[i] < ends[j]:
             i += 1
             peak = max(peak, i - j)
         else:
             j += 1
-    return peak</code><code class="language-java" data-code-language="java">int minMeetingRooms(int[][] intervals) {
+    return peak{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int minMeetingRooms(int[][] intervals) {
     int n = intervals.length;
     int[] starts = new int[n], ends = new int[n];
-    for (int i = 0; i &lt; n; i++) {
+    for (int i = 0; i < n; i++) {
         starts[i] = intervals[i][0];
         ends[i] = intervals[i][1];
     }
     Arrays.sort(starts);
     Arrays.sort(ends);
     int i = 0, j = 0, peak = 0;
-    while (i &lt; n) {
-        if (starts[i] &lt; ends[j]) {
+    while (i < n) {
+        if (starts[i] < ends[j]) {
             i++;
             peak = Math.max(peak, i - j);
         } else {
@@ -42,12 +44,24 @@
         }
     }
     return peak;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             {% call review() %}
               <p>最后一场开始后，只会有会议结束，峰值不会再增加。两个指针各走至多 n 步，扫描用时 O(n)。排序使总时间为 O(n log n)，两个时间数组占用 O(n) 额外空间。</p>
               <p>优先队列解法按开始时间安排会议，用最小堆保存每间房的可用时刻。若堆顶不晚于新会议的开始时间，就复用那间房并更新堆顶，否则新增一间房。最终堆大小等于这里的占用峰值。<a href="ds.html#heap-problem-253">查看最小堆演示与代码</a></p>
             {% endcall %}
           {% endcall %}
+        </section>
+
+        <section id="two-arrays-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 会议开始时间与结束时间分别排序后，若下一个开始与下一个结束相等，先推进<span class="exercise-fill"><strong>结束指针</strong></span>。</summary>
+            <p>同一时刻房间先被释放，新会议可以立即使用。否则会把一间房计为同时占用两次。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 开始指针 i 是已开始场数，结束指针 j 是已结束场数，当前占用量为<span class="exercise-fill"><strong><code>i - j</code></strong></span>。答案取扫描中这个量的<span class="exercise-fill"><strong>最大值</strong></span>。</summary>
+            <p>已开始且尚未结束的会议才占房。最后一场开始后，占用量只会下降。</p>
+          </details>
         </section>
         <footer class="source"><a href="#left-right">下一篇 左右指针</a> · <a href="#overview">回到综述</a></footer>

@@ -16,7 +16,7 @@
           <p id="pointer-pair-intro">子序列（392）和长按键入（925）都要对照两个序列。扫描两列已排序的会议时间（253）时，则每轮只推进较早发生的事件。</p>
         </section>
 
-        <section id="pointer-template" class="lesson-section" data-toc>
+        <section id="pointer-template" data-code-pair class="lesson-section" data-toc>
           <h2>代码基础写法</h2>
           <div data-code-language="python">
             <h3>快慢指针 · 有序数组原地去重</h3>
@@ -74,4 +74,20 @@
           <p>快慢指针中，<code>fast</code> 每步读一个元素，<code>slow</code> 只在写入时前进。左右指针中，<code>left</code> 和 <code>right</code> 从两端出发，每次比较后只移动能排除的一端。</p>
         </section>
 
+
+        <section id="overview-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 有序数组原地去重时，快指针负责<span class="exercise-fill"><strong>读取原元素</strong></span>，慢指针指向<span class="exercise-fill"><strong>下一处写入位置</strong></span>。</summary>
+            <p>慢指针之前的前缀已去重。遇到一个与有效前缀最后一项不同的值时，才写入并移动慢指针。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 有序数组找一对和时，若当前两数之和太小，应该移动<span class="exercise-fill"><strong>左指针</strong></span>以增大较小数。</summary>
+            <p>对固定左端，当前右端已经是还可搭配的最大值，这个左端可以整体排除。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 双序列扫描时，各指针指向各自序列<span class="exercise-fill"><strong>第一项未处理的元素</strong></span>，本轮只移动<span class="exercise-fill"><strong>已处理元素所在序列</strong></span>的指针。</summary>
+            <p>比较两条序列的当前元素后处理其中一个，另一边仍要留待下一轮比较。</p>
+          </details>
+        </section>
         <footer class="source"><a href="../markdown/2pointers.md">原笔记</a> · <a href="https://chatgpt.com/share/6b1d5888-4738-83ed-b947-2d4a5b1e3b74">参考授课对话</a></footer>

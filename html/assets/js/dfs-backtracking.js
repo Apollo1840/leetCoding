@@ -1,7 +1,7 @@
 "use strict";
 
 const phone = { 2: "abc", 3: "def", 4: "ghi", 5: "jkl", 6: "mno", 7: "pqrs", 8: "tuv", 9: "wxyz" };
-const board = ["ABCE", "SFCS", "ADEE"];
+const wordBoard = ["ABCE", "SFCS", "ADEE"];
 const graph = [[1, 2], [3], [3], []];
 const ladderWords = ["hot", "hut", "dot", "lot", "hum", "dog", "log", "cog"];
 const lessonDemos = {
@@ -177,9 +177,9 @@ function buildTrace(problem, option) {
     const remaining = i => word.slice(i) || "无";
     function dfs(r, c, i) {
       const pos = r * 4 + c;
-      if (r < 0 || r >= board.length || c < 0 || c >= board[0].length) return false;
-      if (occupied.includes(pos) || board[r][c] !== word[i]) {
-        const detail = occupied.includes(pos) ? "格子已被当前路径占用。" : `需要 ${word[i]}，该格是 ${board[r][c]}。`;
+      if (r < 0 || r >= wordBoard.length || c < 0 || c >= wordBoard[0].length) return false;
+      if (occupied.includes(pos) || wordBoard[r][c] !== word[i]) {
+        const detail = occupied.includes(pos) ? "格子已被当前路径占用。" : `需要 ${word[i]}，该格是 ${wordBoard[r][c]}。`;
         frame("skip", detail, remaining(i), { cell: pos });
         return false;
       }
@@ -196,7 +196,7 @@ function buildTrace(problem, option) {
       return found;
     }
     frame("scan", `从可能的起点寻找 ${word}。`, word);
-    const found = board.some((row, r) => [...row].some((letter, c) => letter === word[0] && dfs(r, c, 0)));
+    const found = wordBoard.some((row, r) => [...row].some((letter, c) => letter === word[0] && dfs(r, c, 0)));
     if (!found) answers.push("False");
   }
 
@@ -327,7 +327,7 @@ function treeGraphic(nodes, layout, frame, seen, width) {
 }
 
 function gridGraphic(frame) {
-  const cells = board.flatMap((row, r) => [...row].map((letter, c) => {
+  const cells = wordBoard.flatMap((row, r) => [...row].map((letter, c) => {
     const pos = r * 4 + c;
     const used = frame.occupied.indexOf(pos);
     const focused = frame.cell === pos;

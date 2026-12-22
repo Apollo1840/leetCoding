@@ -1,40 +1,42 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, solution, review %}
 {% set summary %}<p>All-in & Out with Replacement。候选一开始就位，处理堆顶会消耗资源或产生新候选。</p>{% endset %}
 <section id="heap-take-two" class="lesson-section" data-toc>
           <h2>同一轮取两个极值</h2>
           {% call problem('1046', 'heap-problem-1046') %}
             <p>每轮取最重的两块。相等则粉碎，否则留下重量差。</p>
-            <p class="problem-example">重量 [2, 7, 4, 1, 8, 1] 最终剩下一块重量为 1 的石头。</p>
+            <p data-problem-part="example" class="problem-example">重量 [2, 7, 4, 1, 8, 1] 最终剩下一块重量为 1 的石头。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>用负重量模拟大顶堆。一次取两块，只把非零差值放回堆。</strong></p>
-          <figure class="pq-demo" data-pq-demo="stones">
+            <p data-problem-part="idea" class="problem-callout"><strong>用负重量模拟大顶堆。一次取两块，只把非零差值放回堆。</strong></p>
+          <h4>算法演示</h4>
+          <figure data-problem-part="demo" class="pq-demo" data-pq-demo="stones">
             <figcaption>双锤碰撞 · 两张重量牌合成一张差值牌</figcaption>
             <noscript><p>抽出最重的两张石头牌。差值为 0 时两张牌都消失。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">a, b = -heappop(heap), -heappop(heap)
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}a, b = -heappop(heap), -heappop(heap)
 if a != b:
-    heappush(heap, -(a - b))</code><code class="language-java" data-code-language="java">int a = heap.remove(), b = heap.remove();
-if (a != b) heap.add(a - b);</code></pre>
+    heappush(heap, -(a - b)){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int a = heap.remove(), b = heap.remove();
+if (a != b) heap.add(a - b);{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from heapq import heapify, heappop, heappush
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from heapq import heapify, heappop, heappush
 
 def last_stone_weight(stones):
     heap = [-weight for weight in stones]
     heapify(heap)
-    while len(heap) &gt; 1:
+    while len(heap) > 1:
         a, b = -heappop(heap), -heappop(heap)
         if a != b:
             heappush(heap, -(a - b))
-    return -heap[0] if heap else 0</code><code class="language-java" data-code-language="java">int lastStoneWeight(int[] stones) {
-    PriorityQueue&lt;Integer&gt; heap = new PriorityQueue&lt;&gt;(Comparator.reverseOrder());
+    return -heap[0] if heap else 0{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int lastStoneWeight(int[] stones) {
+    PriorityQueue<Integer> heap = new PriorityQueue<>(Comparator.reverseOrder());
     for (int stone : stones) heap.add(stone);
-    while (heap.size() &gt; 1) {
+    while (heap.size() > 1) {
         int a = heap.remove(), b = heap.remove();
         if (a != b) heap.add(a - b);
     }
     return heap.isEmpty() ? 0 : heap.peek();
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review() %}
@@ -43,23 +45,24 @@ def last_stone_weight(stones):
           {% endcall %}
           {% call problem('2335', 'heap-problem-2335') %}
             <p>每秒可装满两杯不同类型的水，或者只装一杯。</p>
-            <p class="problem-example">三类水各需 [1, 2, 1] 杯，两秒即可装满。</p>
+            <p data-problem-part="example" class="problem-example">三类水各需 [1, 2, 1] 杯，两秒即可装满。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>每秒优先处理剩余量最大的两种；先同时弹出，再把未完成的类型放回。</strong></p>
-          <figure class="pq-demo" data-pq-demo="cups">
+            <p data-problem-part="idea" class="problem-callout"><strong>每秒优先处理剩余量最大的两种；先同时弹出，再把未完成的类型放回。</strong></p>
+          <h4>算法演示</h4>
+          <figure data-problem-part="demo" class="pq-demo" data-pq-demo="cups">
             <figcaption>双水口对照 · 第一秒选谁，决定哪条路线先装完</figcaption>
             <noscript><p>两种需求可同时各减一，同一种在一秒里只处理一次。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">take = [heappop(heap) for _ in range(min(2, len(heap)))]
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}take = [heappop(heap) for _ in range(min(2, len(heap)))]
 for remaining in take:
-    if remaining &lt; -1:
-        heappush(heap, remaining + 1)</code><code class="language-java" data-code-language="java">int first = heap.remove();
+    if remaining < -1:
+        heappush(heap, remaining + 1){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int first = heap.remove();
 int second = heap.isEmpty() ? 0 : heap.remove();
-if (first &gt; 1) heap.add(first - 1);
-if (second &gt; 1) heap.add(second - 1);</code></pre>
+if (first > 1) heap.add(first - 1);
+if (second > 1) heap.add(second - 1);{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from heapq import heapify, heappop, heappush
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from heapq import heapify, heappop, heappush
 
 def fill_cups(amount):
     heap = [-need for need in amount if need]
@@ -68,24 +71,24 @@ def fill_cups(amount):
     while heap:
         take = [heappop(heap) for _ in range(min(2, len(heap)))]
         for remaining in take:
-            if remaining &lt; -1:
+            if remaining < -1:
                 heappush(heap, remaining + 1)
         seconds += 1
-    return seconds</code><code class="language-java" data-code-language="java">int fillCups(int[] amount) {
-    PriorityQueue&lt;Integer&gt; heap = new PriorityQueue&lt;&gt;(Comparator.reverseOrder());
+    return seconds{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int fillCups(int[] amount) {
+    PriorityQueue<Integer> heap = new PriorityQueue<>(Comparator.reverseOrder());
     for (int need : amount) {
-        if (need &gt; 0) heap.add(need);
+        if (need > 0) heap.add(need);
     }
     int seconds = 0;
     while (!heap.isEmpty()) {
         int first = heap.remove();
         int second = heap.isEmpty() ? 0 : heap.remove();
-        if (first &gt; 1) heap.add(first - 1);
-        if (second &gt; 1) heap.add(second - 1);
+        if (first > 1) heap.add(first - 1);
+        if (second > 1) heap.add(second - 1);
         seconds++;
     }
     return seconds;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review() %}
@@ -94,6 +97,18 @@ def fill_cups(amount):
           {% endcall %}
         </section>
 
-        <footer class="source hash-sources">
-          <a href="../markdown/DS_priority_queue.md">查看 Markdown 原笔记</a>
-        </footer>
+        <section id="heap-replace-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 最后一块石头的重量问题中，每轮从堆取<span class="exercise-fill"><strong>两块最重石头</strong></span>。只有两重量不同时才回填<span class="exercise-fill"><strong>较重减较轻的差值</strong></span>。</summary>
+            <p>相等时两块同时消失，堆仅剩一块或为空时停止模拟。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 装杯时每秒至多处理两种不同的水。应先弹出两种水的旧计数，再把减 1 后仍<span class="exercise-fill"><strong>大于 0</strong></span>的计数放回。</summary>
+            <p>若处理第一种后马上放回，第二次弹堆可能再次选中同一种水。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 装杯时只剩一种水，若其剩余量为 m，还需要<span class="exercise-fill"><strong>m 秒</strong></span>。</summary>
+            <p>只有一种类型可选，每秒最多减少一杯。</p>
+          </details>
+        </section>

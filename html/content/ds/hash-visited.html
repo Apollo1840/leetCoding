@@ -1,24 +1,26 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, solution, review %}
 {% set summary %}<p>记录已访问的节点、计算状态或约束签名。处理当前对象前先查集合，第一次遇到才写入。</p>{% endset %}
 <section id="hash-cycle" class="lesson-section" data-toc>
           <h2>节点重复</h2>
           {% call problem('141', 'hash-visited-141') %}
             <p>沿 next 前进，判断链表是否有环。节点值可以相同，集合里记录的是节点本身。</p>
-            <p class="problem-example">A → B → C → B，第二次到达 B 时返回 True。</p>
+            <p data-problem-part="example" class="problem-example">A → B → C → B，第二次到达 B 时返回 True。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>走到同一个节点，后面的路径就会重复。</strong></p>
-            <figure class="hash-demo" data-hash-demo="cycle">
+            <p data-problem-part="idea" class="problem-callout"><strong>走到同一个节点，后面的路径就会重复。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="hash-demo" data-hash-demo="cycle">
               <figcaption>沿箭头走 · 同一个节点第二次亮起</figcaption>
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">if node in seen:
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}if node in seen:
     return True
 seen.add(node)
-node = node.next</code><code class="language-java" data-code-language="java">if (!seen.add(node)) return true;
-node = node.next;</code></pre>
+node = node.next{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}if (!seen.add(node)) return true;
+node = node.next;{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def has_cycle(head):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def has_cycle(head):
     seen = set()
     node = head
     while node is not None:
@@ -26,15 +28,15 @@ node = node.next;</code></pre>
             return True
         seen.add(node)
         node = node.next
-    return False</code><code class="language-java" data-code-language="java">boolean hasCycle(ListNode head) {
-    Set&lt;ListNode&gt; seen = Collections.newSetFromMap(new IdentityHashMap&lt;&gt;());
+    return False{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}boolean hasCycle(ListNode head) {
+    Set<ListNode> seen = Collections.newSetFromMap(new IdentityHashMap<>());
     ListNode node = head;
     while (node != null) {
         if (!seen.add(node)) return true;
         node = node.next;
     }
     return false;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             {% call review() %}
               <p>最多访问 n 个不同节点，平均时间和额外空间均为 O(n)。如果走到 None，路径结束。</p>
@@ -46,42 +48,43 @@ node = node.next;</code></pre>
           <h2>计算状态重复</h2>
           {% call problem('202', 'hash-visited-202') %}
             <p>反复用各位数字的平方和替换当前数。到达 1 则返回 True，进入循环则返回 False。</p>
-            <p class="problem-example">19 → 82 → 68 → 100 → 1，因此 19 是快乐数。</p>
+            <p data-problem-part="example" class="problem-example">19 → 82 → 68 → 100 → 1，因此 19 是快乐数。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>把当前的整数当作状态，计算前先查是否见过。</strong></p>
-            <figure class="hash-demo" data-hash-demo="happy">
+            <p data-problem-part="idea" class="problem-callout"><strong>把当前的整数当作状态，计算前先查是否见过。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="hash-demo" data-hash-demo="happy">
               <figcaption>两条轨道 · 到达 1 或回到旧状态</figcaption>
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">while n != 1:
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}while n != 1:
     if n in seen:
         return False
     seen.add(n)
-    n = sum(int(digit) ** 2 for digit in str(n))</code><code class="language-java" data-code-language="java">while (n != 1) {
+    n = sum(int(digit) ** 2 for digit in str(n)){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}while (n != 1) {
     if (!seen.add(n)) return false;
     int next = 0;
-    while (n &gt; 0) {
+    while (n > 0) {
         int digit = n % 10;
         next += digit * digit;
         n /= 10;
     }
     n = next;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def is_happy(n):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def is_happy(n):
     seen = set()
     while n != 1:
         if n in seen:
             return False
         seen.add(n)
         n = sum(int(digit) ** 2 for digit in str(n))
-    return True</code><code class="language-java" data-code-language="java">boolean isHappy(int n) {
-    Set&lt;Integer&gt; seen = new HashSet&lt;&gt;();
+    return True{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}boolean isHappy(int n) {
+    Set<Integer> seen = new HashSet<>();
     while (n != 1) {
         if (!seen.add(n)) return false;
         int next = 0;
-        while (n &gt; 0) {
+        while (n > 0) {
             int digit = n % 10;
             next += digit * digit;
             n /= 10;
@@ -89,7 +92,7 @@ node = node.next;</code></pre>
         n = next;
     }
     return true;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             {% call review() %}
               <p>设实际访问了 t 个不同状态，集合用 O(t) 空间，每次转换的时间与当前整数的位数成正比。</p>
@@ -101,38 +104,39 @@ node = node.next;</code></pre>
           <h2>约束签名重复</h2>
           {% call problem('36', 'hash-visited-36') %}
             <p>只检查当前已填的格子是否违反规则。点号代表空格。</p>
-            <p class="problem-example">同一行的第 1 和第 5 格都填 7，即使分属不同宫也不合法。</p>
+            <p data-problem-part="example" class="problem-example">同一行的第 1 和第 5 格都填 7，即使分属不同宫也不合法。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>一张已填数字卡同时盖三个章，行、列或九宫格出现重复章就失败。</strong></p>
-            <figure class="hash-demo" data-hash-demo="sudoku">
+            <p data-problem-part="idea" class="problem-callout"><strong>一张已填数字卡同时盖三个章，行、列或九宫格出现重复章就失败。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="hash-demo" data-hash-demo="sudoku">
               <figcaption>落下一张数字卡 · 看哪一组出现重复</figcaption>
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">keys = ((&quot;row&quot;, r, digit), (&quot;col&quot;, c, digit),
-        (&quot;box&quot;, r // 3, c // 3, digit))
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}keys = (("row", r, digit), ("col", c, digit),
+        ("box", r // 3, c // 3, digit))
 if any(key in seen for key in keys):
     return False
-seen.update(keys)</code><code class="language-java" data-code-language="java">String row = "row:" + r + ":" + digit;
+seen.update(keys){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}String row = "row:" + r + ":" + digit;
 String col = "col:" + c + ":" + digit;
 String box = "box:" + (r / 3) + ":" + (c / 3) + ":" + digit;
-if (!seen.add(row) || !seen.add(col) || !seen.add(box)) return false;</code></pre>
+if (!seen.add(row) || !seen.add(col) || !seen.add(box)) return false;{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def is_valid_sudoku(board):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def is_valid_sudoku(board):
     seen = set()
     for r, row in enumerate(board):
         for c, digit in enumerate(row):
-            if digit == &quot;.&quot;:
+            if digit == ".":
                 continue
-            keys = ((&quot;row&quot;, r, digit), (&quot;col&quot;, c, digit),
-                    (&quot;box&quot;, r // 3, c // 3, digit))
+            keys = (("row", r, digit), ("col", c, digit),
+                    ("box", r // 3, c // 3, digit))
             if any(key in seen for key in keys):
                 return False
             seen.update(keys)
-    return True</code><code class="language-java" data-code-language="java">boolean isValidSudoku(char[][] board) {
-    Set&lt;String&gt; seen = new HashSet&lt;&gt;();
-    for (int r = 0; r &lt; board.length; r++) {
-        for (int c = 0; c &lt; board[r].length; c++) {
+    return True{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}boolean isValidSudoku(char[][] board) {
+    Set<String> seen = new HashSet<>();
+    for (int r = 0; r < board.length; r++) {
+        for (int c = 0; c < board[r].length; c++) {
             char digit = board[r][c];
             if (digit == '.') continue;
             String row = "row:" + r + ":" + digit;
@@ -142,7 +146,7 @@ if (!seen.add(row) || !seen.add(col) || !seen.add(box)) return false;</code></pr
         }
     }
     return true;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             {% call review() %}
               <p>为三类约束加不同标签，数字 5 可以同时存在于第 0 行和第 0 列的不同记录中。</p>
@@ -150,7 +154,18 @@ if (!seen.add(row) || !seen.add(col) || !seen.add(box)) return false;</code></pr
           {% endcall %}
         </section>
 
-        <footer class="source hash-sources">
-          <a href="../markdown/DS_hash.md">查看 Markdown 原笔记</a>
-          <a href="https://chatgpt.com/share/6b182947-cb8c-83eb-9bb5-efdcc47bd327">查看共享讲解</a>
-        </footer>
+        <section id="hash-practice-visited" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 用集合判断链表是否有环，集合记录的是<span class="exercise-fill"><strong>节点本身</strong></span>。第二次遇到同一个节点时返回<span class="exercise-fill"><strong>有环</strong></span>。</summary>
+            <p>不同节点的值可能相同。每次先查当前节点，首次遇到才登记。若走到空指针，说明路径已经结束。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 判断快乐数时，集合记录每轮变换前的<span class="exercise-fill"><strong>当前整数</strong></span>。若到达 <code>1</code> 则成功，若重复遇到先前的状态则进入<span class="exercise-fill"><strong>循环</strong></span>。</summary>
+            <p>各位数字的平方和由当前整数唯一决定。状态一旦重复，后续变换就会沿同一条路径重走。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 数独的空格直接跳过。行列下标从 <code>0</code> 开始，格子 <code>(r, c)</code> 的宫编号用<span class="exercise-fill"><strong><code>(r // 3, c // 3)</code></strong></span>表示。行、列、宫中任意一个签名重复，就判为<span class="exercise-fill"><strong>无效</strong></span>。</summary>
+            <p>签名由约束类型、组编号和格内数字组成。类型标签区分行、列和宫，数字相同且属于同一组时才发生冲突。</p>
+          </details>
+        </section>

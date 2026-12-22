@@ -1,0 +1,2560 @@
+{
+  "1": {
+    "prompt": "给定整数数组 nums 和整数 target，从两个不同位置取数，使它们的和为 target。",
+    "output": "返回这两个元素从 0 开始的下标，顺序任意。",
+    "rules": "每组输入恰有一解。同一个位置不能使用两次，两个位置上的值可以相同。",
+    "limits": [
+      "2 ≤ nums.length ≤ 10⁴",
+      "-10⁹ ≤ nums[i] ≤ 10⁹",
+      "-10⁹ ≤ target ≤ 10⁹"
+    ],
+    "example": {
+      "input": "nums = [4, 1, 6, 9], target = 10",
+      "output": "[0, 2]"
+    }
+  },
+  "3": {
+    "prompt": "给定字符串 s，寻找其中字符两两不同的最长连续片段。",
+    "output": "返回最长片段的长度，空串返回 0。",
+    "rules": "片段要求连续。字符允许包含字母、数字、符号和空格。",
+    "limits": [
+      "0 ≤ s.length ≤ 5 * 10⁴"
+    ],
+    "example": {
+      "input": "s = \"abcbde\"",
+      "output": "4（\"cbde\"）"
+    }
+  },
+  "5": {
+    "prompt": "给定字符串 s，在所有正读和反读相同的连续片段中选一个最长的。",
+    "output": "返回该回文子串。有多个同长度的答案时任选其一。",
+    "rules": "s 非空，包含英文字母和数字。大小写字符分别处理。",
+    "limits": [
+      "1 ≤ s.length ≤ 1000"
+    ],
+    "example": {
+      "input": "s = \"xaabaaq\"",
+      "output": "\"aabaa\""
+    }
+  },
+  "14": {
+    "prompt": "给定一组字符串 strs，找出从每个字符串开头都能读到的最长公共片段。",
+    "output": "返回公共前缀。首字符已不同或某个字符串为空时返回空串。",
+    "rules": "数组至少含一个字符串，单个字符串允许为空，非空部分由小写英文字母组成。",
+    "limits": [
+      "1 ≤ strs.length ≤ 200",
+      "0 ≤ strs[i].length ≤ 200"
+    ],
+    "example": {
+      "input": "strs = [\"plane\", \"plant\", \"plain\"]",
+      "output": "\"pla\""
+    }
+  },
+  "17": {
+    "prompt": "给定由电话键 2 到 9 组成的字符串 digits。映射为 2=abc、3=def、4=ghi、5=jkl、6=mno、7=pqrs、8=tuv、9=wxyz。",
+    "output": "按原按键顺序，每键取一个字母，返回所有能拼出的字符串。结果顺序任意。",
+    "rules": "同一个数字可以重复出现，每次出现各选一次。没有按键时返回空列表。",
+    "limits": [
+      "0 ≤ digits.length ≤ 4"
+    ],
+    "example": {
+      "input": "digits = \"24\"",
+      "output": "[\"ag\",\"ah\",\"ai\",\"bg\",\"bh\",\"bi\",\"cg\",\"ch\",\"ci\"]"
+    }
+  },
+  "20": {
+    "prompt": "给定只含圆括号、方括号和花括号的字符串 s，判断这些括号能否完整配对。",
+    "output": "返回布尔值。",
+    "rules": "每个右括号必须匹配最近一个尚未闭合的同类型左括号，所有括号都必须配完。",
+    "limits": [
+      "1 ≤ s.length ≤ 10⁴"
+    ],
+    "example": {
+      "input": "s = \"{[()]}\"",
+      "output": "true"
+    }
+  },
+  "23": {
+    "prompt": "给定 k 个按非递减顺序排列的单链表 lists，将所有节点归并成一个有序链表。",
+    "output": "返回合并后链表的头节点。没有节点时返回空头。",
+    "rules": "允许空链表和重复值。合并结果保留所有节点值及其出现次数。",
+    "limits": [
+      "k == lists.length",
+      "0 ≤ k ≤ 10⁴",
+      "0 ≤ lists[i].length ≤ 500",
+      "-10⁴ ≤ lists[i][j] ≤ 10⁴",
+      "所有链表的节点总数 ≤ 10⁴"
+    ],
+    "example": {
+      "input": "lists = [[-1,3],[],[0,2]]",
+      "output": "[-1,0,2,3]"
+    }
+  },
+  "26": {
+    "prompt": "给定非递减数组 nums，在原数组中把每种值保留一次，并保留各值原有的相对顺序。",
+    "output": "返回不同值的个数 k。nums 的前 k 项必须恰好是去重结果。",
+    "rules": "原地修改。评测忽略 nums 在前 k 项以外的内容。",
+    "limits": [
+      "1 ≤ nums.length ≤ 3 * 10⁴",
+      "-100 ≤ nums[i] ≤ 100"
+    ],
+    "example": {
+      "input": "nums = [0,0,1,3,3]",
+      "output": "k = 3；nums 的前 3 项为 [0,1,3]"
+    }
+  },
+  "35": {
+    "prompt": "给定严格递增数组 nums 和 target。目标已存在时定位它，否则找到保持升序的插入位置。",
+    "output": "返回从 0 开始的下标，可等于数组长度。",
+    "rules": "nums 非空且元素互异。要求对数时间。",
+    "limits": [
+      "1 ≤ nums.length ≤ 10⁴",
+      "-10⁴ ≤ nums[i] ≤ 10⁴",
+      "-10⁴ ≤ target ≤ 10⁴"
+    ],
+    "example": {
+      "input": "nums = [2,5,8], target = 6",
+      "output": "2"
+    }
+  },
+  "36": {
+    "prompt": "给定 9 × 9 数独盘面 board，已填格是数字字符 1–9，空格用点号表示。判断已填数字是否违反数独规则。",
+    "output": "返回当前盘面是否有效。",
+    "rules": "每行、每列、每个对齐的 3 × 3 宫中，同一数字最多出现一次。只检查现有数字，无需求解空格。",
+    "limits": [
+      "board.length == 9",
+      "board[i].length == 9"
+    ],
+    "example": {
+      "input": "所有格为 \".\"，但第一行第 1、4 格均为 \"7\"",
+      "output": "false（第一行重复）"
+    }
+  },
+  "45": {
+    "prompt": "给定数组 nums，从下标 0 出发。nums[i] 是从位置 i 向右可跳的最大距离。",
+    "output": "返回到达末尾的最少跳跃次数。",
+    "rules": "nums 非空、各值非负。可以跳得比上限近，且保证能到末尾。只有一个位置时需 0 跳。",
+    "limits": [
+      "1 ≤ nums.length ≤ 10⁴",
+      "0 ≤ nums[i] ≤ 1000"
+    ],
+    "example": {
+      "input": "nums = [2,3,1,0,4]",
+      "output": "2（0 → 1 → 4）"
+    }
+  },
+  "46": {
+    "prompt": "给定由互不相同的整数组成的数组 nums，列出使用所有元素的不同排列。",
+    "output": "返回排列列表，外层顺序任意。",
+    "rules": "输入非空，每个元素在一个排列中恰用一次。",
+    "limits": [
+      "1 ≤ nums.length ≤ 6",
+      "-10 ≤ nums[i] ≤ 10"
+    ],
+    "example": {
+      "input": "nums = [4,7]",
+      "output": "[[4,7],[7,4]]"
+    }
+  },
+  "49": {
+    "prompt": "给定字符串数组 strs，把字母种类和每种字母的出现次数完全相同的串放在一组。",
+    "output": "返回所有分组，组的顺序与组内顺序任意。",
+    "rules": "字符串由小写英文字母组成，允许空串或重复字符串。相同字符串的每次出现都应保留。",
+    "limits": [
+      "1 ≤ strs.length ≤ 10⁴",
+      "0 ≤ strs[i].length ≤ 100"
+    ],
+    "example": {
+      "input": "strs = [\"ab\",\"ba\",\"aa\",\"\"]",
+      "output": "[[\"ab\",\"ba\"],[\"aa\"],[\"\"]]"
+    }
+  },
+  "50": {
+    "prompt": "给定浮点数 x 和整数 n，计算 x 的 n 次幂。",
+    "output": "返回 xⁿ 的数值。负指数对应正指数幂的倒数。",
+    "rules": "n 在 32 位有符号整数范围内。若 x 为 0，指数为正。",
+    "limits": [
+      "-100.0 < x < 100.0",
+      "-2³¹ ≤ n ≤ 2³¹-1",
+      "Either x is not zero or n > 0",
+      "-10⁴ ≤ xⁿ ≤ 10⁴"
+    ],
+    "example": {
+      "input": "x = 4.0, n = -2",
+      "output": "0.0625"
+    }
+  },
+  "55": {
+    "prompt": "给定数组 nums，从下标 0 出发。nums[i] 表示站在 i 时能向右跳的最大距离。",
+    "output": "返回是否能到达最后一个下标。",
+    "rules": "数组非空、元素非负。每次可选择上限以内的步长。",
+    "limits": [
+      "1 ≤ nums.length ≤ 10⁴",
+      "0 ≤ nums[i] ≤ 10⁵"
+    ],
+    "example": {
+      "input": "nums = [1,0,2]",
+      "output": "false"
+    }
+  },
+  "62": {
+    "prompt": "在 m 行 n 列的网格中，从左上角格出发，每一步只向右或向下走一格。",
+    "output": "返回走到右下角的不同路径数。",
+    "rules": "m、n 为正整数，网格没有障碍，答案在题目给定的整数范围内。",
+    "limits": [
+      "1 ≤ m, n ≤ 100"
+    ],
+    "example": {
+      "input": "m = 2, n = 4",
+      "output": "4"
+    }
+  },
+  "63": {
+    "prompt": "给定矩阵 obstacleGrid，1 表示障碍，0 表示可通行。在左上角出发，每步向右或向下走一格。",
+    "output": "返回不经过任何障碍且到达右下角的路径数。",
+    "rules": "起点或终点是障碍时返回 0。网格至少有一行一列。",
+    "limits": [
+      "m == obstacleGrid.length",
+      "n == obstacleGrid[i].length",
+      "1 ≤ m, n ≤ 100"
+    ],
+    "example": {
+      "input": "obstacleGrid = [[0,0,0],[0,1,0]]",
+      "output": "1"
+    }
+  },
+  "66": {
+    "prompt": "给定十进制数字数组 digits，最高位在前。让表示的非负整数增加 1。",
+    "output": "返回加一后从最高位到最低位的数字数组，必要时增加一位。",
+    "rules": "每项是 0 到 9，数组非空且没有多余的前导零。",
+    "limits": [
+      "1 ≤ digits.length ≤ 100",
+      "0 ≤ digits[i] ≤ 9"
+    ],
+    "example": {
+      "input": "digits = [1,9,9]",
+      "output": "[2,0,0]"
+    }
+  },
+  "70": {
+    "prompt": "要爬到第 n 级台阶。每次可以向上跨一级或两级。",
+    "output": "返回到达第 n 级的不同走法数。",
+    "rules": "n 为正整数。步长顺序不同算不同走法。",
+    "limits": [
+      "1 ≤ n ≤ 45"
+    ],
+    "example": {
+      "input": "n = 4",
+      "output": "5"
+    }
+  },
+  "72": {
+    "prompt": "给定 word1 与 word2，允许在 word1 中插入、删除或替换一个字符，每次算一次编辑。",
+    "output": "返回把 word1 变成 word2 的最少编辑次数。",
+    "rules": "两个字符串由小写英文字母组成，可以为空。插入、删除和替换的代价都为 1。",
+    "limits": [
+      "0 ≤ word1.length, word2.length ≤ 500"
+    ],
+    "example": {
+      "input": "word1 = \"cat\", word2 = \"cut\"",
+      "output": "1"
+    }
+  },
+  "76": {
+    "prompt": "给定字符串 s 和 t，在 s 中找出覆盖 t 中所有字符的最短连续窗口。",
+    "output": "返回实际的最短子串。找不到时返回空串。",
+    "rules": "t 中重复的字母需要在窗口中达到相同次数。区分大小写，有解时最短答案唯一。",
+    "limits": [
+      "m == s.length",
+      "n == t.length",
+      "1 ≤ m, n ≤ 10⁵"
+    ],
+    "example": {
+      "input": "s = \"XABA\", t = \"AA\"",
+      "output": "\"ABA\""
+    }
+  },
+  "78": {
+    "prompt": "给定由互不相同的整数组成的数组 nums，列出每种选取一部分元素的结果。",
+    "output": "返回幂集，包含空集和全集，外层顺序任意。",
+    "rules": "每项最多选一次。子集不因元素顺序不同而重复。",
+    "limits": [
+      "1 ≤ nums.length ≤ 10",
+      "-10 ≤ nums[i] ≤ 10"
+    ],
+    "example": {
+      "input": "nums = [4,6]",
+      "output": "[[],[4],[6],[4,6]]"
+    }
+  },
+  "79": {
+    "prompt": "给定由字母组成的二维 board 和字符串 word，尝试按 word 的字母顺序在棋盘中走出一条路径。",
+    "output": "返回是否存在这样的路径。",
+    "rules": "相邻位置仅指上下左右，每个格子在同一条路径里最多使用一次。大小写要匹配。",
+    "limits": [
+      "m == board.length",
+      "n = board[i].length",
+      "1 ≤ m, n ≤ 6",
+      "1 ≤ word.length ≤ 15"
+    ],
+    "example": {
+      "input": "board = [[\"A\",\"C\"],[\"B\",\"D\"]], word = \"ABD\"",
+      "output": "true"
+    }
+  },
+  "90": {
+    "prompt": "给定允许出现重复整数的数组 nums，列出所有不同的子集。",
+    "output": "返回不含重复子集的列表，包括空集。结果顺序任意。",
+    "rules": "同一个值最多取它在输入中出现的次数。选到不同下标却得到相同值的多重集合时只保留一次。",
+    "limits": [
+      "1 ≤ nums.length ≤ 10",
+      "-10 ≤ nums[i] ≤ 10"
+    ],
+    "example": {
+      "input": "nums = [2,2,5]",
+      "output": "[[],[2],[5],[2,2],[2,5],[2,2,5]]"
+    }
+  },
+  "91": {
+    "prompt": "给定数字串 s，将它切成若干段。用 1 到 26 依次对应 A 到 Z，每段必须是一种有效编码。",
+    "output": "返回不同切分对应的解码种数。",
+    "rules": "编码不能带前导零，单独的 0 也无效。输入为非空数字串，无法解码时返回 0。",
+    "limits": [
+      "1 ≤ s.length ≤ 100"
+    ],
+    "example": {
+      "input": "s = \"1210\"",
+      "output": "2（1｜2｜10 或 12｜10）"
+    }
+  },
+  "97": {
+    "prompt": "给定 s1、s2、s3。可以交替从 s1 和 s2 的未读部分取字符，要求各自在原串中的相对顺序保持不变。",
+    "output": "返回能否用完 s1 和 s2 的全部字符并拼成 s3。",
+    "rules": "三个字符串都可能为空，只含小写英文字母。s3 的长度必须等于另外两串长度之和。",
+    "limits": [
+      "0 ≤ s1.length, s2.length ≤ 100",
+      "0 ≤ s3.length ≤ 200"
+    ],
+    "example": {
+      "input": "s1 = \"ab\", s2 = \"xy\", s3 = \"axby\"",
+      "output": "true"
+    }
+  },
+  "108": {
+    "prompt": "给定严格递增的整数数组 nums，把这些值组织成一棵高度平衡的二叉搜索树。",
+    "output": "返回任一合法二叉树的根节点。",
+    "rules": "树的中序序列必须等于 nums。每个节点的左右子树高度最多相差 1。",
+    "limits": [
+      "1 ≤ nums.length ≤ 10⁴",
+      "-10⁴ ≤ nums[i] ≤ 10⁴"
+    ],
+    "example": {
+      "input": "nums = [-2,0,5]",
+      "output": "[0,-2,5]（层序表示）"
+    }
+  },
+  "115": {
+    "prompt": "给定字符串 s 和 t，从 s 中选择按下标递增的一组字符，使选出的字符组成 t。",
+    "output": "返回这样的选择有多少种。",
+    "rules": "所选位置可以不连续。同一结果串由不同下标得到时分别计数，结果保证能用 32 位有符号整数表示。",
+    "limits": [
+      "1 ≤ s.length, t.length ≤ 1000"
+    ],
+    "example": {
+      "input": "s = \"aabb\", t = \"ab\"",
+      "output": "4"
+    }
+  },
+  "118": {
+    "prompt": "给定行数 numRows，生成杨辉三角的前 numRows 行。",
+    "output": "从第一行开始返回每行的数值列表。",
+    "rules": "第一行是 [1]，每行两端都是 1，行内其他位置是上一行相邻两项的和。",
+    "limits": [
+      "1 ≤ numRows ≤ 30"
+    ],
+    "example": {
+      "input": "numRows = 4",
+      "output": "[[1],[1,1],[1,2,1],[1,3,3,1]]"
+    }
+  },
+  "119": {
+    "prompt": "给定从 0 开始计数的行号 rowIndex，求杨辉三角的对应行。",
+    "output": "返回该行从左到右的数值列表。",
+    "rules": "第 0 行是 [1]，每行两端是 1，中间项来自上一行相邻两数相加。",
+    "limits": [
+      "0 ≤ rowIndex ≤ 33"
+    ],
+    "example": {
+      "input": "rowIndex = 4",
+      "output": "[1,4,6,4,1]"
+    }
+  },
+  "126": {
+    "prompt": "给定 beginWord、endWord 和词表 wordList。一步可以改变一个字母，得到的新单词必须在词表中。",
+    "output": "返回从起点到终点的所有最短转换序列。没有可达序列时返回空列表。",
+    "rules": "单词等长且由小写字母组成，序列含起点和终点。起点可以不在词表。",
+    "limits": [
+      "1 ≤ beginWord.length ≤ 5",
+      "endWord.length == beginWord.length",
+      "1 ≤ wordList.length ≤ 500",
+      "wordList[i].length == beginWord.length",
+      "beginWord != endWord",
+      "所有最短序列的长度总和 ≤ 10⁵"
+    ],
+    "example": {
+      "input": "beginWord = \"cat\", endWord = \"dog\", wordList = [\"cot\",\"cog\",\"dat\",\"dot\",\"dog\"]",
+      "output": "[[\"cat\",\"cot\",\"cog\",\"dog\"],[\"cat\",\"cot\",\"dot\",\"dog\"],[\"cat\",\"dat\",\"dot\",\"dog\"]]"
+    }
+  },
+  "128": {
+    "prompt": "给定无序整数数组 nums，找出能组成相邻值相差 1 的最长整数序列。",
+    "output": "返回序列中不同整数的数量。",
+    "rules": "这些值在原数组里无须相邻或有序，重复值不增加长度。要求线性时间。",
+    "limits": [
+      "0 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "example": {
+      "input": "nums = [7,4,6,5,5,20]",
+      "output": "4"
+    }
+  },
+  "131": {
+    "prompt": "给定字符串 s，把它切成若干个连续且非空的片段，使每段都是回文。",
+    "output": "返回所有可行的切分方案。",
+    "rules": "片段按原串顺序排列，连接后须恰好得到 s。一个字符本身也是回文。",
+    "limits": [
+      "1 ≤ s.length ≤ 16"
+    ],
+    "example": {
+      "input": "s = \"abb\"",
+      "output": "[[\"a\",\"b\",\"b\"],[\"a\",\"bb\"]]"
+    }
+  },
+  "139": {
+    "prompt": "给定字符串 s 和词表 wordDict，尝试将 s 切成连续片段，使每一段都在词表中。",
+    "output": "返回能否完整切分。",
+    "rules": "词表的一个词可以使用多次，可以不使用某些词。词和片段都不能为空。",
+    "limits": [
+      "1 ≤ s.length ≤ 300",
+      "1 ≤ wordDict.length ≤ 1000",
+      "1 ≤ wordDict[i].length ≤ 20"
+    ],
+    "example": {
+      "input": "s = \"gogogo\", wordDict = [\"go\",\"got\"]",
+      "output": "true"
+    }
+  },
+  "141": {
+    "prompt": "给定单链表头 head，沿 next 指针走，判断是否有节点会被再次遇到。",
+    "output": "有环返回 true，走到空指针返回 false。",
+    "rules": "节点值可能相同，环取决于节点身份。示例中的 pos 仅用来描述尾指针连接的下标，函数不接收它。",
+    "limits": [
+      "0 ≤ 链表的节点数 ≤ 10⁴",
+      "-10⁵ ≤ Node.val ≤ 10⁵"
+    ],
+    "example": {
+      "input": "head = [4,7,8], pos = 1",
+      "output": "true"
+    }
+  },
+  "167": {
+    "prompt": "给定非递减整数数组 numbers 和目标 target，寻找两个位置不同、和为 target 的数。",
+    "output": "以升序返回这两个从 1 开始的下标。",
+    "rules": "保证恰有一解。同一元素不能重复使用，解法只用常量级额外空间。",
+    "limits": [
+      "2 ≤ numbers.length ≤ 3 * 10⁴",
+      "-1000 ≤ numbers[i] ≤ 1000",
+      "-1000 ≤ target ≤ 1000"
+    ],
+    "example": {
+      "input": "numbers = [-2,0,4,7], target = 5",
+      "output": "[1,4]"
+    }
+  },
+  "198": {
+    "prompt": "给定沿直线排列的房屋金额 nums。可选择若干房屋取钱，但同时选择一对相邻房屋会触发警报。",
+    "output": "返回在不报警的情况下能取到的最大金额。",
+    "rules": "金额为非负整数。只有一间房时可直接选它。",
+    "limits": [
+      "1 ≤ nums.length ≤ 100",
+      "0 ≤ nums[i] ≤ 400"
+    ],
+    "example": {
+      "input": "nums = [3,2,5,1]",
+      "output": "8"
+    }
+  },
+  "200": {
+    "prompt": "给定仅含字符 \"1\" 和 \"0\" 的网格 grid，分别代表陆地和水。将互相连通的陆地视为同一岛屿。",
+    "output": "返回岛屿的个数。",
+    "rules": "只按上下左右连通，对角接触算不同岛屿。网格外侧视为水。",
+    "limits": [
+      "m == grid.length",
+      "n == grid[i].length",
+      "1 ≤ m, n ≤ 300"
+    ],
+    "example": {
+      "input": "grid = [[\"1\",\"0\"],[\"0\",\"1\"]]",
+      "output": "2"
+    }
+  },
+  "202": {
+    "prompt": "从正整数 n 出发，反复将它换成各十进制位平方的和。判断这个过程最终能否到达 1。",
+    "output": "到达 1 返回 true，进入不含 1 的循环返回 false。",
+    "rules": "输入为正整数，按十进制拆位。",
+    "limits": [
+      "1 ≤ n ≤ 2³¹ - 1"
+    ],
+    "example": {
+      "input": "n = 7",
+      "output": "true"
+    }
+  },
+  "207": {
+    "prompt": "有 numCourses 门课程，编号为 0 到 numCourses − 1。prerequisites 的每个 [a,b] 表示必须先学 b 才能学 a。",
+    "output": "返回能否完成全部课程。",
+    "rules": "一门课可有多个先修要求，某些课程可能不出现在任何依赖中。",
+    "limits": [
+      "1 ≤ numCourses ≤ 2000",
+      "0 ≤ prerequisites.length ≤ 5000",
+      "prerequisites[i].length == 2",
+      "0 ≤ a[i], b[i] < numCourses"
+    ],
+    "example": {
+      "input": "numCourses = 3, prerequisites = [[1,0],[2,1],[0,2]]",
+      "output": "false"
+    }
+  },
+  "210": {
+    "prompt": "有 numCourses 门课程，prerequisites 中的 [a,b] 表示在学 a 之前必须完成 b。",
+    "output": "返回任一包含所有课程的合法顺序。无法排完时返回空列表。",
+    "rules": "课程编号 0 到 numCourses − 1。课程没有依赖时也要出现在结果中。",
+    "limits": [
+      "1 ≤ numCourses ≤ 2000",
+      "0 ≤ prerequisites.length ≤ numCourses * (numCourses - 1)",
+      "prerequisites[i].length == 2",
+      "0 ≤ a[i], b[i] < numCourses",
+      "a[i] != b[i]"
+    ],
+    "example": {
+      "input": "numCourses = 3, prerequisites = [[2,0],[2,1]]",
+      "output": "[0,1,2]（或 [1,0,2]）"
+    }
+  },
+  "218": {
+    "prompt": "给定若干贴地矩形建筑 buildings，每栋用 [left,right,height] 表示。沿水平位置观察所有建筑叠出的最上方轮廓。",
+    "output": "返回按横坐标升序排列的高度变化点 [x,height]。轮廓最后降到 0。",
+    "rules": "同一横坐标只记录最终高度，不输出相邻等高段的中间点。建筑之间可以重叠或留空。",
+    "limits": [
+      "1 ≤ buildings.length ≤ 10⁴",
+      "0 ≤ left[i] < right[i] ≤ 2³¹ - 1",
+      "1 ≤ height[i] ≤ 2³¹ - 1"
+    ],
+    "example": {
+      "input": "buildings = [[1,4,3],[2,5,5]]",
+      "output": "[[1,3],[2,5],[5,0]]"
+    }
+  },
+  "221": {
+    "prompt": "给定只含字符 \"0\" 和 \"1\" 的矩阵 matrix，寻找全部格子都是 \"1\" 的最大正方形区域。",
+    "output": "返回最大正方形的面积。没有 \"1\" 时返回 0。",
+    "rules": "区域与矩阵行列对齐，必须是连续行列组成的正方形。",
+    "limits": [
+      "m == matrix.length",
+      "n == matrix[i].length",
+      "1 ≤ m, n ≤ 300"
+    ],
+    "example": {
+      "input": "matrix = [[\"1\",\"1\",\"0\"],[\"1\",\"1\",\"1\"]]",
+      "output": "4"
+    }
+  },
+  "242": {
+    "prompt": "给定字符串 s 和 t，判断能否通过重新排列 s 的全部字符得到 t。",
+    "output": "返回布尔值。",
+    "rules": "判断每种字符的次数是否相同。原题输入由小写英文字母组成。",
+    "limits": [
+      "1 ≤ s.length, t.length ≤ 5 * 10⁴"
+    ],
+    "example": {
+      "input": "s = \"aabc\", t = \"caba\"",
+      "output": "true"
+    }
+  },
+  "253": {
+    "prompt": "给定若干会议的起止区间 intervals，要原样安排所有会议，并让同一会议室内的会议不重叠。",
+    "output": "返回所需会议室的最小数量。",
+    "rules": "每场会议的开始时刻早于结束时刻。结束与另一场开始正好相同时，可以复用房间。",
+    "limits": [
+      "1 ≤ intervals.length ≤ 10⁴",
+      "0 ≤ start[i] < end[i] ≤ 10⁶"
+    ],
+    "example": {
+      "input": "intervals = [[1,5],[2,4],[5,6]]",
+      "output": "2"
+    }
+  },
+  "256": {
+    "prompt": "给定 n 间按顺序排列的房屋。costs[i] 的三个值分别是给第 i 间使用三种颜色的费用。",
+    "output": "返回为所有房屋上色的最低总费用。",
+    "rules": "每间恰涂一种颜色，紧邻的房屋必须异色。",
+    "limits": [
+      "1 ≤ costs.length ≤ 100",
+      "costs[i].length == 3",
+      "1 ≤ costs[i][j] ≤ 20"
+    ],
+    "example": {
+      "input": "costs = [[1,8,9],[2,3,8]]",
+      "output": "4"
+    }
+  },
+  "279": {
+    "prompt": "给定正整数 n，用若干个完全平方数相加得到 n。",
+    "output": "返回所需平方数的最少个数。",
+    "rules": "可使用 1²、2²、3² 等正平方数，同一个数可以使用多次。",
+    "limits": [
+      "1 ≤ n ≤ 10⁴"
+    ],
+    "example": {
+      "input": "n = 18",
+      "output": "2（9 + 9）"
+    }
+  },
+  "300": {
+    "prompt": "给定整数数组 nums，挑选一组按原位置顺序出现的元素，使它们的数值严格上升。",
+    "output": "返回最长严格递增子序列的长度。",
+    "rules": "元素不必连续，相等值不能接在一起形成递增。",
+    "limits": [
+      "1 ≤ nums.length ≤ 2500",
+      "-10⁴ ≤ nums[i] ≤ 10⁴"
+    ],
+    "example": {
+      "input": "nums = [4,1,3,3,5]",
+      "output": "3"
+    }
+  },
+  "322": {
+    "prompt": "给定面额数组 coins 和目标金额 amount，每种面额都可以使用任意枚。",
+    "output": "返回恰好凑出 amount 的最少硬币枚数。凑不出返回 −1。",
+    "rules": "面额是正整数，amount 非负，凑出 0 需要 0 枚。",
+    "limits": [
+      "1 ≤ coins.length ≤ 12",
+      "1 ≤ coins[i] ≤ 2³¹ - 1",
+      "0 ≤ amount ≤ 10⁴"
+    ],
+    "example": {
+      "input": "coins = [1,4,6], amount = 8",
+      "output": "2（4 + 4）"
+    }
+  },
+  "329": {
+    "prompt": "给定整数矩阵 matrix，可以从任一格出发，每一步移动到上下左右相邻且数值严格更大的格。",
+    "output": "返回可走出的最长路径包含的格数。",
+    "rules": "不能对角移动或跨出网格。数值相等时不能继续走。",
+    "limits": [
+      "m == matrix.length",
+      "n == matrix[i].length",
+      "1 ≤ m, n ≤ 200",
+      "0 ≤ matrix[i][j] ≤ 2³¹ - 1"
+    ],
+    "example": {
+      "input": "matrix = [[1,2],[4,3]]",
+      "output": "4"
+    }
+  },
+  "338": {
+    "prompt": "给定非负整数 n，依次考虑从 0 到 n 的每个整数。",
+    "output": "返回长度为 n + 1 的数组，第 i 项是 i 的二进制写法中 1 的个数。",
+    "rules": "0 的计数为 0，输出按整数值升序排列。",
+    "limits": [
+      "0 ≤ n ≤ 10⁵"
+    ],
+    "example": {
+      "input": "n = 4",
+      "output": "[0,1,1,2,1]"
+    }
+  },
+  "347": {
+    "prompt": "给定整数数组 nums 和 k，按出现次数从高到低选择 k 个不同元素。",
+    "output": "返回这 k 个元素，顺序任意。",
+    "rules": "k 不超过不同值的数量，保证前 k 名组成的集合唯一。",
+    "limits": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-10⁴ ≤ nums[i] ≤ 10⁴",
+      "1 ≤ k ≤ nums 中不同值的个数"
+    ],
+    "example": {
+      "input": "nums = [5,5,5,2,2,8], k = 2",
+      "output": "[5,2]"
+    }
+  },
+  "350": {
+    "prompt": "给定两个整数数组 nums1 和 nums2，计算保留重复次数的交集。",
+    "output": "返回交集列表，顺序任意。",
+    "rules": "一个值出现的次数取它在两边出现次数的较小值。两数组可以未排序。",
+    "limits": [
+      "1 ≤ nums1.length, nums2.length ≤ 1000",
+      "0 ≤ nums1[i], nums2[i] ≤ 1000"
+    ],
+    "example": {
+      "input": "nums1 = [3,3,8], nums2 = [3,8,8]",
+      "output": "[3,8]"
+    }
+  },
+  "368": {
+    "prompt": "给定一组互不相同的正整数 nums，找出满足整除关系的最大子集。",
+    "output": "返回任一元素数目最多的合法子集。",
+    "rules": "子集内任意两项中，较大者必须能被较小者整除。",
+    "limits": [
+      "1 ≤ nums.length ≤ 1000",
+      "1 ≤ nums[i] ≤ 2 * 10⁹"
+    ],
+    "example": {
+      "input": "nums = [2,3,6,12]",
+      "output": "[2,6,12]（[3,6,12] 也可）"
+    }
+  },
+  "372": {
+    "prompt": "给定正整数 a 和数字数组 b。b 从高位到低位表示一个正十进制指数。",
+    "output": "返回 a 的 b 次幂对 1337 取模的结果。",
+    "rules": "指数可能远超整数类型范围。数组无前导零，每项为 0 到 9。",
+    "limits": [
+      "1 ≤ a ≤ 2³¹ - 1",
+      "1 ≤ b.length ≤ 2000",
+      "0 ≤ b[i] ≤ 9"
+    ],
+    "example": {
+      "input": "a = 3, b = [1,0]",
+      "output": "221"
+    }
+  },
+  "373": {
+    "prompt": "给定两个非递减数组 nums1、nums2 和整数 k。每个数对从第一个数组和第二个数组各取一个位置。",
+    "output": "返回和最小的 k 个数对，每对按两个数组的顺序列出。",
+    "rules": "可有重复值。同一个数可与另一数组的不同位置组合。题目保证有至少 k 个位置对。",
+    "limits": [
+      "1 ≤ nums1.length, nums2.length ≤ 10⁵",
+      "-10⁹ ≤ nums1[i], nums2[i] ≤ 10⁹",
+      "1 ≤ k ≤ 10⁴",
+      "k ≤ nums1.length * nums2.length"
+    ],
+    "example": {
+      "input": "nums1 = [1,4], nums2 = [2,3], k = 2",
+      "output": "[[1,2],[1,3]]"
+    }
+  },
+  "377": {
+    "prompt": "给定互不相同的正整数 nums 和正整数 target，从 nums 重复选数，拼成总和恰好为 target 的序列。",
+    "output": "返回不同序列的数量。",
+    "rules": "每个值可反复使用，取值相同而排列顺序不同的序列分开计数。",
+    "limits": [
+      "1 ≤ nums.length ≤ 200",
+      "1 ≤ nums[i] ≤ 1000",
+      "1 ≤ target ≤ 1000"
+    ],
+    "example": {
+      "input": "nums = [1,3], target = 4",
+      "output": "3（1111、13、31）"
+    }
+  },
+  "378": {
+    "prompt": "给定一个 n × n 整数矩阵 matrix，每行每列均按非递减顺序排列。",
+    "output": "返回把所有元素按升序排在一起时的第 k 项。",
+    "rules": "k 从 1 计数。重复值各占一个位置，题目要求使用少于 O(n²) 的额外内存。",
+    "limits": [
+      "n == matrix.length == matrix[i].length",
+      "1 ≤ n ≤ 300",
+      "-10⁹ ≤ matrix[i][j] ≤ 10⁹",
+      "1 ≤ k ≤ n²"
+    ],
+    "example": {
+      "input": "matrix = [[1,2],[2,5]], k = 3",
+      "output": "2"
+    }
+  },
+  "416": {
+    "prompt": "给定正整数数组 nums，把所有元素分到两个子集中。",
+    "output": "返回能否让两组的和相等。",
+    "rules": "每个输入位置恰分到一组。值重复时，各位置仍分别计入。",
+    "limits": [
+      "1 ≤ nums.length ≤ 200",
+      "1 ≤ nums[i] ≤ 100"
+    ],
+    "example": {
+      "input": "nums = [2,3,5]",
+      "output": "true（[2,3] 与 [5]）"
+    }
+  },
+  "417": {
+    "prompt": "给定高程矩阵 heights，太平洋沿上边和左边，大西洋沿下边和右边。雨水可向四邻接中高度不超过当前位置的格流动。",
+    "output": "返回所有能沿某条路径流入太平洋、也能沿某条路径流入大西洋的格坐标。",
+    "rules": "坐标从 0 开始。等高格之间可流动，两洋使用的路径可以不同。",
+    "limits": [
+      "m == heights.length",
+      "n == heights[r].length",
+      "1 ≤ m, n ≤ 200",
+      "0 ≤ heights[r][c] ≤ 10⁵"
+    ],
+    "example": {
+      "input": "heights = [[3,1],[2,4]]",
+      "output": "[[0,0],[0,1],[1,0],[1,1]]"
+    }
+  },
+  "438": {
+    "prompt": "给定字符串 s 和 p，寻找 s 中可以重排成 p 的所有连续片段。",
+    "output": "返回所有匹配片段从 0 开始的起点下标，顺序任意。",
+    "rules": "长度必须等于 p，且每种字母的次数必须相同。输入是非空小写字母串。",
+    "limits": [
+      "1 ≤ s.length, p.length ≤ 3 * 10⁴"
+    ],
+    "example": {
+      "input": "s = \"abba\", p = \"ab\"",
+      "output": "[0,2]"
+    }
+  },
+  "451": {
+    "prompt": "给定字符串 s，按字符在整串中的出现频次从高到低重排，并将同一字符放在一起。",
+    "output": "返回任一满足要求的字符串。",
+    "rules": "出现次数相同时字符间顺序任意。大写、小写和数字是不同的字符。",
+    "limits": [
+      "1 ≤ s.length ≤ 5 * 10⁵"
+    ],
+    "example": {
+      "input": "s = \"bbbaac\"",
+      "output": "\"bbbaac\""
+    }
+  },
+  "463": {
+    "prompt": "给定由 1 和 0 表示陆地和水的矩阵 grid，题目保证只有一座岛且岛内没有湖。",
+    "output": "返回这座岛的周长。每一条接水或接网格外部的陆地边长度为 1。",
+    "rules": "连通只看上下左右，每格是边长为 1 的正方形。",
+    "limits": [
+      "row == grid.length",
+      "col == grid[i].length",
+      "1 ≤ row, col ≤ 100"
+    ],
+    "example": {
+      "input": "grid = [[1,1],[1,0]]",
+      "output": "8"
+    }
+  },
+  "464": {
+    "prompt": "给定 maxChoosableInteger 和 desiredTotal。两人轮流从 1 到 maxChoosableInteger 中取尚未出现的数，加到共同的总和中。",
+    "output": "判断双方最优时先手能否保证胜利。使总和首次达到或超过目标的一方获胜。",
+    "rules": "每个数全局最多取一次。目标为 0 时先手视为已达标，所有数相加仍不足目标时先手无法取胜。",
+    "limits": [
+      "1 ≤ maxChoosableInteger ≤ 20",
+      "0 ≤ desiredTotal ≤ 300"
+    ],
+    "example": {
+      "input": "maxChoosableInteger = 3, desiredTotal = 6",
+      "output": "true"
+    }
+  },
+  "474": {
+    "prompt": "给定由 0、1 组成的字符串数组 strs，以及可用的 0 的总数 m 和 1 的总数 n。选择一些完整字符串，使两种字符的总消耗都在预算内。",
+    "output": "返回最多能选择的字符串个数。",
+    "rules": "每个输入位置最多选择一次。两个位置上的相同字符串可以各自选择。",
+    "limits": [
+      "1 ≤ strs.length ≤ 600",
+      "1 ≤ strs[i].length ≤ 100",
+      "1 ≤ m, n ≤ 100"
+    ],
+    "example": {
+      "input": "strs = [\"0\",\"1\",\"01\"], m = 1, n = 1",
+      "output": "2"
+    }
+  },
+  "494": {
+    "prompt": "给定非负整数数组 nums 和整数 target，在每个元素之前放一个正号或负号。",
+    "output": "返回使表达式的值等于 target 的符号分配数。",
+    "rules": "每个位置都必须选一个符号。0 前的正号与负号也算不同选择。",
+    "limits": [
+      "1 ≤ nums.length ≤ 20",
+      "0 ≤ nums[i] ≤ 1000",
+      "0 ≤ sum(nums[i]) ≤ 1000",
+      "-1000 ≤ target ≤ 1000"
+    ],
+    "example": {
+      "input": "nums = [0,2,2], target = 0",
+      "output": "4"
+    }
+  },
+  "496": {
+    "prompt": "给定数组 nums1 和 nums2，nums1 的值是 nums2 的子集。对 nums1 的每个数，在 nums2 中找到该数的位置，再向右找第一个严格更大的值。",
+    "output": "按 nums1 的顺序返回结果。右边没有更大值时对应项为 −1。",
+    "rules": "两个数组分别没有重复值。结果找的是第一个更大值，并非右侧最大值。",
+    "limits": [
+      "1 ≤ nums1.length ≤ nums2.length ≤ 1000",
+      "0 ≤ nums1[i], nums2[i] ≤ 10⁴"
+    ],
+    "example": {
+      "input": "nums1 = [3,1], nums2 = [1,5,3,7]",
+      "output": "[7,5]"
+    }
+  },
+  "502": {
+    "prompt": "给定初始资本 w、最多可做的项目数 k，以及各项目的利润 profits 和启动资本 capital。资金达到门槛时可选该项目，完成后把利润加到现有资金。",
+    "output": "返回做完最多 k 个项目后能达到的最高资本。",
+    "rules": "项目不能重复做。启动资本是门槛，不从余额扣除。利润非负。",
+    "limits": [
+      "1 ≤ k ≤ 10⁵",
+      "0 ≤ w ≤ 10⁹",
+      "n == profits.length",
+      "n == capital.length",
+      "1 ≤ n ≤ 10⁵",
+      "0 ≤ profits[i] ≤ 10⁴",
+      "0 ≤ capital[i] ≤ 10⁹"
+    ],
+    "example": {
+      "input": "k = 2, w = 0, profits = [2,5,4], capital = [0,2,1]",
+      "output": "7"
+    }
+  },
+  "506": {
+    "prompt": "给定运动员成绩数组 score，按得分从高到低确定名次。",
+    "output": "返回与原下标对齐的字符串列表。前三名分别写 \"Gold Medal\"、\"Silver Medal\"、\"Bronze Medal\"，其他位置写名次数字。",
+    "rules": "所有分数互不相同。原数组顺序只用于对齐输出。",
+    "limits": [
+      "n == score.length",
+      "1 ≤ n ≤ 10⁴",
+      "0 ≤ score[i] ≤ 10⁶"
+    ],
+    "example": {
+      "input": "score = [8,2,5,3]",
+      "output": "[\"Gold Medal\",\"4\",\"Silver Medal\",\"Bronze Medal\"]"
+    }
+  },
+  "509": {
+    "prompt": "给定整数 n，取斐波那契数列的第 n 项。数列从 F(0)=0、F(1)=1 开始，以后每项等于前两项之和。",
+    "output": "返回 F(n)。",
+    "rules": "n 非负，第一项的下标是 0。",
+    "limits": [
+      "0 ≤ n ≤ 30"
+    ],
+    "example": {
+      "input": "n = 7",
+      "output": "13"
+    }
+  },
+  "518": {
+    "prompt": "给定不同的正整数面额 coins 和目标金额 amount，每种面额可取任意枚。",
+    "output": "返回金额恰为 amount 的不同硬币组合数。",
+    "rules": "不区分取币顺序。凑 0 有一种空组合，凑不到时为 0。",
+    "limits": [
+      "1 ≤ coins.length ≤ 300",
+      "1 ≤ coins[i] ≤ 5000",
+      "0 ≤ amount ≤ 5000"
+    ],
+    "example": {
+      "input": "coins = [1,2,4], amount = 4",
+      "output": "4（1111、112、22、4）"
+    }
+  },
+  "525": {
+    "prompt": "给定由 0 和 1 组成的数组 nums，寻找 0 与 1 个数相同的最长连续子数组。",
+    "output": "返回其长度。不存在非空合法区间时返回 0。",
+    "rules": "区间连续，只比较 0 和 1 的个数。",
+    "limits": [
+      "1 ≤ nums.length ≤ 10⁵"
+    ],
+    "example": {
+      "input": "nums = [0,1,0,1,1]",
+      "output": "4"
+    }
+  },
+  "542": {
+    "prompt": "给定二进制矩阵 mat，求每一格到最近的 0 的距离。",
+    "output": "返回一个同尺寸的距离矩阵，原来的 0 位置距离为 0。",
+    "rules": "矩阵里至少有一个 0。只走上下左右，每跨一条相邻边距离加 1。",
+    "limits": [
+      "m == mat.length",
+      "n == mat[i].length",
+      "1 ≤ m, n ≤ 10⁴",
+      "1 ≤ m * n ≤ 10⁴"
+    ],
+    "example": {
+      "input": "mat = [[0,1,1],[1,1,0]]",
+      "output": "[[0,1,1],[1,1,0]]"
+    }
+  },
+  "560": {
+    "prompt": "给定整数数组 nums 和整数 k，统计和恰好为 k 的连续子数组。",
+    "output": "返回非空区间的个数。边界不同的区间分别计数。",
+    "rules": "数组中可以含正数、负数和 0，子数组必须连续。",
+    "limits": [
+      "1 ≤ nums.length ≤ 2 * 10⁴",
+      "-1000 ≤ nums[i] ≤ 1000",
+      "-10⁷ ≤ k ≤ 10⁷"
+    ],
+    "example": {
+      "input": "nums = [2,-2,2], k = 2",
+      "output": "3"
+    }
+  },
+  "583": {
+    "prompt": "给定两个字符串 word1、word2。每次从任一字符串删除一个字符，直到两串相同。",
+    "output": "返回所需的最少删除次数。",
+    "rules": "只允许删除。保留下来的字符继续保持原有的相对顺序。",
+    "limits": [
+      "1 ≤ word1.length, word2.length ≤ 500"
+    ],
+    "example": {
+      "input": "word1 = \"abc\", word2 = \"adc\"",
+      "output": "2"
+    }
+  },
+  "621": {
+    "prompt": "给定任务序列 tasks 和冷却时间 n。每个时段可执行一项任务或空闲；同类任务两次执行之间至少隔 n 个时段。",
+    "output": "返回执行完所有任务所需的最少时段数。",
+    "rules": "可改变任务执行顺序，同类任务用相同大写字母表示。当 n 为 0 时无需冷却。",
+    "limits": [
+      "1 ≤ tasks.length ≤ 10⁴",
+      "0 ≤ n ≤ 100"
+    ],
+    "example": {
+      "input": "tasks = [\"A\",\"A\",\"B\"], n = 2",
+      "output": "4（A、B、空闲、A）"
+    }
+  },
+  "673": {
+    "prompt": "给定整数数组 nums，先确定严格递增子序列的最大长度，再统计达到该长度的下标选择。",
+    "output": "返回最长递增子序列的数量。",
+    "rules": "子序列可不连续，比较必须严格。值序列相同但下标不同的方案分别计数。",
+    "limits": [
+      "1 ≤ nums.length ≤ 2000",
+      "-10⁶ ≤ nums[i] ≤ 10⁶"
+    ],
+    "example": {
+      "input": "nums = [1,2,2,4]",
+      "output": "2"
+    }
+  },
+  "684": {
+    "prompt": "从一棵 n 个节点的无向树出发，多加了一条原来不存在的边。给定加边后的边表 edges。",
+    "output": "返回删掉后能恢复成一棵树的边。合法候选有多条时，取输入顺序中最后出现的一条。",
+    "rules": "节点编号 1 到 n，边无重边、自环，图连通。",
+    "limits": [
+      "n == edges.length",
+      "3 ≤ n ≤ 1000",
+      "edges[i].length == 2",
+      "1 ≤ a[i] < b[i] ≤ edges.length",
+      "a[i] != b[i]"
+    ],
+    "example": {
+      "input": "edges = [[1,2],[1,3],[2,3]]",
+      "output": "[2,3]"
+    }
+  },
+  "695": {
+    "prompt": "给定由 0 和 1 组成的矩阵 grid，1 代表陆地。一座岛是通过四邻接连成的一组陆地。",
+    "output": "返回最大岛屿占用的格数。全是水时返回 0。",
+    "rules": "四邻接不含对角线，矩阵外视为水。",
+    "limits": [
+      "m == grid.length",
+      "n == grid[i].length",
+      "1 ≤ m, n ≤ 50"
+    ],
+    "example": {
+      "input": "grid = [[1,1,0],[0,1,0],[0,0,1]]",
+      "output": "3"
+    }
+  },
+  "697": {
+    "prompt": "给定整数数组 nums。数组的度定义为其中任一值的最高出现次数。寻找仍拥有同样度的最短连续片段。",
+    "output": "返回该片段的长度。",
+    "rules": "nums 非空，允许多个不同值同时达到最高频次。",
+    "limits": [
+      "1 ≤ nums.length ≤ 50000",
+      "0 ≤ nums[i] ≤ 49999"
+    ],
+    "example": {
+      "input": "nums = [1,2,1,2,2]",
+      "output": "4"
+    }
+  },
+  "718": {
+    "prompt": "给定两个整数数组 nums1、nums2，寻找一个分别出现在两数组中的最长连续片段。",
+    "output": "返回最长公共连续子数组的长度。没有相同元素时返回 0。",
+    "rules": "公共片段的元素和值的顺序必须逐项相同，两侧都要求连续。",
+    "limits": [
+      "1 ≤ nums1.length, nums2.length ≤ 1000",
+      "0 ≤ nums1[i], nums2[i] ≤ 100"
+    ],
+    "example": {
+      "input": "nums1 = [1,2,3,4], nums2 = [9,2,3,8]",
+      "output": "2"
+    }
+  },
+  "733": {
+    "prompt": "给定图像矩阵 image、起点 (sr,sc) 和颜色 color。把与起点同色且通过上下左右连通的整片区域改成 color。",
+    "output": "返回改色后的整张图像。",
+    "rules": "连通条件使用改色前的起点颜色。对角线不算相邻，目标色与原色相同时图像自然保持原状。",
+    "limits": [
+      "m == image.length",
+      "n == image[i].length",
+      "1 ≤ m, n ≤ 50",
+      "0 ≤ image[i][j], color < 2¹⁶",
+      "0 ≤ sr < m",
+      "0 ≤ sc < n"
+    ],
+    "example": {
+      "input": "image = [[1,1],[1,2]], sr = 0, sc = 0, color = 3",
+      "output": "[[3,3],[3,2]]"
+    }
+  },
+  "743": {
+    "prompt": "给定 n 个节点及有向带权边 times，其中 [u,v,w] 表示信号沿 u 到 v 需要 w 个时间单位。从节点 k 广播。",
+    "output": "返回所有节点都收到信号的最早时刻。存在不可达节点时返回 −1。",
+    "rules": "节点编号 1 到 n，边权非负，可同时沿多个方向传播。",
+    "limits": [
+      "1 ≤ k ≤ n ≤ 100",
+      "1 ≤ times.length ≤ 6000",
+      "times[i].length == 3",
+      "1 ≤ u[i], v[i] ≤ n",
+      "u[i] != v[i]",
+      "0 ≤ w[i] ≤ 100"
+    ],
+    "example": {
+      "input": "times = [[1,2,3],[1,3,8],[2,3,2]], n = 3, k = 1",
+      "output": "5"
+    }
+  },
+  "746": {
+    "prompt": "给定台阶费用数组 cost，站上第 i 级要付 cost[i]，之后可以向上走一级或两级。可以从下标 0 或 1 开始。",
+    "output": "返回走到最后一级之外的楼顶所需最少费用。",
+    "rules": "数组至少有两项，费用非负。楼顶自身不收费用。",
+    "limits": [
+      "2 ≤ cost.length ≤ 1000",
+      "0 ≤ cost[i] ≤ 999"
+    ],
+    "example": {
+      "input": "cost = [2,8,2,2]",
+      "output": "4"
+    }
+  },
+  "767": {
+    "prompt": "给定字符串 s，重新排列全部字符，使任意一对相邻字符都不相同。",
+    "output": "返回任一合法重排。无法重排时返回空串。",
+    "rules": "只移动位置，必须保留每种字符的出现次数。输入为小写英文字母串。",
+    "limits": [
+      "1 ≤ s.length ≤ 500"
+    ],
+    "example": {
+      "input": "s = \"aaabb\"",
+      "output": "\"ababa\""
+    }
+  },
+  "778": {
+    "prompt": "给定 n × n 海拔矩阵 grid。从左上角出发，当水位为 t 时，可在海拔不超过 t 的格之间沿上下左右移动。",
+    "output": "返回最早能到达右下角的水位 t。",
+    "rules": "起点、终点和途中格子都必须能被当前水位覆盖。移动本身不额外耗时。",
+    "limits": [
+      "n == grid.length",
+      "n == grid[i].length",
+      "1 ≤ n ≤ 50",
+      "0 ≤ grid[i][j] < n²"
+    ],
+    "example": {
+      "input": "grid = [[0,3],[1,2]]",
+      "output": "2"
+    }
+  },
+  "787": {
+    "prompt": "给定 n 座城市和直飞费用 flights，其中 [a,b,price] 表示从 a 到 b 的单向航班。规划从 src 到 dst 的路线。",
+    "output": "返回最多中转 k 次的最低费用。没有可行路线时返回 −1。",
+    "rules": "中转次数不含起点与终点，因此最多乘 k + 1 段航班，直飞是 0 次中转。",
+    "limits": [
+      "1 ≤ n ≤ 100",
+      "0 ≤ flights.length ≤ (n * (n - 1) / 2)",
+      "flights[i].length == 3",
+      "0 ≤ from[i], to[i] < n",
+      "from[i] != to[i]",
+      "1 ≤ price[i] ≤ 10⁴",
+      "0 ≤ src, dst, k < n",
+      "src != dst"
+    ],
+    "example": {
+      "input": "n = 3, flights = [[0,1,2],[1,2,2],[0,2,9]], src = 0, dst = 2, k = 0",
+      "output": "9"
+    }
+  },
+  "791": {
+    "prompt": "给定顺序串 order 和待重排字符串 s。若两个字符都出现在 order 中，它们在重排结果里的先后应服从 order。",
+    "output": "返回满足指定相对顺序的任一重排。",
+    "rules": "order 中字符互异。未在 order 出现的字符位置自由，所有输入字符及其次数要保留。",
+    "limits": [
+      "1 ≤ order.length ≤ 26",
+      "1 ≤ s.length ≤ 200"
+    ],
+    "example": {
+      "input": "order = \"cba\", s = \"aabdc\"",
+      "output": "\"cbaad\""
+    }
+  },
+  "797": {
+    "prompt": "给定一张有向无环图 graph，graph[i] 列出节点 i 的所有出边终点。",
+    "output": "列出从节点 0 到节点 n − 1 的所有路径，每条路径包含两端节点。",
+    "rules": "图按邻接表表示，节点编号从 0 开始。结果列表的顺序任意。",
+    "limits": [
+      "n == graph.length",
+      "2 ≤ n ≤ 15",
+      "0 ≤ graph[i][j] < n",
+      "graph[i][j] != i"
+    ],
+    "example": {
+      "input": "graph = [[1,2],[3],[3],[]]",
+      "output": "[[0,1,3],[0,2,3]]"
+    }
+  },
+  "821": {
+    "prompt": "给定字符串 s 和一个在其中出现的字符 c，分别计算每个下标与最近一个 c 的距离。",
+    "output": "返回与 s 等长的距离数组，第 i 项等于最小的下标绝对差。",
+    "rules": "c 至少出现一次，当前字符等于 c 时距离为 0。",
+    "limits": [
+      "1 ≤ s.length ≤ 10⁴"
+    ],
+    "example": {
+      "input": "s = \"abaca\", c = \"c\"",
+      "output": "[3,2,1,0,1]"
+    }
+  },
+  "847": {
+    "prompt": "给定一张连通无向图的邻接表 graph，希望沿边访问所有节点。",
+    "output": "返回完成遍历所需的最少边数。",
+    "rules": "从任意节点开始，也可在任意节点结束。允许重复访问节点和重复走同一条边。",
+    "limits": [
+      "n == graph.length",
+      "1 ≤ n ≤ 12",
+      "0 ≤ graph[i].length < n"
+    ],
+    "example": {
+      "input": "graph = [[1,2,3],[0],[0],[0]]",
+      "output": "4"
+    }
+  },
+  "875": {
+    "prompt": "给定每堆的香蕉数量 piles 和总时间 h。以速度 k 吃香蕉时，一小时只选一堆，最多从中吃 k 根；该堆吃完也要等下小时再选。",
+    "output": "返回能在 h 小时内吃完的最小正整数 k。",
+    "rules": "每堆非空，h 至少等于堆数。",
+    "limits": [
+      "1 ≤ piles.length ≤ 10⁴",
+      "piles.length ≤ h ≤ 10⁹",
+      "1 ≤ piles[i] ≤ 10⁹"
+    ],
+    "example": {
+      "input": "piles = [4,7], h = 3",
+      "output": "4"
+    }
+  },
+  "912": {
+    "prompt": "给定整数数组 nums，按从小到大的顺序排列全部元素。",
+    "output": "返回排序后的数组。",
+    "rules": "允许负数和重复值。要求不用内置排序，达到 O(n log n) 时间并尽量节省额外空间。",
+    "limits": [
+      "1 ≤ nums.length ≤ 5 * 10⁴",
+      "-5 * 10⁴ ≤ nums[i] ≤ 5 * 10⁴"
+    ],
+    "example": {
+      "input": "nums = [4,-1,4,2]",
+      "output": "[-1,2,4,4]"
+    }
+  },
+  "934": {
+    "prompt": "给定恰好有两座岛的二进制方阵 grid。可选择若干水格，把它们改成陆地使两座岛连通。",
+    "output": "返回最少要改动的水格数。",
+    "rules": "两座岛分别按四邻接定义，改动后也必须用四邻接连通。",
+    "limits": [
+      "n == grid.length == grid[i].length",
+      "2 ≤ n ≤ 100"
+    ],
+    "example": {
+      "input": "grid = [[1,0,0],[0,0,0],[0,0,1]]",
+      "output": "3"
+    }
+  },
+  "993": {
+    "prompt": "给定节点值互不相同的二叉树 root 与其中两个值 x、y，判断对应节点是不是堂兄弟。",
+    "output": "深度相同且父节点不同则返回 true，否则返回 false。",
+    "rules": "根的深度为 0，节点用值唯一定位。",
+    "limits": [
+      "2 ≤ 树的节点数 ≤ 100",
+      "1 ≤ Node.val ≤ 100",
+      "x != y"
+    ],
+    "example": {
+      "input": "root = [1,2,3,4,null,null,5], x = 4, y = 5",
+      "output": "true"
+    }
+  },
+  "997": {
+    "prompt": "镇上有编号 1 到 n 的居民。trust 中的 [a,b] 表示 a 信任 b。法官不信任任何人，其他每个人都信任法官。",
+    "output": "返回符合条件的居民编号。不存在时返回 −1。",
+    "rules": "信任是有方向的，没人信任自己。n 为 1 且没有关系时，居民 1 满足条件。",
+    "limits": [
+      "1 ≤ n ≤ 1000",
+      "0 ≤ trust.length ≤ 10⁴",
+      "trust[i].length == 2",
+      "a[i] != b[i]",
+      "1 ≤ a[i], b[i] ≤ n"
+    ],
+    "example": {
+      "input": "n = 3, trust = [[1,3],[2,3]]",
+      "output": "3"
+    }
+  },
+  "1020": {
+    "prompt": "给定由 0 和 1 组成的网格 grid。站在陆地上，每一步可以走到相邻陆地，也可从边界陆地走出网格。",
+    "output": "返回无论怎样走都不能离开网格的陆地格数。",
+    "rules": "只走上下左右。一个内陆格只要与任何边界陆地连通，就能离开。",
+    "limits": [
+      "m == grid.length",
+      "n == grid[i].length",
+      "1 ≤ m, n ≤ 500"
+    ],
+    "example": {
+      "input": "grid = [[0,0,0],[0,1,0],[0,0,0]]",
+      "output": "1"
+    }
+  },
+  "1025": {
+    "prompt": "给定正整数 n，Alice 和 Bob 轮流操作。当前玩家选择严格小于 n 且能整除 n 的正整数 x，将 n 改为 n − x。",
+    "output": "判断双方采用最优策略时，先手 Alice 能否获胜。",
+    "rules": "没有合法选择的一方输，初始由 Alice 行动。",
+    "limits": [
+      "1 ≤ n ≤ 1000"
+    ],
+    "example": {
+      "input": "n = 4",
+      "output": "true"
+    }
+  },
+  "1046": {
+    "prompt": "给定石头重量 stones。每轮取出当前最重的两块，若等重则一起粉碎，否则留下重量为二者差值的新石头。",
+    "output": "返回最后一块石头的重量。全部粉碎则返回 0。",
+    "rules": "每轮必须取当前最重的两块，直到剩下不足两块。",
+    "limits": [
+      "1 ≤ stones.length ≤ 30",
+      "1 ≤ stones[i] ≤ 1000"
+    ],
+    "example": {
+      "input": "stones = [2,4,4]",
+      "output": "2"
+    }
+  },
+  "1094": {
+    "prompt": "给定载客上限 capacity 和行程 trips，其中 [p,from,to] 表示到 from 接 p 人、在 to 放下。车只按位置递增方向行驶。",
+    "output": "返回是否可以完成所有行程且从不超载。",
+    "rules": "同一地点先下客再接客。各行程的起点早于终点。",
+    "limits": [
+      "1 ≤ trips.length ≤ 1000",
+      "trips[i].length == 3",
+      "1 ≤ numPassengers[i] ≤ 100",
+      "0 ≤ from[i] < to[i] ≤ 1000",
+      "1 ≤ capacity ≤ 10⁵"
+    ],
+    "example": {
+      "input": "trips = [[2,1,4],[3,4,6]], capacity = 3",
+      "output": "true"
+    }
+  },
+  "1128": {
+    "prompt": "给定骨牌列表 dominoes。两张骨牌若正放相同，或者将其中一张翻转后相同，就视为等价。",
+    "output": "返回满足 i < j 的等价骨牌对数。",
+    "rules": "每张牌的两个值是 1 到 9 的整数。相同外形的不同输入位置分别参与配对。",
+    "limits": [
+      "1 ≤ dominoes.length ≤ 4 * 10⁴",
+      "dominoes[i].length == 2",
+      "1 ≤ dominoes[i][j] ≤ 9"
+    ],
+    "example": {
+      "input": "dominoes = [[1,2],[2,1],[1,2],[2,2]]",
+      "output": "3"
+    }
+  },
+  "1143": {
+    "prompt": "给定字符串 text1 和 text2，从两串中分别删除若干字符，使保留部分按原顺序完全相同。",
+    "output": "返回最长公共子序列的长度。没有公共字符时返回 0。",
+    "rules": "保留字符不必相邻，但相对顺序必须保留。输入由小写英文字母组成。",
+    "limits": [
+      "1 ≤ text1.length, text2.length ≤ 1000"
+    ],
+    "example": {
+      "input": "text1 = \"abcd\", text2 = \"bad\"",
+      "output": "2"
+    }
+  },
+  "1155": {
+    "prompt": "给定 n 个骰子，每个有 1 到 k 共 k 个面。求掷出总点数恰为 target 的方案数。",
+    "output": "返回方案数对 1 000 000 007 取模后的值。",
+    "rules": "骰子按位置区分。即使出现同样的点数组合，分配给不同骰子时仍是不同方案。",
+    "limits": [
+      "1 ≤ n, k ≤ 30",
+      "1 ≤ target ≤ 1000"
+    ],
+    "example": {
+      "input": "n = 2, k = 4, target = 5",
+      "output": "4"
+    }
+  },
+  "1162": {
+    "prompt": "给定由 0 和 1 表示水和陆地的方阵 grid。对每个水格求与最近陆地的曼哈顿距离。",
+    "output": "返回所有水格到其最近陆地的距离中的最大值。全是水或全是陆地返回 −1。",
+    "rules": "曼哈顿距离是行坐标差和列坐标差的绝对值之和。",
+    "limits": [
+      "n == grid.length",
+      "n == grid[i].length",
+      "1 ≤ n ≤ 100"
+    ],
+    "example": {
+      "input": "grid = [[1,0],[0,0]]",
+      "output": "2"
+    }
+  },
+  "1268": {
+    "prompt": "给定商品名列表 products 和搜索词 searchWord。依次输入 searchWord 的字符，每次查询带当前前缀的商品。",
+    "output": "每个前缀返回字典序最靠前的至多三个商品，按输入步的顺序汇总。",
+    "rules": "商品名互异，输入只含小写英文字母。找不到匹配时该步返回空列表。",
+    "limits": [
+      "1 ≤ products.length ≤ 1000",
+      "1 ≤ products[i].length ≤ 3000",
+      "1 ≤ sum(products[i].length) ≤ 2 * 10⁴",
+      "1 ≤ searchWord.length ≤ 1000"
+    ],
+    "example": {
+      "input": "products = [\"ape\",\"app\",\"apple\",\"apt\",\"bat\"], searchWord = \"app\"",
+      "output": "[[\"ape\",\"app\",\"apple\"],[\"ape\",\"app\",\"apple\"],[\"app\",\"apple\"]]"
+    }
+  },
+  "1337": {
+    "prompt": "给定 0、1 矩阵 mat 和整数 k。每行的 1 是士兵，0 是平民，士兵在同一行都排在平民之前。",
+    "output": "按由弱到强返回最弱的 k 个行号。",
+    "rules": "士兵数少者更弱，人数相同时原行号较小者更弱。行号从 0 开始。",
+    "limits": [
+      "m == mat.length",
+      "n == mat[i].length",
+      "2 ≤ n, m ≤ 100",
+      "1 ≤ k ≤ m"
+    ],
+    "example": {
+      "input": "mat = [[1,1],[1,0],[1,0]], k = 2",
+      "output": "[1,2]"
+    }
+  },
+  "1971": {
+    "prompt": "给定有 n 个节点的无向图，边列表 edges 以及起点 source 和终点 destination。",
+    "output": "返回是否存在从 source 到 destination 的路径。",
+    "rules": "节点编号 0 到 n − 1，图可以不连通。起终点相同则存在长度 0 的路径。",
+    "limits": [
+      "1 ≤ n ≤ 2 * 10⁵",
+      "0 ≤ edges.length ≤ 2 * 10⁵",
+      "edges[i].length == 2",
+      "0 ≤ u[i], v[i] ≤ n - 1",
+      "u[i] != v[i]",
+      "0 ≤ source, destination ≤ n - 1"
+    ],
+    "example": {
+      "input": "n = 4, edges = [[0,1],[2,3]], source = 0, destination = 3",
+      "output": "false"
+    }
+  },
+  "2335": {
+    "prompt": "给定三种饮料分别需要装的杯数 amount。每秒可以装满一杯，或同时装满两杯不同种的饮料。",
+    "output": "返回装完全部杯子的最少秒数。",
+    "rules": "amount 恰有三项且非负，同一秒不能装两杯同种饮料。",
+    "limits": [
+      "amount.length == 3",
+      "0 ≤ amount[i] ≤ 100"
+    ],
+    "example": {
+      "input": "amount = [4,2,1]",
+      "output": "4"
+    }
+  },
+  "method-problem-knapsack": {
+    "prompt": "给定若干物品的体积、价值，以及背包容量 capacity。选一批物品放入背包，使总价值尽量高。",
+    "output": "返回总体积不超过 capacity 时的最大总价值。",
+    "rules": "每个输入物品最多选一次。允许不选物品，无须恰好装满。",
+    "example": {
+      "input": "weights = [1,3,4], values = [2,6,7], capacity = 4",
+      "output": "8"
+    }
+  },
+  "finite-counting": {
+    "prompt": "给定若干实体硬币的面额 coins 与目标 amount。选择任意若干枚，计算总金额恰为目标的选法数。",
+    "output": "按所选的计数口径返回方案数。按下标数时同面额硬币仍可区分，按面额数时只看每种面额取了几枚。",
+    "rules": "每枚最多取一次。任一口径都不区分取币顺序。",
+    "example": {
+      "input": "coins = [1,1,2,4], amount = 3",
+      "output": "按下标计数为 2，按面额计数为 1"
+    }
+  },
+  "finite-reachable-card": {
+    "prompt": "给定若干具体硬币 coins 和目标金额 amount，判断能否挑出一部分把金额恰好凑齐。",
+    "output": "能凑齐返回 true，否则返回 false。",
+    "rules": "同面额币可能有多枚，每枚最多取一次。目标为 0 时空选即可。",
+    "example": {
+      "input": "coins = [2,2,5], amount = 4",
+      "output": "true"
+    }
+  },
+  "finite-extrema": {
+    "prompt": "给定有限枚硬币 coins 和目标金额 amount。若能凑成目标，在所有合法选法中求最少枚数或最多枚数。",
+    "output": "按题卡选择的模式返回最少或最多枚数，两种模式下无解都返回 −1。",
+    "rules": "每枚硬币最多取一次，面额是正整数。相同面额的实体硬币允许各用一次。",
+    "example": {
+      "input": "coins = [1,1,2,4], amount = 4",
+      "output": "最少 1 枚，最多 3 枚"
+    }
+  },
+  "finite-descending": {
+    "prompt": "给定若干具体硬币 coins 和目标 amount。每读入一枚币，更新哪些金额可从已读到的硬币中凑出。",
+    "output": "返回最终能否恰好凑成 amount。",
+    "rules": "面额为正整数，每个位置最多使用一次。一枚面额为 2 的硬币不能单独凑出 4。",
+    "example": {
+      "input": "coins = [2], amount = 4",
+      "output": "false"
+    }
+  },
+  "infinite-coin-first": {
+    "prompt": "给定可无限使用的正整数面额 coins 和目标金额 amount，按面额逐种开放硬币选择。",
+    "output": "根据所选问题，返回能否恰好凑齐，或凑齐所用的最少、最多枚数。无解的枚数返回 −1。",
+    "rules": "每种已经开放的面额可用任意次。目标金额非负，凑 0 使用 0 枚。",
+    "example": {
+      "input": "coins = [1,2], amount = 4",
+      "output": "可达；最少 2 枚，最多 4 枚"
+    }
+  },
+  "counting": {
+    "prompt": "给定互不相同的正整数面额 coins，每种可用任意枚。统计总面值恰为 amount 的组合数。",
+    "output": "返回种数。只看每种面额选用了几枚，改变取币顺序不产生新组合。",
+    "rules": "目标为 0 时只有空组合。无法凑齐时种数为 0。",
+    "example": {
+      "input": "coins = [1,2], amount = 3",
+      "output": "2（3 枚 1；1 枚 1 加 1 枚 2）"
+    }
+  },
+  "sequences": {
+    "prompt": "给定互不相同的正整数面额 coins，每种可用任意枚。统计总面值恰为 amount 的取币序列。",
+    "output": "返回序列种数。所取硬币相同而次序不同的两种方案分开计数。",
+    "rules": "目标为 0 时只有空序列。无法凑齐时种数为 0。",
+    "example": {
+      "input": "coins = [1,2], amount = 3",
+      "output": "3（[1,1,1]、[1,2]、[2,1]）"
+    }
+  },
+  "infinite-reachable": {
+    "prompt": "给定一组正整数面额 coins 和目标金额 amount。每种面额库存不限，判断能否凑齐目标。",
+    "output": "有合法选法返回 true，否则返回 false。",
+    "rules": "同一种面额可重复拿。目标金额为 0 时空选即可。",
+    "example": {
+      "input": "coins = [4,6], amount = 7",
+      "output": "false"
+    }
+  },
+  "minimum": {
+    "prompt": "给定可无限使用的正整数面额 coins 和目标 amount，在恰好凑成目标的选法中查询枚数极值。",
+    "output": "根据当前模式返回最少或最多硬币数。无法凑成时返回 −1。",
+    "rules": "每种面额都能重复拿，目标为 0 时用 0 枚。",
+    "example": {
+      "input": "coins = [1,2], amount = 4",
+      "output": "最少 2 枚，最多 4 枚"
+    }
+  },
+  "heap-bounded-top-1337": {
+    "same_as": "1337"
+  },
+  "heap-bounded-top-347": {
+    "same_as": "347"
+  },
+  "547": {
+    "prompt": "给定对称矩阵 isConnected，isConnected[i][j] = 1 表示城市 i 和 j 直接相连。直接或经其他城市连通的城市属于同一个省份。",
+    "output": "返回省份数量。孤立城市也单独算一个省份。",
+    "rules": "矩阵为方阵，对角线是 1，连通关系是无向的。",
+    "limits": [
+      "1 ≤ n ≤ 200",
+      "n == isConnected.length",
+      "n == isConnected[i].length",
+      "isConnected[i][i] == 1",
+      "isConnected[i][j] == isConnected[j][i]"
+    ],
+    "example": {
+      "input": "isConnected = [[1,1,0],[1,1,0],[0,0,1]]",
+      "output": "2"
+    }
+  },
+  "112": {
+    "prompt": "给定二叉树根节点 root 和目标和 targetSum，判断能否沿父子边从根走到某个叶子，并让所有途经节点值之和恰好等于目标。",
+    "output": "存在这样的根到叶路径时返回 true，否则返回 false。",
+    "rules": "叶子没有任何孩子。途中已凑够也要走到叶子，节点值可为负。空树没有合法路径。",
+    "limits": [
+      "0 ≤ 树的节点数 ≤ 5000",
+      "-1000 ≤ Node.val ≤ 1000",
+      "-1000 ≤ targetSum ≤ 1000"
+    ],
+    "example": {
+      "input": "root = [5,3,2,1,null,1], targetSum = 8",
+      "output": "true（右侧路径 5 → 2 → 1）"
+    }
+  },
+  "543": {
+    "prompt": "给定二叉树 root，寻找任意两个节点之间最长的简单路径。",
+    "output": "返回路径包含的边数。",
+    "rules": "两端可以是任意节点，路径可以经过根，也可以完全位于某个子树。只有一个节点时直径为 0。",
+    "limits": [
+      "1 ≤ 树的节点数 ≤ 10⁴",
+      "-100 ≤ Node.val ≤ 100"
+    ],
+    "example": {
+      "input": "root = [1,2,3,4,5]",
+      "output": "3（例如 4 → 2 → 1 → 3）"
+    }
+  },
+  "110": {
+    "prompt": "给定二叉树 root，判断整棵树是否高度平衡。",
+    "output": "所有节点的左右子树高度差都不超过 1 时返回 true，否则返回 false。",
+    "rules": "条件须在每个节点成立，空树也算平衡。高度可按节点数计，空树高度为 0。",
+    "limits": [
+      "0 ≤ 树的节点数 ≤ 5000",
+      "-10⁴ ≤ Node.val ≤ 10⁴"
+    ],
+    "example": {
+      "input": "root = [1,2,null,3]",
+      "output": "false"
+    }
+  },
+  "98": {
+    "prompt": "给定二叉树 root，判断它是否符合二叉搜索树的定义。",
+    "output": "若每个节点都满足严格顺序则返回 true，否则返回 false。",
+    "rules": "左子树的全部值都必须小于当前值，右子树的全部值都必须大于当前值。不能只与直接孩子比较，也不接受相等值。",
+    "limits": [
+      "1 ≤ 树的节点数 ≤ 10⁴",
+      "-2³¹ ≤ Node.val ≤ 2³¹ - 1"
+    ],
+    "example": {
+      "input": "root = [5,1,7,null,null,4,8]",
+      "output": "false（4 在 5 的右子树）"
+    }
+  },
+  "130": {
+    "prompt": "给定只含 \"X\" 和 \"O\" 的二维 board，把所有被包围的 O 改成 X。",
+    "output": "原地修改 board。与任何边界 O 相连的整片 O 都保留。",
+    "rules": "连通关系只看上下左右，不能走对角线。边界 O 本身不会被包围。",
+    "limits": [
+      "m == board.length",
+      "n == board[i].length",
+      "1 ≤ m, n ≤ 200"
+    ],
+    "example": {
+      "input": "board = [\"XXXX\",\"XOOX\",\"XXXX\",\"XOXX\"]（每串表示一行）",
+      "output": "[\"XXXX\",\"XXXX\",\"XXXX\",\"XOXX\"]"
+    }
+  },
+  "268": {
+    "prompt": "给定 n 个互不相同的整数 nums。它们都来自闭区间 [0,n]，恰有一个数没出现。",
+    "output": "返回唯一缺失的整数。",
+    "rules": "输入可以无序，0 或 n 本身也可能是缺项。",
+    "limits": [
+      "n == nums.length",
+      "1 ≤ n ≤ 10⁴",
+      "0 ≤ nums[i] ≤ n"
+    ],
+    "example": {
+      "input": "nums = [4,0,1,3]",
+      "output": "2"
+    }
+  },
+  "169": {
+    "prompt": "给定整数数组 nums，找出出现次数严格超过数组一半的元素。",
+    "output": "返回这个多数元素的值。",
+    "rules": "nums 非空，保证多数元素存在并且唯一。",
+    "limits": [
+      "n == nums.length",
+      "1 ≤ n ≤ 5 * 10⁴",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "example": {
+      "input": "nums = [4,4,2,4,7]",
+      "output": "4"
+    }
+  },
+  "387": {
+    "prompt": "给定字符串 s，找出从左向右第一个在整串中只出现一次的字符。",
+    "output": "返回它从 0 开始的下标。没有符合条件的字符时返回 −1。",
+    "rules": "输入由小写英文字母组成。是否唯一要看整串频次。",
+    "limits": [
+      "1 ≤ s.length ≤ 10⁵"
+    ],
+    "example": {
+      "input": "s = \"aabbcdd\"",
+      "output": "4"
+    }
+  },
+  "658": {
+    "prompt": "给定按非递减顺序排列的数组 arr，找出离 x 最近的 k 个元素。距离按与 x 的绝对差计算。",
+    "output": "将选出的 k 个值按升序返回。",
+    "rules": "绝对差相同则值较小的更近。允许重复元素，k 不超过数组长度。",
+    "limits": [
+      "1 ≤ k ≤ arr.length",
+      "1 ≤ arr.length ≤ 10⁴",
+      "-10⁴ ≤ arr[i], x ≤ 10⁴"
+    ],
+    "example": {
+      "input": "arr = [1,2,4,6,8], k = 2, x = 5",
+      "output": "[4,6]"
+    }
+  },
+  "349": {
+    "prompt": "给定整数数组 nums1、nums2，找出两边都出现的值。",
+    "output": "返回不同的公共值组成的列表，顺序任意。",
+    "rules": "即使某值在两边都重复出现，也只输出一次。",
+    "limits": [
+      "1 ≤ nums1.length, nums2.length ≤ 1000",
+      "0 ≤ nums1[i], nums2[i] ≤ 1000"
+    ],
+    "example": {
+      "input": "nums1 = [4,4,7,9], nums2 = [7,4,4,2]",
+      "output": "[4,7]"
+    }
+  },
+  "153": {
+    "prompt": "给定一个严格递增数组旋转若干次后的结果 nums，例如把开头一段移到末尾。",
+    "output": "返回 nums 中的最小值，而不是它的下标。",
+    "rules": "数组非空且元素互异，可能保持原顺序。要求 O(log n) 时间。",
+    "limits": [
+      "n == nums.length",
+      "1 ≤ n ≤ 5000",
+      "-5000 ≤ nums[i] ≤ 5000"
+    ],
+    "example": {
+      "input": "nums = [8,11,2,3,5]",
+      "output": "2"
+    }
+  },
+  "33": {
+    "prompt": "给定由严格递增数组旋转得到的 nums 和整数 target，寻找目标在当前数组中的位置。",
+    "output": "存在时返回从 0 开始的下标，不存在返回 −1。",
+    "rules": "元素互异。数组也可能没有实际旋转，要求 O(log n) 时间。",
+    "limits": [
+      "1 ≤ nums.length ≤ 5000",
+      "-10⁴ ≤ nums[i] ≤ 10⁴",
+      "-10⁴ ≤ target ≤ 10⁴"
+    ],
+    "example": {
+      "input": "nums = [7,9,12,1,3,5], target = 3",
+      "output": "4"
+    }
+  },
+  "162": {
+    "prompt": "给定整数数组 nums，找一个比两侧相邻元素都大的位置。数组外的两个虚拟相邻项视为负无穷。",
+    "output": "返回任一峰值从 0 开始的下标。",
+    "rules": "数组非空且任意相邻项不相等。要求 O(log n) 时间。",
+    "limits": [
+      "1 ≤ nums.length ≤ 1000",
+      "-2³¹ ≤ nums[i] ≤ 2³¹ - 1"
+    ],
+    "example": {
+      "input": "nums = [2,7,4,3]",
+      "output": "1"
+    }
+  },
+  "34": {
+    "prompt": "给定非递减数组 nums 和目标 target，查找 target 第一次、最后一次出现的位置。",
+    "output": "返回 [首下标, 末下标]，找不到返回 [-1,-1]。",
+    "rules": "下标从 0 开始，数组可为空，同一值可出现多次。要求 O(log n) 时间。",
+    "limits": [
+      "0 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹",
+      "-10⁹ ≤ target ≤ 10⁹"
+    ],
+    "example": {
+      "input": "nums = [0,3,3,3,9], target = 3",
+      "output": "[1,3]"
+    }
+  },
+  "16": {
+    "prompt": "给定整数数组 nums 和整数 target，从不同的三个位置选数，使这三个数的和尽可能接近 target。",
+    "output": "返回这个最接近的三数和。",
+    "rules": "至少有三个元素，题目保证最接近的和唯一。元素值允许重复。",
+    "limits": [
+      "3 ≤ nums.length ≤ 500",
+      "-1000 ≤ nums[i] ≤ 1000",
+      "-10⁴ ≤ target ≤ 10⁴"
+    ],
+    "example": {
+      "input": "nums = [-2,0,3,7], target = 6",
+      "output": "5"
+    }
+  },
+  "18": {
+    "prompt": "给定整数数组 nums 和 target，找出所有能用四个不同位置凑出 target 的四元组。",
+    "output": "返回不重复的四元组列表，外层顺序任意。",
+    "rules": "选四个不同下标，数值可以重复。只因元素排列或下标选择不同而值相同的四元组只计一次。",
+    "limits": [
+      "1 ≤ nums.length ≤ 200",
+      "-10⁹ ≤ nums[i] ≤ 10⁹",
+      "-10⁹ ≤ target ≤ 10⁹"
+    ],
+    "example": {
+      "input": "nums = [0,0,0,0,0,1], target = 0",
+      "output": "[[0,0,0,0]]"
+    }
+  },
+  "53": {
+    "prompt": "给定非空整数数组 nums，从中截取一个非空连续区间，使区间元素和最大。",
+    "output": "返回最大区间和。",
+    "rules": "区间可以只含一个元素。即使所有值都为负，也必须选择非空区间。",
+    "limits": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-10⁴ ≤ nums[i] ≤ 10⁴"
+    ],
+    "example": {
+      "input": "nums = [-3,4,-1,2,-7]",
+      "output": "5"
+    }
+  },
+  "152": {
+    "prompt": "给定非空整数数组 nums，从中取一个非空连续片段，使全部元素的积最大。",
+    "output": "返回最大的乘积。",
+    "rules": "元素可能是负数或 0。区间可以只有一个元素，题目保证数据与结果的乘积范围可表示。",
+    "limits": [
+      "1 ≤ nums.length ≤ 2 * 10⁴",
+      "-10 ≤ nums[i] ≤ 10"
+    ],
+    "example": {
+      "input": "nums = [-3,2,-4,0]",
+      "output": "24"
+    }
+  },
+  "763": {
+    "prompt": "给定小写字母串 s，切成尽可能多的非空连续段，且任一字符在全串的所有出现必须留在同一段。",
+    "output": "从左至右返回每段的长度。",
+    "rules": "各段连接后正好得到原串，每个位置恰好进入一段。",
+    "limits": [
+      "1 ≤ s.length ≤ 500"
+    ],
+    "example": {
+      "input": "s = \"abacdd\"",
+      "output": "[3,1,2]"
+    }
+  },
+  "263": {
+    "prompt": "给定整数 n。丑数定义为正整数且其质因数只可能是 2、3、5。",
+    "output": "判断 n 是否为丑数。",
+    "rules": "1 没有质因数，视为丑数。0 和负数都不是。",
+    "limits": [
+      "-2³¹ ≤ n ≤ 2³¹ - 1"
+    ],
+    "example": {
+      "input": "n = 45",
+      "output": "true"
+    }
+  },
+  "217": {
+    "prompt": "给定整数数组 nums，判断是否有相同的值出现在两个不同下标。",
+    "output": "存在重复值返回 true，所有值互异返回 false。",
+    "rules": "不要求重复位置相邻。",
+    "limits": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹"
+    ],
+    "example": {
+      "input": "nums = [8,1,8]",
+      "output": "true"
+    }
+  },
+  "219": {
+    "prompt": "给定整数数组 nums 和 k，寻找两个不同下标 i、j，使 nums[i] = nums[j] 且下标差不超过 k。",
+    "output": "有符合条件的一对返回 true，否则返回 false。",
+    "rules": "k 非负，距离为 |i − j|。k 为 0 时不同位置无法满足。",
+    "limits": [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹",
+      "0 ≤ k ≤ 10⁵"
+    ],
+    "example": {
+      "input": "nums = [8,1,8], k = 1",
+      "output": "false"
+    }
+  },
+  "605": {
+    "prompt": "给定二进制花坛 flowerbed 和所需种植数量 n。1 表示已有花，0 表示空位。可以在部分空位种新花。",
+    "output": "返回能否至少再种 n 朵，且没有两朵相邻。",
+    "rules": "已有布局合法，已有花不能移动。花坛两端外侧没有邻位。",
+    "limits": [
+      "1 ≤ flowerbed.length ≤ 2 * 10⁴",
+      "0 ≤ n ≤ flowerbed.length"
+    ],
+    "example": {
+      "input": "flowerbed = [0,0,0,1,0], n = 1",
+      "output": "true"
+    }
+  },
+  "125": {
+    "prompt": "给定字符串 s，忽略非字母数字字符，并把字母视为统一大小写。检查剩余序列是否正读反读一致。",
+    "output": "返回布尔值。过滤后为空也算回文。",
+    "rules": "字母和数字要保留，空格和标点忽略。题目字符串由可打印 ASCII 字符组成。",
+    "limits": [
+      "1 ≤ s.length ≤ 2 * 10⁵"
+    ],
+    "example": {
+      "input": "s = \"A,1a!\"",
+      "output": "true"
+    }
+  },
+  "234": {
+    "prompt": "给定单链表头 head，判断从头到尾读到的值序列是否为回文。",
+    "output": "返回布尔值。",
+    "rules": "检查的是节点值的顺序，链表可以含重复值。单个节点构成回文。",
+    "limits": [
+      "0 ≤ Node.val ≤ 9"
+    ],
+    "example": {
+      "input": "head = [2,5,5,2]",
+      "output": "true"
+    }
+  },
+  "101": {
+    "prompt": "给定二叉树 root，判断它以根节点为中心是否左右镜像。",
+    "output": "值与结构都镜像时返回 true，否则返回 false。",
+    "rules": "左子树的左孩子要对应右子树的右孩子，空节点的位置也要对应。",
+    "limits": [
+      "1 ≤ 树的节点数 ≤ 1000",
+      "-100 ≤ Node.val ≤ 100"
+    ],
+    "example": {
+      "input": "root = [1,2,2,null,3,3,null]",
+      "output": "true"
+    }
+  },
+  "785": {
+    "prompt": "给定无向图的邻接表 graph，判断能否把全部节点分成两组，使每条边的两端分属不同组。",
+    "output": "能分组返回 true，否则返回 false。",
+    "rules": "图允许不连通，不含自环或重边。无边节点可以放在任意一组。",
+    "limits": [
+      "graph.length == n",
+      "1 ≤ n ≤ 100",
+      "0 ≤ graph[u].length < n",
+      "0 ≤ graph[u][i] ≤ n - 1"
+    ],
+    "example": {
+      "input": "graph = [[1,2],[0,2],[0,1]]",
+      "output": "false"
+    }
+  },
+  "205": {
+    "prompt": "给定等长字符串 s、t，判断能否按一一对应的规则将 s 中的字符替换成 t 中的字符。",
+    "output": "返回两串是否同构。",
+    "rules": "同一源字符每次要映射到同一目标字符，不同源字符不能映射到同一个目标字符。可以映射到自己。",
+    "limits": [
+      "1 ≤ s.length ≤ 5 * 10⁴",
+      "t.length == s.length"
+    ],
+    "example": {
+      "input": "s = \"aab\", t = \"xxy\"",
+      "output": "true"
+    }
+  },
+  "290": {
+    "prompt": "给定字母模式 pattern 和由空格隔开的字符串 s，判断模式的每个字母能否一一对应到 s 的单词。",
+    "output": "返回单词顺序是否符合模式。",
+    "rules": "一个字母对应一个单词，字母之间不能共享映射。模式长度必须等于单词数。",
+    "limits": [
+      "1 ≤ pattern.length ≤ 300",
+      "1 ≤ s.length ≤ 3000"
+    ],
+    "example": {
+      "input": "pattern = \"abba\", s = \"red blue blue red\"",
+      "output": "true"
+    }
+  },
+  "383": {
+    "prompt": "给定字符串 ransomNote 和 magazine，尝试用 magazine 中的字符拼出 ransomNote。",
+    "output": "可以拼出返回 true，否则返回 false。",
+    "rules": "magazine 的每个位置最多用一次，取用顺序自由，两串只含小写英文字母。",
+    "limits": [
+      "1 ≤ ransomNote.length, magazine.length ≤ 10⁵"
+    ],
+    "example": {
+      "input": "ransomNote = \"aba\", magazine = \"baca\"",
+      "output": "true"
+    }
+  },
+  "392": {
+    "prompt": "给定字符串 s 和 t，判断删除 t 的部分字符后能否得到 s。",
+    "output": "返回 s 是否为 t 的子序列。",
+    "rules": "字符相对顺序必须保留，所选下标不必连续。空串是任意字符串的子序列。",
+    "limits": [
+      "0 ≤ s.length ≤ 100",
+      "0 ≤ t.length ≤ 10⁴"
+    ],
+    "example": {
+      "input": "s = \"bd\", t = \"abcde\"",
+      "output": "true"
+    }
+  },
+  "925": {
+    "prompt": "给定本想输入的姓名 name 和实际输入 typed。按某个键时可能长按，使该次输入的字符连续多出现几次。",
+    "output": "返回 typed 能否只通过这种长按由 name 产生。",
+    "rules": "每个原字符至少要被输入一次，连续重复只可能来自对应按键。不能插入无关字符或改变顺序。",
+    "limits": [
+      "1 ≤ name.length, typed.length ≤ 1000"
+    ],
+    "example": {
+      "input": "name = \"mila\", typed = \"mmiillaaa\"",
+      "output": "true"
+    }
+  },
+  "567": {
+    "prompt": "给定小写字符串 s1 和 s2，找出 s2 中是否有一个连续片段可以通过重排得到 s1。",
+    "output": "返回是否包含 s1 的某个排列。",
+    "rules": "窗口与 s1 长度相同，每种字符的计数也必须一样。",
+    "limits": [
+      "1 ≤ s1.length, s2.length ≤ 10⁴"
+    ],
+    "example": {
+      "input": "s1 = \"ab\", s2 = \"ccbac\"",
+      "output": "true"
+    }
+  },
+  "572": {
+    "prompt": "给定二叉树 root 和 subRoot，判断 root 内是否有一棵与 subRoot 完全一样的子树。",
+    "output": "找到相同子树返回 true，否则返回 false。",
+    "rules": "候选子树要包含某个节点和它的全部后代，树的结构和各对应位置的值都必须相同。",
+    "limits": [
+      "1 ≤ root 的节点数 ≤ 2000",
+      "1 ≤ subRoot 的节点数 ≤ 1000",
+      "-10⁴ ≤ root.val ≤ 10⁴",
+      "-10⁴ ≤ subRoot.val ≤ 10⁴"
+    ],
+    "example": {
+      "input": "root = [4,2,6,1,3], subRoot = [2,1,3]",
+      "output": "true"
+    }
+  },
+  "1496": {
+    "prompt": "从二维坐标 (0,0) 出发，按字符串 path 依次向北、南、东、西走一格，分别记作 N、S、E、W。",
+    "output": "若某个坐标被第二次访问则返回 true，否则返回 false。",
+    "rules": "起点也算已访问。每个字符只移动一格。",
+    "limits": [
+      "1 ≤ path.length ≤ 10⁴"
+    ],
+    "example": {
+      "input": "path = \"NESW\"",
+      "output": "true"
+    }
+  },
+  "74": {
+    "prompt": "给定矩阵 matrix，每行按非递减排列，且下一行的首项严格大于上一行末项。判断目标 target 是否出现。",
+    "output": "返回布尔值。",
+    "rules": "矩阵至少一行一列。要求 O(log(mn)) 时间。",
+    "limits": [
+      "m == matrix.length",
+      "n == matrix[i].length",
+      "1 ≤ m, n ≤ 100",
+      "-10⁴ ≤ matrix[i][j], target ≤ 10⁴"
+    ],
+    "example": {
+      "input": "matrix = [[1,3,5],[9,12,15]], target = 12",
+      "output": "true"
+    }
+  },
+  "81": {
+    "prompt": "给定非递减数组旋转后的结果 nums 和 target，判断是否包含目标。",
+    "output": "找到返回 true，否则返回 false。",
+    "rules": "可能有重复值，数组也可能保持原顺序。重复值会使判断有序半边变得不明确。",
+    "limits": [
+      "1 ≤ nums.length ≤ 5000",
+      "-10⁴ ≤ nums[i] ≤ 10⁴",
+      "-10⁴ ≤ target ≤ 10⁴"
+    ],
+    "example": {
+      "input": "nums = [2,2,4,0,1,2], target = 0",
+      "output": "true"
+    }
+  },
+  "127": {
+    "prompt": "给定 beginWord、endWord 和 wordList。每一步改变一个字母，新单词必须来自词表。",
+    "output": "返回最短转换序列含有的单词数，包含起点和终点。不能转换则返回 0。",
+    "rules": "所有单词等长且只含小写字母。起点可以不在词表，终点必须能由合法步骤产生。",
+    "limits": [
+      "1 ≤ beginWord.length ≤ 10",
+      "endWord.length == beginWord.length",
+      "1 ≤ wordList.length ≤ 5000",
+      "wordList[i].length == beginWord.length",
+      "beginWord != endWord"
+    ],
+    "example": {
+      "input": "beginWord = \"cat\", endWord = \"dog\", wordList = [\"cot\",\"cog\",\"dog\"]",
+      "output": "4"
+    }
+  },
+  "1319": {
+    "prompt": "给定 n 台计算机和无向网线连接 connections。一次操作可拔掉一根线，改接任意两台原本不直接相连的计算机。",
+    "output": "返回让所有计算机连通的最少操作次数。线不够时返回 −1。",
+    "rules": "计算机编号从 0 到 n − 1。每根网线仍只连接两个不同节点。",
+    "limits": [
+      "1 ≤ n ≤ 10⁵",
+      "1 ≤ connections.length ≤ min(n * (n - 1) / 2, 10⁵)",
+      "connections[i].length == 2",
+      "0 ≤ a[i], b[i] < n",
+      "a[i] != b[i]"
+    ],
+    "example": {
+      "input": "n = 4, connections = [[0,1],[1,2],[0,2]]",
+      "output": "1"
+    }
+  },
+  "771": {
+    "prompt": "给定字符集合 jewels 与字符串 stones，stones 的每个字符表示一块石头。",
+    "output": "返回 stones 中属于宝石种类的石头数量。",
+    "rules": "同类石头的每次出现都要计数。字母区分大小写，jewels 的字符互异。",
+    "limits": [
+      "1 ≤ jewels.length, stones.length ≤ 50"
+    ],
+    "example": {
+      "input": "jewels = \"cD\", stones = \"ccddD\"",
+      "output": "3"
+    }
+  },
+  "1926": {
+    "prompt": "给定迷宫 maze，空格用 \".\" 表示，墙用 \"+\" 表示。由 entrance 出发，每次走到一个相邻空格。",
+    "output": "返回到最近出口的步数。无法到达出口时返回 −1。",
+    "rules": "出口必须是边界空格，入口本身不算。只沿上下左右移动。",
+    "limits": [
+      "maze.length == m",
+      "maze[i].length == n",
+      "1 ≤ m, n ≤ 100",
+      "entrance.length == 2",
+      "0 ≤ entrance[0] < m",
+      "0 ≤ entrance[1] < n"
+    ],
+    "example": {
+      "input": "maze = [\"++.+\",\"+..+\",\"+++.\"]（每串表示一行）, entrance = [1,1]",
+      "output": "2"
+    }
+  },
+  "1284": {
+    "prompt": "给定二进制矩阵 mat。每次选一个格，翻转该格以及存在的上下左右邻格，将 0 改成 1、1 改成 0。",
+    "output": "返回把矩阵变成全 0 的最少操作数。无法做到时返回 −1。",
+    "rules": "矩阵最多 3 行 3 列。对角格不会随着这一步被翻转。",
+    "limits": [
+      "m == mat.length",
+      "n == mat[i].length",
+      "1 ≤ m, n ≤ 3"
+    ],
+    "example": {
+      "input": "mat = [[1,1],[1,0]]",
+      "output": "1（选择左上角）"
+    }
+  },
+  "2385": {
+    "prompt": "给定节点值互不相同的二叉树 root 和起始节点值 start。第 0 分钟起始节点被感染，每过一分钟，感染传播到相邻节点。",
+    "output": "返回感染整棵树所需的分钟数。",
+    "rules": "相邻包含父节点和孩子，start 保证存在。可同时向多个方向传播。",
+    "limits": [
+      "1 ≤ 树的节点数 ≤ 10⁵",
+      "1 ≤ Node.val ≤ 10⁵"
+    ],
+    "example": {
+      "input": "root = [1,2,3,4], start = 2",
+      "output": "2"
+    }
+  },
+  "121": {
+    "prompt": "给定每日股价 prices。可以选一天买入一股，再在之后的一天卖出，最多完成一笔交易。",
+    "output": "返回最大的利润。没有正利润时返回 0。",
+    "rules": "卖出日期必须晚于买入日期。允许完全不交易。",
+    "limits": [
+      "1 ≤ prices.length ≤ 10⁵",
+      "0 ≤ prices[i] ≤ 10⁴"
+    ],
+    "example": {
+      "input": "prices = [6,2,5,3,8]",
+      "output": "6"
+    }
+  },
+  "11": {
+    "prompt": "给定高度数组 height，在每个下标位置有一条高度为 height[i] 的竖线。选择两条竖线，与横轴围出盛水容器。",
+    "output": "返回能盛下的最大面积，即两线横距乘较矮线的高度。",
+    "rules": "高度非负，线不能倾斜，必须用两个不同下标。",
+    "limits": [
+      "n == height.length",
+      "2 ≤ n ≤ 10⁵",
+      "0 ≤ height[i] ≤ 10⁴"
+    ],
+    "example": {
+      "input": "height = [2,4,3,1,4]",
+      "output": "12"
+    }
+  },
+  "42": {
+    "prompt": "给定柱高数组 height，柱子相邻且宽度均为 1。下雨后水会积在较低且两侧被挡住的位置。",
+    "output": "返回能积存的总水量。",
+    "rules": "柱高为非负整数，水可以从没有挡住的边缘流走。",
+    "limits": [
+      "n == height.length",
+      "1 ≤ n ≤ 2 * 10⁴",
+      "0 ≤ height[i] ≤ 10⁵"
+    ],
+    "example": {
+      "input": "height = [3,0,2,0,4]",
+      "output": "7"
+    }
+  },
+  "69": {
+    "prompt": "给定非负整数 x，求它平方根的整数部分。",
+    "output": "返回最大的非负整数 r，使 r² ≤ x。",
+    "rules": "结果向下取整，题目要求不使用现成的指数或开方运算。",
+    "limits": [
+      "0 ≤ x ≤ 2³¹ - 1"
+    ],
+    "example": {
+      "input": "x = 26",
+      "output": "5"
+    }
+  },
+  "410": {
+    "prompt": "给定非负整数数组 nums 和 k，把整个数组按原顺序切成恰好 k 个非空连续段。每段求和，再取这些和里的最大值。",
+    "output": "在所有合法切法中，返回这个最大段和的最小可能值。",
+    "rules": "k 不超过数组长度，每个位置恰属于一段，不能重排。",
+    "limits": [
+      "1 ≤ nums.length ≤ 1000",
+      "0 ≤ nums[i] ≤ 10⁶",
+      "1 ≤ k ≤ min(50, nums.length)"
+    ],
+    "example": {
+      "input": "nums = [3,1,4,2], k = 2",
+      "output": "6（[3,1] 与 [4,2]）"
+    }
+  },
+  "1011": {
+    "prompt": "给定必须按顺序运输的包裹重量 weights 和天数 days。每天按数组顺序装一批连续包裹，总重量不能超过船的运载能力。",
+    "output": "返回在 days 天内运完所需的最小运载能力。",
+    "rules": "包裹不能拆开或重排，每天使用同样的载重限制。",
+    "limits": [
+      "1 ≤ days ≤ weights.length ≤ 5 * 10⁴",
+      "1 ≤ weights[i] ≤ 500"
+    ],
+    "example": {
+      "input": "weights = [3,2,4,3], days = 2",
+      "output": "7"
+    }
+  },
+  "1840": {
+    "prompt": "为编号 1 到 n 的建筑分配非负整数高度。第 1 栋高度为 0，相邻建筑高度最多相差 1。restrictions 中的 [id,limit] 给出特定建筑的高度上限。",
+    "output": "返回所有合法方案中最高建筑可以达到的最大高度。",
+    "rules": "每个限高编号最多出现一次，第 1 栋不出现在限高表中。建筑总数可达到 10⁹。",
+    "limits": [
+      "2 ≤ n ≤ 10⁹",
+      "0 ≤ restrictions.length ≤ min(n - 1, 10⁵)",
+      "2 ≤ id[i] ≤ n",
+      "0 ≤ maxHeight[i] ≤ 10⁹"
+    ],
+    "example": {
+      "input": "n = 6, restrictions = [[3,1],[6,2]]",
+      "output": "3"
+    }
+  },
+  "64": {
+    "prompt": "给定由非负数构成的网格 grid，从左上角起步，每步只向右或向下走，直至右下角。",
+    "output": "返回路径上经过的数值之和的最小值，包含起点和终点。",
+    "rules": "网格不为空。每条路径一经选择不能向上、向左或对角移动。",
+    "limits": [
+      "m == grid.length",
+      "n == grid[i].length",
+      "1 ≤ m, n ≤ 200",
+      "0 ≤ grid[i][j] ≤ 200"
+    ],
+    "example": {
+      "input": "grid = [[1,6,1],[2,2,1]]",
+      "output": "6"
+    }
+  },
+  "2055": {
+    "prompt": "给定字符串 s，星号是盘子，竖线是蜡烛。每个查询 [left,right] 指定一个包含两端的区间。",
+    "output": "返回每个查询区间中左右两边都至少有一根蜡烛的盘子数。",
+    "rules": "蜡烛和盘子必须在所查区间内。下标从 0 开始，少于两根蜡烛时答案为 0。",
+    "limits": [
+      "3 ≤ s.length ≤ 10⁵",
+      "1 ≤ queries.length ≤ 10⁵",
+      "queries[i].length == 2",
+      "0 ≤ left[i] ≤ right[i] < s.length"
+    ],
+    "example": {
+      "input": "s = \"|**|*|\", queries = [[0,5],[1,4]]",
+      "output": "[3,0]"
+    }
+  },
+  "447": {
+    "prompt": "给定平面上的不同点 points，考虑三元组 (i,j,k)。若从点 i 到 j 与从 i 到 k 的距离相等，则构成一个回旋镖。",
+    "output": "返回满足条件的有序三元组个数。",
+    "rules": "三个位置互异，j 和 k 交换后构成另一组，距离为欧氏距离。",
+    "limits": [
+      "n == points.length",
+      "1 ≤ n ≤ 500",
+      "points[i].length == 2",
+      "-10⁴ ≤ x[i], y[i] ≤ 10⁴"
+    ],
+    "example": {
+      "input": "points = [[0,0],[1,0],[0,1]]",
+      "output": "2"
+    }
+  },
+  "688": {
+    "prompt": "在 n × n 的棋盘上，一只骑士从 (row,column) 出发，尝试走 k 步。每步随机等概率选择八种马步之一。",
+    "output": "返回走完 k 步后仍在棋盘上的概率。",
+    "rules": "马步是一方向跨两格、另一方向跨一格。选到棋盘外的走法立即出界，该次试验失败。",
+    "limits": [
+      "1 ≤ n ≤ 25",
+      "0 ≤ k ≤ 100",
+      "0 ≤ row, column ≤ n - 1"
+    ],
+    "example": {
+      "input": "n = 3, k = 1, row = 0, column = 0",
+      "output": "0.25"
+    }
+  },
+  "345": {
+    "prompt": "给定字符串 s，只将其中全部元音字母按出现顺序取出，再倒序放回它们原来的位置。",
+    "output": "返回交换元音后的字符串。",
+    "rules": "元音为 a、e、i、o、u 及其大写形式。其余字符原位保留。",
+    "limits": [
+      "1 ≤ s.length ≤ 3 * 10⁵"
+    ],
+    "example": {
+      "input": "s = \"aBecI\"",
+      "output": "\"IBeca\""
+    }
+  },
+  "917": {
+    "prompt": "给定包含字母和其他符号的字符串 s，只反转由字母构成的子序列。",
+    "output": "返回反转后的字符串。",
+    "rules": "英文字母的大写、小写均参与反转，非字母的位置和值保持不变。",
+    "limits": [
+      "1 ≤ s.length ≤ 100"
+    ],
+    "example": {
+      "input": "s = \"ab-1C\"",
+      "output": "\"Cb-1a\""
+    }
+  },
+  "443": {
+    "prompt": "给定字符数组 chars，把每组连续相同字符压缩成该字符，若这一组含多项，则在其后写上十进制计数。",
+    "output": "原地写回压缩结果，返回有效前缀长度。",
+    "rules": "一项的组只写字符。多位计数逐位写入，比如 12 写 \"1\"、\"2\"。额外空间应为常量。",
+    "limits": [
+      "1 ≤ chars.length ≤ 2000"
+    ],
+    "example": {
+      "input": "chars = [\"a\",\"a\",\"b\",\"c\",\"c\",\"c\"]",
+      "output": "长度 5，前缀为 [\"a\",\"2\",\"b\",\"c\",\"3\"]"
+    }
+  },
+  "88": {
+    "prompt": "给定非递减数组 nums1、nums2，以及各自的有效元素数 m、n。nums1 的末尾预留 n 个位置供归并使用。",
+    "output": "把两数组的有效元素合并成一个非递减数组，写入 nums1。",
+    "rules": "nums1 长度为 m + n，头 m 项才是初始有效值；预留部分的 0 不参与比较。",
+    "limits": [
+      "nums1.length == m + n",
+      "nums2.length == n",
+      "0 ≤ m, n ≤ 200",
+      "1 ≤ m + n ≤ 200",
+      "-10⁹ ≤ nums1[i], nums2[j] ≤ 10⁹"
+    ],
+    "example": {
+      "input": "nums1 = [1,5,0,0], m = 2, nums2 = [2,4], n = 2",
+      "output": "nums1 变为 [1,2,4,5]"
+    }
+  },
+  "73": {
+    "prompt": "给定整数矩阵 matrix。对原矩阵中每个 0，把它所在整行和整列都置为 0。",
+    "output": "原地修改矩阵，使所有应清零的行列都被清零。",
+    "rules": "原本非零且不在相关行列的值保留。写回中新产生的 0 不再扩散。",
+    "limits": [
+      "m == matrix.length",
+      "n == matrix[0].length",
+      "1 ≤ m, n ≤ 200",
+      "-2³¹ ≤ matrix[i][j] ≤ 2³¹ - 1"
+    ],
+    "example": {
+      "input": "matrix = [[1,2,3],[4,0,6],[7,8,9]]",
+      "output": "[[1,0,3],[0,0,0],[7,0,9]]"
+    }
+  },
+  "48": {
+    "prompt": "给定 n × n 矩阵 matrix，把它视为图像并顺时针旋转 90 度。",
+    "output": "直接修改输入矩阵。",
+    "rules": "只能原地调整矩阵元素，题目不允许额外分配一张同尺寸矩阵。",
+    "limits": [
+      "n == matrix.length == matrix[i].length",
+      "1 ≤ n ≤ 20",
+      "-1000 ≤ matrix[i][j] ≤ 1000"
+    ],
+    "example": {
+      "input": "matrix = [[1,2],[3,4]]",
+      "output": "[[3,1],[4,2]]"
+    }
+  },
+  "151": {
+    "prompt": "给定字符串 s，将空格分隔的单词作为整体，逆转单词的先后顺序。",
+    "output": "返回重新连接的字符串，单词之间恰有一个空格，首尾无空格。",
+    "rules": "输入可能有前导、尾随或连续空格。单词内部字符的顺序保持不变。",
+    "limits": [
+      "1 ≤ s.length ≤ 10⁴"
+    ],
+    "example": {
+      "input": "s = \"  one   two three  \"",
+      "output": "\"three two one\""
+    }
+  },
+  "67": {
+    "prompt": "给定二进制字符串 a 和 b，把两者表示的非负整数相加。",
+    "output": "以二进制字符串返回和。",
+    "rules": "输入非空，只有字符 0 和 1，除数值 0 外不含前导零。字符串可能很长。",
+    "limits": [
+      "1 ≤ a.length, b.length ≤ 10⁴"
+    ],
+    "example": {
+      "input": "a = \"101\", b = \"11\"",
+      "output": "\"1000\""
+    }
+  },
+  "56": {
+    "prompt": "给定若干区间 intervals，每个为 [start,end]。把相交的区间合并成覆盖原来区间的最简集合。",
+    "output": "返回合并后的互不重叠区间列表。",
+    "rules": "区间包含两端，因此 [1,3] 与 [3,5] 也重叠。输入顺序不保证已排序。",
+    "limits": [
+      "1 ≤ intervals.length ≤ 10⁴",
+      "intervals[i].length == 2",
+      "0 ≤ start[i] ≤ end[i] ≤ 10⁴"
+    ],
+    "example": {
+      "input": "intervals = [[4,8],[1,4],[10,12]]",
+      "output": "[[1,8],[10,12]]"
+    }
+  },
+  "57": {
+    "prompt": "给定按起点排序且彼此不重叠的闭区间列表 intervals，以及要加入的区间 newInterval。",
+    "output": "返回插入后的有序、互不重叠区间列表，需要时合并重叠区间。",
+    "rules": "允许原表为空。端点相同视为重叠，可返回新列表。",
+    "limits": [
+      "0 ≤ intervals.length ≤ 10⁴",
+      "intervals[i].length == 2",
+      "0 ≤ start[i] ≤ end[i] ≤ 10⁵",
+      "newInterval.length == 2",
+      "0 ≤ start ≤ end ≤ 10⁵"
+    ],
+    "example": {
+      "input": "intervals = [[1,2],[6,8]], newInterval = [2,6]",
+      "output": "[[1,8]]"
+    }
+  },
+  "435": {
+    "prompt": "给定若干区间 intervals，删除一些区间，使剩余区间之间没有重叠。",
+    "output": "返回最少需要删除的区间数量。",
+    "rules": "本题允许一个区间的结束时刻等于另一个的开始时刻，这种相接不算重叠。",
+    "limits": [
+      "1 ≤ intervals.length ≤ 10⁵",
+      "intervals[i].length == 2",
+      "-5 * 10⁴ ≤ start[i] < end[i] ≤ 5 * 10⁴"
+    ],
+    "example": {
+      "input": "intervals = [[1,3],[2,4],[3,5]]",
+      "output": "1"
+    }
+  },
+  "31": {
+    "prompt": "给定整数数组 nums，把它原地变成字典序比当前排列刚好更大的排列。",
+    "output": "原地写入下一排列。如果已经是最大排列，则写入最小排列。",
+    "rules": "可以有重复值。要求常量级额外空间，输出使用同一批元素。",
+    "limits": [
+      "1 ≤ nums.length ≤ 100",
+      "0 ≤ nums[i] ≤ 100"
+    ],
+    "example": {
+      "input": "nums = [2,3,1]",
+      "output": "[3,1,2]"
+    }
+  },
+  "54": {
+    "prompt": "给定矩形矩阵 matrix，从左上角开始，先沿最外层上边向右，再沿右边向下、下边向左、左边向上，逐圈向内。",
+    "output": "返回按顺时针螺旋顺序访问到的所有元素。",
+    "rules": "每一个位置只访问一次。剩下一行或一列时也应只输出一次。",
+    "limits": [
+      "m == matrix.length",
+      "n == matrix[i].length",
+      "1 ≤ m, n ≤ 10",
+      "-100 ≤ matrix[i][j] ≤ 100"
+    ],
+    "example": {
+      "input": "matrix = [[1,2,3],[4,5,6]]",
+      "output": "[1,2,3,6,5,4]"
+    }
+  },
+  "113": {
+    "prompt": "给定二叉树 root 和目标和 targetSum，从根出发找出所有节点值之和恰好等于目标的根到叶路径。",
+    "output": "返回每条合法路径的节点值列表，按根到叶排列。不存在时返回空列表。",
+    "rules": "叶子没有孩子。不能在中途停下，节点值可为负。",
+    "limits": [
+      "0 ≤ 树的节点数 ≤ 5000",
+      "-1000 ≤ Node.val ≤ 1000",
+      "-1000 ≤ targetSum ≤ 1000"
+    ],
+    "example": {
+      "input": "root = [2,1,1], targetSum = 3",
+      "output": "[[2,1],[2,1]]（两条路径经过不同叶子）"
+    }
+  },
+  "12": {
+    "prompt": "给定整数 num，按标准罗马数字规则从大到小写出对应字符串。基本符号为 I、V、X、L、C、D、M。",
+    "output": "返回 num 的罗马数字写法。",
+    "rules": "1 ≤ num ≤ 3999。使用 IV、IX、XL、XC、CD、CM 表示需要减法的六种组合。",
+    "limits": [
+      "1 ≤ num ≤ 3999"
+    ],
+    "example": {
+      "input": "num = 49",
+      "output": "\"XLIX\""
+    }
+  },
+  "13": {
+    "prompt": "给定合法罗马数字 s，由 I、V、X、L、C、D、M 分别代表 1、5、10、50、100、500、1000。",
+    "output": "返回它表示的整数。",
+    "rules": "通常符号从大到小相加。遇到 IV、IX、XL、XC、CD、CM 时，成对按后值减前值计算。输入表示 1 到 3999。",
+    "limits": [
+      "1 ≤ s.length ≤ 15"
+    ],
+    "example": {
+      "input": "s = \"XCIV\"",
+      "output": "94"
+    }
+  },
+  "238": {
+    "prompt": "给定整数数组 nums，令 answer[i] 为 nums 中除第 i 项外其余所有项的乘积。",
+    "output": "返回与 nums 等长的乘积数组。",
+    "rules": "要求 O(n) 时间且不使用除法。数组可含 0、负数，题目保证指定的乘积范围不溢出。",
+    "limits": [
+      "2 ≤ nums.length ≤ 10⁵",
+      "-30 ≤ nums[i] ≤ 30"
+    ],
+    "example": {
+      "input": "nums = [2,0,4]",
+      "output": "[0,8,0]"
+    }
+  },
+  "114": {
+    "prompt": "给定二叉树 root，按先序遍历顺序把现有节点展开成单向链。",
+    "output": "原地修改节点，顺着 right 指针即得到原树的先序序列，每个节点的 left 都为空。",
+    "rules": "先访问根，再访问原左子树，最后访问原右子树。空树无需处理。",
+    "limits": [
+      "0 ≤ 树的节点数 ≤ 2000",
+      "-100 ≤ Node.val ≤ 100"
+    ],
+    "example": {
+      "input": "root = [1,2,5,3,4,null,6]",
+      "output": "[1,null,2,null,3,null,4,null,5,null,6]"
+    }
+  }
+}

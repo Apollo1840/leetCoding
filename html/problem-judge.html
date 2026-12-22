@@ -5,12 +5,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>对象是否合法 · Judge · 判定 · 观解 · Guanjie</title>
-  <link rel="stylesheet" href="lantai/static/lantai.css?v=fd81efe559bd">
-  <link rel="stylesheet" href="assets/css/problem-card.css?v=b926d1d37698">
-  <link rel="stylesheet" href="assets/css/code-language-picker.css?v=40963b07cb77">
-  <link rel="stylesheet" href="assets/css/problem-type.css?v=c36a4b86b639">
+  <link rel="stylesheet" href="lantai/static/lantai.css?v=5e14616770f1">
+  <link rel="stylesheet" href="assets/css/problem-card.css?v=e764e190fb00">
+  <link rel="stylesheet" href="assets/css/code-language-picker.css?v=64b9b9abda71">
+  <link rel="stylesheet" href="assets/css/ds-hash.css?v=1283e7360782">
+  <link rel="stylesheet" href="assets/css/ds-heap.css?v=29ac2f64ed21">
+  <link rel="stylesheet" href="assets/css/ds-structure.css?v=f2a01d494ec2">
+  <link rel="stylesheet" href="assets/css/ts-bfs.css?v=433cb3c159da">
+  <link rel="stylesheet" href="assets/css/ts-dfs.css?v=145464d97667">
+  <link rel="stylesheet" href="assets/css/dfs-backtracking.css?v=6ebab1693d81">
+  <link rel="stylesheet" href="assets/css/two-pointers.css?v=92b9a31248ae">
+  <link rel="stylesheet" href="assets/css/recursive.css?v=f4b2fa9ef902">
   <script src="lantai/static/lantai.js?v=7ad68f801740" defer></script>
-  <script src="assets/js/code-language.js?v=eba6de0a1ee8"></script>
+  <script src="assets/js/ds-hash-demos.js?v=7f0813103d52" defer></script>
+  <script src="assets/js/ds-heap.js?v=3c59663603cf" defer></script>
+  <script src="assets/js/ds-structure.js?v=c5c0c64cb304" defer></script>
+  <script src="assets/js/ts-bfs.js?v=7f11e23dbf71" defer></script>
+  <script src="assets/js/ts-dfs.js?v=cbfbf5efe34e" defer></script>
+  <script src="assets/js/dfs-backtracking.js?v=f5729dc96654" defer></script>
+  <script src="assets/js/two-pointers.js?v=15322d4598c6" defer></script>
+  <script src="assets/js/standard-dp.js?v=8c1f1e68eaee" defer></script>
+  <script src="assets/js/dp-grids.js?v=3fa8b606aadc" defer></script>
+  <script src="assets/js/leetcode-challenges.js?v=76fe42adadeb" defer></script>
+  <script src="assets/js/code-language.js?v=33476ff5b218"></script>
 </head>
 <body>
   <header class="masthead">
@@ -20,14 +37,14 @@
         <a class="top-link" href="ds.html">Method</a>
         <a class="top-link" href="problem-find.html" aria-current="true">Problem</a>
       </nav>
-      <details class="masthead-actions code-settings" data-code-settings>
-        <summary>设置</summary>
-        <fieldset>
-          <legend>编程语言</legend>
-          <label><input type="radio" name="code-language" value="python" checked>Python</label>
-          <label><input type="radio" name="code-language" value="java">Java</label>
-        </fieldset>
-      </details>
+<details class="masthead-actions code-settings" data-code-settings>
+  <summary>设置</summary>
+  <fieldset>
+    <legend>编程语言</legend>
+    <label><input type="radio" name="code-language" value="python" checked>Python</label>
+    <label><input type="radio" name="code-language" value="java">Java</label>
+  </fieldset>
+</details>
     </div>
     <div class="section-bar">
       <nav class="shell section-nav nav-scroll" aria-label="二级导航">
@@ -74,51 +91,60 @@
     <aside class="page-toc">
       <nav data-lesson-toc="judge-identity" aria-label="对象是否合法 目录">
         <p>本页目录</p>
-        <a href="#judge-identity-1">从约束选择状态</a>
+        <a href="#judge-identity-1"><span class="heading-number">1</span> 从约束选择状态</a>
       </nav>
       <nav data-lesson-toc="judge-value" aria-label="数字、数组与字符串 目录">
         <p>本页目录</p>
-        <a href="#judge-value-1">例题</a>
+        <a href="#judge-value-1"><span class="heading-number">1</span> 例题</a>
+        <a href="#judge-value-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="judge-structure" aria-label="链表、树、图与网格 目录">
         <p>本页目录</p>
-        <a href="#judge-structure-1">例题</a>
+        <a href="#judge-structure-1"><span class="heading-number">1</span> 例题</a>
+        <a href="#judge-structure-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="judge-relation" aria-label="对象之间的关系 目录">
         <p>本页目录</p>
-        <a href="#judge-relation-1">确认必须保留的信息</a>
+        <a href="#judge-relation-1"><span class="heading-number">1</span> 确认必须保留的信息</a>
       </nav>
       <nav data-lesson-toc="judge-pair" aria-label="对应与等价 目录">
         <p>本页目录</p>
-        <a href="#judge-pair-1">例题</a>
+        <a href="#judge-pair-1"><span class="heading-number">1</span> 例题</a>
+        <a href="#judge-pair-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="judge-containment" aria-label="包含与结构匹配 目录">
         <p>本页目录</p>
-        <a href="#judge-containment-1">例题</a>
+        <a href="#judge-containment-1"><span class="heading-number">1</span> 例题</a>
+        <a href="#judge-containment-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="judge-three-way" aria-label="三个对象的组合关系 目录">
         <p>本页目录</p>
-        <a href="#judge-three-way-1">例题</a>
+        <a href="#judge-three-way-1"><span class="heading-number">1</span> 例题</a>
+        <a href="#judge-three-way-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="judge-plan" aria-label="计划可行性 目录">
         <p>本页目录</p>
-        <a href="#judge-plan-1">约束检查</a>
+        <a href="#judge-plan-1"><span class="heading-number">1</span> 约束检查</a>
+        <a href="#judge-plan-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="judge-search" aria-label="目标是否存在 目录">
         <p>本页目录</p>
-        <a href="#judge-search-1">有序输入</a>
+        <a href="#judge-search-1"><span class="heading-number">1</span> 有序输入</a>
+        <a href="#judge-search-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="judge-solution" aria-label="解是否存在 目录">
         <p>本页目录</p>
-        <a href="#judge-solution-1">定义成功状态</a>
+        <a href="#judge-solution-1"><span class="heading-number">1</span> 定义成功状态</a>
       </nav>
       <nav data-lesson-toc="judge-partition-game" aria-label="划分与博弈 目录">
         <p>本页目录</p>
-        <a href="#judge-partition-game-1">例题</a>
+        <a href="#judge-partition-game-1"><span class="heading-number">1</span> 例题</a>
+        <a href="#judge-partition-game-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="judge-word-path" aria-label="单词、路径与依赖 目录">
         <p>本页目录</p>
-        <a href="#judge-word-path-1">例题</a>
+        <a href="#judge-word-path-1"><span class="heading-number">1</span> 例题</a>
+        <a href="#judge-word-path-leetcode-challenges">LeetCode 题单</a>
       </nav>
     </aside>
     <main class="document" data-lesson-title="Judge · 判定" data-site-title="观解 · Guanjie">
@@ -129,8 +155,9 @@
           <p>先写清单个对象的合法条件。能逐项检查的维护局部不变量，需要跨元素比较的保留历史状态。</p>
         </header>
         <section class="lesson-section" id="judge-identity-1" data-toc>
-  <h2>从约束选择状态</h2>
-<p>括号匹配需要记录尚未闭合的顺序。有效 BST 需要给子树传递上下界。数独的同一个数字要分别登记行、列和宫三个约束。</p></section>
+  <h2><span class="heading-number">1</span> 从约束选择状态</h2>
+  <p>括号匹配需要记录尚未闭合的顺序。有效 BST 需要给子树传递上下界。数独的同一个数字要分别登记行、列和宫三个约束。</p>
+</section>
 <footer class="source"><a href="../markdown/problem_type/judge.md">题型原笔记</a></footer>
 
       </article>
@@ -141,16 +168,127 @@
           <p>留意状态是否可能重复，以及规则是否依赖最近遇到的元素。</p>
         </header>
         <section class="lesson-section" id="judge-value-1" data-toc>
-  <h2>例题</h2>
-      <p><a href="https://leetcode.com/problems/ugly-number/">263 · 丑数</a>。不断除以 2、3、5，检查剩余值是否为 1。</p>
-      <details class="problem-card" id="judge-value-problem-202">
-        <summary>202 · 快乐数 <span lang="en">Happy Number</span></summary>
+  <h2><span class="heading-number">1</span> 例题</h2>
+<section id="judge-value-problem-263" class="problem-card" aria-labelledby="judge-value-problem-263-title" data-problem-key="263">
+  <header class="problem-card-header">
+    <h3 id="judge-value-problem-263-title"><span lang="en">Ugly Number</span> · 丑数</h3>
+    <a href="https://leetcode.com/problems/ugly-number/">LeetCode 263</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定整数 n。丑数定义为正整数且其质因数只可能是 2、3、5。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>判断 n 是否为丑数。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>1 没有质因数，视为丑数。0 和负数都不是。</p>
+        <ul>
+          <li><code>-2³¹ ≤ n ≤ 2³¹ - 1</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>n = 45</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>判断 n 是否为正整数且所有质因数都属于 2、3、5。1 符合条件。</p>
+        <p class="problem-example">n = 14 → false，除掉 2 后剩下 7。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">不断除以 2、3、5，检查剩余值是否为 1。</p>
+        <p>只要还能整除，就不断剥掉该质因数。所有允许的因数都剥掉之后，剩余值为 1 才符合定义。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>剥掉允许的质因数后检查剩余值</figcaption>
+  <svg viewBox="0 0 360 120" role="img" aria-labelledby="judge-value-problem-263-diagram-title judge-value-problem-263-diagram-desc">
+    <title id="judge-value-problem-263-diagram-title">剥掉允许的质因数后检查剩余值</title>
+    <desc id="judge-value-problem-263-diagram-desc">14 被 2 除去后剩下 7。7 不能被 3 或 5 整除，最后不等于 1，因此不是丑数。</desc>
+    <defs>
+      <marker id="judge-value-problem-263-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge focus" x1="72.0" y1="72.0" x2="147.0" y2="72.0" marker-end="url(#judge-value-problem-263-arrow)" />
+    <line class="algorithm-edge reject" x1="182.0" y1="72.0" x2="269.0" y2="72.0" marker-end="url(#judge-value-problem-263-arrow)" />
+    <g class="algorithm-node plain">
+      <circle cx="55" cy="72" r="16.0" />
+      <text x="55" y="72">14</text>
+    </g>
+    <g class="algorithm-node focus">
+      <circle cx="165" cy="72" r="16.0" />
+      <text x="165" y="72">7</text>
+    </g>
+    <g class="algorithm-node reject">
+      <circle cx="287" cy="72" r="16.0" />
+      <text x="287" y="72">≠1</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="110" y="47">÷2</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="227" y="47">÷3、÷5 均失败</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">14 被 2 除去后剩下 7。7 不能被 3 或 5 整除，最后不等于 1，因此不是丑数。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def is_ugly(n):
+    if n &lt;= 0:
+        return False
+    for factor in (2, 3, 5):
+        while n % factor == 0:
+            n //= factor
+    return n == 1</code><code class="language-java" data-code-language="java">boolean isUgly(int n) {
+    if (n &lt;= 0) return false;
+    for (int factor : new int[] {2, 3, 5}) {
+        while (n % factor == 0) n /= factor;
+    }
+    return n == 1;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>时间 O(log n)，额外空间 O(1)。先拒绝非正数，避免 0 一直被整除。</p>
+</aside>
+
+</section>
+<section id="judge-value-problem-202" class="problem-card" aria-labelledby="judge-value-problem-202-title" data-problem-key="202">
+  <header class="problem-card-header">
+    <h3 id="judge-value-problem-202-title"><span lang="en">Happy Number</span> · 快乐数</h3>
+    <a href="https://leetcode.com/problems/happy-number/">LeetCode 202</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>从正整数 n 出发，反复将它换成各十进制位平方的和。判断这个过程最终能否到达 1。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>到达 1 返回 true，进入不含 1 的循环返回 false。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>输入为正整数，按十进制拆位。</p>
+        <ul>
+          <li><code>1 ≤ n ≤ 2³¹ - 1</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>n = 7</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>重复计算数位平方和，用集合辨认循环。</p>
         <p class="problem-example">19 → 82 → 68 → 100 → 1，因此 19 是快乐数。</p>
         <p class="problem-callout">把当前的整数当作状态，计算前先查是否见过。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="hash-demo" data-hash-demo="happy" data-problem-part="demo">
+<figcaption>两条轨道 · 到达 1 或回到旧状态</figcaption>
+<noscript>开启 JavaScript 后可操作演示。</noscript>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">def is_happy(n):
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">def is_happy(n):
     seen = set()
     while n != 1:
         if n in seen:
@@ -172,21 +310,592 @@
     return true;
 }</code></pre>
         </details>
-        <p><a href="ds.html#hash-visited-202">查看完整题卡</a></p>
-      </details>
-      <p><a href="https://leetcode.com/problems/contains-duplicate/">217 · 存在重复元素</a>。查找任意重复值。</p>
-      <p><a href="https://leetcode.com/problems/contains-duplicate-ii/">219 · 存在重复元素 II</a>。给重复位置加上最大距离约束，可以记录最近下标。</p>
-      <p><a href="https://leetcode.com/problems/can-place-flowers/">605 · 种花问题</a>。从左到右查看空位及其相邻位置，合法时立即种下。</p>
-      <p><a href="https://leetcode.com/problems/valid-palindrome/">125 · 验证回文串</a>。从两端跳过非字母数字字符，再忽略大小写做比较。</p>
-      <details class="problem-card" id="judge-value-problem-20">
-        <summary>20 · 括号匹配 <span lang="en">Valid Parentheses</span></summary>
+
+</section>
+<section id="judge-value-problem-217" class="problem-card" aria-labelledby="judge-value-problem-217-title" data-problem-key="217">
+  <header class="problem-card-header">
+    <h3 id="judge-value-problem-217-title"><span lang="en">Contains Duplicate</span> · 存在重复元素</h3>
+    <a href="https://leetcode.com/problems/contains-duplicate/">LeetCode 217</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定整数数组 nums，判断是否有相同的值出现在两个不同下标。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>存在重复值返回 true，所有值互异返回 false。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>不要求重复位置相邻。</p>
+        <ul>
+          <li><code>1 ≤ nums.length ≤ 10⁵</code></li>
+          <li><code>-10⁹ ≤ nums[i] ≤ 10⁹</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums = [8,1,8]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>判断数组中是否至少有一个值出现两次。</p>
+        <p class="problem-example">nums = [1, 2, 3, 1] → true。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">查找任意重复值。</p>
+        <p>扫到一个值时先查看是否见过，再把它登记。第一次重复时便能返回。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>扫描中一旦重复就停止</figcaption>
+  <svg viewBox="0 0 360 138" role="img" aria-labelledby="judge-value-problem-217-diagram-title judge-value-problem-217-diagram-desc">
+    <title id="judge-value-problem-217-diagram-title">扫描中一旦重复就停止</title>
+    <desc id="judge-value-problem-217-diagram-desc">绿色登记格表示已见值。扫描到末尾的 1，查到它与下标 0 的值相同，即可停止。</desc>
+    <defs>
+      <marker id="judge-value-problem-217-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge keep" x1="115.9" y1="37" x2="115.9" y2="55" marker-end="url(#judge-value-problem-217-arrow)" />
+    <line class="algorithm-edge reject" x1="115.9" y1="85" x2="313.1" y2="103" marker-end="url(#judge-value-problem-217-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">扫描</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="85.5" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="115.9" y="22">1</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="151.2" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="181.6" y="22">2</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="217.0" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="247.4" y="22">3</text>
+    </g>
+    <g class="algorithm-node reject">
+      <rect x="282.70000000000005" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="313.1" y="22">1</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">集合键</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="85.5" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="115.9" y="70">1</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="151.2" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="181.6" y="70">2</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="217.0" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="247.4" y="70">3</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="118">检查值</text>
+    </g>
+    <g class="algorithm-node reject">
+      <rect x="282.70000000000005" y="104.0" width="60.8" height="28" rx="5" />
+      <text x="313.1" y="118">1</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">绿色登记格表示已见值。扫描到末尾的 1，查到它与下标 0 的值相同，即可停止。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def contains_duplicate(nums):
+    seen = set()
+    for value in nums:
+        if value in seen:
+            return True
+        seen.add(value)
+    return False</code><code class="language-java" data-code-language="java">boolean containsDuplicate(int[] nums) {
+    java.util.Set&lt;Integer&gt; seen = new java.util.HashSet&lt;&gt;();
+    for (int value : nums) {
+        if (!seen.add(value)) return true;
+    }
+    return false;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>平均时间 O(n)，额外空间 O(n)。</p>
+</aside>
+
+</section>
+<section id="judge-value-problem-219" class="problem-card" aria-labelledby="judge-value-problem-219-title" data-problem-key="219">
+  <header class="problem-card-header">
+    <h3 id="judge-value-problem-219-title"><span lang="en">Contains Duplicate II</span> · 存在重复元素 II</h3>
+    <a href="https://leetcode.com/problems/contains-duplicate-ii/">LeetCode 219</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定整数数组 nums 和 k，寻找两个不同下标 i、j，使 nums[i] = nums[j] 且下标差不超过 k。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>有符合条件的一对返回 true，否则返回 false。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>k 非负，距离为 |i − j|。k 为 0 时不同位置无法满足。</p>
+        <ul>
+          <li><code>1 ≤ nums.length ≤ 10⁵</code></li>
+          <li><code>-10⁹ ≤ nums[i] ≤ 10⁹</code></li>
+          <li><code>0 ≤ k ≤ 10⁵</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums = [8,1,8], k = 1</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>false</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>判断是否存在两处下标，其值相同且下标之差不超过 k。</p>
+        <p class="problem-example">nums = [1, 2, 3, 1], k = 2 → false，两处 1 相距 3。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">给重复位置加上最大距离约束，可以记录最近下标。</p>
+        <p>对每个值只需记住上次出现的位置。它离当前下标最近，如果它都太远，更早的位置也不会满足条件。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>检查离当前值最近的同值下标</figcaption>
+  <svg viewBox="0 0 360 138" role="img" aria-labelledby="judge-value-problem-219-diagram-title judge-value-problem-219-diagram-desc">
+    <title id="judge-value-problem-219-diagram-title">检查离当前值最近的同值下标</title>
+    <desc id="judge-value-problem-219-diagram-desc">重复值 1 位于下标 0 和 3，相差 3，大于允许的距离 2，故这对不成立。</desc>
+    <defs>
+      <marker id="judge-value-problem-219-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge focus" x1="115.9" y1="37" x2="115.9" y2="55" marker-end="url(#judge-value-problem-219-arrow)" />
+    <line class="algorithm-edge focus" x1="313.1" y1="37" x2="313.1" y2="55" marker-end="url(#judge-value-problem-219-arrow)" />
+    <line class="algorithm-edge focus" x1="115.9" y1="85" x2="115.9" y2="103" marker-end="url(#judge-value-problem-219-arrow)" />
+    <line class="algorithm-edge reject" x1="313.1" y1="85" x2="313.1" y2="103" marker-end="url(#judge-value-problem-219-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">下标</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="85.5" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="115.9" y="22">0</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="151.2" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="181.6" y="22">1</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="217.0" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="247.4" y="22">2</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="282.70000000000005" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="313.1" y="22">3</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">原数组</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="85.5" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="115.9" y="70">1</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="151.2" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="181.6" y="70">2</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="217.0" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="247.4" y="70">3</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="282.70000000000005" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="313.1" y="70">1</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="118">距离</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="85.5" y="104.0" width="60.8" height="28" rx="5" />
+      <text x="115.9" y="118">0</text>
+    </g>
+    <g class="algorithm-node reject">
+      <rect x="282.70000000000005" y="104.0" width="60.8" height="28" rx="5" />
+      <text x="313.1" y="118">3</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">重复值 1 位于下标 0 和 3，相差 3，大于允许的距离 2，故这对不成立。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def contains_nearby_duplicate(nums, k):
+    last = {}
+    for i, value in enumerate(nums):
+        if value in last and i - last[value] &lt;= k:
+            return True
+        last[value] = i
+    return False</code><code class="language-java" data-code-language="java">boolean containsNearbyDuplicate(int[] nums, int k) {
+    java.util.Map&lt;Integer, Integer&gt; last = new java.util.HashMap&lt;&gt;();
+    for (int i = 0; i &lt; nums.length; i++) {
+        Integer previous = last.put(nums[i], i);
+        if (previous != null &amp;&amp; i - previous &lt;= k) return true;
+    }
+    return false;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>平均时间 O(n)，额外空间 O(n)。记得在比较当前距离之后覆盖上次下标。</p>
+</aside>
+
+</section>
+<section id="judge-value-problem-605" class="problem-card" aria-labelledby="judge-value-problem-605-title" data-problem-key="605">
+  <header class="problem-card-header">
+    <h3 id="judge-value-problem-605-title"><span lang="en">Can Place Flowers</span> · 种花问题</h3>
+    <a href="https://leetcode.com/problems/can-place-flowers/">LeetCode 605</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定二进制花坛 flowerbed 和所需种植数量 n。1 表示已有花，0 表示空位。可以在部分空位种新花。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回能否至少再种 n 朵，且没有两朵相邻。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>已有布局合法，已有花不能移动。花坛两端外侧没有邻位。</p>
+        <ul>
+          <li><code>1 ≤ flowerbed.length ≤ 2 * 10⁴</code></li>
+          <li><code>0 ≤ n ≤ flowerbed.length</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>flowerbed = [0,0,0,1,0], n = 1</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>判断能否在已有花坛里再种 n 朵花，任何两朵花都不能相邻。</p>
+        <p class="problem-example">flowerbed = [1, 0, 0, 0, 1], n = 1 → true，可种在中间。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">从左到右查看空位及其相邻位置，合法时立即种下。</p>
+        <p>从左到右选择第一个合法位置。若某个可行方案把第一朵种得更靠右，可以将它挪到这个位置，仍给后面的花留下足够距离。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>遇到最左的合法位置就种下</figcaption>
+  <svg viewBox="0 0 360 90" role="img" aria-labelledby="judge-value-problem-605-diagram-title judge-value-problem-605-diagram-desc">
+    <title id="judge-value-problem-605-diagram-title">遇到最左的合法位置就种下</title>
+    <desc id="judge-value-problem-605-diagram-desc">中心空格的左右两格都为空，可以种下一朵；靠两侧已有花的空格不能选。</desc>
+    <defs>
+      <marker id="judge-value-problem-605-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge keep" x1="214.5" y1="37" x2="214.5" y2="55" marker-end="url(#judge-value-problem-605-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">原花坛</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="85.5" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="109.3" y="22">1</text>
+    </g>
+    <g class="algorithm-node reject">
+      <rect x="138.1" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="161.9" y="22">0</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="190.7" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="214.5" y="22">0</text>
+    </g>
+    <g class="algorithm-node reject">
+      <rect x="243.3" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="267.1" y="22">0</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="295.9" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="319.7" y="22">1</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">种一朵后</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="85.5" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="109.3" y="70">1</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="138.1" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="161.9" y="70">0</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="190.7" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="214.5" y="70">1</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="243.3" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="267.1" y="70">0</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="295.9" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="319.7" y="70">1</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">中心空格的左右两格都为空，可以种下一朵；靠两侧已有花的空格不能选。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def can_place_flowers(flowerbed, n):
+    for i in range(len(flowerbed)):
+        if n == 0:
+            return True
+        left_empty = i == 0 or flowerbed[i - 1] == 0
+        right_empty = i == len(flowerbed) - 1 or flowerbed[i + 1] == 0
+        if flowerbed[i] == 0 and left_empty and right_empty:
+            flowerbed[i] = 1
+            n -= 1
+    return n == 0</code><code class="language-java" data-code-language="java">boolean canPlaceFlowers(int[] flowerbed, int n) {
+    for (int i = 0; i &lt; flowerbed.length &amp;&amp; n &gt; 0; i++) {
+        boolean leftEmpty = i == 0 || flowerbed[i - 1] == 0;
+        boolean rightEmpty = i == flowerbed.length - 1 || flowerbed[i + 1] == 0;
+        if (flowerbed[i] == 0 &amp;&amp; leftEmpty &amp;&amp; rightEmpty) {
+            flowerbed[i] = 1;
+            n--;
+        }
+    }
+    return n == 0;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>时间 O(m)，额外空间 O(1)。实现会修改花坛，边界外按空地处理。</p>
+</aside>
+
+</section>
+<section id="judge-value-problem-125" class="problem-card" aria-labelledby="judge-value-problem-125-title" data-problem-key="125">
+  <header class="problem-card-header">
+    <h3 id="judge-value-problem-125-title"><span lang="en">Valid Palindrome</span> · 验证回文串</h3>
+    <a href="https://leetcode.com/problems/valid-palindrome/">LeetCode 125</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定字符串 s，忽略非字母数字字符，并把字母视为统一大小写。检查剩余序列是否正读反读一致。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回布尔值。过滤后为空也算回文。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>字母和数字要保留，空格和标点忽略。题目字符串由可打印 ASCII 字符组成。</p>
+        <ul>
+          <li><code>1 ≤ s.length ≤ 2 * 10⁵</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>s = &#34;A,1a!&#34;</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>忽略大小写和非字母数字字符，判断字符串是否为回文。</p>
+        <p class="problem-example">s = &#34;A man, a plan, a canal: Panama&#34; → true。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">从两端跳过非字母数字字符，再忽略大小写做比较。</p>
+        <p>左右指针各自跨过无关字符，再比较当前一对。相遇前没有失配就说明有效字符序列对称。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>左右指针跨过无关字符后比较</figcaption>
+  <svg viewBox="0 0 360 90" role="img" aria-labelledby="judge-value-problem-125-diagram-title judge-value-problem-125-diagram-desc">
+    <title id="judge-value-problem-125-diagram-title">左右指针跨过无关字符后比较</title>
+    <desc id="judge-value-problem-125-diagram-desc">两端的 A 和 a 忽略大小写后相等，指针跳过标点，最后在 b 相遇。</desc>
+    <defs>
+      <marker id="judge-value-problem-125-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge keep" x1="109.3" y1="37" x2="109.3" y2="55" marker-end="url(#judge-value-problem-125-arrow)" />
+    <line class="algorithm-edge keep" x1="319.7" y1="37" x2="319.7" y2="55" marker-end="url(#judge-value-problem-125-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">原字符串</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="85.5" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="109.3" y="22">A</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="138.1" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="161.9" y="22">:</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="190.7" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="214.5" y="22">b</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="243.3" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="267.1" y="22">!</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="295.9" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="319.7" y="22">a</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">有效字符</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="85.5" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="109.3" y="70">a</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="190.7" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="214.5" y="70">b</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="295.9" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="319.7" y="70">a</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">两端的 A 和 a 忽略大小写后相等，指针跳过标点，最后在 b 相遇。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def is_palindrome(s):
+    left, right = 0, len(s) - 1
+    while left &lt; right:
+        while left &lt; right and not s[left].isalnum():
+            left += 1
+        while left &lt; right and not s[right].isalnum():
+            right -= 1
+        if s[left].lower() != s[right].lower():
+            return False
+        left += 1
+        right -= 1
+    return True</code><code class="language-java" data-code-language="java">boolean isPalindrome(String s) {
+    int left = 0, right = s.length() - 1;
+    while (left &lt; right) {
+        while (left &lt; right &amp;&amp; !Character.isLetterOrDigit(s.charAt(left))) left++;
+        while (left &lt; right &amp;&amp; !Character.isLetterOrDigit(s.charAt(right))) right--;
+        if (Character.toLowerCase(s.charAt(left)) != Character.toLowerCase(s.charAt(right))) {
+            return false;
+        }
+        left++;
+        right--;
+    }
+    return true;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>时间 O(n)，额外空间 O(1)。过滤后为空也满足回文定义。</p>
+</aside>
+
+</section>
+<section id="judge-value-problem-20" class="problem-card" aria-labelledby="judge-value-problem-20-title" data-problem-key="20">
+  <header class="problem-card-header">
+    <h3 id="judge-value-problem-20-title"><span lang="en">Valid Parentheses</span> · 括号匹配</h3>
+    <a href="https://leetcode.com/problems/valid-parentheses/">LeetCode 20</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定只含圆括号、方括号和花括号的字符串 s，判断这些括号能否完整配对。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回布尔值。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>每个右括号必须匹配最近一个尚未闭合的同类型左括号，所有括号都必须配完。</p>
+        <ul>
+          <li><code>1 ≤ s.length ≤ 10⁴</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>s = &#34;{[()]}&#34;</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>栈顶保存最近一个未匹配的左括号。</p>
         <p class="problem-example">([]) 返回 True。([)] 返回 False。</p>
         <p class="problem-callout">左括号入栈。右括号只匹配栈顶，匹配后弹出。输入读完时，栈应为空。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="problem-visual ds-flow" data-problem-part="demo" data-structure-flow="">
+<figcaption>逐字符匹配，观察最近入栈的括号何时弹出</figcaption>
+<section aria-label="读到 ( · 入栈" class="ds-flow-step">
+<p class="ds-flow-title"><strong>读到 ( · 入栈</strong></p>
+<div class="ds-flow-picture">
+<div class="ds-flow-grid">
+<div><small>输入 · 当前字符高亮</small><div aria-label="输入字符" class="ds-flow-tokens" role="group">
+<span aria-current="true" class="ds-flow-token is-current">(</span>
+<span class="ds-flow-token">[</span>
+<span class="ds-flow-token">]</span>
+<span class="ds-flow-token">)</span>
+</div>
+</div>
+<div><small>操作后的栈 · 栈顶在上</small>
+<div aria-label="栈中元素，栈顶在上" class="ds-flow-stack" role="group">
+<span class="ds-flow-token is-current">(</span>
+</div>
+</div>
+</div>
+</div>
+<p class="problem-visual-note">左括号暂时保存，等待对应的右括号。</p>
+</section>
+<section aria-label="读到 [ · 入栈" class="ds-flow-step">
+<p class="ds-flow-title"><strong>读到 [ · 入栈</strong></p>
+<div class="ds-flow-picture">
+<div class="ds-flow-grid">
+<div><small>输入 · 当前字符高亮</small><div aria-label="输入字符" class="ds-flow-tokens" role="group">
+<span class="ds-flow-token">(</span>
+<span aria-current="true" class="ds-flow-token is-current">[</span>
+<span class="ds-flow-token">]</span>
+<span class="ds-flow-token">)</span>
+</div>
+</div>
+<div><small>操作后的栈 · 栈顶在上</small>
+<div aria-label="栈中元素，栈顶在上" class="ds-flow-stack" role="group">
+<span class="ds-flow-token is-current">[</span>
+<span class="ds-flow-token">(</span>
+</div>
+</div>
+</div>
+</div>
+<p class="problem-visual-note">[ 成为新的栈顶，( 在它下面等待。</p>
+</section>
+<section aria-label="读到 ] · 匹配并弹出" class="ds-flow-step">
+<p class="ds-flow-title"><strong>读到 ] · 匹配并弹出</strong></p>
+<div class="ds-flow-picture">
+<div class="ds-flow-grid">
+<div><small>输入 · 当前字符高亮</small><div aria-label="输入字符" class="ds-flow-tokens" role="group">
+<span class="ds-flow-token">(</span>
+<span class="ds-flow-token">[</span>
+<span aria-current="true" class="ds-flow-token is-current">]</span>
+<span class="ds-flow-token">)</span>
+</div>
+</div>
+<div><small>操作后的栈 · 栈顶在上</small>
+<div aria-label="栈中元素，栈顶在上" class="ds-flow-stack" role="group">
+<span class="ds-flow-token is-current">(</span>
+</div>
+</div>
+</div>
+</div>
+<p class="problem-visual-note">] 和栈顶 [ 配对，弹出后 ( 回到栈顶。</p>
+</section>
+<section aria-label="读到 ) · 匹配并弹出" class="ds-flow-step">
+<p class="ds-flow-title"><strong>读到 ) · 匹配并弹出</strong></p>
+<div class="ds-flow-picture">
+<div class="ds-flow-grid">
+<div><small>输入 · 当前字符高亮</small><div aria-label="输入字符" class="ds-flow-tokens" role="group">
+<span class="ds-flow-token">(</span>
+<span class="ds-flow-token">[</span>
+<span class="ds-flow-token">]</span>
+<span aria-current="true" class="ds-flow-token is-current">)</span>
+</div>
+</div>
+<div><small>操作后的栈 · 栈顶在上</small>
+<div aria-label="栈中元素，栈顶在上" class="ds-flow-stack" role="group">
+<span class="ds-flow-empty">空栈</span> </div>
+</div>
+</div>
+</div>
+<p class="problem-visual-note">最后一对匹配，输入读完且栈为空，返回 True。</p>
+</section>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">def is_valid(s: str) -&gt; bool:
-    opening = {&#34;(&#34;: &#34;)&#34;, &#34;[&#34;: &#34;]&#34;, &#34;{&#34;: &#34;}&#34;}
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">def is_valid(s: str) -&gt; bool:
+    opening = {"(": ")", "[": "]", "{": "}"}
     stack = []
     for ch in s:
         if ch in opening:
@@ -194,7 +903,7 @@
         elif not stack or opening[stack.pop()] != ch:
             return False
     return not stack</code><code class="language-java" data-code-language="java">boolean isValid(String s) {
-    Map&lt;Character, Character&gt; opening = Map.of(&#39;(&#39;, &#39;)&#39;, &#39;[&#39;, &#39;]&#39;, &#39;{&#39;, &#39;}&#39;);
+    Map&lt;Character, Character&gt; opening = Map.of('(', ')', '[', ']', '{', '}');
     Deque&lt;Character&gt; stack = new ArrayDeque&lt;&gt;();
     for (char c : s.toCharArray()) {
         if (opening.containsKey(c)) {
@@ -206,11 +915,27 @@
     return stack.isEmpty();
 }</code></pre>
         </details>
-        <p><a href="ds.html#stack-example">查看完整题卡</a></p>
-      </details>
+
+</section>
 </section>
 <footer class="source"><a href="../markdown/problem_type/judge.md">题型原笔记</a></footer>
 
+        <section id="judge-value-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="judge-value-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="judge-value-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/ugly-number/" data-challenge-url>263. <span lang="en">Ugly Number</span> · 丑数</a></li>
+            <li><a href="https://leetcode.com/problems/happy-number/" data-challenge-url>202. <span lang="en">Happy Number</span> · 快乐数</a></li>
+            <li><a href="https://leetcode.com/problems/contains-duplicate/" data-challenge-url>217. <span lang="en">Contains Duplicate</span> · 存在重复元素</a></li>
+            <li><a href="https://leetcode.com/problems/contains-duplicate-ii/" data-challenge-url>219. <span lang="en">Contains Duplicate II</span> · 存在重复元素 II</a></li>
+            <li><a href="https://leetcode.com/problems/can-place-flowers/" data-challenge-url>605. <span lang="en">Can Place Flowers</span> · 种花问题</a></li>
+            <li><a href="https://leetcode.com/problems/valid-palindrome/" data-challenge-url>125. <span lang="en">Valid Palindrome</span> · 验证回文串</a></li>
+            <li><a href="https://leetcode.com/problems/valid-parentheses/" data-challenge-url>20. <span lang="en">Valid Parentheses</span> · 括号匹配</a></li>
+          </ul>
+        </section>
       </article>
       <article id="judge-structure" data-lesson>
         <header class="chapter">
@@ -219,15 +944,42 @@
           <p>链表要识别遍历状态；树的约束沿边传递或由子树返回；图和网格通常给每个节点或区域登记状态。</p>
         </header>
         <section class="lesson-section" id="judge-structure-1" data-toc>
-  <h2>例题</h2>
-      <details class="problem-card" id="judge-structure-problem-141">
-        <summary>141 · 环形链表 <span lang="en">Linked List Cycle</span></summary>
+  <h2><span class="heading-number">1</span> 例题</h2>
+<section id="judge-structure-problem-141" class="problem-card" aria-labelledby="judge-structure-problem-141-title" data-problem-key="141">
+  <header class="problem-card-header">
+    <h3 id="judge-structure-problem-141-title"><span lang="en">Linked List Cycle</span> · 环形链表</h3>
+    <a href="https://leetcode.com/problems/linked-list-cycle/">LeetCode 141</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定单链表头 head，沿 next 指针走，判断是否有节点会被再次遇到。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>有环返回 true，走到空指针返回 false。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>节点值可能相同，环取决于节点身份。示例中的 pos 仅用来描述尾指针连接的下标，函数不接收它。</p>
+        <ul>
+          <li><code>0 ≤ 链表的节点数 ≤ 10⁴</code></li>
+          <li><code>-10⁵ ≤ Node.val ≤ 10⁵</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>head = [4,7,8], pos = 1</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>查找是否存在环，快慢指针可以在常量空间内判定。</p>
         <p class="problem-example">A → B → C → B，第二次到达 B 时返回 True。</p>
         <p class="problem-callout">走到同一个节点，后面的路径就会重复。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="hash-demo" data-hash-demo="cycle" data-problem-part="demo">
+<figcaption>沿箭头走 · 同一个节点第二次亮起</figcaption>
+<noscript>开启 JavaScript 后可操作演示。</noscript>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">def has_cycle(head):
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">def has_cycle(head):
     seen = set()
     node = head
     while node is not None:
@@ -245,25 +997,195 @@
     return false;
 }</code></pre>
         </details>
-        <p><a href="ds.html#hash-visited-141">查看完整题卡</a></p>
-      </details>
-      <p><a href="https://leetcode.com/problems/palindrome-linked-list/">234 · 回文链表</a>。比较链表的前后两半，后半段可以反转后逐项匹配。</p>
-      <details class="problem-card" id="judge-structure-problem-98">
-        <summary>98 · 验证二叉搜索树 <span lang="en">Validate BST</span></summary>
-        <p>每个节点必须同时满足从祖先继承的上下界。</p>
+
+</section>
+<section id="judge-structure-problem-234" class="problem-card" aria-labelledby="judge-structure-problem-234-title" data-problem-key="234">
+  <header class="problem-card-header">
+    <h3 id="judge-structure-problem-234-title"><span lang="en">Palindrome Linked List</span> · 回文链表</h3>
+    <a href="https://leetcode.com/problems/palindrome-linked-list/">LeetCode 234</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定单链表头 head，判断从头到尾读到的值序列是否为回文。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回布尔值。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>检查的是节点值的顺序，链表可以含重复值。单个节点构成回文。</p>
+        <ul>
+          <li><code>0 ≤ Node.val ≤ 9</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>head = [2,5,5,2]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>判断单链表从前向后的节点值是否与逆序相同。</p>
+        <p class="problem-example">链表 1 → 2 → 2 → 1 返回 true。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">比较链表的前后两半，后半段可以反转后逐项匹配。</p>
+        <p>快慢指针找到前半段末端，反转后半段并逐项比较。比较结束后，把后半段反转回去并接回链表。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>反转后半段，把镜像位置对齐</figcaption>
+  <svg viewBox="0 0 360 148" role="img" aria-labelledby="judge-structure-problem-234-diagram-title judge-structure-problem-234-diagram-desc">
+    <title id="judge-structure-problem-234-diagram-title">反转后半段，把镜像位置对齐</title>
+    <desc id="judge-structure-problem-234-diagram-desc">切开前两项与后两项，把后半段反转成 1→2，再逐项与前半段比对。</desc>
+    <defs>
+      <marker id="judge-structure-problem-234-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge focus" x1="82.0" y1="31.0" x2="128.0" y2="31.0" marker-end="url(#judge-structure-problem-234-arrow)" />
+    <line class="algorithm-edge plain" x1="243.0" y1="31.0" x2="289.0" y2="31.0" marker-end="url(#judge-structure-problem-234-arrow)" />
+    <line class="algorithm-edge keep" x1="82.0" y1="116.0" x2="128.0" y2="116.0" marker-end="url(#judge-structure-problem-234-arrow)" />
+    <line class="algorithm-edge focus" x1="243.0" y1="116.0" x2="289.0" y2="116.0" marker-end="url(#judge-structure-problem-234-arrow)" />
+    <line class="algorithm-edge focus" x1="295.3" y1="43.3" x2="238.4" y2="103.0" marker-end="url(#judge-structure-problem-234-arrow)" />
+    <line class="algorithm-edge focus" x1="237.7" y1="43.3" x2="294.6" y2="103.0" marker-end="url(#judge-structure-problem-234-arrow)" />
+    <g class="algorithm-node focus">
+      <circle cx="65" cy="31" r="16.0" />
+      <text x="65" y="31">1</text>
+    </g>
+    <g class="algorithm-node focus">
+      <circle cx="146" cy="31" r="16.0" />
+      <text x="146" y="31">2</text>
+    </g>
+    <g class="algorithm-node plain">
+      <circle cx="226" cy="31" r="16.0" />
+      <text x="226" y="31">2</text>
+    </g>
+    <g class="algorithm-node plain">
+      <circle cx="307" cy="31" r="16.0" />
+      <text x="307" y="31">1</text>
+    </g>
+    <g class="algorithm-node keep">
+      <circle cx="65" cy="116" r="16.0" />
+      <text x="65" y="116">1</text>
+    </g>
+    <g class="algorithm-node keep">
+      <circle cx="146" cy="116" r="16.0" />
+      <text x="146" y="116">2</text>
+    </g>
+    <g class="algorithm-node focus">
+      <circle cx="226" cy="116" r="16.0" />
+      <text x="226" y="116">1</text>
+    </g>
+    <g class="algorithm-node focus">
+      <circle cx="307" cy="116" r="16.0" />
+      <text x="307" y="116">2</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="105" y="74">前半段保持不动</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="270" y="74">后半段反转</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">切开前两项与后两项，把后半段反转成 1→2，再逐项与前半段比对。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def is_palindrome_list(head):
+    if head is None:
+        return True
+
+    def reverse(node):
+        previous = None
+        while node:
+            following = node.next
+            node.next = previous
+            previous, node = node, following
+        return previous
+
+    slow = fast = head
+    while fast.next and fast.next.next:
+        slow = slow.next
+        fast = fast.next.next
+    second = reverse(slow.next)
+    left, right = head, second
+    while right and left.val == right.val:
+        left, right = left.next, right.next
+    slow.next = reverse(second)
+    return right is None</code><code class="language-java" data-code-language="java">boolean isPalindrome(ListNode head) {
+    if (head == null) return true;
+    ListNode slow = head, fast = head;
+    while (fast.next != null &amp;&amp; fast.next.next != null) {
+        slow = slow.next;
+        fast = fast.next.next;
+    }
+    ListNode second = reverse(slow.next);
+    ListNode left = head, right = second;
+    while (right != null &amp;&amp; left.val == right.val) {
+        left = left.next;
+        right = right.next;
+    }
+    slow.next = reverse(second);
+    return right == null;
+}
+
+private ListNode reverse(ListNode node) {
+    ListNode previous = null;
+    while (node != null) {
+        ListNode following = node.next;
+        node.next = previous;
+        previous = node;
+        node = following;
+    }
+    return previous;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>时间 O(n)，额外空间 O(1)。奇数长度时，中间节点留在前半段，比较以较短的后半段为准。</p>
+</aside>
+
+</section>
+<section id="judge-structure-problem-98" class="problem-card" aria-labelledby="judge-structure-problem-98-title" data-problem-key="98">
+  <header class="problem-card-header">
+    <h3 id="judge-structure-problem-98-title"><span lang="en">Validate BST</span> · 验证二叉搜索树</h3>
+    <a href="https://leetcode.com/problems/validate-binary-search-tree/">LeetCode 98</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定二叉树 root，判断它是否符合二叉搜索树的定义。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>若每个节点都满足严格顺序则返回 true，否则返回 false。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>左子树的全部值都必须小于当前值，右子树的全部值都必须大于当前值。不能只与直接孩子比较，也不接受相等值。</p>
+        <ul>
+          <li><code>1 ≤ 树的节点数 ≤ 10⁴</code></li>
+          <li><code>-2³¹ ≤ Node.val ≤ 2³¹ - 1</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>root = [5,1,7,null,null,4,8]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>false（4 在 5 的右子树）</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>从子树返回最小值与最大值，检查它们是否严格落在当前节点的正确一侧。</p>
         <p class="problem-example">树 [5, 1, 7, null, null, 4, 8] 中，4 位于 5 的右子树，却小于 5，返回 False。</p>
         <p class="problem-callout">把子树是否合法、最小值和最大值一起返回。检查左子树最大值和右子树最小值是否严格分居当前值两侧。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="dfs-demo" data-dfs-demo="98" data-problem-part="demo">
+<figcaption>右子树最小值会一路传到根</figcaption>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">def isValidBST(root):
-    def visit(node):
-        if node is None:
-            return True, float(&#34;inf&#34;), float(&#34;-inf&#34;)
-        left, low, left_max = visit(node.left)
-        right, right_min, high = visit(node.right)
-        ordered = left_max &lt; node.val &lt; right_min
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">def isValidBST(root):
+<span data-dfs-code="contract">    def visit(node):</span>
+<span data-dfs-code="empty">        if node is None:
+            return True, float("inf"), float("-inf")</span>
+<span data-dfs-code="children">        left, low, left_max = visit(node.left)
+        right, right_min, high = visit(node.right)</span>
+<span data-dfs-code="combine">        ordered = left_max &lt; node.val &lt; right_min
         valid = left and right and ordered
-        return valid, min(low, node.val), max(high, node.val)
+        return valid, min(low, node.val), max(high, node.val)</span>
 
     return visit(root)[0]</code><code class="language-java" data-code-language="java">record Subtree(boolean valid, long min, long max) {}
 
@@ -271,33 +1193,59 @@ boolean isValidBST(TreeNode root) {
     return visit(root).valid();
 }
 
-private Subtree visit(TreeNode node) {
-    if (node == null) return new Subtree(true, Long.MAX_VALUE, Long.MIN_VALUE);
-    Subtree left = visit(node.left);
-    Subtree right = visit(node.right);
-    boolean ordered = left.max() &lt; node.val &amp;&amp; node.val &lt; right.min();
+<span data-dfs-code="contract">private Subtree visit(TreeNode node) {</span>
+<span data-dfs-code="empty">    if (node == null) return new Subtree(true, Long.MAX_VALUE, Long.MIN_VALUE);</span>
+<span data-dfs-code="children">    Subtree left = visit(node.left);
+    Subtree right = visit(node.right);</span>
+<span data-dfs-code="combine">    boolean ordered = left.max() &lt; node.val &amp;&amp; node.val &lt; right.min();
     boolean valid = left.valid() &amp;&amp; right.valid() &amp;&amp; ordered;
-    return new Subtree(valid, Math.min(left.min(), node.val), Math.max(right.max(), node.val));
+    return new Subtree(valid, Math.min(left.min(), node.val), Math.max(right.max(), node.val));</span>
 }</code></pre>
         </details>
-        <p><a href="ts.html#dfs-return-98">查看完整题卡</a></p>
-      </details>
-      <details class="problem-card" id="judge-structure-problem-110">
-        <summary>110 · 平衡二叉树 <span lang="en">Balanced Binary Tree</span></summary>
+
+</section>
+<section id="judge-structure-problem-110" class="problem-card" aria-labelledby="judge-structure-problem-110-title" data-problem-key="110">
+  <header class="problem-card-header">
+    <h3 id="judge-structure-problem-110-title"><span lang="en">Balanced Binary Tree</span> · 平衡二叉树</h3>
+    <a href="https://leetcode.com/problems/balanced-binary-tree/">LeetCode 110</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定二叉树 root，判断整棵树是否高度平衡。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>所有节点的左右子树高度差都不超过 1 时返回 true，否则返回 false。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>条件须在每个节点成立，空树也算平衡。高度可按节点数计，空树高度为 0。</p>
+        <ul>
+          <li><code>0 ≤ 树的节点数 ≤ 5000</code></li>
+          <li><code>-10⁴ ≤ Node.val ≤ 10⁴</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>root = [1,2,null,3]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>false</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>从子树返回高度，检查每个节点的左右高度差。</p>
         <p class="problem-example">一条向左延伸的三节点链，根的左右子树高度分别为 2 和 0，返回 False。</p>
         <p class="problem-callout">返回平衡标记和高度。左右子树都平衡，且高度差至多为 1，当前子树才平衡。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="dfs-demo" data-dfs-demo="110" data-problem-part="demo">
+<figcaption>孩子都平衡，父节点还要比较两边高度</figcaption>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">def isBalanced(root):
-    def visit(node):
-        if node is None:
-            return True, 0
-        left, lh = visit(node.left)
-        right, rh = visit(node.right)
-        close = abs(lh - rh) &lt;= 1
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">def isBalanced(root):
+<span data-dfs-code="contract">    def visit(node):</span>
+<span data-dfs-code="empty">        if node is None:
+            return True, 0</span>
+<span data-dfs-code="children">        left, lh = visit(node.left)
+        right, rh = visit(node.right)</span>
+<span data-dfs-code="combine">        close = abs(lh - rh) &lt;= 1
         height = 1 + max(lh, rh)
-        return left and right and close, height
+        return left and right and close, height</span>
 
     return visit(root)[0]</code><code class="language-java" data-code-language="java">record Balance(boolean balanced, int height) {}
 
@@ -305,34 +1253,284 @@ boolean isBalanced(TreeNode root) {
     return visit(root).balanced();
 }
 
-private Balance visit(TreeNode node) {
-    if (node == null) return new Balance(true, 0);
-    Balance left = visit(node.left);
-    Balance right = visit(node.right);
-    boolean close = Math.abs(left.height() - right.height()) &lt;= 1;
+<span data-dfs-code="contract">private Balance visit(TreeNode node) {</span>
+<span data-dfs-code="empty">    if (node == null) return new Balance(true, 0);</span>
+<span data-dfs-code="children">    Balance left = visit(node.left);
+    Balance right = visit(node.right);</span>
+<span data-dfs-code="combine">    boolean close = Math.abs(left.height() - right.height()) &lt;= 1;
     int height = 1 + Math.max(left.height(), right.height());
-    return new Balance(left.balanced() &amp;&amp; right.balanced() &amp;&amp; close, height);
+    return new Balance(left.balanced() &amp;&amp; right.balanced() &amp;&amp; close, height);</span>
 }</code></pre>
         </details>
-        <p><a href="ts.html#dfs-return-110">查看完整题卡</a></p>
-      </details>
-      <p><a href="https://leetcode.com/problems/symmetric-tree/">101 · 对称二叉树</a>。成对比较镜像位置，按外侧与内侧递归配对。</p>
-      <p><a href="https://leetcode.com/problems/is-graph-bipartite/">785 · 判断二分图</a>。逐连通分量尝试二染色，检查是否出现同色边。</p>
-      <details class="problem-card" id="judge-structure-problem-36">
-        <summary>36 · 数独校验 <span lang="en">Valid Sudoku</span></summary>
+
+</section>
+<section id="judge-structure-problem-101" class="problem-card" aria-labelledby="judge-structure-problem-101-title" data-problem-key="101">
+  <header class="problem-card-header">
+    <h3 id="judge-structure-problem-101-title"><span lang="en">Symmetric Tree</span> · 对称二叉树</h3>
+    <a href="https://leetcode.com/problems/symmetric-tree/">LeetCode 101</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定二叉树 root，判断它以根节点为中心是否左右镜像。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>值与结构都镜像时返回 true，否则返回 false。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>左子树的左孩子要对应右子树的右孩子，空节点的位置也要对应。</p>
+        <ul>
+          <li><code>1 ≤ 树的节点数 ≤ 1000</code></li>
+          <li><code>-100 ≤ Node.val ≤ 100</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>root = [1,2,2,null,3,3,null]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>判断二叉树是否关于根节点的中线对称。</p>
+        <p class="problem-example">层序数组 [1, 2, 2, 3, 4, 4, 3] → true。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">成对比较镜像位置，按外侧与内侧递归配对。</p>
+        <p>比较一对镜像节点时，既要检查值，也要检查子树是否在对应位置存在。左树的左孩子配右树的右孩子，反之亦然。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>按镜像位置成对比较</figcaption>
+  <svg viewBox="0 0 360 177" role="img" aria-labelledby="judge-structure-problem-101-diagram-title judge-structure-problem-101-diagram-desc">
+    <title id="judge-structure-problem-101-diagram-title">按镜像位置成对比较</title>
+    <desc id="judge-structure-problem-101-diagram-desc">根的左右孩子配对后，外侧的两个 3 相比，内侧的两个 4 相比。对应位置必须同时存在。</desc>
+    <defs>
+      <marker id="judge-structure-problem-101-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge plain" x1="165.8" y1="32.4" x2="115.0" y2="66.1" />
+    <line class="algorithm-edge plain" x1="194.2" y1="32.4" x2="245.0" y2="66.1" />
+    <line class="algorithm-edge plain" x1="89.4" y1="89.3" x2="64.2" y2="120.9" />
+    <line class="algorithm-edge plain" x1="107.5" y1="91.3" x2="121.1" y2="118.8" />
+    <line class="algorithm-edge plain" x1="252.5" y1="91.3" x2="238.9" y2="118.8" />
+    <line class="algorithm-edge plain" x1="270.6" y1="89.3" x2="295.8" y2="120.9" />
+    <line class="algorithm-edge focus" x1="117.0" y1="76.0" x2="242.0" y2="76.0" />
+    <line class="algorithm-edge keep" x1="146.0" y1="135.0" x2="213.0" y2="135.0" />
+    <g class="algorithm-node plain">
+      <circle cx="180" cy="23" r="16.0" />
+      <text x="180" y="23">1</text>
+    </g>
+    <g class="algorithm-node focus">
+      <circle cx="100" cy="76" r="16.0" />
+      <text x="100" y="76">2</text>
+    </g>
+    <g class="algorithm-node focus">
+      <circle cx="260" cy="76" r="16.0" />
+      <text x="260" y="76">2</text>
+    </g>
+    <g class="algorithm-node keep">
+      <circle cx="53" cy="135" r="16.0" />
+      <text x="53" y="135">3</text>
+    </g>
+    <g class="algorithm-node keep">
+      <circle cx="129" cy="135" r="16.0" />
+      <text x="129" y="135">4</text>
+    </g>
+    <g class="algorithm-node keep">
+      <circle cx="231" cy="135" r="16.0" />
+      <text x="231" y="135">4</text>
+    </g>
+    <g class="algorithm-node keep">
+      <circle cx="307" cy="135" r="16.0" />
+      <text x="307" y="135">3</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="180" y="104">镜像轴</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="180" y="156">外侧 3 也成对</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">根的左右孩子配对后，外侧的两个 3 相比，内侧的两个 4 相比。对应位置必须同时存在。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def is_symmetric(root):
+    def mirror(left, right):
+        if left is None or right is None:
+            return left is right
+        return (left.val == right.val
+                and mirror(left.left, right.right)
+                and mirror(left.right, right.left))
+
+    return root is None or mirror(root.left, root.right)</code><code class="language-java" data-code-language="java">boolean isSymmetric(TreeNode root) {
+    return root == null || mirror(root.left, root.right);
+}
+
+private boolean mirror(TreeNode left, TreeNode right) {
+    if (left == null || right == null) return left == right;
+    return left.val == right.val
+        &amp;&amp; mirror(left.left, right.right)
+        &amp;&amp; mirror(left.right, right.left);
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>时间 O(n)，递归空间 O(h)，其中 h 是树高。一边为空而另一边存在时立即失败。</p>
+</aside>
+
+</section>
+<section id="judge-structure-problem-785" class="problem-card" aria-labelledby="judge-structure-problem-785-title" data-problem-key="785">
+  <header class="problem-card-header">
+    <h3 id="judge-structure-problem-785-title"><span lang="en">Is Graph Bipartite?</span> · 判断二分图</h3>
+    <a href="https://leetcode.com/problems/is-graph-bipartite/">LeetCode 785</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定无向图的邻接表 graph，判断能否把全部节点分成两组，使每条边的两端分属不同组。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>能分组返回 true，否则返回 false。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>图允许不连通，不含自环或重边。无边节点可以放在任意一组。</p>
+        <ul>
+          <li><code>graph.length == n</code></li>
+          <li><code>1 ≤ n ≤ 100</code></li>
+          <li><code>0 ≤ graph[u].length &lt; n</code></li>
+          <li><code>0 ≤ graph[u][i] ≤ n - 1</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>graph = [[1,2],[0,2],[0,1]]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>false</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>判断无向图是否能把节点分成两组，使每条边的端点分属不同组。</p>
+        <p class="problem-example">graph = [[1, 3], [0, 2], [1, 3], [0, 2]] → true，分组为 {0, 2} 和 {1, 3}。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">逐连通分量尝试二染色，检查是否出现同色边。</p>
+        <p>在每个连通分量任取一个未染色节点开始 BFS。邻居染对立颜色，已经染色的邻居若与本节点同色就判失败。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>沿每条边交替染色</figcaption>
+  <svg viewBox="0 0 360 146" role="img" aria-labelledby="judge-structure-problem-785-diagram-title judge-structure-problem-785-diagram-desc">
+    <title id="judge-structure-problem-785-diagram-title">沿每条边交替染色</title>
+    <desc id="judge-structure-problem-785-diagram-desc">0 染成一色后，1 和 2 都必须染成另一色。虚线连接的 1 和 2 同色却相邻，产生冲突。</desc>
+    <defs>
+      <marker id="judge-structure-problem-785-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge plain" x1="168.7" y1="42.7" x2="117.0" y2="100.6" />
+    <line class="algorithm-edge plain" x1="191.3" y1="42.7" x2="243.0" y2="100.6" />
+    <line class="algorithm-edge reject" x1="122.0" y1="114.0" x2="237.0" y2="114.0" />
+    <g class="algorithm-node focus">
+      <circle cx="180" cy="30" r="16.0" />
+      <text x="180" y="30">0</text>
+    </g>
+    <g class="algorithm-node keep">
+      <circle cx="105" cy="114" r="16.0" />
+      <text x="105" y="114">1</text>
+    </g>
+    <g class="algorithm-node keep">
+      <circle cx="255" cy="114" r="16.0" />
+      <text x="255" y="114">2</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="180" y="124">同色边</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">0 染成一色后，1 和 2 都必须染成另一色。虚线连接的 1 和 2 同色却相邻，产生冲突。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">from collections import deque
+
+def is_bipartite(graph):
+    colors = [0] * len(graph)
+    for start in range(len(graph)):
+        if colors[start]:
+            continue
+        colors[start] = 1
+        queue = deque([start])
+        while queue:
+            node = queue.popleft()
+            for neighbor in graph[node]:
+                if colors[neighbor] == colors[node]:
+                    return False
+                if colors[neighbor] == 0:
+                    colors[neighbor] = -colors[node]
+                    queue.append(neighbor)
+    return True</code><code class="language-java" data-code-language="java">boolean isBipartite(int[][] graph) {
+    int[] colors = new int[graph.length];
+    java.util.ArrayDeque&lt;Integer&gt; queue = new java.util.ArrayDeque&lt;&gt;();
+    for (int start = 0; start &lt; graph.length; start++) {
+        if (colors[start] != 0) continue;
+        colors[start] = 1;
+        queue.add(start);
+        while (!queue.isEmpty()) {
+            int node = queue.remove();
+            for (int neighbor : graph[node]) {
+                if (colors[neighbor] == colors[node]) return false;
+                if (colors[neighbor] == 0) {
+                    colors[neighbor] = -colors[node];
+                    queue.add(neighbor);
+                }
+            }
+        }
+    }
+    return true;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>时间 O(V + E)，额外空间 O(V)。图可能不连通，需要扫描所有节点作为起点。</p>
+</aside>
+
+</section>
+<section id="judge-structure-problem-36" class="problem-card" aria-labelledby="judge-structure-problem-36-title" data-problem-key="36">
+  <header class="problem-card-header">
+    <h3 id="judge-structure-problem-36-title"><span lang="en">Valid Sudoku</span> · 数独校验</h3>
+    <a href="https://leetcode.com/problems/valid-sudoku/">LeetCode 36</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定 9 × 9 数独盘面 board，已填格是数字字符 1–9，空格用点号表示。判断已填数字是否违反数独规则。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回当前盘面是否有效。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>每行、每列、每个对齐的 3 × 3 宫中，同一数字最多出现一次。只检查现有数字，无需求解空格。</p>
+        <ul>
+          <li><code>board.length == 9</code></li>
+          <li><code>board[i].length == 9</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>所有格为 &#34;.&#34;，但第一行第 1、4 格均为 &#34;7&#34;</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>false（第一行重复）</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>只检查已填数字在各行、各列和各宫内是否重复。</p>
         <p class="problem-example">同一行的第 1 和第 5 格都填 7，即使分属不同宫也不合法。</p>
         <p class="problem-callout">一张已填数字卡同时盖三个章，行、列或九宫格出现重复章就失败。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="hash-demo" data-hash-demo="sudoku" data-problem-part="demo">
+<figcaption>落下一张数字卡 · 看哪一组出现重复</figcaption>
+<noscript>开启 JavaScript 后可操作演示。</noscript>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">def is_valid_sudoku(board):
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">def is_valid_sudoku(board):
     seen = set()
     for r, row in enumerate(board):
         for c, digit in enumerate(row):
-            if digit == &#34;.&#34;:
+            if digit == ".":
                 continue
-            keys = ((&#34;row&#34;, r, digit), (&#34;col&#34;, c, digit),
-                    (&#34;box&#34;, r // 3, c // 3, digit))
+            keys = (("row", r, digit), ("col", c, digit),
+                    ("box", r // 3, c // 3, digit))
             if any(key in seen for key in keys):
                 return False
             seen.update(keys)
@@ -341,21 +1539,37 @@ private Balance visit(TreeNode node) {
     for (int r = 0; r &lt; board.length; r++) {
         for (int c = 0; c &lt; board[r].length; c++) {
             char digit = board[r][c];
-            if (digit == &#39;.&#39;) continue;
-            String row = &#34;row:&#34; + r + &#34;:&#34; + digit;
-            String col = &#34;col:&#34; + c + &#34;:&#34; + digit;
-            String box = &#34;box:&#34; + (r / 3) + &#34;:&#34; + (c / 3) + &#34;:&#34; + digit;
+            if (digit == '.') continue;
+            String row = "row:" + r + ":" + digit;
+            String col = "col:" + c + ":" + digit;
+            String box = "box:" + (r / 3) + ":" + (c / 3) + ":" + digit;
             if (!seen.add(row) || !seen.add(col) || !seen.add(box)) return false;
         }
     }
     return true;
 }</code></pre>
         </details>
-        <p><a href="ds.html#hash-visited-36">查看完整题卡</a></p>
-      </details>
+
+</section>
 </section>
 <footer class="source"><a href="../markdown/problem_type/judge.md">题型原笔记</a></footer>
 
+        <section id="judge-structure-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="judge-structure-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="judge-structure-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/linked-list-cycle/" data-challenge-url>141. <span lang="en">Linked List Cycle</span> · 环形链表</a></li>
+            <li><a href="https://leetcode.com/problems/palindrome-linked-list/" data-challenge-url>234. <span lang="en">Palindrome Linked List</span> · 回文链表</a></li>
+            <li><a href="https://leetcode.com/problems/validate-binary-search-tree/" data-challenge-url>98. <span lang="en">Validate BST</span> · 验证二叉搜索树</a></li>
+            <li><a href="https://leetcode.com/problems/balanced-binary-tree/" data-challenge-url>110. <span lang="en">Balanced Binary Tree</span> · 平衡二叉树</a></li>
+            <li><a href="https://leetcode.com/problems/symmetric-tree/" data-challenge-url>101. <span lang="en">Symmetric Tree</span> · 对称二叉树</a></li>
+            <li><a href="https://leetcode.com/problems/is-graph-bipartite/" data-challenge-url>785. <span lang="en">Is Graph Bipartite?</span> · 判断二分图</a></li>
+            <li><a href="https://leetcode.com/problems/valid-sudoku/" data-challenge-url>36. <span lang="en">Valid Sudoku</span> · 数独校验</a></li>
+          </ul>
+        </section>
       </article>
       <article id="judge-relation" data-lesson>
         <header class="chapter">
@@ -364,8 +1578,9 @@ private Balance visit(TreeNode node) {
           <p>明确关系是逐项对应、保序包含、结构匹配还是多个来源的组合。</p>
         </header>
         <section class="lesson-section" id="judge-relation-1" data-toc>
-  <h2>确认必须保留的信息</h2>
-<p>异位词匹配保留频次，子序列匹配保留相对顺序，子树匹配保留形状与节点值。若目标由多个输入交错形成，状态还需记录各输入的进度。</p></section>
+  <h2><span class="heading-number">1</span> 确认必须保留的信息</h2>
+  <p>异位词匹配保留频次，子序列匹配保留相对顺序，子树匹配保留形状与节点值。若目标由多个输入交错形成，状态还需记录各输入的进度。</p>
+</section>
 <footer class="source"><a href="../markdown/problem_type/judge.md">题型原笔记</a></footer>
 
       </article>
@@ -376,17 +1591,259 @@ private Balance visit(TreeNode node) {
           <p>成对比较时先找不变量，双射还要检查反向唯一性。</p>
         </header>
         <section class="lesson-section" id="judge-pair-1" data-toc>
-  <h2>例题</h2>
-      <p><a href="https://leetcode.com/problems/isomorphic-strings/">205 · 同构字符串</a>。要求两个方向的字符映射都一致。</p>
-      <p><a href="https://leetcode.com/problems/word-pattern/">290 · 单词规律</a>。以单词为单位核对模式的双射关系。</p>
-      <details class="problem-card" id="judge-pair-problem-242">
-        <summary>242 · 异位词 <span lang="en">Valid Anagram</span></summary>
+  <h2><span class="heading-number">1</span> 例题</h2>
+<section id="judge-pair-problem-205" class="problem-card" aria-labelledby="judge-pair-problem-205-title" data-problem-key="205">
+  <header class="problem-card-header">
+    <h3 id="judge-pair-problem-205-title"><span lang="en">Isomorphic Strings</span> · 同构字符串</h3>
+    <a href="https://leetcode.com/problems/isomorphic-strings/">LeetCode 205</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定等长字符串 s、t，判断能否按一一对应的规则将 s 中的字符替换成 t 中的字符。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回两串是否同构。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>同一源字符每次要映射到同一目标字符，不同源字符不能映射到同一个目标字符。可以映射到自己。</p>
+        <ul>
+          <li><code>1 ≤ s.length ≤ 5 * 10⁴</code></li>
+          <li><code>t.length == s.length</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>s = &#34;aab&#34;, t = &#34;xxy&#34;</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>判断能否通过一一字符替换把字符串 s 变成 t。</p>
+        <p class="problem-example">s = &#34;foo&#34;, t = &#34;bar&#34; → false，因为两次 o 对应了不同字符。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">要求两个方向的字符映射都一致。</p>
+        <p>正向映射保证同一个源字符始终替换成同一个目标字符，反向映射保证两个源字符不会映到同一个目标字符。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>同时检查正向和反向映射</figcaption>
+  <svg viewBox="0 0 360 171" role="img" aria-labelledby="judge-pair-problem-205-diagram-title judge-pair-problem-205-diagram-desc">
+    <title id="judge-pair-problem-205-diagram-title">同时检查正向和反向映射</title>
+    <desc id="judge-pair-problem-205-diagram-desc">前两对建立 f↔b、o↔a。第三个位置要把 o 映到 r，与已经建立的 o↔a 冲突。</desc>
+    <defs>
+      <marker id="judge-pair-problem-205-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge keep" x1="112.0" y1="31.0" x2="232.0" y2="31.0" marker-end="url(#judge-pair-problem-205-arrow)" />
+    <line class="algorithm-edge keep" x1="112.0" y1="91.0" x2="232.0" y2="91.0" marker-end="url(#judge-pair-problem-205-arrow)" />
+    <line class="algorithm-edge reject" x1="111.0" y1="96.8" x2="233.1" y2="140.9" marker-end="url(#judge-pair-problem-205-arrow)" />
+    <g class="algorithm-node focus">
+      <circle cx="95" cy="31" r="16.0" />
+      <text x="95" y="31">f</text>
+    </g>
+    <g class="algorithm-node focus">
+      <circle cx="95" cy="91" r="16.0" />
+      <text x="95" y="91">o</text>
+    </g>
+    <g class="algorithm-node keep">
+      <circle cx="250" cy="31" r="16.0" />
+      <text x="250" y="31">b</text>
+    </g>
+    <g class="algorithm-node keep">
+      <circle cx="250" cy="91" r="16.0" />
+      <text x="250" y="91">a</text>
+    </g>
+    <g class="algorithm-node reject">
+      <circle cx="250" cy="147" r="16.0" />
+      <text x="250" y="147">r</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">前两对建立 f↔b、o↔a。第三个位置要把 o 映到 r，与已经建立的 o↔a 冲突。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def is_isomorphic(s, t):
+    if len(s) != len(t):
+        return False
+    forward, reverse = {}, {}
+    for left, right in zip(s, t):
+        if forward.setdefault(left, right) != right or reverse.setdefault(right, left) != left:
+            return False
+    return True</code><code class="language-java" data-code-language="java">boolean isIsomorphic(String s, String t) {
+    if (s.length() != t.length()) return false;
+    java.util.Map&lt;Character, Character&gt; forward = new java.util.HashMap&lt;&gt;();
+    java.util.Map&lt;Character, Character&gt; reverse = new java.util.HashMap&lt;&gt;();
+    for (int i = 0; i &lt; s.length(); i++) {
+        char left = s.charAt(i), right = t.charAt(i);
+        if (forward.getOrDefault(left, right) != right || reverse.getOrDefault(right, left) != left) {
+            return false;
+        }
+        forward.put(left, right);
+        reverse.put(right, left);
+    }
+    return true;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>平均时间 O(n)，额外空间 O(σ)，其中 σ 是不同字符的数量。</p>
+</aside>
+
+</section>
+<section id="judge-pair-problem-290" class="problem-card" aria-labelledby="judge-pair-problem-290-title" data-problem-key="290">
+  <header class="problem-card-header">
+    <h3 id="judge-pair-problem-290-title"><span lang="en">Word Pattern</span> · 单词规律</h3>
+    <a href="https://leetcode.com/problems/word-pattern/">LeetCode 290</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定字母模式 pattern 和由空格隔开的字符串 s，判断模式的每个字母能否一一对应到 s 的单词。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回单词顺序是否符合模式。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>一个字母对应一个单词，字母之间不能共享映射。模式长度必须等于单词数。</p>
+        <ul>
+          <li><code>1 ≤ pattern.length ≤ 300</code></li>
+          <li><code>1 ≤ s.length ≤ 3000</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>pattern = &#34;abba&#34;, s = &#34;red blue blue red&#34;</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>判断模式中的字符与句子中的单词是否一一对应。</p>
+        <p class="problem-example">pattern = &#34;abba&#34;, s = &#34;dog cat cat fish&#34; → false，a 无法同时映到 dog 和 fish。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">以单词为单位核对模式的双射关系。</p>
+        <p>先确认模式长度与单词数相等，再逐位置维护字符到单词及单词到字符的映射。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>把模式与分词后的句子逐项对齐</figcaption>
+  <svg viewBox="0 0 360 90" role="img" aria-labelledby="judge-pair-problem-290-diagram-title judge-pair-problem-290-diagram-desc">
+    <title id="judge-pair-problem-290-diagram-title">把模式与分词后的句子逐项对齐</title>
+    <desc id="judge-pair-problem-290-diagram-desc">前三个位置的映射一致；第四个模式字符仍是 a，却换成了 fish，冲突。</desc>
+    <defs>
+      <marker id="judge-pair-problem-290-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge keep" x1="115.9" y1="37" x2="115.9" y2="55" marker-end="url(#judge-pair-problem-290-arrow)" />
+    <line class="algorithm-edge keep" x1="181.6" y1="37" x2="181.6" y2="55" marker-end="url(#judge-pair-problem-290-arrow)" />
+    <line class="algorithm-edge keep" x1="247.4" y1="37" x2="247.4" y2="55" marker-end="url(#judge-pair-problem-290-arrow)" />
+    <line class="algorithm-edge reject" x1="313.1" y1="37" x2="313.1" y2="55" marker-end="url(#judge-pair-problem-290-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">模式</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="85.5" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="115.9" y="22">a</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="151.2" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="181.6" y="22">b</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="217.0" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="247.4" y="22">b</text>
+    </g>
+    <g class="algorithm-node reject">
+      <rect x="282.70000000000005" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="313.1" y="22">a</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">分词</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="85.5" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="115.9" y="70">dog</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="151.2" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="181.6" y="70">cat</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="217.0" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="247.4" y="70">cat</text>
+    </g>
+    <g class="algorithm-node reject">
+      <rect x="282.70000000000005" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="313.1" y="70">fish</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">前三个位置的映射一致；第四个模式字符仍是 a，却换成了 fish，冲突。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def word_pattern(pattern, s):
+    words = s.split()
+    if len(words) != len(pattern):
+        return False
+    forward, reverse = {}, {}
+    for key, word in zip(pattern, words):
+        if forward.setdefault(key, word) != word or reverse.setdefault(word, key) != key:
+            return False
+    return True</code><code class="language-java" data-code-language="java">boolean wordPattern(String pattern, String s) {
+    String[] words = s.split(&#34; &#34;);
+    if (pattern.length() != words.length) return false;
+    java.util.Map&lt;Character, String&gt; forward = new java.util.HashMap&lt;&gt;();
+    java.util.Map&lt;String, Character&gt; reverse = new java.util.HashMap&lt;&gt;();
+    for (int i = 0; i &lt; words.length; i++) {
+        char key = pattern.charAt(i);
+        String word = words[i];
+        if (!forward.getOrDefault(key, word).equals(word) || reverse.getOrDefault(word, key) != key) {
+            return false;
+        }
+        forward.put(key, word);
+        reverse.put(word, key);
+    }
+    return true;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>平均时间 O(n + m)，额外空间 O(n + m)，其中 n 和 m 是模式与输入句子的长度，空间包括分词结果。</p>
+</aside>
+
+</section>
+<section id="judge-pair-problem-242" class="problem-card" aria-labelledby="judge-pair-problem-242-title" data-problem-key="242">
+  <header class="problem-card-header">
+    <h3 id="judge-pair-problem-242-title"><span lang="en">Valid Anagram</span> · 异位词</h3>
+    <a href="https://leetcode.com/problems/valid-anagram/">LeetCode 242</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定字符串 s 和 t，判断能否通过重新排列 s 的全部字符得到 t。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回布尔值。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>判断每种字符的次数是否相同。原题输入由小写英文字母组成。</p>
+        <ul>
+          <li><code>1 ≤ s.length, t.length ≤ 5 * 10⁴</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>s = &#34;aabc&#34;, t = &#34;caba&#34;</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>比较两个字符串的字符频次。</p>
         <p class="problem-example">&#34;listen&#34; 和 &#34;silent&#34; 各字符频次相同，返回 True。</p>
         <p class="problem-callout">第一串加一，第二串减一。全部余额归零时，字符的种类和次数都相同。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="hash-demo" data-hash-demo="anagram" data-problem-part="demo">
+<figcaption>正负筹码 · 两边的同类字符相互抵消</figcaption>
+<noscript>开启 JavaScript 后可操作演示。</noscript>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">from collections import Counter
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">from collections import Counter
 
 def is_anagram(s, t):
     if len(s) != len(t):
@@ -405,16 +1862,44 @@ def is_anagram(s, t):
     return balance.values().stream().allMatch(value -&gt; value == 0);
 }</code></pre>
         </details>
-        <p><a href="ds.html#hash-classic-242">查看完整题卡</a></p>
-      </details>
-      <details class="problem-card" id="judge-pair-problem-993">
-        <summary>993 · 堂兄弟 <span lang="en">Cousins</span></summary>
+
+</section>
+<section id="judge-pair-problem-993" class="problem-card" aria-labelledby="judge-pair-problem-993-title" data-problem-key="993">
+  <header class="problem-card-header">
+    <h3 id="judge-pair-problem-993-title"><span lang="en">Cousins</span> · 堂兄弟</h3>
+    <a href="https://leetcode.com/problems/cousins-in-binary-tree/">LeetCode 993</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定节点值互不相同的二叉树 root 与其中两个值 x、y，判断对应节点是不是堂兄弟。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>深度相同且父节点不同则返回 true，否则返回 false。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>根的深度为 0，节点用值唯一定位。</p>
+        <ul>
+          <li><code>2 ≤ 树的节点数 ≤ 100</code></li>
+          <li><code>1 ≤ Node.val ≤ 100</code></li>
+          <li><code>x != y</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>root = [1,2,3,4,null,null,5], x = 4, y = 5</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>目标节点同深度且父节点不同才是堂兄弟。</p>
         <p class="problem-example">根的左右孩子各有一个孩子，这两个孙节点深度相同、父节点不同，返回 True。</p>
         <p class="problem-callout">按层处理父节点，发现 x 或 y 时记录父亲。当前这一批父节点全部扩展完，再做判断。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="bfs-demo" data-bfs-demo="cousins" data-problem-part="demo">
+<figcaption>层窗向下移动 · 同一行比较父节点连线</figcaption>
+<noscript><p>切换三对节点，分别观察同层异父、同层同父、不同层。</p></noscript>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">from collections import deque
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">from collections import deque
 
 def is_cousins(root, x, y):
     if root is None or root.val in (x, y):
@@ -451,11 +1936,24 @@ def is_cousins(root, x, y):
     return false;
 }</code></pre>
         </details>
-        <p><a href="ts.html#bfs-993">查看完整题卡</a></p>
-      </details>
+
+</section>
 </section>
 <footer class="source"><a href="../markdown/problem_type/judge.md">题型原笔记</a></footer>
 
+        <section id="judge-pair-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="judge-pair-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="judge-pair-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/isomorphic-strings/" data-challenge-url>205. <span lang="en">Isomorphic Strings</span> · 同构字符串</a></li>
+            <li><a href="https://leetcode.com/problems/word-pattern/" data-challenge-url>290. <span lang="en">Word Pattern</span> · 单词规律</a></li>
+            <li><a href="https://leetcode.com/problems/valid-anagram/" data-challenge-url>242. <span lang="en">Valid Anagram</span> · 异位词</a></li>
+            <li><a href="https://leetcode.com/problems/cousins-in-binary-tree/" data-challenge-url>993. <span lang="en">Cousins</span> · 堂兄弟</a></li>
+          </ul>
+        </section>
       </article>
       <article id="judge-containment" data-lesson>
         <header class="chapter">
@@ -464,19 +1962,540 @@ def is_cousins(root, x, y):
           <p>计数包含只关心频次；子序列要求相对顺序；路径或子树还要保留邻接结构。</p>
         </header>
         <section class="lesson-section" id="judge-containment-1" data-toc>
-  <h2>例题</h2>
-      <p><a href="https://leetcode.com/problems/ransom-note/">383 · 赎金信</a>。消耗可用字符频次，检查是否足以组成目标。</p>
-      <p><a href="https://leetcode.com/problems/is-subsequence/">392 · 判断子序列</a>。双指针依序匹配子序列字符。</p>
-      <p><a href="https://leetcode.com/problems/long-pressed-name/">925 · 长按键入</a>。逐段比较相同字符，输入中的每段长度至少达到姓名中的长度。</p>
-      <p><a href="https://leetcode.com/problems/permutation-in-string/">567 · 字符串的排列</a>。固定长度的滑动窗口内检查频次是否与模式相同。</p>
-      <details class="problem-card" id="judge-containment-problem-79">
-        <summary>79 · 单词搜索 <span lang="en">Word Search</span></summary>
+  <h2><span class="heading-number">1</span> 例题</h2>
+<section id="judge-containment-problem-383" class="problem-card" aria-labelledby="judge-containment-problem-383-title" data-problem-key="383">
+  <header class="problem-card-header">
+    <h3 id="judge-containment-problem-383-title"><span lang="en">Ransom Note</span> · 赎金信</h3>
+    <a href="https://leetcode.com/problems/ransom-note/">LeetCode 383</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定字符串 ransomNote 和 magazine，尝试用 magazine 中的字符拼出 ransomNote。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>可以拼出返回 true，否则返回 false。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>magazine 的每个位置最多用一次，取用顺序自由，两串只含小写英文字母。</p>
+        <ul>
+          <li><code>1 ≤ ransomNote.length, magazine.length ≤ 10⁵</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>ransomNote = &#34;aba&#34;, magazine = &#34;baca&#34;</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>判断能否用杂志中的字符拼出赎金信，每个来源字符最多使用一次。</p>
+        <p class="problem-example">ransomNote = &#34;aa&#34;, magazine = &#34;aab&#34; → true。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">消耗可用字符频次，检查是否足以组成目标。</p>
+        <p>统计来源中各字母剩余数量，按目标顺序消耗。某个字母首次降到负数时，需求已超过库存。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>按需求逐个消耗已有字母</figcaption>
+  <svg viewBox="0 0 360 138" role="img" aria-labelledby="judge-containment-problem-383-diagram-title judge-containment-problem-383-diagram-desc">
+    <title id="judge-containment-problem-383-diagram-title">按需求逐个消耗已有字母</title>
+    <desc id="judge-containment-problem-383-diagram-desc">杂志里的两个 a 被逐个消费，库存从 2 降到 0；b 没有被使用。</desc>
+    <defs>
+      <marker id="judge-containment-problem-383-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge focus" x1="115.9" y1="37" x2="181.6" y2="55" marker-end="url(#judge-containment-problem-383-arrow)" />
+    <line class="algorithm-edge keep" x1="181.6" y1="37" x2="247.4" y2="55" marker-end="url(#judge-containment-problem-383-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">目标字符</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="85.5" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="115.9" y="22">a</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="151.2" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="181.6" y="22">a</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">a 的库存</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="85.5" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="115.9" y="70">2</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="151.2" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="181.6" y="70">1</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="217.0" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="247.4" y="70">0</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="118">b 的库存</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="85.5" y="104.0" width="60.8" height="28" rx="5" />
+      <text x="115.9" y="118">1</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="151.2" y="104.0" width="60.8" height="28" rx="5" />
+      <text x="181.6" y="118">1</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="217.0" y="104.0" width="60.8" height="28" rx="5" />
+      <text x="247.4" y="118">1</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">杂志里的两个 a 被逐个消费，库存从 2 降到 0；b 没有被使用。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">from collections import Counter
+
+def can_construct(ransom_note, magazine):
+    remaining = Counter(magazine)
+    for char in ransom_note:
+        remaining[char] -= 1
+        if remaining[char] &lt; 0:
+            return False
+    return True</code><code class="language-java" data-code-language="java">boolean canConstruct(String ransomNote, String magazine) {
+    int[] remaining = new int[26];
+    for (int i = 0; i &lt; magazine.length(); i++) remaining[magazine.charAt(i) - &#39;a&#39;]++;
+    for (int i = 0; i &lt; ransomNote.length(); i++) {
+        if (--remaining[ransomNote.charAt(i) - &#39;a&#39;] &lt; 0) return false;
+    }
+    return true;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>时间 O(n + m)，小写字母表固定，额外空间 O(1)。</p>
+</aside>
+
+</section>
+<section id="judge-containment-problem-392" class="problem-card" aria-labelledby="judge-containment-problem-392-title" data-problem-key="392">
+  <header class="problem-card-header">
+    <h3 id="judge-containment-problem-392-title"><span lang="en">Is Subsequence</span> · 判断子序列</h3>
+    <a href="https://leetcode.com/problems/is-subsequence/">LeetCode 392</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定字符串 s 和 t，判断删除 t 的部分字符后能否得到 s。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回 s 是否为 t 的子序列。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>字符相对顺序必须保留，所选下标不必连续。空串是任意字符串的子序列。</p>
+        <ul>
+          <li><code>0 ≤ s.length ≤ 100</code></li>
+          <li><code>0 ≤ t.length ≤ 10⁴</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>s = &#34;bd&#34;, t = &#34;abcde&#34;</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>判断 s 是否可以通过删除 t 的若干字符得到，保留未删除字符的相对顺序。</p>
+        <p class="problem-example">s = &#34;abc&#34;, t = &#34;ahbgdc&#34; → true。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">双指针依序匹配子序列字符。</p>
+        <p>从左到右扫描 t，每次都取能匹配下一个所需字符的最早位置。越早使用这个位置，给后续字符留下的选择越多。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>优先匹配最早可用的位置</figcaption>
+  <svg viewBox="0 0 360 90" role="img" aria-labelledby="judge-containment-problem-392-diagram-title judge-containment-problem-392-diagram-desc">
+    <title id="judge-containment-problem-392-diagram-title">优先匹配最早可用的位置</title>
+    <desc id="judge-containment-problem-392-diagram-desc">把子序列字符依次连到 t 中最靠左的可用位置。中间的 h、g、d 可以跳过。</desc>
+    <defs>
+      <marker id="judge-containment-problem-392-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge keep" x1="104.9" y1="37" x2="104.9" y2="55" marker-end="url(#judge-containment-problem-392-arrow)" />
+    <line class="algorithm-edge keep" x1="192.6" y1="37" x2="192.6" y2="55" marker-end="url(#judge-containment-problem-392-arrow)" />
+    <line class="algorithm-edge keep" x1="324.1" y1="37" x2="324.1" y2="55" marker-end="url(#judge-containment-problem-392-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">t</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="85.5" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="104.9" y="22">a</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="129.4" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="148.8" y="22">h</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="173.2" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="192.6" y="22">b</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="217.0" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="236.4" y="22">g</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="260.8" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="280.2" y="22">d</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="304.70000000000005" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="324.1" y="22">c</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">s</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="85.5" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="104.9" y="70">a</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="173.2" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="192.6" y="70">b</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="304.70000000000005" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="324.1" y="70">c</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">把子序列字符依次连到 t 中最靠左的可用位置。中间的 h、g、d 可以跳过。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def is_subsequence(s, t):
+    i = 0
+    for char in t:
+        if i == len(s):
+            break
+        if s[i] == char:
+            i += 1
+    return i == len(s)</code><code class="language-java" data-code-language="java">boolean isSubsequence(String s, String t) {
+    int matched = 0;
+    for (int i = 0; i &lt; t.length() &amp;&amp; matched &lt; s.length(); i++) {
+        if (s.charAt(matched) == t.charAt(i)) matched++;
+    }
+    return matched == s.length();
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>时间 O(|t|)，额外空间 O(1)。空模式可以直接判定为 true。</p>
+</aside>
+
+</section>
+<section id="judge-containment-problem-925" class="problem-card" aria-labelledby="judge-containment-problem-925-title" data-problem-key="925">
+  <header class="problem-card-header">
+    <h3 id="judge-containment-problem-925-title"><span lang="en">Long Pressed Name</span> · 长按键入</h3>
+    <a href="https://leetcode.com/problems/long-pressed-name/">LeetCode 925</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定本想输入的姓名 name 和实际输入 typed。按某个键时可能长按，使该次输入的字符连续多出现几次。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回 typed 能否只通过这种长按由 name 产生。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>每个原字符至少要被输入一次，连续重复只可能来自对应按键。不能插入无关字符或改变顺序。</p>
+        <ul>
+          <li><code>1 ≤ name.length, typed.length ≤ 1000</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>name = &#34;mila&#34;, typed = &#34;mmiillaaa&#34;</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>判断 typed 是否可能由 name 中的字符在输入时被长按而形成，每次长按只重复当前字符。</p>
+        <p class="problem-example">name = &#34;alex&#34;, typed = &#34;aaleex&#34; → true。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">逐段比较相同字符，输入中的每段长度至少达到姓名中的长度。</p>
+        <p>对 typed 逐字符检查。如果能匹配 name 的下一项就消费这一项，否则当前字符必须等于 typed 的前一个字符，才能解释成长按。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>一个多出来的字符必须延续已输入的字符</figcaption>
+  <svg viewBox="0 0 360 90" role="img" aria-labelledby="judge-containment-problem-925-diagram-title judge-containment-problem-925-diagram-desc">
+    <title id="judge-containment-problem-925-diagram-title">一个多出来的字符必须延续已输入的字符</title>
+    <desc id="judge-containment-problem-925-diagram-desc">同列相连的是正常输入；多出的 a 和 e 分别延续上一个字符，不推进 name 指针。</desc>
+    <defs>
+      <marker id="judge-containment-problem-925-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge keep" x1="104.9" y1="37" x2="104.9" y2="55" marker-end="url(#judge-containment-problem-925-arrow)" />
+    <line class="algorithm-edge keep" x1="192.6" y1="37" x2="192.6" y2="55" marker-end="url(#judge-containment-problem-925-arrow)" />
+    <line class="algorithm-edge keep" x1="236.4" y1="37" x2="236.4" y2="55" marker-end="url(#judge-containment-problem-925-arrow)" />
+    <line class="algorithm-edge keep" x1="324.1" y1="37" x2="324.1" y2="55" marker-end="url(#judge-containment-problem-925-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">键入</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="85.5" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="104.9" y="22">a</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="129.4" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="148.8" y="22">a</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="173.2" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="192.6" y="22">l</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="217.0" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="236.4" y="22">e</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="260.8" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="280.2" y="22">e</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="304.70000000000005" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="324.1" y="22">x</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">姓名</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="85.5" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="104.9" y="70">a</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="173.2" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="192.6" y="70">l</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="217.0" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="236.4" y="70">e</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="304.70000000000005" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="324.1" y="70">x</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">同列相连的是正常输入；多出的 a 和 e 分别延续上一个字符，不推进 name 指针。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def is_long_pressed_name(name, typed):
+    matched = 0
+    for i, char in enumerate(typed):
+        if matched &lt; len(name) and char == name[matched]:
+            matched += 1
+        elif i == 0 or char != typed[i - 1]:
+            return False
+    return matched == len(name)</code><code class="language-java" data-code-language="java">boolean isLongPressedName(String name, String typed) {
+    int matched = 0;
+    for (int i = 0; i &lt; typed.length(); i++) {
+        char current = typed.charAt(i);
+        if (matched &lt; name.length() &amp;&amp; current == name.charAt(matched)) {
+            matched++;
+        } else if (i == 0 || current != typed.charAt(i - 1)) {
+            return false;
+        }
+    }
+    return matched == name.length();
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>时间 O(|typed|)，额外空间 O(1)。扫描结束后还要确认 name 已完全匹配。</p>
+</aside>
+
+</section>
+<section id="judge-containment-problem-567" class="problem-card" aria-labelledby="judge-containment-problem-567-title" data-problem-key="567">
+  <header class="problem-card-header">
+    <h3 id="judge-containment-problem-567-title"><span lang="en">Permutation in String</span> · 字符串的排列</h3>
+    <a href="https://leetcode.com/problems/permutation-in-string/">LeetCode 567</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定小写字符串 s1 和 s2，找出 s2 中是否有一个连续片段可以通过重排得到 s1。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回是否包含 s1 的某个排列。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>窗口与 s1 长度相同，每种字符的计数也必须一样。</p>
+        <ul>
+          <li><code>1 ≤ s1.length, s2.length ≤ 10⁴</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>s1 = &#34;ab&#34;, s2 = &#34;ccbac&#34;</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>判断 s2 是否包含 s1 的某个排列作为连续子串。</p>
+        <p class="problem-example">s1 = &#34;ab&#34;, s2 = &#34;eidbaooo&#34; → true，窗口 &#34;ba&#34; 的频次相同。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">固定长度的滑动窗口内检查频次是否与模式相同。</p>
+        <p>每次右移窗口时添加一个字母并移除左端一个字母。窗口长度等于 s1 的长度时，频次数组相等即为命中。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>同样大小的窗口只比较频次</figcaption>
+  <svg viewBox="0 0 360 138" role="img" aria-labelledby="judge-containment-problem-567-diagram-title judge-containment-problem-567-diagram-desc">
+    <title id="judge-containment-problem-567-diagram-title">同样大小的窗口只比较频次</title>
+    <desc id="judge-containment-problem-567-diagram-desc">把长度为 2 的窗口滑到 ba。两个字母虽然顺序颠倒，但与模式 ab 的频次完全相同。</desc>
+    <defs>
+      <marker id="judge-containment-problem-567-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge keep" x1="236.4" y1="37" x2="236.4" y2="55" marker-end="url(#judge-containment-problem-567-arrow)" />
+    <line class="algorithm-edge keep" x1="280.2" y1="37" x2="280.2" y2="55" marker-end="url(#judge-containment-problem-567-arrow)" />
+    <line class="algorithm-edge focus" x1="236.4" y1="85" x2="280.2" y2="103" marker-end="url(#judge-containment-problem-567-arrow)" />
+    <line class="algorithm-edge focus" x1="280.2" y1="85" x2="236.4" y2="103" marker-end="url(#judge-containment-problem-567-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">源串</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="85.5" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="104.9" y="22">e</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="129.4" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="148.8" y="22">i</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="173.2" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="192.6" y="22">d</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="217.0" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="236.4" y="22">b</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="260.8" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="280.2" y="22">a</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="304.70000000000005" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="324.1" y="22">o</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">匹配窗口</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="217.0" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="236.4" y="70">b</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="260.8" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="280.2" y="70">a</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="118">模式字符</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="217.0" y="104.0" width="38.8" height="28" rx="5" />
+      <text x="236.4" y="118">a</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="260.8" y="104.0" width="38.8" height="28" rx="5" />
+      <text x="280.2" y="118">b</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">把长度为 2 的窗口滑到 ba。两个字母虽然顺序颠倒，但与模式 ab 的频次完全相同。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def check_inclusion(s1, s2):
+    size = len(s1)
+    if size &gt; len(s2):
+        return False
+    needed, have = [0] * 26, [0] * 26
+    for char in s1:
+        needed[ord(char) - ord(&#39;a&#39;)] += 1
+    for right, char in enumerate(s2):
+        have[ord(char) - ord(&#39;a&#39;)] += 1
+        if right &gt;= size:
+            have[ord(s2[right - size]) - ord(&#39;a&#39;)] -= 1
+        if right + 1 &gt;= size and have == needed:
+            return True
+    return False</code><code class="language-java" data-code-language="java">boolean checkInclusion(String s1, String s2) {
+    int size = s1.length();
+    if (size &gt; s2.length()) return false;
+    int[] needed = new int[26], have = new int[26];
+    for (int i = 0; i &lt; size; i++) needed[s1.charAt(i) - &#39;a&#39;]++;
+    for (int right = 0; right &lt; s2.length(); right++) {
+        have[s2.charAt(right) - &#39;a&#39;]++;
+        if (right &gt;= size) have[s2.charAt(right - size) - &#39;a&#39;]--;
+        if (right + 1 &gt;= size &amp;&amp; java.util.Arrays.equals(have, needed)) return true;
+    }
+    return false;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>时间 O(26 × |s2| + |s1|)，固定字母表下为线性时间，额外空间 O(1)。</p>
+</aside>
+
+</section>
+<section id="judge-containment-problem-79" class="problem-card" aria-labelledby="judge-containment-problem-79-title" data-problem-key="79">
+  <header class="problem-card-header">
+    <h3 id="judge-containment-problem-79-title"><span lang="en">Word Search</span> · 单词搜索</h3>
+    <a href="https://leetcode.com/problems/word-search/">LeetCode 79</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定由字母组成的二维 board 和字符串 word，尝试按 word 的字母顺序在棋盘中走出一条路径。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回是否存在这样的路径。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>相邻位置仅指上下左右，每个格子在同一条路径里最多使用一次。大小写要匹配。</p>
+        <ul>
+          <li><code>m == board.length</code></li>
+          <li><code>n = board[i].length</code></li>
+          <li><code>1 ≤ m, n ≤ 6</code></li>
+          <li><code>1 ≤ word.length ≤ 15</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>board = [[&#34;A&#34;,&#34;C&#34;],[&#34;B&#34;,&#34;D&#34;]], word = &#34;ABD&#34;</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>网格相邻单元沿路径匹配单词，单条路径内不能重复用格子。</p>
         <p class="problem-example">网格的两行分别为 AB 和 CD，可以沿右、下找到 ABD。</p>
         <p class="problem-callout">网格资源与布尔短路</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="bt-player" data-demo="79" data-problem-part="demo">
+<figcaption>右 → 下 → 左 → 上 · # 表示当前路径已占用</figcaption>
+<div class="bt-controls">
+<button aria-pressed="false" data-play="" type="button">播放</button>
+<button aria-label="上一步" data-prev="" type="button">← <span>上一步</span></button>
+<button aria-label="下一步" data-next="" type="button"><span>下一步</span> →</button>
+<label>模式 <select aria-label="演示选项"><option value="0">默认</option></select></label>
+</div>
+<div class="bt-timeline">
+<input aria-label="演示进度" min="0" type="range" value="0"/>
+<output aria-live="off" class="bt-readout"></output>
+</div>
+<div class="bt-event"><span class="bt-stage"></span><span aria-live="polite" class="bt-status"></span></div>
+<div class="bt-input"></div>
+<div aria-label="可横向滚动的决策树" class="bt-tree" tabindex="0"></div>
+<dl class="bt-state">
+<div><dt>当前路径</dt><dd data-path=""></dd></div>
+<div><dt data-resource-label="">可用资源</dt><dd data-resource=""></dd></div>
+<div><dt data-result-label="">已收集</dt><dd data-results=""></dd></div>
+</dl>
+<details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code" data-code-pair="" data-problem-part="core-code"><code class="language-python" data-code-language="python"><span data-line="scan skip">检查坐标、占用状态和字符是否匹配</span><span data-line="use">board[r][c] = '#'  # use resource</span><span data-line="complete">到达最后一个字符，或某个邻居成功</span><span data-line="free">board[r][c] = saved  # free resource</span><span data-line="free done">return found</span></code><code class="language-java" data-code-language="java"><span data-line="scan skip">// 检查坐标、占用状态和字符是否匹配</span><span data-line="use">board[r][c] = '#';</span><span data-line="complete">boolean found = i + 1 == word.length(); // 也可由邻居返回 true</span><span data-line="free">board[r][c] = saved;</span><span data-line="free done">return found;</span></code></pre></details>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">def exist(board, word):
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">def exist(board, word):
     if not word:
         return True
     if not board or not board[0]:
@@ -490,11 +2509,11 @@ def is_cousins(root, x, y):
     def dfs(r, c, i):
         if not (0 &lt;= r &lt; rows and 0 &lt;= c &lt; cols):
             return False
-        if board[r][c] == &#34;#&#34; or board[r][c] != word[i]:
+        if board[r][c] == "#" or board[r][c] != word[i]:
             return False
 
         saved = board[r][c]
-        board[r][c] = &#34;#&#34;  # use resource
+        board[r][c] = "#"  # use resource
         found = isComplete(i) or any(
             dfs(r + dr, c + dc, i + 1) for dr, dc in directions
         )
@@ -519,10 +2538,10 @@ boolean exist(char[][] board, String word) {
 
 private boolean dfs(char[][] board, String word, int r, int c, int i) {
     if (r &lt; 0 || r &gt;= board.length || c &lt; 0 || c &gt;= board[0].length) return false;
-    if (board[r][c] == &#39;#&#39; || board[r][c] != word.charAt(i)) return false;
+    if (board[r][c] == '#' || board[r][c] != word.charAt(i)) return false;
 
     char saved = board[r][c];
-    board[r][c] = &#39;#&#39;;
+    board[r][c] = '#';
     boolean found = i + 1 == word.length();
     for (int[] d : DIRECTIONS) {
         if (found) break;
@@ -532,12 +2551,183 @@ private boolean dfs(char[][] board, String word, int r, int c, int i) {
     return found;
 }</code></pre>
         </details>
-        <p><a href="dfs-backtracking.html#problem-79">查看完整题卡</a></p>
-      </details>
-      <p><a href="https://leetcode.com/problems/subtree-of-another-tree/">572 · 另一棵树的子树</a>。枚举候选子树根，再验证两棵树的完整结构与节点值。</p>
+
+</section>
+<section id="judge-containment-problem-572" class="problem-card" aria-labelledby="judge-containment-problem-572-title" data-problem-key="572">
+  <header class="problem-card-header">
+    <h3 id="judge-containment-problem-572-title"><span lang="en">Subtree of Another Tree</span> · 另一棵树的子树</h3>
+    <a href="https://leetcode.com/problems/subtree-of-another-tree/">LeetCode 572</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定二叉树 root 和 subRoot，判断 root 内是否有一棵与 subRoot 完全一样的子树。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>找到相同子树返回 true，否则返回 false。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>候选子树要包含某个节点和它的全部后代，树的结构和各对应位置的值都必须相同。</p>
+        <ul>
+          <li><code>1 ≤ root 的节点数 ≤ 2000</code></li>
+          <li><code>1 ≤ subRoot 的节点数 ≤ 1000</code></li>
+          <li><code>-10⁴ ≤ root.val ≤ 10⁴</code></li>
+          <li><code>-10⁴ ≤ subRoot.val ≤ 10⁴</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>root = [4,2,6,1,3], subRoot = [2,1,3]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>判断 root 中是否存在一棵与 subRoot 的结构和值完全相同的子树。</p>
+        <p class="problem-example">root 的层序数组为 [3, 4, 5, 1, 2]，subRoot 为 [4, 1, 2] → true。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">枚举候选子树根，再验证两棵树的完整结构与节点值。</p>
+        <p>逐节点尝试匹配根。节点值相同只是开始，左右对应子树必须分别完全相等，连空孩子的位置也要一致。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>找到候选根后递归或逐对比较整个结构</figcaption>
+  <svg viewBox="0 0 360 157" role="img" aria-labelledby="judge-containment-problem-572-diagram-title judge-containment-problem-572-diagram-desc">
+    <title id="judge-containment-problem-572-diagram-title">找到候选根后递归或逐对比较整个结构</title>
+    <desc id="judge-containment-problem-572-diagram-desc">主树中值为 4 的节点是候选。继续核对左右孩子：1 对 1、2 对 2，并保证空孩子的位置一致。</desc>
+    <defs>
+      <marker id="judge-containment-problem-572-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge plain" x1="80.2" y1="40.6" x2="72.2" y2="58.5" />
+    <line class="algorithm-edge plain" x1="99.9" y1="36.1" x2="131.4" y2="63.2" />
+    <line class="algorithm-edge plain" x1="55.3" y1="89.0" x2="37.2" y2="115.2" />
+    <line class="algorithm-edge plain" x1="75.8" y1="88.2" x2="98.6" y2="116.1" />
+    <line class="algorithm-edge plain" x1="257.0" y1="88.7" x2="237.6" y2="115.4" />
+    <line class="algorithm-edge plain" x1="277.9" y1="88.0" x2="301.5" y2="116.2" />
+    <line class="algorithm-edge keep" x1="82.0" y1="75.0" x2="249.0" y2="75.0" />
+    <g class="algorithm-node plain">
+      <circle cx="87" cy="25" r="16.0" />
+      <text x="87" y="25">3</text>
+    </g>
+    <g class="algorithm-node focus">
+      <circle cx="65" cy="75" r="16.0" />
+      <text x="65" y="75">4</text>
+    </g>
+    <g class="algorithm-node plain">
+      <circle cx="145" cy="75" r="16.0" />
+      <text x="145" y="75">5</text>
+    </g>
+    <g class="algorithm-node keep">
+      <circle cx="27" cy="130" r="16.0" />
+      <text x="27" y="130">1</text>
+    </g>
+    <g class="algorithm-node keep">
+      <circle cx="110" cy="130" r="16.0" />
+      <text x="110" y="130">2</text>
+    </g>
+    <g class="algorithm-node focus">
+      <circle cx="267" cy="75" r="16.0" />
+      <text x="267" y="75">4</text>
+    </g>
+    <g class="algorithm-node keep">
+      <circle cx="227" cy="130" r="16.0" />
+      <text x="227" y="130">1</text>
+    </g>
+    <g class="algorithm-node keep">
+      <circle cx="313" cy="130" r="16.0" />
+      <text x="313" y="130">2</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="87" y="5">主树</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="267" y="25">待匹配子树</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">主树中值为 4 的节点是候选。继续核对左右孩子：1 对 1、2 对 2，并保证空孩子的位置一致。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def is_subtree(root, sub_root):
+    if sub_root is None:
+        return True
+
+    def same(first, second):
+        pairs = [(first, second)]
+        while pairs:
+            left, right = pairs.pop()
+            if left is None or right is None:
+                if left is not right:
+                    return False
+            else:
+                if left.val != right.val:
+                    return False
+                pairs.append((left.left, right.left))
+                pairs.append((left.right, right.right))
+        return True
+
+    stack = [root] if root else []
+    while stack:
+        node = stack.pop()
+        if same(node, sub_root):
+            return True
+        if node.right:
+            stack.append(node.right)
+        if node.left:
+            stack.append(node.left)
+    return False</code><code class="language-java" data-code-language="java">boolean isSubtree(TreeNode root, TreeNode subRoot) {
+    if (subRoot == null) return true;
+    java.util.ArrayDeque&lt;TreeNode&gt; stack = new java.util.ArrayDeque&lt;&gt;();
+    if (root != null) stack.push(root);
+    while (!stack.isEmpty()) {
+        TreeNode node = stack.pop();
+        if (same(node, subRoot)) return true;
+        if (node.right != null) stack.push(node.right);
+        if (node.left != null) stack.push(node.left);
+    }
+    return false;
+}
+
+private boolean same(TreeNode first, TreeNode second) {
+    java.util.ArrayDeque&lt;TreeNode[]&gt; stack = new java.util.ArrayDeque&lt;&gt;();
+    stack.push(new TreeNode[] {first, second});
+    while (!stack.isEmpty()) {
+        TreeNode[] pair = stack.pop();
+        TreeNode left = pair[0], right = pair[1];
+        if (left == null || right == null) {
+            if (left != right) return false;
+        } else {
+            if (left.val != right.val) return false;
+            stack.push(new TreeNode[] {left.left, right.left});
+            stack.push(new TreeNode[] {left.right, right.right});
+        }
+    }
+    return true;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>最坏时间 O(nm)，显式栈额外空间 O(h)，其中 n、m 为两树节点数，h 为主树高度。</p>
+</aside>
+
+</section>
 </section>
 <footer class="source"><a href="../markdown/problem_type/judge.md">题型原笔记</a></footer>
 
+        <section id="judge-containment-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="judge-containment-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="judge-containment-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/ransom-note/" data-challenge-url>383. <span lang="en">Ransom Note</span> · 赎金信</a></li>
+            <li><a href="https://leetcode.com/problems/is-subsequence/" data-challenge-url>392. <span lang="en">Is Subsequence</span> · 判断子序列</a></li>
+            <li><a href="https://leetcode.com/problems/long-pressed-name/" data-challenge-url>925. <span lang="en">Long Pressed Name</span> · 长按键入</a></li>
+            <li><a href="https://leetcode.com/problems/permutation-in-string/" data-challenge-url>567. <span lang="en">Permutation in String</span> · 字符串的排列</a></li>
+            <li><a href="https://leetcode.com/problems/word-search/" data-challenge-url>79. <span lang="en">Word Search</span> · 单词搜索</a></li>
+            <li><a href="https://leetcode.com/problems/subtree-of-another-tree/" data-challenge-url>572. <span lang="en">Subtree of Another Tree</span> · 另一棵树的子树</a></li>
+          </ul>
+        </section>
       </article>
       <article id="judge-three-way" data-lesson>
         <header class="chapter">
@@ -546,15 +2736,46 @@ private boolean dfs(char[][] board, String word, int r, int c, int i) {
           <p>用状态记录已从各输入取走多少元素。</p>
         </header>
         <section class="lesson-section" id="judge-three-way-1" data-toc>
-  <h2>例题</h2>
-      <details class="problem-card" id="judge-three-way-problem-97">
-        <summary>97 · 交错串 <span lang="en">Interleaving String</span></summary>
+  <h2><span class="heading-number">1</span> 例题</h2>
+<section id="judge-three-way-problem-97" class="problem-card" aria-labelledby="judge-three-way-problem-97-title" data-problem-key="97">
+  <header class="problem-card-header">
+    <h3 id="judge-three-way-problem-97-title"><span lang="en">Interleaving String</span> · 交错串</h3>
+    <a href="https://leetcode.com/problems/interleaving-string/">LeetCode 97</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定 s1、s2、s3。可以交替从 s1 和 s2 的未读部分取字符，要求各自在原串中的相对顺序保持不变。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回能否用完 s1 和 s2 的全部字符并拼成 s3。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>三个字符串都可能为空，只含小写英文字母。s3 的长度必须等于另外两串长度之和。</p>
+        <ul>
+          <li><code>0 ≤ s1.length, s2.length ≤ 100</code></li>
+          <li><code>0 ≤ s3.length ≤ 200</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>s1 = &#34;ab&#34;, s2 = &#34;xy&#34;, s3 = &#34;axby&#34;</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>检查目标前缀能否由两个输入的前缀交错构成，各输入的内部相对顺序保持不变。</p>
         <p class="problem-example">示例输入 a = &#39;ac&#39;, b = &#39;bd&#39;, target = &#39;abcd&#39;，输出 True。</p>
         <p class="problem-callout">dp[i][j] 表示两源串的前 i、前 j 个字符能否交错成目标串的前 i+j 个字符。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="problem-visual" data-grid-demo="97" data-problem-part="demo">
+<figcaption>状态依赖图</figcaption>
+<ol class="dp-example-steps">
+<li><small>已拼 a、b</small><strong>dp[1][1] 为真</strong></li>
+<li><small>接上源串 1 的 c</small><strong>dp[2][1] 为真</strong></li>
+<li><small>接上源串 2 的 d</small><strong>dp[2][2] 为真</strong></li>
+</ol>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">def is_interleave(a, b, target):
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">def is_interleave(a, b, target):
     m, n = len(a), len(b)
     if m + n != len(target):
         return False
@@ -585,11 +2806,21 @@ private boolean dfs(char[][] board, String word, int r, int c, int i) {
     return dp[m][n];
 }</code></pre>
         </details>
-        <p><a href="recursive.html#method-problem-97">查看完整题卡</a></p>
-      </details>
+
+</section>
 </section>
 <footer class="source"><a href="../markdown/problem_type/judge.md">题型原笔记</a></footer>
 
+        <section id="judge-three-way-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="judge-three-way-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="judge-three-way-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/interleaving-string/" data-challenge-url>97. <span lang="en">Interleaving String</span> · 交错串</a></li>
+          </ul>
+        </section>
       </article>
       <article id="judge-plan" data-lesson>
         <header class="chapter">
@@ -598,15 +2829,46 @@ private boolean dfs(char[][] board, String word, int r, int c, int i) {
           <p>执行到每一步都必须满足约束。扫描事件时，记录当前占用或已访问的位置。</p>
         </header>
         <section class="lesson-section" id="judge-plan-1" data-toc>
-  <h2>约束检查</h2>
-<p>本类题检查给定计划执行过程中是否越界或重复。</p>      <details class="problem-card" id="judge-plan-problem-1094">
-        <summary>1094 · 拼车 <span lang="en">Car Pooling</span></summary>
+  <h2><span class="heading-number">1</span> 约束检查</h2>
+  <p>本类题检查给定计划执行过程中是否越界或重复。</p>
+<section id="judge-plan-problem-1094" class="problem-card" aria-labelledby="judge-plan-problem-1094-title" data-problem-key="1094">
+  <header class="problem-card-header">
+    <h3 id="judge-plan-problem-1094-title"><span lang="en">Car Pooling</span> · 拼车</h3>
+    <a href="https://leetcode.com/problems/car-pooling/">LeetCode 1094</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定载客上限 capacity 和行程 trips，其中 [p,from,to] 表示到 from 接 p 人、在 to 放下。车只按位置递增方向行驶。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回是否可以完成所有行程且从不超载。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>同一地点先下客再接客。各行程的起点早于终点。</p>
+        <ul>
+          <li><code>1 ≤ trips.length ≤ 1000</code></li>
+          <li><code>trips[i].length == 3</code></li>
+          <li><code>1 ≤ numPassengers[i] ≤ 100</code></li>
+          <li><code>0 ≤ from[i] &lt; to[i] ≤ 1000</code></li>
+          <li><code>1 ≤ capacity ≤ 10⁵</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>trips = [[2,1,4],[3,4,6]], capacity = 3</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>按上下车位置更新载客量，检查每个路段是否超出容量。</p>
         <p class="problem-example">两名乘客从 1 坐到 5，另三名从 3 坐到 7，容量 4 无法满足。</p>
         <p class="problem-callout">堆存 (下车点, 人数)。来到上车点，先释放所有已结束的行程，再把这一组加进去。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="pq-demo" data-pq-demo="carpool" data-problem-part="demo">
+<figcaption>车辆容量 · 一整组人先下车，车座再接下一组</figcaption>
+<noscript><p>同站下车的人先离开。车内人数是当前活动区间的权重之和。</p></noscript>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">from heapq import heappop, heappush
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">from heapq import heappop, heappush
 
 def car_pooling(trips, capacity):
     dropoffs, onboard = [], 0
@@ -635,12 +2897,133 @@ def car_pooling(trips, capacity):
     return true;
 }</code></pre>
         </details>
-        <p><a href="ds.html#heap-problem-1094">查看完整题卡</a></p>
-      </details>
-      <p><a href="https://leetcode.com/problems/path-crossing/">1496 · 判断路径是否相交</a>。从原点执行移动，将每个坐标记入集合并检测重访。</p>
+
+</section>
+<section id="judge-plan-problem-1496" class="problem-card" aria-labelledby="judge-plan-problem-1496-title" data-problem-key="1496">
+  <header class="problem-card-header">
+    <h3 id="judge-plan-problem-1496-title"><span lang="en">Path Crossing</span> · 判断路径是否相交</h3>
+    <a href="https://leetcode.com/problems/path-crossing/">LeetCode 1496</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>从二维坐标 (0,0) 出发，按字符串 path 依次向北、南、东、西走一格，分别记作 N、S、E、W。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>若某个坐标被第二次访问则返回 true，否则返回 false。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>起点也算已访问。每个字符只移动一格。</p>
+        <ul>
+          <li><code>1 ≤ path.length ≤ 10⁴</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>path = &#34;NESW&#34;</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>从原点按上下左右的单位步移动，判断是否有坐标被访问不止一次。</p>
+        <p class="problem-example">path = &#34;NESWW&#34; → true，第四步返回原点。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">从原点执行移动，将每个坐标记入集合并检测重访。</p>
+        <p>把起点先登记。每次移动后检查新坐标是否已在集合中，这样也能发现路径回到起点。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>先登记原点，逐步识别第一次重访</figcaption>
+  <svg viewBox="0 0 360 171" role="img" aria-labelledby="judge-plan-problem-1496-diagram-title judge-plan-problem-1496-diagram-desc">
+    <title id="judge-plan-problem-1496-diagram-title">先登记原点，逐步识别第一次重访</title>
+    <desc id="judge-plan-problem-1496-diagram-desc">沿 N、E、S、W 移动，第四步回到一开始就登记的原点，判定路径相交。</desc>
+    <defs>
+      <marker id="judge-plan-problem-1496-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge focus" x1="85.0" y1="110.0" x2="85.0" y2="54.0" marker-end="url(#judge-plan-problem-1496-arrow)" />
+    <line class="algorithm-edge focus" x1="106.5" y1="38.0" x2="235.5" y2="38.0" marker-end="url(#judge-plan-problem-1496-arrow)" />
+    <line class="algorithm-edge focus" x1="258.0" y1="53.0" x2="258.0" y2="109.0" marker-end="url(#judge-plan-problem-1496-arrow)" />
+    <line class="algorithm-edge keep" x1="236.5" y1="125.0" x2="107.5" y2="125.0" marker-end="url(#judge-plan-problem-1496-arrow)" />
+    <g class="algorithm-node keep">
+      <rect x="64.5" y="111.0" width="41" height="28" rx="5" />
+      <text x="85" y="125">0,0</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="64.5" y="24.0" width="41" height="28" rx="5" />
+      <text x="85" y="38">0,1</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="237.5" y="24.0" width="41" height="28" rx="5" />
+      <text x="258" y="38">1,1</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="237.5" y="111.0" width="41" height="28" rx="5" />
+      <text x="258" y="125">1,0</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="64" y="85">N</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="170" y="24">E</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="282" y="85">S</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="170" y="145">W</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">沿 N、E、S、W 移动，第四步回到一开始就登记的原点，判定路径相交。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def is_path_crossing(path):
+    step = {&#39;N&#39;: (0, 1), &#39;S&#39;: (0, -1), &#39;E&#39;: (1, 0), &#39;W&#39;: (-1, 0)}
+    x = y = 0
+    seen = {(x, y)}
+    for direction in path:
+        dx, dy = step[direction]
+        x, y = x + dx, y + dy
+        if (x, y) in seen:
+            return True
+        seen.add((x, y))
+    return False</code><code class="language-java" data-code-language="java">boolean isPathCrossing(String path) {
+    java.util.Set&lt;Long&gt; seen = new java.util.HashSet&lt;&gt;();
+    int x = 0, y = 0;
+    seen.add(0L);
+    for (int i = 0; i &lt; path.length(); i++) {
+        switch (path.charAt(i)) {
+            case &#39;N&#39;: y++; break;
+            case &#39;S&#39;: y--; break;
+            case &#39;E&#39;: x++; break;
+            case &#39;W&#39;: x--; break;
+        }
+        long point = ((long) x &lt;&lt; 32) | (y &amp; 0xffffffffL);
+        if (!seen.add(point)) return true;
+    }
+    return false;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>平均时间 O(n)，额外空间 O(n)。集合的键需要同时编码横、纵坐标。</p>
+</aside>
+
+</section>
 </section>
 <footer class="source"><a href="../markdown/problem_type/judge.md">题型原笔记</a></footer>
 
+        <section id="judge-plan-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="judge-plan-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="judge-plan-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/car-pooling/" data-challenge-url>1094. <span lang="en">Car Pooling</span> · 拼车</a></li>
+            <li><a href="https://leetcode.com/problems/path-crossing/" data-challenge-url>1496. <span lang="en">Path Crossing</span> · 判断路径是否相交</a></li>
+          </ul>
+        </section>
       </article>
       <article id="judge-search" data-lesson>
         <header class="chapter">
@@ -649,12 +3032,305 @@ def car_pooling(trips, capacity):
           <p>以找到目标为停止条件。矩阵的全局排序与逐行逐列排序对应不同的搜索方法。</p>
         </header>
         <section class="lesson-section" id="judge-search-1" data-toc>
-  <h2>有序输入</h2>
-<p>先写下可用于排除搜索区域的排序条件。</p>      <p><a href="https://leetcode.com/problems/search-a-2d-matrix/">74 · 搜索二维矩阵</a>。各行有序且下一行从更大的值开始，因此可把矩阵视为一维有序数组。</p>
-      <p><a href="https://leetcode.com/problems/search-in-rotated-sorted-array-ii/">81 · 搜索旋转排序数组 II</a>。旋转数组允许相同元素，端点与中点相等时有时只能逐步缩小区间。</p>
+  <h2><span class="heading-number">1</span> 有序输入</h2>
+  <p>先写下可用于排除搜索区域的排序条件。</p>
+<section id="judge-search-problem-74" class="problem-card" aria-labelledby="judge-search-problem-74-title" data-problem-key="74">
+  <header class="problem-card-header">
+    <h3 id="judge-search-problem-74-title"><span lang="en">Search a 2D Matrix</span> · 搜索二维矩阵</h3>
+    <a href="https://leetcode.com/problems/search-a-2d-matrix/">LeetCode 74</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定矩阵 matrix，每行按非递减排列，且下一行的首项严格大于上一行末项。判断目标 target 是否出现。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回布尔值。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>矩阵至少一行一列。要求 O(log(mn)) 时间。</p>
+        <ul>
+          <li><code>m == matrix.length</code></li>
+          <li><code>n == matrix[i].length</code></li>
+          <li><code>1 ≤ m, n ≤ 100</code></li>
+          <li><code>-10⁴ ≤ matrix[i][j], target ≤ 10⁴</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>matrix = [[1,3,5],[9,12,15]], target = 12</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>判断一个整数是否在给定矩阵中。每行升序，且下一行首元素大于上一行末元素。</p>
+        <p class="problem-example">matrix = [[1, 3, 5], [7, 9, 11]], target = 9 → true。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">各行有序且下一行从更大的值开始，因此可把矩阵视为一维有序数组。</p>
+        <p>按行展开后的序列整体有序。通过整除与取余将一维中点换算回行列位置，无需真的展开矩阵。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>用一维下标访问有序矩阵</figcaption>
+  <svg viewBox="0 0 360 114" role="img" aria-labelledby="judge-search-problem-74-diagram-title judge-search-problem-74-diagram-desc">
+    <title id="judge-search-problem-74-diagram-title">用一维下标访问有序矩阵</title>
+    <desc id="judge-search-problem-74-diagram-desc">用下标 3 整除和取余 3，定位 (1,0)；7 比 9 小，继续向右。下标 4 对应 (1,1)。</desc>
+    <defs>
+      <marker id="judge-search-problem-74-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge focus" x1="173.0" y1="54.5" x2="187.0" y2="54.5" marker-end="url(#judge-search-problem-74-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="93.0" y="14">中点索引 3</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="42.0" y="21.0" width="32" height="32" rx="5" />
+      <text x="58.0" y="37">1</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="77.0" y="21.0" width="32" height="32" rx="5" />
+      <text x="93.0" y="37">3</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="112.0" y="21.0" width="32" height="32" rx="5" />
+      <text x="128.0" y="37">5</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="42.0" y="56.0" width="32" height="32" rx="5" />
+      <text x="58.0" y="72">7</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="77.0" y="56.0" width="32" height="32" rx="5" />
+      <text x="93.0" y="72">9</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="112.0" y="56.0" width="32" height="32" rx="5" />
+      <text x="128.0" y="72">11</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="267.0" y="14">命中索引 4</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="216.0" y="21.0" width="32" height="32" rx="5" />
+      <text x="232.0" y="37">1</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="251.0" y="21.0" width="32" height="32" rx="5" />
+      <text x="267.0" y="37">3</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="286.0" y="21.0" width="32" height="32" rx="5" />
+      <text x="302.0" y="37">5</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="216.0" y="56.0" width="32" height="32" rx="5" />
+      <text x="232.0" y="72">7</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="251.0" y="56.0" width="32" height="32" rx="5" />
+      <text x="267.0" y="72">9</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="286.0" y="56.0" width="32" height="32" rx="5" />
+      <text x="302.0" y="72">11</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">用下标 3 整除和取余 3，定位 (1,0)；7 比 9 小，继续向右。下标 4 对应 (1,1)。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def search_matrix(matrix, target):
+    cols = len(matrix[0])
+    lo, hi = 0, len(matrix) * cols
+    while lo &lt; hi:
+        mid = (lo + hi) // 2
+        row, col = divmod(mid, cols)
+        value = matrix[row][col]
+        if value == target:
+            return True
+        if value &lt; target:
+            lo = mid + 1
+        else:
+            hi = mid
+    return False</code><code class="language-java" data-code-language="java">boolean searchMatrix(int[][] matrix, int target) {
+    int cols = matrix[0].length;
+    int lo = 0, hi = matrix.length * cols;
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        int value = matrix[mid / cols][mid % cols];
+        if (value == target) return true;
+        if (value &lt; target) lo = mid + 1;
+        else hi = mid;
+    }
+    return false;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>在 m 行 n 列上耗时 O(log(mn))，额外空间 O(1)。若只保证各行各列分别有序，需要其他搜索策略。</p>
+</aside>
+
+</section>
+<section id="judge-search-problem-81" class="problem-card" aria-labelledby="judge-search-problem-81-title" data-problem-key="81">
+  <header class="problem-card-header">
+    <h3 id="judge-search-problem-81-title"><span lang="en">Search in Rotated Sorted Array II</span> · 搜索旋转排序数组 II</h3>
+    <a href="https://leetcode.com/problems/search-in-rotated-sorted-array-ii/">LeetCode 81</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定非递减数组旋转后的结果 nums 和 target，判断是否包含目标。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>找到返回 true，否则返回 false。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>可能有重复值，数组也可能保持原顺序。重复值会使判断有序半边变得不明确。</p>
+        <ul>
+          <li><code>1 ≤ nums.length ≤ 5000</code></li>
+          <li><code>-10⁴ ≤ nums[i] ≤ 10⁴</code></li>
+          <li><code>-10⁴ ≤ target ≤ 10⁴</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums = [2,2,4,0,1,2], target = 0</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>判断目标是否出现在由非递减数组旋转而成的数组中，输入可能含重复值。</p>
+        <p class="problem-example">nums = [2, 5, 6, 0, 0, 1, 2], target = 0 → true。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">旋转数组允许相同元素，端点与中点相等时有时只能逐步缩小区间。</p>
+        <p>若左端、中点、右端都等于同一个非目标值，两端都可以安全跳过。其余情况可像普通旋转数组一样判断哪一半有序。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>重复端点使有序半区暂时不可辨认</figcaption>
+  <svg viewBox="0 0 360 138" role="img" aria-labelledby="judge-search-problem-81-diagram-title judge-search-problem-81-diagram-desc">
+    <title id="judge-search-problem-81-diagram-title">重复端点使有序半区暂时不可辨认</title>
+    <desc id="judge-search-problem-81-diagram-desc">第一次比较时左右端点与中点同为 1，无法区分哪半边有序。先跳过两端，再在剩下的区间找 0。</desc>
+    <defs>
+      <marker id="judge-search-problem-81-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge focus" x1="214.5" y1="37" x2="214.5" y2="55" marker-end="url(#judge-search-problem-81-arrow)" />
+    <line class="algorithm-edge keep" x1="161.9" y1="85" x2="161.9" y2="103" marker-end="url(#judge-search-problem-81-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">原数组</text>
+    </g>
+    <g class="algorithm-node reject">
+      <rect x="85.5" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="109.3" y="22">1</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="138.1" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="161.9" y="22">0</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="190.7" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="214.5" y="22">1</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="243.3" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="267.1" y="22">1</text>
+    </g>
+    <g class="algorithm-node reject">
+      <rect x="295.9" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="319.7" y="22">1</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">跳过两端</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="85.5" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="109.3" y="70">1</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="138.1" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="161.9" y="70">0</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="190.7" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="214.5" y="70">1</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="243.3" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="267.1" y="70">1</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="295.9" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="319.7" y="70">1</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="118">命中</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="138.1" y="104.0" width="47.6" height="28" rx="5" />
+      <text x="161.9" y="118">0</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">第一次比较时左右端点与中点同为 1，无法区分哪半边有序。先跳过两端，再在剩下的区间找 0。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def search_rotated_with_duplicates(nums, target):
+    lo, hi = 0, len(nums) - 1
+    while lo &lt;= hi:
+        mid = (lo + hi) // 2
+        if nums[mid] == target:
+            return True
+        if nums[lo] == nums[mid] == nums[hi]:
+            lo += 1
+            hi -= 1
+        elif nums[lo] &lt;= nums[mid]:
+            if nums[lo] &lt;= target &lt; nums[mid]:
+                hi = mid - 1
+            else:
+                lo = mid + 1
+        elif nums[mid] &lt; target &lt;= nums[hi]:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return False</code><code class="language-java" data-code-language="java">boolean search(int[] nums, int target) {
+    int lo = 0, hi = nums.length - 1;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (nums[mid] == target) return true;
+        if (nums[lo] == nums[mid] &amp;&amp; nums[mid] == nums[hi]) {
+            lo++;
+            hi--;
+        } else if (nums[lo] &lt;= nums[mid]) {
+            if (nums[lo] &lt;= target &amp;&amp; target &lt; nums[mid]) hi = mid - 1;
+            else lo = mid + 1;
+        } else if (nums[mid] &lt; target &amp;&amp; target &lt;= nums[hi]) {
+            lo = mid + 1;
+        } else {
+            hi = mid - 1;
+        }
+    }
+    return false;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>最坏时间 O(n)，额外空间 O(1)。遇到大量相等元素时，无法保证每轮排除一半。</p>
+</aside>
+
+</section>
 </section>
 <footer class="source"><a href="../markdown/problem_type/judge.md">题型原笔记</a></footer>
 
+        <section id="judge-search-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="judge-search-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="judge-search-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/search-a-2d-matrix/" data-challenge-url>74. <span lang="en">Search a 2D Matrix</span> · 搜索二维矩阵</a></li>
+            <li><a href="https://leetcode.com/problems/search-in-rotated-sorted-array-ii/" data-challenge-url>81. <span lang="en">Search in Rotated Sorted Array II</span> · 搜索旋转排序数组 II</a></li>
+          </ul>
+        </section>
       </article>
       <article id="judge-solution" data-lesson>
         <header class="chapter">
@@ -663,8 +3339,9 @@ def car_pooling(trips, capacity):
           <p>输入给出约束，算法需要探索可达状态。先定义状态的含义、转移与终止条件，再选择搜索或动态规划。</p>
         </header>
         <section class="lesson-section" id="judge-solution-1" data-toc>
-  <h2>定义成功状态</h2>
-<p>路径题的成功状态可能是到达任意叶子或指定终点。划分题通常是恰好达到目标和。课程依赖则要检查所有节点是否都能被处理。</p></section>
+  <h2><span class="heading-number">1</span> 定义成功状态</h2>
+  <p>路径题的成功状态可能是到达任意叶子或指定终点。划分题通常是恰好达到目标和。课程依赖则要检查所有节点是否都能被处理。</p>
+</section>
 <footer class="source"><a href="../markdown/problem_type/judge.md">题型原笔记</a></footer>
 
       </article>
@@ -675,15 +3352,46 @@ def car_pooling(trips, capacity):
           <p>划分题记录哪些目标值可达。博弈题尝试把当前局面转移到对手必败的状态。</p>
         </header>
         <section class="lesson-section" id="judge-partition-game-1" data-toc>
-  <h2>例题</h2>
-      <details class="problem-card" id="judge-partition-game-problem-416">
-        <summary>416 · 等和划分 <span lang="en">Partition Equal Subset Sum</span></summary>
+  <h2><span class="heading-number">1</span> 例题</h2>
+<section id="judge-partition-game-problem-416" class="problem-card" aria-labelledby="judge-partition-game-problem-416-title" data-problem-key="416">
+  <header class="problem-card-header">
+    <h3 id="judge-partition-game-problem-416-title"><span lang="en">Partition Equal Subset Sum</span> · 等和划分</h3>
+    <a href="https://leetcode.com/problems/partition-equal-subset-sum/">LeetCode 416</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定正整数数组 nums，把所有元素分到两个子集中。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回能否让两组的和相等。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>每个输入位置恰分到一组。值重复时，各位置仍分别计入。</p>
+        <ul>
+          <li><code>1 ≤ nums.length ≤ 200</code></li>
+          <li><code>1 ≤ nums[i] ≤ 100</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums = [2,3,5]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true（[2,3] 与 [5]）</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>检查是否有一个子集的和恰好为总和的一半。</p>
         <p class="problem-example">示例输入 nums = [1, 2, 3, 4]，输出 True。</p>
         <p class="problem-callout">dp[total] 表示已处理数字中能否选出和为 total 的子集。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="problem-visual" data-grid-demo="416" data-problem-part="demo">
+<figcaption>状态依赖图</figcaption>
+<ol class="dp-example-steps">
+<li><small>目标</small><strong>总和 10 的一半是 5</strong></li>
+<li><small>选出一个子集</small><strong>1 + 4 = 5</strong></li>
+<li><small>剩余数字</small><strong>2 + 3 = 5</strong></li>
+</ol>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">def can_partition(nums):
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">def can_partition(nums):
     total = sum(nums)
     if total % 2:
         return False
@@ -704,16 +3412,46 @@ def car_pooling(trips, capacity):
     return dp[goal];
 }</code></pre>
         </details>
-        <p><a href="recursive.html#method-problem-416">查看完整题卡</a></p>
-      </details>
-      <details class="problem-card" id="judge-partition-game-problem-1025">
-        <summary>1025 · 除数博弈 <span lang="en">Divisor Game</span></summary>
+
+</section>
+<section id="judge-partition-game-problem-1025" class="problem-card" aria-labelledby="judge-partition-game-problem-1025-title" data-problem-key="1025">
+  <header class="problem-card-header">
+    <h3 id="judge-partition-game-problem-1025-title"><span lang="en">Divisor Game</span> · 除数博弈</h3>
+    <a href="https://leetcode.com/problems/divisor-game/">LeetCode 1025</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定正整数 n，Alice 和 Bob 轮流操作。当前玩家选择严格小于 n 且能整除 n 的正整数 x，将 n 改为 n − x。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>判断双方采用最优策略时，先手 Alice 能否获胜。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>没有合法选择的一方输，初始由 Alice 行动。</p>
+        <ul>
+          <li><code>1 ≤ n ≤ 1000</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>n = 4</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>检查是否有一步能让对手面对必败状态。</p>
         <p class="problem-example">示例输入 n = 3，输出 False。</p>
         <p class="problem-callout">dp[value] 表示轮到当前玩家、黑板上是 value 时能否获胜。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="problem-visual" data-problem-part="demo" data-standard-demo="divisors">
+<figcaption>状态依赖图</figcaption>
+<ol class="dp-example-steps">
+<li><small>值为 1</small><strong>无法移动，必败</strong></li>
+<li><small>值为 2</small><strong>减 1 送给对手，必胜</strong></li>
+<li><small>值为 3</small><strong>只能减 1，对手拿到 2</strong></li>
+</ol>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">def divisor_game(n):
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">def divisor_game(n):
     dp = [False] * (n + 1)
     for value in range(2, n + 1):
         dp[value] = any(
@@ -733,16 +3471,47 @@ def car_pooling(trips, capacity):
     return dp[n];
 }</code></pre>
         </details>
-        <p><a href="recursive.html#method-problem-1025">查看完整题卡</a></p>
-      </details>
-      <details class="problem-card" id="judge-partition-game-problem-55">
-        <summary>55 · 跳跃游戏 <span lang="en">Jump Game</span></summary>
+
+</section>
+<section id="judge-partition-game-problem-55" class="problem-card" aria-labelledby="judge-partition-game-problem-55-title" data-problem-key="55">
+  <header class="problem-card-header">
+    <h3 id="judge-partition-game-problem-55-title"><span lang="en">Jump Game</span> · 跳跃游戏</h3>
+    <a href="https://leetcode.com/problems/jump-game/">LeetCode 55</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定数组 nums，从下标 0 出发。nums[i] 表示站在 i 时能向右跳的最大距离。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回是否能到达最后一个下标。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>数组非空、元素非负。每次可选择上限以内的步长。</p>
+        <ul>
+          <li><code>1 ≤ nums.length ≤ 10⁴</code></li>
+          <li><code>0 ≤ nums[i] ≤ 10⁵</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums = [1,0,2]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>false</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>维护当前能到达的最远下标，检查能否覆盖终点。</p>
         <p class="problem-example">示例输入 nums = [2, 3, 0, 1, 4]，输出 True。</p>
         <p class="problem-callout">farthest 是已经扫描的可达位置所能覆盖的最远下标。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="problem-visual" data-grid-demo="55" data-problem-part="demo">
+<figcaption>状态依赖图</figcaption>
+<ol class="dp-example-steps">
+<li><small>扫过起点</small><strong>最远到 2</strong></li>
+<li><small>扫到下标 1</small><strong>最远从 2 推到 4</strong></li>
+<li><small>检查终点</small><strong>下标 4 已覆盖</strong></li>
+</ol>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">def can_jump(nums):
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">def can_jump(nums):
     if not nums:
         return False
     farthest = 0
@@ -760,11 +3529,23 @@ def car_pooling(trips, capacity):
     return true;
 }</code></pre>
         </details>
-        <p><a href="recursive.html#method-problem-55">查看完整题卡</a></p>
-      </details>
+
+</section>
 </section>
 <footer class="source"><a href="../markdown/problem_type/judge.md">题型原笔记</a></footer>
 
+        <section id="judge-partition-game-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="judge-partition-game-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="judge-partition-game-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/partition-equal-subset-sum/" data-challenge-url>416. <span lang="en">Partition Equal Subset Sum</span> · 等和划分</a></li>
+            <li><a href="https://leetcode.com/problems/divisor-game/" data-challenge-url>1025. <span lang="en">Divisor Game</span> · 除数博弈</a></li>
+            <li><a href="https://leetcode.com/problems/jump-game/" data-challenge-url>55. <span lang="en">Jump Game</span> · 跳跃游戏</a></li>
+          </ul>
+        </section>
       </article>
       <article id="judge-word-path" data-lesson>
         <header class="chapter">
@@ -773,29 +3554,61 @@ def car_pooling(trips, capacity):
           <p>用词边界、图节点或树节点作为状态。需要最少步数时，进一步记录到达层数。</p>
         </header>
         <section class="lesson-section" id="judge-word-path-1" data-toc>
-  <h2>例题</h2>
-      <details class="problem-card" id="judge-word-path-problem-139">
-        <summary>139 · 单词拆分 <span lang="en">Word Break</span></summary>
+  <h2><span class="heading-number">1</span> 例题</h2>
+<section id="judge-word-path-problem-139" class="problem-card" aria-labelledby="judge-word-path-problem-139-title" data-problem-key="139">
+  <header class="problem-card-header">
+    <h3 id="judge-word-path-problem-139-title"><span lang="en">Word Break</span> · 单词拆分</h3>
+    <a href="https://leetcode.com/problems/word-break/">LeetCode 139</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定字符串 s 和词表 wordDict，尝试将 s 切成连续片段，使每一段都在词表中。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回能否完整切分。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>词表的一个词可以使用多次，可以不使用某些词。词和片段都不能为空。</p>
+        <ul>
+          <li><code>1 ≤ s.length ≤ 300</code></li>
+          <li><code>1 ≤ wordDict.length ≤ 1000</code></li>
+          <li><code>1 ≤ wordDict[i].length ≤ 20</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>s = &#34;gogogo&#34;, wordDict = [&#34;go&#34;,&#34;got&#34;]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>判断目标字符串能否被切分成字典词。</p>
         <p class="problem-example">示例输入 s = &#39;catsdog&#39;, words = [&#39;cat&#39;, &#39;cats&#39;, &#39;dog&#39;]，输出 True。</p>
         <p class="problem-callout">dp[i] 表示前缀 s[:i] 是否能拼出。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="problem-visual" data-problem-part="demo" data-standard-demo="words">
+<figcaption>状态依赖图</figcaption>
+<ol class="dp-example-steps">
+<li><small>切到第 3 位</small><strong>cat 可用</strong></li>
+<li><small>切到第 4 位</small><strong>cats 可用</strong></li>
+<li><small>切到第 7 位</small><strong>cats 后接 dog</strong></li>
+</ol>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">def word_break(s, words, mode=&#34;hybrid&#34;):
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">def word_break(s, words, mode="hybrid"):
     word_set = set(words)
     max_word_len = max(map(len, words), default=0)
     dp = [True] + [False] * len(s)
     for i in range(1, len(s) + 1):
-        if mode == &#34;bounded&#34;:
+        if mode == "bounded":
             dp[i] = any(
                 len(word) &lt;= i and dp[i - len(word)] and s.startswith(word, i - len(word))
                 for word in words
             )
         else:
-            start = max(0, i - max_word_len) if mode == &#34;hybrid&#34; else 0
+            start = max(0, i - max_word_len) if mode == "hybrid" else 0
             dp[i] = any(dp[j] and s[j:i] in word_set for j in range(start, i))
     return dp[-1]</code><code class="language-java" data-code-language="java">boolean wordBreak(String s, List&lt;String&gt; words) {
-    return wordBreak(s, words, &#34;hybrid&#34;);
+    return wordBreak(s, words, "hybrid");
 }
 
 boolean wordBreak(String s, List&lt;String&gt; words, String mode) {
@@ -804,7 +3617,7 @@ boolean wordBreak(String s, List&lt;String&gt; words, String mode) {
     boolean[] dp = new boolean[s.length() + 1];
     dp[0] = true;
     for (int i = 1; i &lt;= s.length(); i++) {
-        if (&#34;bounded&#34;.equals(mode)) {
+        if ("bounded".equals(mode)) {
             for (String word : words) {
                 int start = i - word.length();
                 if (start &gt;= 0 &amp;&amp; dp[start] &amp;&amp; s.startsWith(word, start)) {
@@ -813,7 +3626,7 @@ boolean wordBreak(String s, List&lt;String&gt; words, String mode) {
                 }
             }
         } else {
-            int start = &#34;hybrid&#34;.equals(mode) ? Math.max(0, i - maxWordLength) : 0;
+            int start = "hybrid".equals(mode) ? Math.max(0, i - maxWordLength) : 0;
             for (int j = start; j &lt; i; j++) {
                 if (dp[j] &amp;&amp; wordSet.contains(s.substring(j, i))) {
                     dp[i] = true;
@@ -825,42 +3638,251 @@ boolean wordBreak(String s, List&lt;String&gt; words, String mode) {
     return dp[s.length()];
 }</code></pre>
         </details>
-        <p><a href="recursive.html#method-problem-139">查看完整题卡</a></p>
-      </details>
-      <p><a href="https://leetcode.com/problems/word-ladder/">127 · 单词接龙</a>。用 BFS 搜索单词变换。原题返回最短长度，返回 0 表示不可达。</p>
-      <details class="problem-card" id="judge-word-path-problem-112">
-        <summary>112 · 路径总和 <span lang="en">Path Sum</span></summary>
+
+</section>
+<section id="judge-word-path-problem-127" class="problem-card" aria-labelledby="judge-word-path-problem-127-title" data-problem-key="127">
+  <header class="problem-card-header">
+    <h3 id="judge-word-path-problem-127-title"><span lang="en">Word Ladder</span> · 单词接龙</h3>
+    <a href="https://leetcode.com/problems/word-ladder/">LeetCode 127</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定 beginWord、endWord 和 wordList。每一步改变一个字母，新单词必须来自词表。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回最短转换序列含有的单词数，包含起点和终点。不能转换则返回 0。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>所有单词等长且只含小写字母。起点可以不在词表，终点必须能由合法步骤产生。</p>
+        <ul>
+          <li><code>1 ≤ beginWord.length ≤ 10</code></li>
+          <li><code>endWord.length == beginWord.length</code></li>
+          <li><code>1 ≤ wordList.length ≤ 5000</code></li>
+          <li><code>wordList[i].length == beginWord.length</code></li>
+          <li><code>beginWord != endWord</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>beginWord = &#34;cat&#34;, endWord = &#34;dog&#34;, wordList = [&#34;cot&#34;,&#34;cog&#34;,&#34;dog&#34;]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>4</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>每步只改一个字母且中间单词都在字典内，求从起点到终点的最短序列长度；不可达返回 0。</p>
+        <p class="problem-example">&#34;hit&#34; → &#34;cog&#34;，字典含 hot、dot、dog、lot、log、cog，最短序列有 5 个单词。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">用 BFS 搜索单词变换。原题返回最短长度，返回 0 表示不可达。</p>
+        <p>每个单词是一个节点，替换一位得到候选邻居。BFS 的第一层包含起点，首次遇到终点的层号就是所求长度。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>把每次改一个字母看成一条边</figcaption>
+  <svg viewBox="0 0 360 176" role="img" aria-labelledby="judge-word-path-problem-127-diagram-title judge-word-path-problem-127-diagram-desc">
+    <title id="judge-word-path-problem-127-diagram-title">把每次改一个字母看成一条边</title>
+    <desc id="judge-word-path-problem-127-diagram-desc">每条箭头只改变一个字母。cog 首次出现在 BFS 的第 5 层，计数包括 hit 本身。</desc>
+    <defs>
+      <marker id="judge-word-path-problem-127-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge focus" x1="49.5" y1="83.0" x2="68.5" y2="83.0" marker-end="url(#judge-word-path-problem-127-arrow)" />
+    <line class="algorithm-edge focus" x1="111.5" y1="68.4" x2="135.7" y2="51.2" marker-end="url(#judge-word-path-problem-127-arrow)" />
+    <line class="algorithm-edge focus" x1="111.9" y1="97.6" x2="135.3" y2="113.9" marker-end="url(#judge-word-path-problem-127-arrow)" />
+    <line class="algorithm-edge focus" x1="178.5" y1="36.0" x2="204.5" y2="36.0" marker-end="url(#judge-word-path-problem-127-arrow)" />
+    <line class="algorithm-edge focus" x1="178.5" y1="129.0" x2="204.5" y2="129.0" marker-end="url(#judge-word-path-problem-127-arrow)" />
+    <line class="algorithm-edge keep" x1="248.4" y1="47.0" x2="295.7" y2="71.5" marker-end="url(#judge-word-path-problem-127-arrow)" />
+    <line class="algorithm-edge keep" x1="248.4" y1="118.2" x2="295.7" y2="94.3" marker-end="url(#judge-word-path-problem-127-arrow)" />
+    <g class="algorithm-node focus">
+      <rect x="7.5" y="69.0" width="41" height="28" rx="5" />
+      <text x="28" y="83">hit</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="70.5" y="69.0" width="41" height="28" rx="5" />
+      <text x="91" y="83">hot</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="136.5" y="22.0" width="41" height="28" rx="5" />
+      <text x="157" y="36">dot</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="136.5" y="115.0" width="41" height="28" rx="5" />
+      <text x="157" y="129">lot</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="206.5" y="22.0" width="41" height="28" rx="5" />
+      <text x="227" y="36">dog</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="206.5" y="115.0" width="41" height="28" rx="5" />
+      <text x="227" y="129">log</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="297.5" y="69.0" width="41" height="28" rx="5" />
+      <text x="318" y="83">cog</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="28" y="148">1</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="91" y="148">2</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="157" y="157">3</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="227" y="157">4</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="318" y="148">5</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">每条箭头只改变一个字母。cog 首次出现在 BFS 的第 5 层，计数包括 hit 本身。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">from collections import deque
+from string import ascii_lowercase
+
+def ladder_length(begin_word, end_word, word_list):
+    remaining = set(word_list)
+    remaining.discard(begin_word)
+    queue = deque([(begin_word, 1)])
+    while queue:
+        word, length = queue.popleft()
+        if word == end_word:
+            return length
+        for i, current in enumerate(word):
+            for letter in ascii_lowercase:
+                if letter == current:
+                    continue
+                neighbor = word[:i] + letter + word[i + 1:]
+                if neighbor in remaining:
+                    remaining.remove(neighbor)
+                    queue.append((neighbor, length + 1))
+    return 0</code><code class="language-java" data-code-language="java">int ladderLength(String beginWord, String endWord, java.util.List&lt;String&gt; wordList) {
+    java.util.Set&lt;String&gt; remaining = new java.util.HashSet&lt;&gt;(wordList);
+    remaining.remove(beginWord);
+    java.util.ArrayDeque&lt;String&gt; queue = new java.util.ArrayDeque&lt;&gt;();
+    queue.add(beginWord);
+    int length = 1;
+    while (!queue.isEmpty()) {
+        for (int count = queue.size(); count &gt; 0; count--) {
+            String word = queue.remove();
+            if (word.equals(endWord)) return length;
+            char[] letters = word.toCharArray();
+            for (int i = 0; i &lt; letters.length; i++) {
+                char original = letters[i];
+                for (char replacement = &#39;a&#39;; replacement &lt;= &#39;z&#39;; replacement++) {
+                    if (replacement == original) continue;
+                    letters[i] = replacement;
+                    String neighbor = new String(letters);
+                    if (remaining.remove(neighbor)) queue.add(neighbor);
+                }
+                letters[i] = original;
+            }
+        }
+        length++;
+    }
+    return 0;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>若字典有 N 个长度为 L 的单词，尝试替换并构造候选字符串耗时 O(26NL²)，空间 O(NL)。入队时就移除单词，避免同一层重复访问。</p>
+</aside>
+
+</section>
+<section id="judge-word-path-problem-112" class="problem-card" aria-labelledby="judge-word-path-problem-112-title" data-problem-key="112">
+  <header class="problem-card-header">
+    <h3 id="judge-word-path-problem-112-title"><span lang="en">Path Sum</span> · 路径总和</h3>
+    <a href="https://leetcode.com/problems/path-sum/">LeetCode 112</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定二叉树根节点 root 和目标和 targetSum，判断能否沿父子边从根走到某个叶子，并让所有途经节点值之和恰好等于目标。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>存在这样的根到叶路径时返回 true，否则返回 false。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>叶子没有任何孩子。途中已凑够也要走到叶子，节点值可为负。空树没有合法路径。</p>
+        <ul>
+          <li><code>0 ≤ 树的节点数 ≤ 5000</code></li>
+          <li><code>-1000 ≤ Node.val ≤ 1000</code></li>
+          <li><code>-1000 ≤ targetSum ≤ 1000</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>root = [5,3,2,1,null,1], targetSum = 8</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true（右侧路径 5 → 2 → 1）</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>检查是否存在一条从根到叶的目标和路径。</p>
         <p class="problem-example">目标是 8。沿 5 → 3 时已凑够 8，但还要走到叶子 1，整条路径的和是 9。沿右边的 5 → 2 → 1 才能在叶子凑够 8。</p>
         <p class="problem-callout">hasPathSum(node, target) 问从 node 到某个叶子能否凑出 target。扣掉当前节点后，把同一个问题交给左右子树，任一侧返回真即可。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="dfs-demo" data-dfs-demo="112" data-problem-part="demo">
+<figcaption>扣掉当前值，把剩余目标传给子树</figcaption>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">def hasPathSum(root, targetSum):
-    if root is None:
-        return False
-    if root.left is None and root.right is None:
-        return targetSum == root.val
-    rest = targetSum - root.val
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python"><span data-dfs-code="contract">def hasPathSum(root, targetSum):</span>
+<span data-dfs-code="empty">    if root is None:
+        return False</span>
+<span data-dfs-code="leaf">    if root.left is None and root.right is None:
+        return targetSum == root.val</span>
+<span data-dfs-code="recurse">    rest = targetSum - root.val
     return (hasPathSum(root.left, rest)
-            or hasPathSum(root.right, rest))</code><code class="language-java" data-code-language="java">boolean hasPathSum(TreeNode root, int targetSum) {
-    if (root == null) return false;
-    if (root.left == null &amp;&amp; root.right == null) {
+            or hasPathSum(root.right, rest))</span></code><code class="language-java" data-code-language="java"><span data-dfs-code="contract">boolean hasPathSum(TreeNode root, int targetSum) {</span>
+<span data-dfs-code="empty">    if (root == null) return false;</span>
+<span data-dfs-code="leaf">    if (root.left == null &amp;&amp; root.right == null) {
         return targetSum == root.val;
-    }
-    int rest = targetSum - root.val;
-    return hasPathSum(root.left, rest) || hasPathSum(root.right, rest);
+    }</span>
+<span data-dfs-code="recurse">    int rest = targetSum - root.val;
+    return hasPathSum(root.left, rest) || hasPathSum(root.right, rest);</span>
 }</code></pre>
         </details>
-        <p><a href="ts.html#dfs-judge-112">查看完整题卡</a></p>
-      </details>
-      <details class="problem-card" id="judge-word-path-problem-1971">
-        <summary>1971 · 路径判定 <span lang="en">Valid Path</span></summary>
+
+</section>
+<section id="judge-word-path-problem-1971" class="problem-card" aria-labelledby="judge-word-path-problem-1971-title" data-problem-key="1971">
+  <header class="problem-card-header">
+    <h3 id="judge-word-path-problem-1971-title"><span lang="en">Valid Path</span> · 路径判定</h3>
+    <a href="https://leetcode.com/problems/find-if-path-exists-in-graph/">LeetCode 1971</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定有 n 个节点的无向图，边列表 edges 以及起点 source 和终点 destination。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回是否存在从 source 到 destination 的路径。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>节点编号 0 到 n − 1，图可以不连通。起终点相同则存在长度 0 的路径。</p>
+        <ul>
+          <li><code>1 ≤ n ≤ 2 * 10⁵</code></li>
+          <li><code>0 ≤ edges.length ≤ 2 * 10⁵</code></li>
+          <li><code>edges[i].length == 2</code></li>
+          <li><code>0 ≤ u[i], v[i] ≤ n - 1</code></li>
+          <li><code>u[i] != v[i]</code></li>
+          <li><code>0 ≤ source, destination ≤ n - 1</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>n = 4, edges = [[0,1],[2,3]], source = 0, destination = 3</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>false</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>检查无向图中起终点是否位于同一连通分量。</p>
         <p class="problem-example">只有边 0 — 1 和 1 — 2，从 0 可以到达 2。</p>
         <p class="problem-callout">每条边双向加入邻接表。起点先入队并登记，遇到未访问的节点才扩展。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="bfs-demo" data-bfs-demo="reach" data-problem-part="demo">
+<figcaption>图上点亮可达区 · 有边绕路，也有彼此断开的分量</figcaption>
+<noscript><p>切换目标所在的分量。到不了时，源点所在的连通分量会全部亮起，目标仍在外面。</p></noscript>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">from collections import deque
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">from collections import deque
 
 def valid_path(n, edges, source, destination):
     if source == destination:
@@ -904,16 +3926,45 @@ def valid_path(n, edges, source, destination):
     return false;
 }</code></pre>
         </details>
-        <p><a href="ts.html#bfs-1971">查看完整题卡</a></p>
-      </details>
-      <details class="problem-card" id="judge-word-path-problem-207">
-        <summary>207 · 课程表 <span lang="en">Course Schedule</span></summary>
+
+</section>
+<section id="judge-word-path-problem-207" class="problem-card" aria-labelledby="judge-word-path-problem-207-title" data-problem-key="207">
+  <header class="problem-card-header">
+    <h3 id="judge-word-path-problem-207-title"><span lang="en">Course Schedule</span> · 课程表</h3>
+    <a href="https://leetcode.com/problems/course-schedule/">LeetCode 207</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>有 numCourses 门课程，编号为 0 到 numCourses − 1。prerequisites 的每个 [a,b] 表示必须先学 b 才能学 a。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回能否完成全部课程。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>一门课可有多个先修要求，某些课程可能不出现在任何依赖中。</p>
+        <ul>
+          <li><code>1 ≤ numCourses ≤ 2000</code></li>
+          <li><code>0 ≤ prerequisites.length ≤ 5000</code></li>
+          <li><code>prerequisites[i].length == 2</code></li>
+          <li><code>0 ≤ a[i], b[i] &lt; numCourses</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>numCourses = 3, prerequisites = [[1,0],[2,1],[0,2]]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>false</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>检查依赖图是否有环，也可检查拓扑排序是否覆盖所有课程。</p>
         <p class="problem-example">两门课互为先修课，没有课程可以先修，返回 False。</p>
         <p class="problem-callout">初始零入度课程入队。上完一门课，划掉它指向后续课程的边，后续入度从 1 变 0 时就绪。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="bfs-demo" data-bfs-demo="courses" data-problem-part="demo">
+<figcaption>先修闸门 · 最后一把锁移走，课程才进入就绪队列</figcaption>
+<noscript><p>完成前驱后，出边变为虚线，后修课程的剩余入度减一。含环时队列耗尽但仍有锁。</p></noscript>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">from collections import deque
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">from collections import deque
 from typing import List
 
 class Solution:
@@ -956,11 +4007,25 @@ class Solution:
     return Arrays.stream(inDegree).sum() == 0;
 }</code></pre>
         </details>
-        <p><a href="ts.html#bfs-207">查看完整题卡</a></p>
-      </details>
+
+</section>
 </section>
 <footer class="source"><a href="../markdown/problem_type/judge.md">题型原笔记</a></footer>
 
+        <section id="judge-word-path-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="judge-word-path-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="judge-word-path-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/word-break/" data-challenge-url>139. <span lang="en">Word Break</span> · 单词拆分</a></li>
+            <li><a href="https://leetcode.com/problems/word-ladder/" data-challenge-url>127. <span lang="en">Word Ladder</span> · 单词接龙</a></li>
+            <li><a href="https://leetcode.com/problems/path-sum/" data-challenge-url>112. <span lang="en">Path Sum</span> · 路径总和</a></li>
+            <li><a href="https://leetcode.com/problems/find-if-path-exists-in-graph/" data-challenge-url>1971. <span lang="en">Valid Path</span> · 路径判定</a></li>
+            <li><a href="https://leetcode.com/problems/course-schedule/" data-challenge-url>207. <span lang="en">Course Schedule</span> · 课程表</a></li>
+          </ul>
+        </section>
       </article>
     </main>
   </div>

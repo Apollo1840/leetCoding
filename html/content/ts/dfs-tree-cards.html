@@ -1,29 +1,31 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, solution, review %}
 
 {% macro path_sum(anchor='dfs-problem-112') %}
 {% call problem('112', anchor, level=2, toc=true) %}
-  <p class="problem-example">目标是 8。沿 5 → 3 时已凑够 8，但还要走到叶子 1，整条路径的和是 9。沿右边的 5 → 2 → 1 才能在叶子凑够 8。</p>
+  <p data-problem-part="example" class="problem-example">目标是 8。沿 5 → 3 时已凑够 8，但还要走到叶子 1，整条路径的和是 9。沿右边的 5 → 2 → 1 才能在叶子凑够 8。</p>
   <h4>核心思路</h4>
-  <p class="problem-callout"><code>hasPathSum(node, target)</code> 问从 <code>node</code> 到某个叶子能否凑出 <code>target</code>。扣掉当前节点后，把同一个问题交给左右子树，任一侧返回真即可。</p>
-  <figure class="dfs-demo" data-dfs-demo="112">
+  <p data-problem-part="idea" class="problem-callout"><code>hasPathSum(node, target)</code> 问从 <code>node</code> 到某个叶子能否凑出 <code>target</code>。扣掉当前节点后，把同一个问题交给左右子树，任一侧返回真即可。</p>
+  <h4>算法演示</h4>
+  <figure data-problem-part="demo" class="dfs-demo" data-dfs-demo="112">
     <figcaption>扣掉当前值，把剩余目标传给子树</figcaption>
   </figure>
   {% call solution() %}
-  <pre><code class="language-python" data-code-language="python"><span data-dfs-code="contract">def hasPathSum(root, targetSum):</span>
+  <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python") %}<span data-dfs-code="contract">def hasPathSum(root, targetSum):</span>
 <span data-dfs-code="empty">    if root is None:
         return False</span>
 <span data-dfs-code="leaf">    if root.left is None and root.right is None:
         return targetSum == root.val</span>
 <span data-dfs-code="recurse">    rest = targetSum - root.val
     return (hasPathSum(root.left, rest)
-            or hasPathSum(root.right, rest))</span></code><code class="language-java" data-code-language="java"><span data-dfs-code="contract">boolean hasPathSum(TreeNode root, int targetSum) {</span>
+            or hasPathSum(root.right, rest))</span>{% endcall %}{% call code_variant("java") %}<span data-dfs-code="contract">boolean hasPathSum(TreeNode root, int targetSum) {</span>
 <span data-dfs-code="empty">    if (root == null) return false;</span>
 <span data-dfs-code="leaf">    if (root.left == null &amp;&amp; root.right == null) {
         return targetSum == root.val;
     }</span>
 <span data-dfs-code="recurse">    int rest = targetSum - root.val;
     return hasPathSum(root.left, rest) || hasPathSum(root.right, rest);</span>
-}</code></pre>
+}{% endcall %}</pre>
   {% endcall %}
   {% call review() %}<p>节点值可以为负，剩余目标小于零时仍可能找到答案。最坏访问 n 个节点，递归栈深度为树高 h。</p>{% endcall %}
 {% endcall %}
@@ -31,14 +33,15 @@
 
 {% macro diameter(anchor='dfs-problem-543') %}
 {% call problem('543', anchor, level=2, toc=true) %}
-  <p class="problem-example">树 [1, 2, 3, 4, 5] 中，路径 4 → 2 → 1 → 3 有 3 条边。</p>
+  <p data-problem-part="example" class="problem-example">树 [1, 2, 3, 4, 5] 中，路径 4 → 2 → 1 → 3 有 3 条边。</p>
   <h4>核心思路</h4>
-  <p class="problem-callout">每次返回子树直径和高度。比较左子树直径、右子树直径与穿过当前节点的路径长度。</p>
-  <figure class="dfs-demo" data-dfs-demo="543">
+  <p data-problem-part="idea" class="problem-callout">每次返回子树直径和高度。比较左子树直径、右子树直径与穿过当前节点的路径长度。</p>
+  <h4>算法演示</h4>
+  <figure data-problem-part="demo" class="dfs-demo" data-dfs-demo="543">
     <figcaption>两侧各走一段，在当前节点接成一条路径</figcaption>
   </figure>
   {% call solution() %}
-  <pre><code class="language-python" data-code-language="python">def diameterOfBinaryTree(root):
+  <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python") %}def diameterOfBinaryTree(root):
 <span data-dfs-code="contract">    def visit(node):</span>
 <span data-dfs-code="empty">        if node is None:
             return 0, 0</span>
@@ -48,7 +51,7 @@
         height = 1 + max(lh, rh)
         return diameter, height</span>
 
-    return visit(root)[0]</code><code class="language-java" data-code-language="java">record Diameter(int length, int height) {}
+    return visit(root)[0]{% endcall %}{% call code_variant("java") %}record Diameter(int length, int height) {}
 
 int diameterOfBinaryTree(TreeNode root) {
     return visit(root).length();
@@ -62,7 +65,7 @@ int diameterOfBinaryTree(TreeNode root) {
     int diameter = Math.max(through, Math.max(left.length(), right.length()));
     int height = 1 + Math.max(left.height(), right.height());
     return new Diameter(diameter, height);</span>
-}</code></pre>
+}{% endcall %}</pre>
   {% endcall %}
   {% call review() %}<p>高度按节点数计，空树高度为 0。从父节点走向最深叶子的边数恰好等于孩子的高度。每个节点合并一次，时间 O(n)，栈空间 O(h)。</p>{% endcall %}
 {% endcall %}
@@ -70,14 +73,15 @@ int diameterOfBinaryTree(TreeNode root) {
 
 {% macro balanced_tree(anchor='dfs-problem-110') %}
 {% call problem('110', anchor, level=2, toc=true) %}
-  <p class="problem-example">一条向左延伸的三节点链，根的左右子树高度分别为 2 和 0，返回 False。</p>
+  <p data-problem-part="example" class="problem-example">一条向左延伸的三节点链，根的左右子树高度分别为 2 和 0，返回 False。</p>
   <h4>核心思路</h4>
-  <p class="problem-callout">返回平衡标记和高度。左右子树都平衡，且高度差至多为 1，当前子树才平衡。</p>
-  <figure class="dfs-demo" data-dfs-demo="110">
+  <p data-problem-part="idea" class="problem-callout">返回平衡标记和高度。左右子树都平衡，且高度差至多为 1，当前子树才平衡。</p>
+  <h4>算法演示</h4>
+  <figure data-problem-part="demo" class="dfs-demo" data-dfs-demo="110">
     <figcaption>孩子都平衡，父节点还要比较两边高度</figcaption>
   </figure>
   {% call solution() %}
-  <pre><code class="language-python" data-code-language="python">def isBalanced(root):
+  <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python") %}def isBalanced(root):
 <span data-dfs-code="contract">    def visit(node):</span>
 <span data-dfs-code="empty">        if node is None:
             return True, 0</span>
@@ -87,7 +91,7 @@ int diameterOfBinaryTree(TreeNode root) {
         height = 1 + max(lh, rh)
         return left and right and close, height</span>
 
-    return visit(root)[0]</code><code class="language-java" data-code-language="java">record Balance(boolean balanced, int height) {}
+    return visit(root)[0]{% endcall %}{% call code_variant("java") %}record Balance(boolean balanced, int height) {}
 
 boolean isBalanced(TreeNode root) {
     return visit(root).balanced();
@@ -100,7 +104,7 @@ boolean isBalanced(TreeNode root) {
 <span data-dfs-code="combine">    boolean close = Math.abs(left.height() - right.height()) &lt;= 1;
     int height = 1 + Math.max(left.height(), right.height());
     return new Balance(left.balanced() &amp;&amp; right.balanced() &amp;&amp; close, height);</span>
-}</code></pre>
+}{% endcall %}</pre>
   {% endcall %}
   {% call review() %}<p>父节点复用孩子返回的高度，避免反复遍历子树计算高度。时间 O(n)，栈空间 O(h)。</p>{% endcall %}
 {% endcall %}
@@ -108,14 +112,15 @@ boolean isBalanced(TreeNode root) {
 
 {% macro valid_bst(anchor='dfs-problem-98') %}
 {% call problem('98', anchor, level=2, toc=true) %}
-  <p class="problem-example">树 [5, 1, 7, null, null, 4, 8] 中，4 位于 5 的右子树，却小于 5，返回 False。</p>
+  <p data-problem-part="example" class="problem-example">树 [5, 1, 7, null, null, 4, 8] 中，4 位于 5 的右子树，却小于 5，返回 False。</p>
   <h4>核心思路</h4>
-  <p class="problem-callout">把子树是否合法、最小值和最大值一起返回。检查左子树最大值和右子树最小值是否严格分居当前值两侧。</p>
-  <figure class="dfs-demo" data-dfs-demo="98">
+  <p data-problem-part="idea" class="problem-callout">把子树是否合法、最小值和最大值一起返回。检查左子树最大值和右子树最小值是否严格分居当前值两侧。</p>
+  <h4>算法演示</h4>
+  <figure data-problem-part="demo" class="dfs-demo" data-dfs-demo="98">
     <figcaption>右子树最小值会一路传到根</figcaption>
   </figure>
   {% call solution() %}
-  <pre><code class="language-python" data-code-language="python">def isValidBST(root):
+  <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python") %}def isValidBST(root):
 <span data-dfs-code="contract">    def visit(node):</span>
 <span data-dfs-code="empty">        if node is None:
             return True, float(&quot;inf&quot;), float(&quot;-inf&quot;)</span>
@@ -125,7 +130,7 @@ boolean isBalanced(TreeNode root) {
         valid = left and right and ordered
         return valid, min(low, node.val), max(high, node.val)</span>
 
-    return visit(root)[0]</code><code class="language-java" data-code-language="java">record Subtree(boolean valid, long min, long max) {}
+    return visit(root)[0]{% endcall %}{% call code_variant("java") %}record Subtree(boolean valid, long min, long max) {}
 
 boolean isValidBST(TreeNode root) {
     return visit(root).valid();
@@ -138,7 +143,7 @@ boolean isValidBST(TreeNode root) {
 <span data-dfs-code="combine">    boolean ordered = left.max() &lt; node.val &amp;&amp; node.val &lt; right.min();
     boolean valid = left.valid() &amp;&amp; right.valid() &amp;&amp; ordered;
     return new Subtree(valid, Math.min(left.min(), node.val), Math.max(right.max(), node.val));</span>
-}</code></pre>
+}{% endcall %}</pre>
   {% endcall %}
   {% call review() %}<p>空树的两个哨兵使边界比较自然成立。即使一棵子树内部已经违规，也会把失败标记传到根。时间 O(n)，栈空间 O(h)。</p>{% endcall %}
 {% endcall %}

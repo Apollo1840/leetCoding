@@ -5,7 +5,7 @@
   const scene = (title, body, note, checkpoint) => ({ title, body, note, checkpoint });
   const group = (items) => `<div class="pq-stats">${items.join("") || chip("空", "is-faded")}</div>`;
   const chip = (value, state = "") => `<span class="pq-chip ${state}">${value}</span>`;
-  const panel = (label, content, cls = "") => `<div class="pq-panel ${cls}"><h5>${label}</h5>${content}</div>`;
+  const panel = (label, content, cls = "") => `<div class="pq-panel ${cls}"><div class="pq-panel-label">${label}</div>${content}</div>`;
   const dual = (...items) => `<div class="pq-dual">${items.join("")}</div>`;
   const op = (...items) => `<div class="pq-op">${items.join("")}</div>`;
   const arr = (values, tone = () => "", sub = (_, i) => i) => `<div class="pq-array" style="--count:${values.length}">

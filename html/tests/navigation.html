@@ -69,8 +69,20 @@ async function run() {
     checkCodeBlocks(doc, "python");
     selectLanguage(doc, "java");
     checkCodeBlocks(doc, "java");
+    for (const card of doc.querySelectorAll("section.problem-card")) {
+      const statements = card.querySelectorAll(":scope > details.problem-statement");
+      check(statements.length === 1 && !statements[0].open &&
+        statements[0].querySelector("summary").textContent === "完整题目" &&
+        statements[0].querySelectorAll(".problem-statement-fields dd").length === 4,
+        "完整题目默认折叠 " + card.id);
+    }
   }
   const dfs = await visit("ts.html#dfs-judge");
+  const singleLanguage = dfs.createElement("pre");
+  singleLanguage.innerHTML = '<code data-code-language="python">value = 1</code>';
+  dfs.body.append(singleLanguage);
+  check(visible(dfs, singleLanguage.firstElementChild), "切换至 Java 时保留单语言示例");
+  singleLanguage.remove();
   const demo = dfs.querySelector('[data-dfs-demo="112"]');
   demo.querySelector(".dfs-demo-code").open = true;
   demo.querySelector("[data-dfs-next]").click();
@@ -89,6 +101,10 @@ async function run() {
   selectLanguage(backtracking, "python");
   check(player.querySelector(".language-python .current"), "回溯 Python 代码同步高亮");
   report.textContent += "\n全站语言切换与互动代码通过";
+  const grid = await visit("recursive.html#2d-dp");
+  check([...grid.getElementById("2d-dp").querySelectorAll('[data-code-language="java"]')].some(code =>
+    code.textContent.includes("int[][] directions = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};")),
+    "二维 DP 保留 Java 数组初始化中的双花括号");
 
   for (const file of ["ds", "ts", "dfs-backtracking", "2-pointers", "recursive"]) {
     const doc = await visit(file + ".html");
@@ -116,13 +132,49 @@ async function run() {
     "Method Problem", "Problem 一级导航顺序");
   check(problem.querySelector('[aria-label="二级导航"]').children.length === 4, "Problem 二级分类");
   check(problem.querySelector(".tree-active").hash === "#find-two-indices", "Problem 四级定位");
-  const card = problem.querySelector("#find-two-indices-problem-167");
-  card.open = true;
-  card.querySelector("details").open = true;
+  const cards = ["167", "34"].map(key => problem.getElementById("find-two-indices-problem-" + key));
+  for (const card of cards) {
+    check(card.matches("section.problem-card") && card.querySelector(".problem-example").offsetHeight > 0,
+      "新题卡和复用题卡默认展开");
+    const statement = card.querySelector(".problem-statement");
+    const statementBody = statement.querySelector(".problem-statement-body");
+    check(statementBody.offsetHeight === 0, "完整题目未展开");
+    statement.querySelector("summary").click();
+    check(statement.open && statementBody.offsetHeight > 0, "完整题目可展开");
+    const solution = [...card.querySelectorAll(":scope > details.problem-card-details")]
+      .find(details => details.querySelector("pre"));
+    check(solution && !solution.open, "展开题目后代码仍折叠");
+    statement.querySelector("summary").click();
+    check(!statement.open && statementBody.offsetHeight === 0, "完整题目可收起");
+    solution.open = true;
+  }
+  const pointerDemo = cards[0].querySelector("[data-pointer-demo]");
+  const pointerBefore = pointerDemo.querySelector(".pointer-track [data-zone=pointer]:last-child");
+  pointerDemo.querySelector(".pointer-controls button:last-child").click();
+  check(pointerBefore && !pointerDemo.querySelector(".pointer-track [data-zone=pointer]:last-child"),
+    "复用 Method 双指针演示可以推进");
   for (const language of ["python", "java"]) {
     problem.querySelector(`[data-code-settings] input[value="${language}"]`).click();
-    for (const code of card.querySelectorAll("[data-code-language]")) {
-      check(visible(problem, code) === (code.dataset.codeLanguage === language), "复用题卡语言切换");
+    for (const card of cards) {
+      for (const code of card.querySelectorAll("[data-code-language]")) {
+        check(visible(problem, code) === (code.dataset.codeLanguage === language), "题卡语言切换");
+      }
+    }
+  }
+  for (const category of ["find", "judge", "count", "transform"]) {
+    const doc = await visit("problem-" + category + ".html");
+    check(!doc.querySelector("details.problem-card"), "题卡主体直接展示");
+    const cards = doc.querySelectorAll("section.problem-card");
+    check(cards.length > 0, "题型包含题卡");
+    for (const card of cards) {
+      check(card.querySelector(".problem-card-header a") && card.querySelector("p") &&
+        card.querySelector('code[data-code-language="python"]') &&
+        card.querySelector('code[data-code-language="java"]'), "Problem 题卡结构 " + card.id);
+      const diagram = card.querySelector(".algorithm-diagram svg, .problem-method-figure figure");
+      check(diagram && diagram.querySelector("rect, circle, .pointer-track, .ds-flow-picture, .bfs-stage > *, .pq-scene > *, .hash-stage > *, .dfs-demo-stage > *"),
+        "算法图形覆盖 " + card.id);
+      check(![...card.querySelectorAll("a")].some(link => link.textContent.includes("查看原题卡")),
+        "移除原题卡入口 " + card.id);
     }
   }
   const count = await visit("problem-count.html#count-binary");
@@ -133,7 +185,7 @@ async function run() {
   report.textContent += "\nProblem 分类、题卡与语言设置通过";
   for (const width of [1280, 320]) {
     frame.width = width;
-    const doc = await visit("problem-transform.html");
+    const doc = await visit(`problem-transform.html?viewport=${width}#transform-in-place-problem-73`);
     const primary = doc.querySelector(".primary-nav");
     const active = primary.querySelector("[aria-current]");
     const secondary = doc.querySelector(".section-nav");
@@ -151,6 +203,15 @@ async function run() {
       check(Math.abs(bounds(nav.firstElementChild).left - bounds(nav).left) < 1, "导航入口靠左排列");
       check(bounds(nav.children[1]).left > bounds(nav.firstElementChild).right, "导航入口保留间距");
     }
+    const figure = doc.querySelector("#transform-in-place-problem-73 .algorithm-diagram");
+    const statement = doc.querySelector("#transform-in-place-problem-73 .problem-statement");
+    statement.querySelector("summary").click();
+    check(statement.open && statement.scrollWidth <= statement.clientWidth + 1,
+      "窄屏展开完整题目无横向溢出");
+    const drawing = figure.querySelector("svg");
+    check(figure.offsetHeight > 0 && bounds(drawing).width <= figure.clientWidth, "图形可见且无横向溢出");
+    check(drawing.querySelectorAll("rect").length === 27 && drawing.querySelectorAll("line[marker-end]").length === 2,
+      "矩阵格与流程箭头可见");
   }
   for (const width of [1280, 820, 390, 320]) {
     frame.width = width;

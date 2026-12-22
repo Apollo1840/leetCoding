@@ -17,7 +17,18 @@
           </nav>
         </section>
 
-        <footer class="source bfs-sources">
-          <a href="../markdown/TS_bfs.md">查看 Markdown 原笔记</a>
-          <a href="https://chatgpt.com/share/6b196de4-406c-83ed-975f-80eee2272c85">查看共享讲解</a>
-        </footer>
+        <section id="bfs-topology-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 课程依赖边由<span class="exercise-fill"><strong>先修课</strong></span>指向后修课。初始将当前入度为<span class="exercise-fill"><strong>0</strong></span>的课程加入队列。</summary>
+            <p>入度表示还有多少先修课未完成，零入度课程可以立即修读。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 出队一门课程后，把它每个后继的剩余入度<span class="exercise-fill"><strong>减 1</strong></span>，只有入度刚变成<span class="exercise-fill"><strong>0</strong></span>才入队。</summary>
+            <p>有多个先修时，要等最后一门完成后才能解锁。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 如果队列耗尽时仍有课程未出队，说明剩余依赖中存在<span class="exercise-fill"><strong>环</strong></span>。</summary>
+            <p>剩下的节点都还有未满足的先修，一路沿剩余先修关系回溯终将重复节点。</p>
+          </details>
+        </section>

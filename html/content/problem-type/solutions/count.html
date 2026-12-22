@@ -1,0 +1,595 @@
+{% set python_1319 %}
+from collections import deque
+
+def make_connected(n, connections):
+    if len(connections) < n - 1:
+        return -1
+    graph = [[] for _ in range(n)]
+    for u, v in connections:
+        graph[u].append(v)
+        graph[v].append(u)
+    seen = [False] * n
+    components = 0
+    for start in range(n):
+        if seen[start]:
+            continue
+        components += 1
+        seen[start] = True
+        queue = deque([start])
+        while queue:
+            for neighbor in graph[queue.popleft()]:
+                if not seen[neighbor]:
+                    seen[neighbor] = True
+                    queue.append(neighbor)
+    return components - 1
+{% endset %}
+
+{% set java_1319 %}
+int makeConnected(int n, int[][] connections) {
+    if (connections.length < n - 1) return -1;
+    java.util.List<java.util.List<Integer>> graph = new java.util.ArrayList<>(n);
+    for (int i = 0; i < n; i++) graph.add(new java.util.ArrayList<>());
+    for (int[] cable : connections) {
+        graph.get(cable[0]).add(cable[1]);
+        graph.get(cable[1]).add(cable[0]);
+    }
+    boolean[] seen = new boolean[n];
+    int components = 0;
+    java.util.ArrayDeque<Integer> queue = new java.util.ArrayDeque<>();
+    for (int start = 0; start < n; start++) {
+        if (seen[start]) continue;
+        components++;
+        seen[start] = true;
+        queue.add(start);
+        while (!queue.isEmpty()) {
+            for (int neighbor : graph.get(queue.remove())) {
+                if (!seen[neighbor]) {
+                    seen[neighbor] = true;
+                    queue.add(neighbor);
+                }
+            }
+        }
+    }
+    return components - 1;
+}
+{% endset %}
+
+{% set python_771 %}
+def num_jewels_in_stones(jewels, stones):
+    kinds = set(jewels)
+    return sum(stone in kinds for stone in stones)
+{% endset %}
+
+{% set java_771 %}
+int numJewelsInStones(String jewels, String stones) {
+    java.util.Set<Character> kinds = new java.util.HashSet<>();
+    for (int i = 0; i < jewels.length(); i++) kinds.add(jewels.charAt(i));
+    int count = 0;
+    for (int i = 0; i < stones.length(); i++) {
+        if (kinds.contains(stones.charAt(i))) count++;
+    }
+    return count;
+}
+{% endset %}
+
+{% set python_1926 %}
+from collections import deque
+
+def nearest_exit(maze, entrance):
+    rows, cols = len(maze), len(maze[0])
+    start_row, start_col = entrance
+    maze[start_row][start_col] = '+'
+    queue = deque([(start_row, start_col, 0)])
+    while queue:
+        row, col, steps = queue.popleft()
+        if steps and (row in (0, rows - 1) or col in (0, cols - 1)):
+            return steps
+        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            r, c = row + dr, col + dc
+            if 0 <= r < rows and 0 <= c < cols and maze[r][c] == '.':
+                maze[r][c] = '+'
+                queue.append((r, c, steps + 1))
+    return -1
+{% endset %}
+
+{% set java_1926 %}
+int nearestExit(char[][] maze, int[] entrance) {
+    int rows = maze.length, cols = maze[0].length;
+    int[] steps = {1, 0, -1, 0, 1};
+    java.util.ArrayDeque<int[]> queue = new java.util.ArrayDeque<>();
+    queue.add(new int[] {entrance[0], entrance[1], 0});
+    maze[entrance[0]][entrance[1]] = '+';
+    while (!queue.isEmpty()) {
+        int[] cell = queue.remove();
+        int row = cell[0], col = cell[1], distance = cell[2];
+        if (distance > 0 && (row == 0 || row == rows - 1 || col == 0 || col == cols - 1)) {
+            return distance;
+        }
+        for (int i = 0; i < 4; i++) {
+            int r = row + steps[i], c = col + steps[i + 1];
+            if (r >= 0 && r < rows && c >= 0 && c < cols && maze[r][c] == '.') {
+                maze[r][c] = '+';
+                queue.add(new int[] {r, c, distance + 1});
+            }
+        }
+    }
+    return -1;
+}
+{% endset %}
+
+{% set python_1284 %}
+from collections import deque
+
+def min_flips(mat):
+    rows, cols = len(mat), len(mat[0])
+    initial = 0
+    flips = []
+    for row in range(rows):
+        for col in range(cols):
+            initial |= mat[row][col] << (row * cols + col)
+            mask = 0
+            for dr, dc in ((0, 0), (-1, 0), (1, 0), (0, -1), (0, 1)):
+                r, c = row + dr, col + dc
+                if 0 <= r < rows and 0 <= c < cols:
+                    mask |= 1 << (r * cols + c)
+            flips.append(mask)
+    seen = {initial}
+    queue = deque([(initial, 0)])
+    while queue:
+        state, depth = queue.popleft()
+        if state == 0:
+            return depth
+        for flip in flips:
+            neighbor = state ^ flip
+            if neighbor not in seen:
+                seen.add(neighbor)
+                queue.append((neighbor, depth + 1))
+    return -1
+{% endset %}
+
+{% set java_1284 %}
+int minFlips(int[][] mat) {
+    int rows = mat.length, cols = mat[0].length, count = rows * cols;
+    int initial = 0;
+    int[] flips = new int[count];
+    int[] dr = {0, -1, 1, 0, 0}, dc = {0, 0, 0, -1, 1};
+    for (int row = 0; row < rows; row++) {
+        for (int col = 0; col < cols; col++) {
+            int index = row * cols + col;
+            initial |= mat[row][col] << index;
+            for (int k = 0; k < dr.length; k++) {
+                int r = row + dr[k], c = col + dc[k];
+                if (r >= 0 && r < rows && c >= 0 && c < cols) {
+                    flips[index] |= 1 << (r * cols + c);
+                }
+            }
+        }
+    }
+    boolean[] seen = new boolean[1 << count];
+    java.util.ArrayDeque<Integer> queue = new java.util.ArrayDeque<>();
+    queue.add(initial);
+    seen[initial] = true;
+    for (int depth = 0; !queue.isEmpty(); depth++) {
+        for (int size = queue.size(); size > 0; size--) {
+            int state = queue.remove();
+            if (state == 0) return depth;
+            for (int flip : flips) {
+                int neighbor = state ^ flip;
+                if (!seen[neighbor]) {
+                    seen[neighbor] = true;
+                    queue.add(neighbor);
+                }
+            }
+        }
+    }
+    return -1;
+}
+{% endset %}
+
+{% set python_2385 %}
+from collections import deque
+
+def amount_of_time(root, start):
+    parents = {root.val: None}
+    nodes = deque([root])
+    while nodes:
+        node = nodes.popleft()
+        if node.val == start:
+            source = node
+        for child in (node.left, node.right):
+            if child:
+                parents[child.val] = node
+                nodes.append(child)
+    queue = deque([(source, 0)])
+    seen = {start}
+    while queue:
+        node, minutes = queue.popleft()
+        for neighbor in (node.left, node.right, parents[node.val]):
+            if neighbor and neighbor.val not in seen:
+                seen.add(neighbor.val)
+                queue.append((neighbor, minutes + 1))
+    return minutes
+{% endset %}
+
+{% set java_2385 %}
+int amountOfTime(TreeNode root, int start) {
+    java.util.Map<TreeNode, TreeNode> parents = new java.util.HashMap<>();
+    java.util.ArrayDeque<TreeNode> queue = new java.util.ArrayDeque<>();
+    queue.add(root);
+    TreeNode source = root;
+    while (!queue.isEmpty()) {
+        TreeNode node = queue.remove();
+        if (node.val == start) source = node;
+        for (TreeNode child : new TreeNode[] {node.left, node.right}) {
+            if (child != null) {
+                parents.put(child, node);
+                queue.add(child);
+            }
+        }
+    }
+    java.util.Set<TreeNode> seen = new java.util.HashSet<>();
+    seen.add(source);
+    queue.add(source);
+    int minutes = -1;
+    while (!queue.isEmpty()) {
+        minutes++;
+        for (int size = queue.size(); size > 0; size--) {
+            TreeNode node = queue.remove();
+            for (TreeNode neighbor : new TreeNode[] {node.left, node.right, parents.get(node)}) {
+                if (neighbor != null && seen.add(neighbor)) queue.add(neighbor);
+            }
+        }
+    }
+    return minutes;
+}
+{% endset %}
+
+{% set python_121 %}
+def max_profit(prices):
+    lowest, best = prices[0], 0
+    for price in prices:
+        best = max(best, price - lowest)
+        lowest = min(lowest, price)
+    return best
+{% endset %}
+
+{% set java_121 %}
+int maxProfit(int[] prices) {
+    int lowest = prices[0], best = 0;
+    for (int price : prices) {
+        best = Math.max(best, price - lowest);
+        lowest = Math.min(lowest, price);
+    }
+    return best;
+}
+{% endset %}
+
+{% set python_11 %}
+def max_area(height):
+    left, right = 0, len(height) - 1
+    best = 0
+    while left < right:
+        best = max(best, (right - left) * min(height[left], height[right]))
+        if height[left] <= height[right]:
+            left += 1
+        else:
+            right -= 1
+    return best
+{% endset %}
+
+{% set java_11 %}
+int maxArea(int[] height) {
+    int left = 0, right = height.length - 1, best = 0;
+    while (left < right) {
+        best = Math.max(best, (right - left) * Math.min(height[left], height[right]));
+        if (height[left] <= height[right]) left++;
+        else right--;
+    }
+    return best;
+}
+{% endset %}
+
+{% set python_42 %}
+def trap(height):
+    left, right = 0, len(height) - 1
+    left_max = right_max = water = 0
+    while left <= right:
+        if left_max <= right_max:
+            left_max = max(left_max, height[left])
+            water += left_max - height[left]
+            left += 1
+        else:
+            right_max = max(right_max, height[right])
+            water += right_max - height[right]
+            right -= 1
+    return water
+{% endset %}
+
+{% set java_42 %}
+int trap(int[] height) {
+    int left = 0, right = height.length - 1;
+    int leftMax = 0, rightMax = 0, water = 0;
+    while (left <= right) {
+        if (leftMax <= rightMax) {
+            leftMax = Math.max(leftMax, height[left]);
+            water += leftMax - height[left++];
+        } else {
+            rightMax = Math.max(rightMax, height[right]);
+            water += rightMax - height[right--];
+        }
+    }
+    return water;
+}
+{% endset %}
+
+{% set python_69 %}
+def my_sqrt(x):
+    lo, hi = 1, x
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        if mid <= x // mid:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return hi
+{% endset %}
+
+{% set java_69 %}
+int mySqrt(int x) {
+    int lo = 1, hi = x;
+    while (lo <= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if ((long) mid * mid <= x) lo = mid + 1;
+        else hi = mid - 1;
+    }
+    return hi;
+}
+{% endset %}
+
+{% macro ordered_capacity_python(name) %}
+def {{ name }}(values, max_groups):
+    lo, hi = max(values), sum(values)
+    while lo < hi:
+        capacity = (lo + hi) // 2
+        groups, total = 1, 0
+        for value in values:
+            if total + value > capacity:
+                groups, total = groups + 1, 0
+            total += value
+        if groups <= max_groups:
+            hi = capacity
+        else:
+            lo = capacity + 1
+    return lo
+{% endmacro %}
+
+{% macro ordered_capacity_java(name) %}
+int {{ name }}(int[] values, int maxGroups) {
+    int lo = 0, hi = 0;
+    for (int value : values) {
+        lo = Math.max(lo, value);
+        hi += value;
+    }
+    while (lo < hi) {
+        int capacity = lo + (hi - lo) / 2;
+        int groups = 1, total = 0;
+        for (int value : values) {
+            if (total + value > capacity) {
+                groups++;
+                total = 0;
+            }
+            total += value;
+        }
+        if (groups <= maxGroups) hi = capacity;
+        else lo = capacity + 1;
+    }
+    return lo;
+}
+{% endmacro %}
+
+{% set python_410 = ordered_capacity_python('split_array') %}
+{% set java_410 = ordered_capacity_java('splitArray') %}
+{% set python_1011 = ordered_capacity_python('ship_within_days') %}
+{% set java_1011 = ordered_capacity_java('shipWithinDays') %}
+
+{% set python_1840 %}
+def max_building(n, restrictions):
+    limits = [[1, 0]] + [list(limit) for limit in restrictions]
+    limits.sort()
+    if limits[-1][0] != n:
+        limits.append([n, n - 1])
+    for i in range(1, len(limits)):
+        position, height = limits[i]
+        left, left_height = limits[i - 1]
+        limits[i][1] = min(height, left_height + position - left)
+    best = 0
+    for i in range(len(limits) - 2, -1, -1):
+        left, left_height = limits[i]
+        right, right_height = limits[i + 1]
+        distance = right - left
+        left_height = min(left_height, right_height + distance)
+        limits[i][1] = left_height
+        best = max(best, (left_height + right_height + distance) // 2)
+    return best
+{% endset %}
+
+{% set java_1840 %}
+int maxBuilding(int n, int[][] restrictions) {
+    java.util.List<int[]> limits = new java.util.ArrayList<>();
+    limits.add(new int[] {1, 0});
+    for (int[] limit : restrictions) limits.add(limit.clone());
+    limits.sort(java.util.Comparator.comparingInt(limit -> limit[0]));
+    if (limits.get(limits.size() - 1)[0] != n) limits.add(new int[] {n, n - 1});
+    for (int i = 1; i < limits.size(); i++) {
+        int[] left = limits.get(i - 1), right = limits.get(i);
+        right[1] = Math.min(right[1], left[1] + right[0] - left[0]);
+    }
+    int best = 0;
+    for (int i = limits.size() - 2; i >= 0; i--) {
+        int[] left = limits.get(i), right = limits.get(i + 1);
+        int distance = right[0] - left[0];
+        left[1] = Math.min(left[1], right[1] + distance);
+        best = Math.max(best, (int) (((long) left[1] + right[1] + distance) / 2));
+    }
+    return best;
+}
+{% endset %}
+
+{% set python_64 %}
+def min_path_sum(grid):
+    cols = len(grid[0])
+    dp = [0] * cols
+    dp[0] = grid[0][0]
+    for col in range(1, cols):
+        dp[col] = dp[col - 1] + grid[0][col]
+    for row in range(1, len(grid)):
+        dp[0] += grid[row][0]
+        for col in range(1, cols):
+            dp[col] = min(dp[col], dp[col - 1]) + grid[row][col]
+    return dp[-1]
+{% endset %}
+
+{% set java_64 %}
+int minPathSum(int[][] grid) {
+    int cols = grid[0].length;
+    int[] dp = new int[cols];
+    dp[0] = grid[0][0];
+    for (int col = 1; col < cols; col++) dp[col] = dp[col - 1] + grid[0][col];
+    for (int row = 1; row < grid.length; row++) {
+        dp[0] += grid[row][0];
+        for (int col = 1; col < cols; col++) {
+            dp[col] = Math.min(dp[col], dp[col - 1]) + grid[row][col];
+        }
+    }
+    return dp[cols - 1];
+}
+{% endset %}
+
+{% set python_2055 %}
+def plates_between_candles(s, queries):
+    n = len(s)
+    left, right = [-1] * n, [n] * n
+    prefix = [0] * (n + 1)
+    candle = -1
+    for i, char in enumerate(s):
+        if char == '|':
+            candle = i
+        left[i] = candle
+        prefix[i + 1] = prefix[i] + (char == '*')
+    candle = n
+    for i in range(n - 1, -1, -1):
+        if s[i] == '|':
+            candle = i
+        right[i] = candle
+    result = []
+    for lo, hi in queries:
+        start, end = right[lo], left[hi]
+        result.append(prefix[end] - prefix[start] if start < end else 0)
+    return result
+{% endset %}
+
+{% set java_2055 %}
+int[] platesBetweenCandles(String s, int[][] queries) {
+    int n = s.length();
+    int[] left = new int[n], right = new int[n], prefix = new int[n + 1];
+    int candle = -1;
+    for (int i = 0; i < n; i++) {
+        if (s.charAt(i) == '|') candle = i;
+        left[i] = candle;
+        prefix[i + 1] = prefix[i] + (s.charAt(i) == '*' ? 1 : 0);
+    }
+    candle = n;
+    for (int i = n - 1; i >= 0; i--) {
+        if (s.charAt(i) == '|') candle = i;
+        right[i] = candle;
+    }
+    int[] result = new int[queries.length];
+    for (int i = 0; i < queries.length; i++) {
+        int start = right[queries[i][0]], end = left[queries[i][1]];
+        if (start < end) result[i] = prefix[end] - prefix[start];
+    }
+    return result;
+}
+{% endset %}
+
+{% set python_447 %}
+from collections import defaultdict
+
+def number_of_boomerangs(points):
+    result = 0
+    for i, (x, y) in enumerate(points):
+        counts = defaultdict(int)
+        for j, (a, b) in enumerate(points):
+            if i != j:
+                distance = (x - a) ** 2 + (y - b) ** 2
+                result += 2 * counts[distance]
+                counts[distance] += 1
+    return result
+{% endset %}
+
+{% set java_447 %}
+int numberOfBoomerangs(int[][] points) {
+    int result = 0;
+    for (int i = 0; i < points.length; i++) {
+        java.util.Map<Integer, Integer> counts = new java.util.HashMap<>();
+        for (int j = 0; j < points.length; j++) {
+            if (i == j) continue;
+            int dx = points[i][0] - points[j][0], dy = points[i][1] - points[j][1];
+            int distance = dx * dx + dy * dy;
+            int previous = counts.getOrDefault(distance, 0);
+            result += 2 * previous;
+            counts.put(distance, previous + 1);
+        }
+    }
+    return result;
+}
+{% endset %}
+
+{% set python_688 %}
+def knight_probability(n, k, row, column):
+    moves = ((1, 2), (1, -2), (-1, 2), (-1, -2),
+             (2, 1), (2, -1), (-2, 1), (-2, -1))
+    board = [[0.0] * n for _ in range(n)]
+    board[row][column] = 1.0
+    for _ in range(k):
+        next_board = [[0.0] * n for _ in range(n)]
+        for r in range(n):
+            for c in range(n):
+                share = board[r][c] / 8
+                if not share:
+                    continue
+                for dr, dc in moves:
+                    x, y = r + dr, c + dc
+                    if 0 <= x < n and 0 <= y < n:
+                        next_board[x][y] += share
+        board = next_board
+    return sum(map(sum, board))
+{% endset %}
+
+{% set java_688 %}
+double knightProbability(int n, int k, int row, int column) {
+    int[] dr = {1, 1, -1, -1, 2, 2, -2, -2};
+    int[] dc = {2, -2, 2, -2, 1, -1, 1, -1};
+    double[][] board = new double[n][n];
+    board[row][column] = 1.0;
+    for (int step = 0; step < k; step++) {
+        double[][] next = new double[n][n];
+        for (int r = 0; r < n; r++) {
+            for (int c = 0; c < n; c++) {
+                double share = board[r][c] / 8;
+                if (share == 0) continue;
+                for (int move = 0; move < dr.length; move++) {
+                    int x = r + dr[move], y = c + dc[move];
+                    if (x >= 0 && x < n && y >= 0 && y < n) next[x][y] += share;
+                }
+            }
+        }
+        board = next;
+    }
+    double total = 0;
+    for (double[] line : board) {
+        for (double value : line) total += value;
+    }
+    return total;
+}
+{% endset %}

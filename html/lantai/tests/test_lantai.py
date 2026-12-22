@@ -58,6 +58,38 @@ class NavigationTest(unittest.TestCase):
             for url in (doc.link["href"], doc.script["src"]):
                 self.assertTrue((output / url.split("?")[0]).is_file())
             self.assertFalse((output / "lantai/build.py").exists())
+
+            (source / "camera/spot.html").write_text(
+                '<section id="spot-text" data-toc><h2>示例</h2>'
+                '<div data-code-language="python"><h3>Python 模板</h3></div>'
+                '<div data-code-language="java"><h3>Java 模板</h3></div>'
+                '<section id="spot-note" data-toc><h4>测光范围</h4></section></section>'
+                '<div><nav data-local-links></nav>'
+                '<section id="spot-example" class="problem-card" data-toc>'
+                '<h2>例题</h2><h3>解法</h3></section></div>'
+                '<section id="spot-practice" data-toc data-no-heading-number>'
+                '<h2>练习</h2><h3>延伸练习</h3></section>'
+                '<section id="spot-conclusion" data-toc><h2>结语</h2></section>')
+            config["number_headings"] = True
+            exposure["number_overview"] = False
+            doc = render()
+            self.assertEqual(doc.select_one("#intro h1").text, "曝光概念")
+            self.assertEqual(doc.select_one("#white h1").text, "白平衡")
+            self.assertEqual(doc.select_one("#white h2").text, "1 示例")
+            self.assertEqual([el.text for el in doc.select("#spot .heading-number")],
+                             ["1", "1.1", "1.1", "1.2", "2"])
+            self.assertEqual(doc.select_one('[data-lesson-toc="spot"] a[href="#spot-note"]').text,
+                             "1.2 测光范围")
+            self.assertFalse(doc.select("#spot-example .heading-number"))
+            self.assertIsNone(doc.select_one('[data-lesson-toc="spot"] a[href="#spot-example"]'))
+            self.assertEqual(doc.select_one('[data-local-links] a[href="#spot-example"]').text, "例题")
+            self.assertFalse(doc.select("#spot-practice .heading-number"))
+            self.assertEqual(doc.select_one('[data-lesson-toc="spot"] a[href="#spot-practice"]').text,
+                             "练习")
+            self.assertEqual(doc.select_one("#spot-conclusion h2").text, "2 结语")
+            del config["number_headings"]
+            del exposure["number_overview"]
+
             config["homepage"] = "home"
             config["pages"]["home"] = {}
             config["sections"].insert(0, {"page": "home", "article": "start", "title": "课程总览"})

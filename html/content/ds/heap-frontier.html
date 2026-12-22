@@ -1,52 +1,54 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, solution, review %}
 {% set summary %}<p>Lazy Expansion。只把每条有序候选链最靠前的一项送进堆。</p>{% endset %}
 <section id="heap-pairs" class="lesson-section" data-toc>
           <h2>弹出一个格子，只推开它右边的门</h2>
           {% call problem('373', 'heap-problem-373') %}
             <p>两个数组已升序，取配对和最小的 K 个数对。</p>
-            <p class="problem-example">[1, 7] 和 [2, 4] 中和最小的两对是 [1, 2] 和 [1, 4]。</p>
+            <p data-problem-part="example" class="problem-example">[1, 7] 和 [2, 4] 中和最小的两对是 [1, 2] 和 [1, 4]。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>把 nums1 的每个值固定成一行。每行只暴露第一项未取的数对，弹出后推进该行的 j。</strong></p>
-          <figure class="pq-demo" data-pq-demo="frontier">
+            <p data-problem-part="idea" class="problem-callout"><strong>把 nums1 的每个值固定成一行。每行只暴露第一项未取的数对，弹出后推进该行的 j。</strong></p>
+          <h4>算法演示</h4>
+          <figure data-problem-part="demo" class="pq-demo" data-pq-demo="frontier">
             <figcaption>滑动门矩阵 · 一扇门取走，只有同行下一扇打开</figcaption>
             <noscript><p>蓝色格是每行前沿。堆顶从暴露的格子中选最小和。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">_, i, j = heappop(heap)
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}_, i, j = heappop(heap)
 result.append([nums1[i], nums2[j]])
-if j + 1 &lt; len(nums2):
-    heappush(heap, (nums1[i] + nums2[j + 1], i, j + 1))</code><code class="language-java" data-code-language="java">int[] pair = heap.remove();
+if j + 1 < len(nums2):
+    heappush(heap, (nums1[i] + nums2[j + 1], i, j + 1)){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int[] pair = heap.remove();
 int i = pair[0], j = pair[1];
 result.add(List.of(nums1[i], nums2[j]));
-if (j + 1 &lt; nums2.length) heap.add(new int[] {i, j + 1});</code></pre>
+if (j + 1 < nums2.length) heap.add(new int[] {i, j + 1});{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from heapq import heapify, heappop, heappush
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from heapq import heapify, heappop, heappush
 
 def k_smallest_pairs(nums1, nums2, k):
-    if not nums1 or not nums2 or k &lt;= 0:
+    if not nums1 or not nums2 or k <= 0:
         return []
     heap = [(a + nums2[0], i, 0) for i, a in enumerate(nums1[:k])]
     heapify(heap)
     result = []
-    while heap and len(result) &lt; k:
+    while heap and len(result) < k:
         _, i, j = heappop(heap)
         result.append([nums1[i], nums2[j]])
-        if j + 1 &lt; len(nums2):
+        if j + 1 < len(nums2):
             heappush(heap, (nums1[i] + nums2[j + 1], i, j + 1))
-    return result</code><code class="language-java" data-code-language="java">List&lt;List&lt;Integer&gt;&gt; kSmallestPairs(int[] nums1, int[] nums2, int k) {
-    List&lt;List&lt;Integer&gt;&gt; result = new ArrayList&lt;&gt;();
-    if (nums1.length == 0 || nums2.length == 0 || k &lt;= 0) return result;
-    PriorityQueue&lt;int[]&gt; heap = new PriorityQueue&lt;&gt;(
-            Comparator.comparingLong(pair -&gt; (long) nums1[pair[0]] + nums2[pair[1]]));
-    for (int i = 0; i &lt; Math.min(k, nums1.length); i++) heap.add(new int[] {i, 0});
-    while (!heap.isEmpty() &amp;&amp; result.size() &lt; k) {
+    return result{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}List<List<Integer>> kSmallestPairs(int[] nums1, int[] nums2, int k) {
+    List<List<Integer>> result = new ArrayList<>();
+    if (nums1.length == 0 || nums2.length == 0 || k <= 0) return result;
+    PriorityQueue<int[]> heap = new PriorityQueue<>(
+            Comparator.comparingLong(pair -> (long) nums1[pair[0]] + nums2[pair[1]]));
+    for (int i = 0; i < Math.min(k, nums1.length); i++) heap.add(new int[] {i, 0});
+    while (!heap.isEmpty() && result.size() < k) {
         int[] pair = heap.remove();
         int i = pair[0], j = pair[1];
         result.add(List.of(nums1[i], nums2[j]));
-        if (j + 1 &lt; nums2.length) heap.add(new int[] {i, j + 1});
+        if (j + 1 < nums2.length) heap.add(new int[] {i, j + 1});
     }
     return result;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review() %}
@@ -61,7 +63,18 @@ def k_smallest_pairs(nums1, nums2, k):
           <p><a href="#heap-problem-378">378 {{ problems["378"].zh }}</a>复用多路归并。<a href="#heap-network">743 {{ problems["743"].zh }}</a>也在出堆后扩展，但它生成的是图上的新路径，在出堆或松弛时还要处理重复状态。</p>
         </section>
 
-        <footer class="source hash-sources">
-          <a href="../markdown/DS_priority_queue.md">查看 Markdown 原笔记</a>
-
-        </footer>
+        <section id="heap-frontier-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 在两组升序数组的最小和数对中，固定第一组下标 i 后，每行先让<span class="exercise-fill"><strong><code>j = 0</code></strong></span>的候选入堆。弹出 (i, j) 后，尝试补入<span class="exercise-fill"><strong><code>(i, j + 1)</code></strong></span>。</summary>
+            <p>同一行的数对和非递减。推进同一行即可暴露它下一个可能入选的候选。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 第 j 列只由同一行的<span class="exercise-fill"><strong>第 j − 1 列</strong></span>推进而来。因此在每行只向右扩展的写法中，<span class="exercise-fill"><strong>无需</strong></span>用集合给坐标去重。</summary>
+            <p>每个坐标只有一条生成路径，初始第一列也只入堆一次。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 有序前沿的堆保存每行<span class="exercise-fill"><strong>尚未取出的最小候选</strong></span>。若已经取满 k 个数对或堆已<span class="exercise-fill"><strong>为空</strong></span>，就停止。</summary>
+            <p>堆顶是所有未取数对中最小的候选。堆为空意味着所有已开启的行都取完了。</p>
+          </details>
+        </section>

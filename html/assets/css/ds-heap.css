@@ -82,8 +82,8 @@
   background: #fff;
   padding: .5rem .62rem;
 }
-.pq-panel h5 { margin: 0 0 .36rem; color: var(--pq-muted); font-size: .76rem; font-weight: 750; }
-.pq-panel h5 code { color: var(--pq-blue); }
+.pq-panel-label { margin: 0 0 .36rem; color: var(--pq-muted); font-size: .76rem; font-weight: 750; }
+.pq-panel-label code { color: var(--pq-blue); }
 .pq-panel p { margin-top: .25rem; font-size: .79rem; line-height: 1.45; }
 .pq-stats { display: flex; flex-wrap: wrap; gap: .3rem .4rem; }
 .pq-chip {

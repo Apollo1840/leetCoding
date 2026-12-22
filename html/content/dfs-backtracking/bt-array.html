@@ -1,14 +1,16 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, review %}
 {% set summary %}<p>用下标、已用集合或剩余字符串表示下一层可选的资源。比较每道题进入分支时改了什么，返回时又恢复了什么。</p>{% endset %}
 <section id="classic" class="lesson-section" data-toc>
           <h2>数组与字符串</h2>
           <nav class="badges" data-local-links aria-label="快速跳转至例题"></nav>
         {% call problem('17', 'problem-17', style='bt-case', toc=True) %}
-          <p class="problem-example">输入 "2"，得到 ["a", "b", "c"]。</p>
+          <p data-problem-part="example" class="problem-example">输入 "2"，得到 ["a", "b", "c"]。</p>
           <h4>核心思路</h4>
-          <p class="problem-callout"><strong>固定层取一项</strong></p>
+          <p data-problem-part="idea" class="problem-callout"><strong>固定层取一项</strong></p>
           <p>每层只看当前按键。选择一个字母后，下标前进一位，按键用完就收集。切换到 <code>27</code> 可观察每层分支数不同；切换到 <code>7</code> 时一层就能完成。</p>
-          <figure class="bt-player" data-demo="17">
+          <h4>算法演示</h4>
+          <figure data-problem-part="demo" class="bt-player" data-demo="17">
           <figcaption>按键 2 → a、b、c，按键 3 → d、e、f</figcaption>
           <div class="bt-controls">
             <button type="button" data-play aria-pressed="false">播放</button>
@@ -28,10 +30,10 @@
             <div><dt data-resource-label>可用资源</dt><dd data-resource></dd></div>
             <div><dt data-result-label>已收集</dt><dd data-results></dd></div>
           </dl>
-          <details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code"><code class="language-python" data-code-language="python"><span data-line="scan">for letter in phone[digits[i]]:</span><span data-line="use">    path.append(letter)</span><span data-line="use">    dfs(i + 1)</span><span data-line="free">    path.pop()</span><span data-line="complete">if isComplete(i): 收集 &#x27;&#x27;.join(path)</span></code><code class="language-java" data-code-language="java"><span data-line="complete">if (i == digits.length()) {</span><span data-line="complete">    result.add(path.toString());</span><span data-line="complete">    return;</span><span data-line="complete">}</span><span data-line="scan">for (char letter : PHONE[digits.charAt(i) - '2'].toCharArray()) {</span><span data-line="use">    path.append(letter);</span><span data-line="use">    dfs(i + 1);</span><span data-line="free">    path.deleteCharAt(path.length() - 1);</span><span data-line="scan">}</span></code></pre></details>
+          <details class="bt-live-code"><summary>查看同步代码</summary><pre data-code-pair data-problem-part="core-code" class="bt-code">{% call code_variant("python") %}<span data-line="scan">for letter in phone[digits[i]]:</span><span data-line="use">    path.append(letter)</span><span data-line="use">    dfs(i + 1)</span><span data-line="free">    path.pop()</span><span data-line="complete">if isComplete(i): 收集 &#x27;&#x27;.join(path)</span>{% endcall %}{% call code_variant("java") %}<span data-line="complete">if (i == digits.length()) {</span><span data-line="complete">    result.add(path.toString());</span><span data-line="complete">    return;</span><span data-line="complete">}</span><span data-line="scan">for (char letter : PHONE[digits.charAt(i) - '2'].toCharArray()) {</span><span data-line="use">    path.append(letter);</span><span data-line="use">    dfs(i + 1);</span><span data-line="free">    path.deleteCharAt(path.length() - 1);</span><span data-line="scan">}</span>{% endcall %}</pre></details>
         </figure>
-          <details class="bt-solution problem-card-details"><summary>完整代码 · 显式恢复与隐式回溯</summary><p>原笔记用 <code>digits[1:]</code> 将剩余按键交给子调用，演示用 <code>i + 1</code> 表达同一件事。共享列表用 <code>append/pop</code> 配对；使用 <code>path + [letter]</code> 时，子调用拿到独立列表。</p><pre><code class="language-python" data-code-language="python">PHONE = dict(zip(&quot;23456789&quot;, (
-    &quot;abc&quot;, &quot;def&quot;, &quot;ghi&quot;, &quot;jkl&quot;, &quot;mno&quot;, &quot;pqrs&quot;, &quot;tuv&quot;, &quot;wxyz&quot;
+          <details class="bt-solution problem-card-details"><summary>完整代码 · 显式恢复与隐式回溯</summary><p>原笔记用 <code>digits[1:]</code> 将剩余按键交给子调用，演示用 <code>i + 1</code> 表达同一件事。共享列表用 <code>append/pop</code> 配对；使用 <code>path + [letter]</code> 时，子调用拿到独立列表。</p><pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}PHONE = dict(zip("23456789", (
+    "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"
 )))
 
 def letter_combinations(digits, copy_path=False):
@@ -44,7 +46,7 @@ def letter_combinations(digits, copy_path=False):
 
     def dfs(remaining, path):
         if isComplete(remaining):
-            result.append(&quot;&quot;.join(path))
+            result.append("".join(path))
             return
         for letter in PHONE[remaining[0]]:
             if copy_path:
@@ -55,10 +57,10 @@ def letter_combinations(digits, copy_path=False):
                 path.pop()  # free resource
 
     dfs(digits, [])
-    return result</code><code class="language-java" data-code-language="java">private static final String[] PHONE = {"abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
+    return result{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}private static final String[] PHONE = {"abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
 
-List&lt;String&gt; letterCombinations(String digits, boolean copyPath) {
-    List&lt;String&gt; result = new ArrayList&lt;&gt;();
+List<String> letterCombinations(String digits, boolean copyPath) {
+    List<String> result = new ArrayList<>();
     if (!digits.isEmpty()) {
         collectLetters(digits, 0, new StringBuilder(), copyPath, result);
     }
@@ -66,7 +68,7 @@ List&lt;String&gt; letterCombinations(String digits, boolean copyPath) {
 }
 
 private void collectLetters(String digits, int i, StringBuilder path,
-                            boolean copyPath, List&lt;String&gt; result) {
+                            boolean copyPath, List<String> result) {
     if (i == digits.length()) {
         result.add(path.toString());
         return;
@@ -80,15 +82,16 @@ private void collectLetters(String digits, int i, StringBuilder path,
             path.deleteCharAt(path.length() - 1);
         }
     }
-}</code></pre></details>
+}{% endraw %}{% endcall %}</pre></details>
           {% call review() %}<p>每层只消费一个数字。共享路径需要在返回时弹出刚选的字母，复制路径时由各分支保存自己的内容。</p>{% endcall %}
         {% endcall %}
         {% call problem('78', 'problem-78', style='bt-case', toc=True) %}
-          <p class="problem-example">[1, 2] 的子集为 []、[1]、[2] 和 [1, 2]。</p>
+          <p data-problem-part="example" class="problem-example">[1, 2] 的子集为 []、[1]、[2] 和 [1, 2]。</p>
           <h4>核心思路</h4>
-          <p class="problem-callout"><strong>对每项作二选一，或枚举下一项</strong></p>
+          <p data-problem-part="idea" class="problem-callout"><strong>对每项作二选一，或枚举下一项</strong></p>
           <p>「选或不选」在所有下标处理完时收集叶节点。「枚举下一项」在每个节点收集，然后从 <code>start</code> 起寻找下一个元素。下方演示使用三个元素，两种写法都得到 8 个子集。</p>
-          <figure class="bt-player" data-demo="78">
+          <h4>算法演示</h4>
+          <figure data-problem-part="demo" class="bt-player" data-demo="78">
           <figcaption>nums = [1, 2, 3]</figcaption>
           <div class="bt-controls">
             <button type="button" data-play aria-pressed="false">播放</button>
@@ -108,9 +111,9 @@ private void collectLetters(String digits, int i, StringBuilder path,
             <div><dt data-resource-label>可用资源</dt><dd data-resource></dd></div>
             <div><dt data-result-label>已收集</dt><dd data-results></dd></div>
           </dl>
-          <details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code"><code class="language-python" data-code-language="python"><span data-line="complete">收集路径副本：二选一在叶节点，循环写法在每个节点</span><span data-line="use">选择元素并递归，或直接跳到下一项</span><span data-line="free">返回这一层；若加入过元素，则移出</span></code><code class="language-java" data-code-language="java"><span data-line="complete">result.add(new ArrayList&lt;&gt;(path)); // 二选一在叶节点，循环写法在每个节点</span><span data-line="use">path.add(nums[i]); // 选择元素并递归，或跳过这一项</span><span data-line="free">path.remove(path.size() - 1); // 加入过元素时撤销</span></code></pre></details>
+          <details class="bt-live-code"><summary>查看同步代码</summary><pre data-code-pair data-problem-part="core-code" class="bt-code">{% call code_variant("python") %}<span data-line="complete">收集路径副本：二选一在叶节点，循环写法在每个节点</span><span data-line="use">选择元素并递归，或直接跳到下一项</span><span data-line="free">返回这一层；若加入过元素，则移出</span>{% endcall %}{% call code_variant("java") %}<span data-line="complete">result.add(new ArrayList&lt;&gt;(path)); // 二选一在叶节点，循环写法在每个节点</span><span data-line="use">path.add(nums[i]); // 选择元素并递归，或跳过这一项</span><span data-line="free">path.remove(path.size() - 1); // 加入过元素时撤销</span>{% endcall %}</pre></details>
         </figure>
-          <details class="bt-solution problem-card-details"><summary>完整代码 · 二选一和循环枚举</summary><pre><code class="language-python" data-code-language="python">def subsets(nums, enumerate_next=False):
+          <details class="bt-solution problem-card-details"><summary>完整代码 · 二选一和循环枚举</summary><pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def subsets(nums, enumerate_next=False):
     result = []
     path = []
 
@@ -137,9 +140,9 @@ private void collectLetters(String digits, int i, StringBuilder path,
         enumerate_choices(0)
     else:
         binary(0)
-    return result</code><code class="language-java" data-code-language="java">List&lt;List&lt;Integer&gt;&gt; subsets(int[] nums, boolean enumerateNext) {
-    List&lt;List&lt;Integer&gt;&gt; result = new ArrayList&lt;&gt;();
-    List&lt;Integer&gt; path = new ArrayList&lt;&gt;();
+    return result{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}List<List<Integer>> subsets(int[] nums, boolean enumerateNext) {
+    List<List<Integer>> result = new ArrayList<>();
+    List<Integer> path = new ArrayList<>();
     if (enumerateNext) {
         enumerateChoices(nums, 0, path, result);
     } else {
@@ -148,9 +151,9 @@ private void collectLetters(String digits, int i, StringBuilder path,
     return result;
 }
 
-private void binary(int[] nums, int i, List&lt;Integer&gt; path, List&lt;List&lt;Integer&gt;&gt; result) {
+private void binary(int[] nums, int i, List<Integer> path, List<List<Integer>> result) {
     if (i == nums.length) {
-        result.add(new ArrayList&lt;&gt;(path));
+        result.add(new ArrayList<>(path));
         return;
     }
     path.add(nums[i]);
@@ -159,22 +162,23 @@ private void binary(int[] nums, int i, List&lt;Integer&gt; path, List&lt;List&lt
     binary(nums, i + 1, path, result); // 不选
 }
 
-private void enumerateChoices(int[] nums, int start, List&lt;Integer&gt; path, List&lt;List&lt;Integer&gt;&gt; result) {
-    result.add(new ArrayList&lt;&gt;(path)); // 当前节点已经是合法子集
-    for (int i = start; i &lt; nums.length; i++) {
+private void enumerateChoices(int[] nums, int start, List<Integer> path, List<List<Integer>> result) {
+    result.add(new ArrayList<>(path)); // 当前节点已经是合法子集
+    for (int i = start; i < nums.length; i++) {
         path.add(nums[i]);
         enumerateChoices(nums, i + 1, path, result);
         path.remove(path.size() - 1);
     }
-}</code></pre></details>
+}{% endraw %}{% endcall %}</pre></details>
           {% call review() %}<p>二选一的写法在叶子收集，循环枚举在每个节点收集。把两种收集时机混用会漏掉或重复一些子集。</p>{% endcall %}
         {% endcall %}
         {% call problem('46', 'problem-46', style='bt-case', toc=True) %}
-          <p class="problem-example">[1, 2] 有两种排列，分别是 [1, 2] 和 [2, 1]。</p>
+          <p data-problem-part="example" class="problem-example">[1, 2] 有两种排列，分别是 [1, 2] 和 [2, 1]。</p>
           <h4>核心思路</h4>
-          <p class="problem-callout"><strong>按下标占用与释放</strong></p>
+          <p data-problem-part="idea" class="problem-callout"><strong>按下标占用与释放</strong></p>
           <p>每层都从头检查候选，<code>used[i]</code> 只约束当前路径。完成 <code>[1, 2, 3]</code> 后，逐层释放下标，才能从 <code>[1]</code> 走出 <code>[1, 3, 2]</code>。</p>
-          <figure class="bt-player" data-demo="46">
+          <h4>算法演示</h4>
+          <figure data-problem-part="demo" class="bt-player" data-demo="46">
           <figcaption>nums = [1, 2, 3]</figcaption>
           <div class="bt-controls">
             <button type="button" data-play aria-pressed="false">播放</button>
@@ -194,9 +198,9 @@ private void enumerateChoices(int[] nums, int start, List&lt;Integer&gt; path, L
             <div><dt data-resource-label>可用资源</dt><dd data-resource></dd></div>
             <div><dt data-result-label>已收集</dt><dd data-results></dd></div>
           </dl>
-          <details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code"><code class="language-python" data-code-language="python"><span data-line="complete">if isComplete(path): 收集路径副本</span><span data-line="scan">for i, num in enumerate(nums):</span><span data-line="skip">    if used[i]: continue</span><span data-line="use">    used[i] = True  # use resource</span><span data-line="use" data-mutable>    path.append(num)</span><span data-line="use" data-mutable>    dfs(path)</span><span data-line="free" data-mutable>    path.pop()</span><span data-line="free">    used[i] = False  # free resource</span></code><code class="language-java" data-code-language="java"><span data-line="complete">if (isComplete(path)) result.add(new ArrayList&lt;&gt;(path));</span><span data-line="scan">for (int i = 0; i &lt; nums.length; i++) {</span><span data-line="skip">    if (used[i]) continue;</span><span data-line="use">    used[i] = true;</span><span data-line="use" data-mutable>    path.add(nums[i]);</span><span data-line="use" data-mutable>    dfs(path);</span><span data-line="free" data-mutable>    path.remove(path.size() - 1);</span><span data-line="free">    used[i] = false;</span><span data-line="scan">}</span></code></pre></details>
+          <details class="bt-live-code"><summary>查看同步代码</summary><pre data-code-pair data-problem-part="core-code" class="bt-code">{% call code_variant("python") %}<span data-line="complete">if isComplete(path): 收集路径副本</span><span data-line="scan">for i, num in enumerate(nums):</span><span data-line="skip">    if used[i]: continue</span><span data-line="use">    used[i] = True  # use resource</span><span data-line="use" data-mutable>    path.append(num)</span><span data-line="use" data-mutable>    dfs(path)</span><span data-line="free" data-mutable>    path.pop()</span><span data-line="free">    used[i] = False  # free resource</span>{% endcall %}{% call code_variant("java") %}<span data-line="complete">if (isComplete(path)) result.add(new ArrayList&lt;&gt;(path));</span><span data-line="scan">for (int i = 0; i &lt; nums.length; i++) {</span><span data-line="skip">    if (used[i]) continue;</span><span data-line="use">    used[i] = true;</span><span data-line="use" data-mutable>    path.add(nums[i]);</span><span data-line="use" data-mutable>    dfs(path);</span><span data-line="free" data-mutable>    path.remove(path.size() - 1);</span><span data-line="free">    used[i] = false;</span><span data-line="scan">}</span>{% endcall %}</pre></details>
         </figure>
-          <details class="bt-solution problem-card-details"><summary>完整代码 · 显式与隐式路径管理</summary><pre><code class="language-python" data-code-language="python">def permute(nums, copy_path=False):
+          <details class="bt-solution problem-card-details"><summary>完整代码 · 显式与隐式路径管理</summary><pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def permute(nums, copy_path=False):
     result = []
     used = [False] * len(nums)
 
@@ -220,23 +224,23 @@ private void enumerateChoices(int[] nums, int start, List&lt;Integer&gt; path, L
             used[i] = False  # free resource
 
     dfs([])
-    return result</code><code class="language-java" data-code-language="java">List&lt;List&lt;Integer&gt;&gt; permute(int[] nums, boolean copyPath) {
-    List&lt;List&lt;Integer&gt;&gt; result = new ArrayList&lt;&gt;();
-    permute(nums, new boolean[nums.length], new ArrayList&lt;&gt;(), copyPath, result);
+    return result{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}List<List<Integer>> permute(int[] nums, boolean copyPath) {
+    List<List<Integer>> result = new ArrayList<>();
+    permute(nums, new boolean[nums.length], new ArrayList<>(), copyPath, result);
     return result;
 }
 
-private void permute(int[] nums, boolean[] used, List&lt;Integer&gt; path,
-                     boolean copyPath, List&lt;List&lt;Integer&gt;&gt; result) {
+private void permute(int[] nums, boolean[] used, List<Integer> path,
+                     boolean copyPath, List<List<Integer>> result) {
     if (path.size() == nums.length) {
-        result.add(new ArrayList&lt;&gt;(path));
+        result.add(new ArrayList<>(path));
         return;
     }
-    for (int i = 0; i &lt; nums.length; i++) {
+    for (int i = 0; i < nums.length; i++) {
         if (used[i]) continue;
         used[i] = true;
         if (copyPath) {
-            List&lt;Integer&gt; next = new ArrayList&lt;&gt;(path);
+            List<Integer> next = new ArrayList<>(path);
             next.add(nums[i]);
             permute(nums, used, next, true, result);
         } else {
@@ -246,15 +250,16 @@ private void permute(int[] nums, boolean[] used, List&lt;Integer&gt; path,
         }
         used[i] = false;
     }
-}</code></pre></details>
+}{% endraw %}{% endcall %}</pre></details>
           {% call review() %}<p>退出分支时要同时恢复路径和下标占用标记，否则后续排列会漏选元素。</p>{% endcall %}
         {% endcall %}
         {% call problem('90', 'problem-90', style='bt-case', toc=True) %}
-          <p class="problem-example">[1, 1] 只有 []、[1]、[1, 1] 三个不同子集。</p>
+          <p data-problem-part="example" class="problem-example">[1, 1] 只有 []、[1]、[1, 1] 三个不同子集。</p>
           <h4>核心思路</h4>
-          <p class="problem-callout"><strong>去重剪枝</strong></p>
+          <p data-problem-part="idea" class="problem-callout"><strong>去重剪枝</strong></p>
           <p>先排序。二选一写法中，选第一个 2 后仍可以选第二个；走「不选 2」时跳过余下同值元素。切到「逐个跳过」可直接看到重复的 <code>[2]</code> 和 <code>[1, 2]</code>，再对比循环写法如何只跳同层重复。</p>
-          <figure class="bt-player" data-demo="90">
+          <h4>算法演示</h4>
+          <figure data-problem-part="demo" class="bt-player" data-demo="90">
           <figcaption>nums = [1, 2, 2]（状态栏用下标区分两个 2）</figcaption>
           <div class="bt-controls">
             <button type="button" data-play aria-pressed="false">播放</button>
@@ -274,9 +279,9 @@ private void permute(int[] nums, boolean[] used, List&lt;Integer&gt; path,
             <div><dt data-resource-label>可用资源</dt><dd data-resource></dd></div>
             <div><dt data-result-label>已收集</dt><dd data-results></dd></div>
           </dl>
-          <details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code"><code class="language-python" data-code-language="python"><span data-line="scan">nums = sorted(nums)</span><span data-line="use">选择当前元素，下一层仍可选择相同值</span><span data-line="skip">二选一：不选时越过同值段；循环：跳过同层的同值候选</span><span data-line="free">撤销刚才的选择</span><span data-line="complete">收集路径副本</span></code><code class="language-java" data-code-language="java"><span data-line="scan">Arrays.sort(nums);</span><span data-line="use">path.add(nums[i]); // 下一层仍可选择相同值</span><span data-line="skip">// 二选一：不选时越过同值段；循环：跳过同层的同值候选</span><span data-line="free">path.remove(path.size() - 1);</span><span data-line="complete">result.add(new ArrayList&lt;&gt;(path));</span></code></pre></details>
+          <details class="bt-live-code"><summary>查看同步代码</summary><pre data-code-pair data-problem-part="core-code" class="bt-code">{% call code_variant("python") %}<span data-line="scan">nums = sorted(nums)</span><span data-line="use">选择当前元素，下一层仍可选择相同值</span><span data-line="skip">二选一：不选时越过同值段；循环：跳过同层的同值候选</span><span data-line="free">撤销刚才的选择</span><span data-line="complete">收集路径副本</span>{% endcall %}{% call code_variant("java") %}<span data-line="scan">Arrays.sort(nums);</span><span data-line="use">path.add(nums[i]); // 下一层仍可选择相同值</span><span data-line="skip">// 二选一：不选时越过同值段；循环：跳过同层的同值候选</span><span data-line="free">path.remove(path.size() - 1);</span><span data-line="complete">result.add(new ArrayList&lt;&gt;(path));</span>{% endcall %}</pre></details>
         </figure>
-          <details class="bt-solution problem-card-details"><summary>完整代码 · 排序跳段与循环同层去重</summary><pre><code class="language-python" data-code-language="python">def subsets_with_dup(nums, enumerate_next=False):
+          <details class="bt-solution problem-card-details"><summary>完整代码 · 排序跳段与循环同层去重</summary><pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def subsets_with_dup(nums, enumerate_next=False):
     nums = sorted(nums)
     result = []
     path = []
@@ -292,14 +297,14 @@ private void permute(int[] nums, boolean[] used, List&lt;Integer&gt; path,
         binary(i + 1)
         path.pop()  # free resource
         next_i = i + 1
-        while next_i &lt; len(nums) and nums[next_i] == nums[i]:
+        while next_i < len(nums) and nums[next_i] == nums[i]:
             next_i += 1
         binary(next_i)
 
     def enumerate_choices(start):
         result.append(path[:])
         for i in range(start, len(nums)):
-            if i &gt; start and nums[i] == nums[i - 1]:
+            if i > start and nums[i] == nums[i - 1]:
                 continue
             path.append(nums[i])  # use resource
             enumerate_choices(i + 1)
@@ -309,11 +314,11 @@ private void permute(int[] nums, boolean[] used, List&lt;Integer&gt; path,
         enumerate_choices(0)
     else:
         binary(0)
-    return result</code><code class="language-java" data-code-language="java">List&lt;List&lt;Integer&gt;&gt; subsetsWithDup(int[] nums, boolean enumerateNext) {
+    return result{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}List<List<Integer>> subsetsWithDup(int[] nums, boolean enumerateNext) {
     nums = nums.clone();
     Arrays.sort(nums);
-    List&lt;List&lt;Integer&gt;&gt; result = new ArrayList&lt;&gt;();
-    List&lt;Integer&gt; path = new ArrayList&lt;&gt;();
+    List<List<Integer>> result = new ArrayList<>();
+    List<Integer> path = new ArrayList<>();
     if (enumerateNext) {
         enumerateChoices(nums, 0, path, result);
     } else {
@@ -322,36 +327,37 @@ private void permute(int[] nums, boolean[] used, List&lt;Integer&gt; path,
     return result;
 }
 
-private void binary(int[] nums, int i, List&lt;Integer&gt; path, List&lt;List&lt;Integer&gt;&gt; result) {
+private void binary(int[] nums, int i, List<Integer> path, List<List<Integer>> result) {
     if (i == nums.length) {
-        result.add(new ArrayList&lt;&gt;(path));
+        result.add(new ArrayList<>(path));
         return;
     }
     path.add(nums[i]);
     binary(nums, i + 1, path, result);
     path.remove(path.size() - 1);
     int next = i + 1;
-    while (next &lt; nums.length &amp;&amp; nums[next] == nums[i]) next++;
+    while (next < nums.length && nums[next] == nums[i]) next++;
     binary(nums, next, path, result);
 }
 
-private void enumerateChoices(int[] nums, int start, List&lt;Integer&gt; path, List&lt;List&lt;Integer&gt;&gt; result) {
-    result.add(new ArrayList&lt;&gt;(path));
-    for (int i = start; i &lt; nums.length; i++) {
-        if (i &gt; start &amp;&amp; nums[i] == nums[i - 1]) continue;
+private void enumerateChoices(int[] nums, int start, List<Integer> path, List<List<Integer>> result) {
+    result.add(new ArrayList<>(path));
+    for (int i = start; i < nums.length; i++) {
+        if (i > start && nums[i] == nums[i - 1]) continue;
         path.add(nums[i]);
         enumerateChoices(nums, i + 1, path, result);
         path.remove(path.size() - 1);
     }
-}</code></pre></details>
+}{% endraw %}{% endcall %}</pre></details>
           {% call review() %}<p>排序让相同元素相邻。只跳过同一层的重复选择，下一层仍然可以再选一个相同值。</p>{% endcall %}
         {% endcall %}
         {% call problem('131', 'problem-131', style='bt-case', toc=True) %}
-          <p class="problem-example">"aab" 有两种回文切法，a | a | b 和 aa | b。</p>
+          <p data-problem-part="example" class="problem-example">"aab" 有两种回文切法，a | a | b 和 aa | b。</p>
           <h4>核心思路</h4>
-          <p class="problem-callout"><strong>连续区间与合法性剪枝</strong></p>
+          <p data-problem-part="idea" class="problem-callout"><strong>连续区间与合法性剪枝</strong></p>
           <p>固定 <code>start</code>，枚举 <code>end</code>。合法切片是 <code>s[start:end + 1]</code>，下一层从 <code>end + 1</code> 开始。跳过 <code>ab</code> 或 <code>aab</code> 时，本轮没有加入路径。</p>
-          <figure class="bt-player" data-demo="131">
+          <h4>算法演示</h4>
+          <figure data-problem-part="demo" class="bt-player" data-demo="131">
           <figcaption>s = “aab” · 字符下方是下标</figcaption>
           <div class="bt-controls">
             <button type="button" data-play aria-pressed="false">播放</button>
@@ -371,16 +377,16 @@ private void enumerateChoices(int[] nums, int start, List&lt;Integer&gt; path, L
             <div><dt data-resource-label>可用资源</dt><dd data-resource></dd></div>
             <div><dt data-result-label>已收集</dt><dd data-results></dd></div>
           </dl>
-          <details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code"><code class="language-python" data-code-language="python"><span data-line="scan">for end in range(start, len(s)):</span><span data-line="skip">    if not palindrome[start][end]: continue</span><span data-line="use">    path.append(s[start:end + 1]); dfs(end + 1)</span><span data-line="free">    path.pop()</span><span data-line="complete">if start == len(s): 收集路径副本</span></code><code class="language-java" data-code-language="java"><span data-line="scan">for (int end = start; end &lt; s.length(); end++) {</span><span data-line="skip">    if (!palindrome[start][end]) continue;</span><span data-line="use">    path.add(s.substring(start, end + 1)); dfs(end + 1);</span><span data-line="free">    path.remove(path.size() - 1);</span><span data-line="scan">}</span><span data-line="complete">if (start == s.length()) result.add(new ArrayList&lt;&gt;(path));</span></code></pre></details>
+          <details class="bt-live-code"><summary>查看同步代码</summary><pre data-code-pair data-problem-part="core-code" class="bt-code">{% call code_variant("python") %}<span data-line="scan">for end in range(start, len(s)):</span><span data-line="skip">    if not palindrome[start][end]: continue</span><span data-line="use">    path.append(s[start:end + 1]); dfs(end + 1)</span><span data-line="free">    path.pop()</span><span data-line="complete">if start == len(s): 收集路径副本</span>{% endcall %}{% call code_variant("java") %}<span data-line="scan">for (int end = start; end &lt; s.length(); end++) {</span><span data-line="skip">    if (!palindrome[start][end]) continue;</span><span data-line="use">    path.add(s.substring(start, end + 1)); dfs(end + 1);</span><span data-line="free">    path.remove(path.size() - 1);</span><span data-line="scan">}</span><span data-line="complete">if (start == s.length()) result.add(new ArrayList&lt;&gt;(path));</span>{% endcall %}</pre></details>
         </figure>
-          <details class="bt-solution problem-card-details"><summary>完整代码 · 预计算回文表，再回溯枚举</summary><p>回文判断也可以写成 <code>is_palindrome(start, end)</code>。预计算把每次查询降为常数时间，预处理用时和空间均为 O(n²)。</p><pre><code class="language-python" data-code-language="python">def partition(s):
+          <details class="bt-solution problem-card-details"><summary>完整代码 · 预计算回文表，再回溯枚举</summary><p>回文判断也可以写成 <code>is_palindrome(start, end)</code>。预计算把每次查询降为常数时间，预处理用时和空间均为 O(n²)。</p><pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def partition(s):
     n = len(s)
     palindrome = [[False] * n for _ in range(n)]
     for start in range(n - 1, -1, -1):
         for end in range(start, n):
             palindrome[start][end] = (
                 s[start] == s[end]
-                and (end - start &lt; 2 or palindrome[start + 1][end - 1])
+                and (end - start < 2 or palindrome[start + 1][end - 1])
             )
     result = []
     path = []
@@ -400,33 +406,33 @@ private void enumerateChoices(int[] nums, int start, List&lt;Integer&gt; path, L
             path.pop()  # free resource
 
     dfs(0)
-    return result</code><code class="language-java" data-code-language="java">List&lt;List&lt;String&gt;&gt; partition(String s) {
+    return result{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}List<List<String>> partition(String s) {
     int n = s.length();
     boolean[][] palindrome = new boolean[n][n];
-    for (int start = n - 1; start &gt;= 0; start--) {
-        for (int end = start; end &lt; n; end++) {
+    for (int start = n - 1; start >= 0; start--) {
+        for (int end = start; end < n; end++) {
             palindrome[start][end] = s.charAt(start) == s.charAt(end)
-                    &amp;&amp; (end - start &lt; 2 || palindrome[start + 1][end - 1]);
+                    && (end - start < 2 || palindrome[start + 1][end - 1]);
         }
     }
-    List&lt;List&lt;String&gt;&gt; result = new ArrayList&lt;&gt;();
-    partition(s, 0, palindrome, new ArrayList&lt;&gt;(), result);
+    List<List<String>> result = new ArrayList<>();
+    partition(s, 0, palindrome, new ArrayList<>(), result);
     return result;
 }
 
 private void partition(String s, int start, boolean[][] palindrome,
-                       List&lt;String&gt; path, List&lt;List&lt;String&gt;&gt; result) {
+                       List<String> path, List<List<String>> result) {
     if (start == s.length()) {
-        result.add(new ArrayList&lt;&gt;(path));
+        result.add(new ArrayList<>(path));
         return;
     }
-    for (int end = start; end &lt; s.length(); end++) {
+    for (int end = start; end < s.length(); end++) {
         if (!palindrome[start][end]) continue;
         path.add(s.substring(start, end + 1));
         partition(s, end + 1, palindrome, path, result);
         path.remove(path.size() - 1);
     }
-}</code></pre></details>
+}{% endraw %}{% endcall %}</pre></details>
           {% call review() %}<p>先确定下一段是回文，再递归处理剩余后缀。只有切到字符串末尾才收集整条路径。</p>{% endcall %}
         {% endcall %}
         {% call problem('126', 'problem-126', style='bt-case', toc=True) %}
@@ -434,6 +440,7 @@ private void partition(String s, int start, boolean[][] palindrome,
           <h4>核心思路</h4>
           <p class="problem-callout"><strong>BFS 分层，再 DFS 收集最短路径</strong></p>
           <p>先看 127 单词接龙的 BFS 最短距离思路。126 还要记录所有相邻且距离差为 1 的前驱；首次发现 <code>cog</code> 后仍要处理完当前 BFS 层。切换 DFS 方向，对比分层图正向搜索遇到的死路，以及从终点反向追溯时的搜索范围。</p>
+          <h4>算法演示</h4>
           <figure class="bt-player" data-demo="126">
           <figcaption>hit → cog · 单步只改一个字母</figcaption>
           <div class="bt-controls">
@@ -454,9 +461,9 @@ private void partition(String s, int start, boolean[][] palindrome,
             <div><dt data-resource-label>可用资源</dt><dd data-resource></dd></div>
             <div><dt data-result-label>已收集</dt><dd data-results></dd></div>
           </dl>
-          <details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code"><code class="language-python" data-code-language="python"><span data-line="bfs">BFS：dist[next] == dist[word] + 1 时记录层间边</span><span data-line="scan">完成当前 BFS 层，再启动 DFS</span><span data-line="skip">正向分支到不了终点时返回</span><span data-line="use">将下一层单词或上一层前驱加入路径</span><span data-line="complete">收集 hit → cog；反向构造时倒序保存</span><span data-line="free">path.pop()</span></code><code class="language-java" data-code-language="java"><span data-line="bfs">if (dist.get(next) == dist.get(word) + 1) { /* 记录层间边 */ }</span><span data-line="scan">// 完成当前 BFS 层，再启动 DFS</span><span data-line="skip">if (!edges.containsKey(word)) return; // 此分支无法继续</span><span data-line="use">path.add(other);</span><span data-line="complete">result.add(snapshot); // 反向构造时先倒序</span><span data-line="free">path.remove(path.size() - 1);</span></code></pre></details>
+          <details class="bt-live-code"><summary>查看同步代码</summary><pre data-code-pair class="bt-code">{% call code_variant("python") %}<span data-line="bfs">BFS：dist[next] == dist[word] + 1 时记录层间边</span><span data-line="scan">完成当前 BFS 层，再启动 DFS</span><span data-line="skip">正向分支到不了终点时返回</span><span data-line="use">将下一层单词或上一层前驱加入路径</span><span data-line="complete">收集 hit → cog；反向构造时倒序保存</span><span data-line="free">path.pop()</span>{% endcall %}{% call code_variant("java") %}<span data-line="bfs">if (dist.get(next) == dist.get(word) + 1) { /* 记录层间边 */ }</span><span data-line="scan">// 完成当前 BFS 层，再启动 DFS</span><span data-line="skip">if (!edges.containsKey(word)) return; // 此分支无法继续</span><span data-line="use">path.add(other);</span><span data-line="complete">result.add(snapshot); // 反向构造时先倒序</span><span data-line="free">path.remove(path.size() - 1);</span>{% endcall %}</pre></details>
         </figure>
-          <details class="bt-solution problem-card-details"><summary>完整代码 · BFS 建前驱表，支持正向与反向 DFS</summary><p>原笔记用 <code>self.nodes[level]</code> 存层，再用 <code>areNeighbors</code> 在相邻层筛选。正向每次前进一层，反向每次退一层；需要明确层下标并留意终点层和边界。先保存前驱或子节点可省去 DFS 中重复的相邻检查。若正向也预先删去所有到不了终点的边，两种方向都只枚举有效序列。</p><pre><code class="language-python" data-code-language="python">from collections import defaultdict, deque
+          <details class="bt-solution problem-card-details"><summary>完整代码 · BFS 建前驱表，支持正向与反向 DFS</summary><p>原笔记用 <code>self.nodes[level]</code> 存层，再用 <code>areNeighbors</code> 在相邻层筛选。正向每次前进一层，反向每次退一层；需要明确层下标并留意终点层和边界。先保存前驱或子节点可省去 DFS 中重复的相邻检查。若正向也预先删去所有到不了终点的边，两种方向都只枚举有效序列。</p><pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}from collections import defaultdict, deque
 from string import ascii_lowercase
 
 def find_ladders(begin, end, word_list, reverse=True):
@@ -509,25 +516,25 @@ def find_ladders(begin, end, word_list, reverse=True):
             path.pop()  # free resource
 
     dfs(start)
-    return result</code><code class="language-java" data-code-language="java">List&lt;List&lt;String&gt;&gt; findLadders(String begin, String end, List&lt;String&gt; wordList, boolean reverse) {
+    return result{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}List<List<String>> findLadders(String begin, String end, List<String> wordList, boolean reverse) {
     if (begin.equals(end)) return List.of(List.of(begin));
-    Set&lt;String&gt; words = new HashSet&lt;&gt;(wordList);
+    Set<String> words = new HashSet<>(wordList);
     if (!words.contains(end)) return List.of();
-    Deque&lt;String&gt; queue = new ArrayDeque&lt;&gt;();
-    Map&lt;String, Integer&gt; dist = new HashMap&lt;&gt;();
-    Map&lt;String, List&lt;String&gt;&gt; parents = new HashMap&lt;&gt;(), children = new HashMap&lt;&gt;();
+    Deque<String> queue = new ArrayDeque<>();
+    Map<String, Integer> dist = new HashMap<>();
+    Map<String, List<String>> parents = new HashMap<>(), children = new HashMap<>();
     queue.addLast(begin);
     dist.put(begin, 0);
 
-    while (!queue.isEmpty() &amp;&amp; !dist.containsKey(end)) {
-        for (int width = queue.size(); width &gt; 0; width--) {
+    while (!queue.isEmpty() && !dist.containsKey(end)) {
+        for (int width = queue.size(); width > 0; width--) {
             String word = queue.removeFirst();
             int nextDistance = dist.get(word) + 1;
             for (String other : neighbors(word, words)) {
                 if (dist.putIfAbsent(other, nextDistance) == null) queue.addLast(other);
                 if (dist.get(other) == nextDistance) {
-                    parents.computeIfAbsent(other, ignored -&gt; new ArrayList&lt;&gt;()).add(word);
-                    children.computeIfAbsent(word, ignored -&gt; new ArrayList&lt;&gt;()).add(other);
+                    parents.computeIfAbsent(other, ignored -> new ArrayList<>()).add(word);
+                    children.computeIfAbsent(word, ignored -> new ArrayList<>()).add(other);
                 }
             }
         }
@@ -535,18 +542,18 @@ def find_ladders(begin, end, word_list, reverse=True):
     if (!dist.containsKey(end)) return List.of();
 
     String start = reverse ? end : begin, goal = reverse ? begin : end;
-    Map&lt;String, List&lt;String&gt;&gt; edges = reverse ? parents : children;
-    List&lt;List&lt;String&gt;&gt; result = new ArrayList&lt;&gt;();
-    collect(start, goal, edges, new ArrayList&lt;&gt;(List.of(start)), reverse, result);
+    Map<String, List<String>> edges = reverse ? parents : children;
+    List<List<String>> result = new ArrayList<>();
+    collect(start, goal, edges, new ArrayList<>(List.of(start)), reverse, result);
     return result;
 }
 
-private List&lt;String&gt; neighbors(String word, Set&lt;String&gt; words) {
-    List&lt;String&gt; neighbors = new ArrayList&lt;&gt;();
+private List<String> neighbors(String word, Set<String> words) {
+    List<String> neighbors = new ArrayList<>();
     char[] letters = word.toCharArray();
-    for (int i = 0; i &lt; letters.length; i++) {
+    for (int i = 0; i < letters.length; i++) {
         char old = letters[i];
-        for (char c = 'a'; c &lt;= 'z'; c++) {
+        for (char c = 'a'; c <= 'z'; c++) {
             if (c == old) continue;
             letters[i] = c;
             String candidate = new String(letters);
@@ -557,10 +564,10 @@ private List&lt;String&gt; neighbors(String word, Set&lt;String&gt; words) {
     return neighbors;
 }
 
-private void collect(String word, String goal, Map&lt;String, List&lt;String&gt;&gt; edges,
-                     List&lt;String&gt; path, boolean reverse, List&lt;List&lt;String&gt;&gt; result) {
+private void collect(String word, String goal, Map<String, List<String>> edges,
+                     List<String> path, boolean reverse, List<List<String>> result) {
     if (word.equals(goal)) {
-        List&lt;String&gt; snapshot = new ArrayList&lt;&gt;(path);
+        List<String> snapshot = new ArrayList<>(path);
         if (reverse) Collections.reverse(snapshot);
         result.add(snapshot);
         return;
@@ -570,8 +577,28 @@ private void collect(String word, String goal, Map&lt;String, List&lt;String&gt;
         collect(other, goal, edges, path, reverse, result);
         path.remove(path.size() - 1);
     }
-}</code></pre></details>
+}{% endraw %}{% endcall %}</pre></details>
           {% call review() %}<p>同一层可能有多个前驱到达同一个词。保留所有最短前驱，才能枚举全部最短路径。</p>{% endcall %}
         {% endcall %}
           <p class="note bt-sources">参考 <a href="../markdown/TS_dfs_backtracking.md">DFS Backtracking 原笔记</a></p>
+        </section>
+
+        <section id="bt-array-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 子集按下标递增枚举，选下标 i 后，下一层从<span class="exercise-fill"><strong><code>i + 1</code></strong></span>开始。全排列则需回头考虑所有尚未使用的<span class="exercise-fill"><strong>下标</strong></span>。</summary>
+            <p>子集只关心选了哪些元素，沿增序生成能避免次序重复。全排列需要保留不同次序。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 子集去重先排序。在使用 start 的枚举写法里，当前项与前一项相等且满足<span class="exercise-fill"><strong><code>i &gt; start</code></strong></span>时跳过。</summary>
+            <p>这个条件只去掉同一层的重复分支，下一层仍可使用另一个相同值。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 回文切分若 <code>s[start:end]</code> 是回文，下一层从<span class="exercise-fill"><strong>end</strong></span>开始。只有走到<span class="exercise-fill"><strong>字符串末尾</strong></span>才收集切分方案。</summary>
+            <p>每次消耗一个连续的回文前缀，完整方案要恰好覆盖整串。</p>
+          </details>
+          <details class="exercise">
+            <summary>4. 单词接龙 II 先用<span class="exercise-fill"><strong>BFS</strong></span>获得最短层次。沿正向最短路径枚举时，只走距离恰好<span class="exercise-fill"><strong>增加 1</strong></span>的边。</summary>
+            <p>同一单词可能由多个最短前驱到达，枚举时要保留这些同层分支才能得到全部最短方案。</p>
+          </details>
         </section>

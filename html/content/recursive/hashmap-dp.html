@@ -1,3 +1,4 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, review, solution, example %}
 {% set summary %}<p>递归遇到同一个子问题时，用状态作键查询缓存，按需保存实际求值的状态。</p>{% endset %}
 <section id="hashmap-cache" class="lesson-section" data-toc>
@@ -17,6 +18,7 @@
             <p class="problem-callout"><strong>位掩码 <code>used</code> 标识已用数字集合，<code>memo[used]</code> 记录轮到当前玩家时能否赢。</strong></p>
             <p>同一集合决定相同的累计和与剩余候选。若一个选项可以立即达标，或让对手进入必败态，当前状态就为真。</p>
 
+            <h4>算法演示</h4>
             <figure class="problem-visual" data-grid-demo="464">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
@@ -27,32 +29,32 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">if used in memo:
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}if used in memo:
     return memo[used]
 for choice in range(1, max_number + 1):
-    bit = 1 &lt;&lt; (choice - 1)
-    if used &amp; bit:
+    bit = 1 << (choice - 1)
+    if used & bit:
         continue
-    if choice &gt;= remaining or not wins(used | bit, remaining - choice):
+    if choice >= remaining or not wins(used | bit, remaining - choice):
         memo[used] = True
         return True
 memo[used] = False
-return False</code><code class="language-java" data-code-language="java">if (memo.containsKey(used)) return memo.get(used);
-for (int choice = 1; choice &lt;= maxNumber; choice++) {
-    int bit = 1 &lt;&lt; (choice - 1);
-    if ((used &amp; bit) != 0) continue;
-    if (choice &gt;= remaining || !wins(used | bit, remaining - choice, maxNumber, memo)) {
+return False{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}if (memo.containsKey(used)) return memo.get(used);
+for (int choice = 1; choice <= maxNumber; choice++) {
+    int bit = 1 << (choice - 1);
+    if ((used & bit) != 0) continue;
+    if (choice >= remaining || !wins(used | bit, remaining - choice, maxNumber, memo)) {
         memo.put(used, true);
         return true;
     }
 }
 memo.put(used, false);
-return false;</code></pre>
+return false;{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def can_i_win(max_number, target):
-    if target &lt;= 0:
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def can_i_win(max_number, target):
+    if target <= 0:
         return True
-    if max_number * (max_number + 1) // 2 &lt; target:
+    if max_number * (max_number + 1) // 2 < target:
         return False
     memo = {}
 
@@ -60,35 +62,35 @@ return false;</code></pre>
         if used in memo:
             return memo[used]
         for choice in range(1, max_number + 1):
-            bit = 1 &lt;&lt; (choice - 1)
-            if used &amp; bit:
+            bit = 1 << (choice - 1)
+            if used & bit:
                 continue
-            if choice &gt;= remaining or not wins(used | bit, remaining - choice):
+            if choice >= remaining or not wins(used | bit, remaining - choice):
                 memo[used] = True
                 return True
         memo[used] = False
         return False
 
-    return wins(0, target)</code><code class="language-java" data-code-language="java">boolean canIWin(int maxNumber, int target) {
-    if (target &lt;= 0) return true;
-    if (maxNumber * (maxNumber + 1) / 2 &lt; target) return false;
-    return wins(0, target, maxNumber, new HashMap&lt;&gt;());
+    return wins(0, target){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}boolean canIWin(int maxNumber, int target) {
+    if (target <= 0) return true;
+    if (maxNumber * (maxNumber + 1) / 2 < target) return false;
+    return wins(0, target, maxNumber, new HashMap<>());
 }
 
 private boolean wins(int used, int remaining, int maxNumber,
-                     Map&lt;Integer, Boolean&gt; memo) {
+                     Map<Integer, Boolean> memo) {
     if (memo.containsKey(used)) return memo.get(used);
-    for (int choice = 1; choice &lt;= maxNumber; choice++) {
-        int bit = 1 &lt;&lt; (choice - 1);
-        if ((used &amp; bit) != 0) continue;
-        if (choice &gt;= remaining || !wins(used | bit, remaining - choice, maxNumber, memo)) {
+    for (int choice = 1; choice <= maxNumber; choice++) {
+        int bit = 1 << (choice - 1);
+        if ((used & bit) != 0) continue;
+        if (choice >= remaining || !wins(used | bit, remaining - choice, maxNumber, memo)) {
             memo.put(used, true);
             return true;
         }
     }
     memo.put(used, false);
     return false;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('method-problem-464-review') %}
@@ -96,7 +98,7 @@ private boolean wins(int used, int remaining, int maxNumber,
             {% endcall %}
           {% endcall %}
         </section>
-        <section id="hashmap-practice" class="lesson-section" data-toc>
+        <section id="hashmap-practice" class="lesson-section" data-toc data-no-heading-number>
           <h2>练习</h2>
           <details class="exercise">
             <summary>1. 记忆化搜索中，不同调用若具有相同的<span class="exercise-fill"><strong>状态键</strong></span>，就应复用结果。缓存里也应保存已经算出的<span class="exercise-fill"><strong>失败</strong></span>结果。</summary>
@@ -107,4 +109,3 @@ private boolean wins(int used, int remaining, int maxNumber,
             <p>已选数字决定了累计和与剩余目标，同一掩码也确定了剩余可选数字。若某一步直接达到目标，当前玩家同样获胜。</p>
           </details>
         </section>
-        <footer class="source"><a href="../markdown/recursive_DP.md#extra-2-hashmap-dp">查看 Markdown 原笔记</a></footer>

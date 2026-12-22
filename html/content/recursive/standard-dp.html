@@ -1,3 +1,4 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, review, solution, example %}
 {% set summary %}<p>用一个下标表示一个子问题，例如前 <code>i</code> 项、以 <code>i</code> 结尾，或目标金额 <code>i</code>。</p>{% endset %}
 <section id="standard-overview" class="lesson-section" data-toc>
@@ -63,14 +64,15 @@
           {% call problem('509', 'method-problem-509') %}
             <p>求 Fibonacci 数列的第 n 项。</p>
             {% call example() %}
-              <p>示例输入 <code>n = 5</code>，输出 <code>5</code>。</p>
+              <p data-problem-part="example">示例输入 <code>n = 5</code>，输出 <code>5</code>。</p>
             {% endcall %}
 
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong><code>dp[i]</code> 是数列的第 i 项。</strong></p>
+            <p data-problem-part="idea" class="problem-callout"><strong><code>dp[i]</code> 是数列的第 i 项。</strong></p>
             <p>已知 <code>dp[0] = 0</code> 和 <code>dp[1] = 1</code>，从小到大把前两项相加。</p>
 
-            <figure class="problem-visual" data-standard-demo="fib">
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="problem-visual" data-standard-demo="fib">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>初值</small><strong>0、1</strong></li>
@@ -80,20 +82,20 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for i in range(2, n + 1):
-    dp[i] = dp[i - 1] + dp[i - 2]</code><code class="language-java" data-code-language="java">for (int i = 2; i &lt;= n; i++) dp[i] = dp[i - 1] + dp[i - 2];</code></pre>
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}for i in range(2, n + 1):
+    dp[i] = dp[i - 1] + dp[i - 2]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int i = 2; i <= n; i++) dp[i] = dp[i - 1] + dp[i - 2];{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def fib(n):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def fib(n):
     dp = [0, 1] + [0] * max(0, n - 1)
     for i in range(2, n + 1):
         dp[i] = dp[i - 1] + dp[i - 2]
-    return dp[n]</code><code class="language-java" data-code-language="java">int fib(int n) {
-    if (n &lt; 2) return n;
+    return dp[n]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int fib(int n) {
+    if (n < 2) return n;
     int[] dp = new int[n + 1];
     dp[1] = 1;
-    for (int i = 2; i &lt;= n; i++) dp[i] = dp[i - 1] + dp[i - 2];
+    for (int i = 2; i <= n; i++) dp[i] = dp[i - 1] + dp[i - 2];
     return dp[n];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('method-problem-509-review') %}
@@ -104,14 +106,15 @@
           {% call problem('70', 'method-problem-70') %}
             <p>每次走一级或两级，求到第 n 级的走法数。</p>
             {% call example() %}
-              <p>示例输入 <code>n = 4</code>，输出 <code>5</code>。</p>
+              <p data-problem-part="example">示例输入 <code>n = 4</code>，输出 <code>5</code>。</p>
             {% endcall %}
 
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong><code>dp[i]</code> 是从地面走到第 i 级的走法数。</strong></p>
+            <p data-problem-part="idea" class="problem-callout"><strong><code>dp[i]</code> 是从地面走到第 i 级的走法数。</strong></p>
             <p>最后一步只可能从第 i−1 级或第 i−2 级出发，两类走法互不重叠，因此把两项相加。地面有一种空走法。</p>
 
-            <figure class="problem-visual" data-standard-demo="stairs">
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="problem-visual" data-standard-demo="stairs">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>到第 2 级</small><strong>2 种</strong></li>
@@ -121,20 +124,20 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for i in range(2, n + 1):
-    dp[i] = dp[i - 1] + dp[i - 2]</code><code class="language-java" data-code-language="java">for (int i = 2; i &lt;= n; i++) dp[i] = dp[i - 1] + dp[i - 2];</code></pre>
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}for i in range(2, n + 1):
+    dp[i] = dp[i - 1] + dp[i - 2]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int i = 2; i <= n; i++) dp[i] = dp[i - 1] + dp[i - 2];{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def climb_stairs(n):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def climb_stairs(n):
     dp = [1] * (n + 1)
     for i in range(2, n + 1):
         dp[i] = dp[i - 1] + dp[i - 2]
-    return dp[n]</code><code class="language-java" data-code-language="java">int climbStairs(int n) {
-    if (n &lt; 2) return 1;
+    return dp[n]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int climbStairs(int n) {
+    if (n < 2) return 1;
     int[] dp = new int[n + 1];
     dp[0] = dp[1] = 1;
-    for (int i = 2; i &lt;= n; i++) dp[i] = dp[i - 1] + dp[i - 2];
+    for (int i = 2; i <= n; i++) dp[i] = dp[i - 1] + dp[i - 2];
     return dp[n];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('method-problem-70-review') %}
@@ -150,14 +153,15 @@
           {% call problem('746', 'method-problem-746') %}
             <p>从下标 0 或 1 起步，每支付一个台阶的费用就能向上走一级或两级。求到楼顶的最低花费。</p>
             {% call example() %}
-              <p>示例输入 <code>cost = [10, 15, 20]</code>，输出 <code>15</code>。</p>
+              <p data-problem-part="example">示例输入 <code>cost = [10, 15, 20]</code>，输出 <code>15</code>。</p>
             {% endcall %}
 
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong><code>dp[i]</code> 是到达下标 i 所需的最低花费，楼顶下标为 n。</strong></p>
+            <p data-problem-part="idea" class="problem-callout"><strong><code>dp[i]</code> 是到达下标 i 所需的最低花费，楼顶下标为 n。</strong></p>
             <p>可以免费站到下标 0 或 1。之后从前一格或前两格起跳，分别加上出发格的费用，再取较小值。</p>
 
-            <figure class="problem-visual" data-standard-demo="stairCost">
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="problem-visual" data-standard-demo="stairCost">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>从下标 1 到楼顶</small><strong>0 + 15</strong></li>
@@ -167,24 +171,24 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for i in range(2, n + 1):
-    dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2])</code><code class="language-java" data-code-language="java">for (int i = 2; i &lt;= n; i++) {
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}for i in range(2, n + 1):
+    dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2]){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int i = 2; i <= n; i++) {
     dp[i] = Math.min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2]);
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def min_cost_climbing_stairs(cost):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def min_cost_climbing_stairs(cost):
     n = len(cost)
     dp = [0] * (n + 1)
     for i in range(2, n + 1):
         dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2])
-    return dp[n]</code><code class="language-java" data-code-language="java">int minCostClimbingStairs(int[] cost) {
+    return dp[n]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int minCostClimbingStairs(int[] cost) {
     int n = cost.length;
     int[] dp = new int[n + 1];
-    for (int i = 2; i &lt;= n; i++) {
+    for (int i = 2; i <= n; i++) {
         dp[i] = Math.min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2]);
     }
     return dp[n];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('method-problem-746-review') %}
@@ -196,14 +200,15 @@
           {% call problem('198', 'method-problem-198') %}
             <p>相邻房间不能同时选，求能拿到的最高金额。</p>
             {% call example() %}
-              <p>示例输入 <code>nums = [4, 2, 1, 5]</code>，输出 <code>9</code>。</p>
+              <p data-problem-part="example">示例输入 <code>nums = [4, 2, 1, 5]</code>，输出 <code>9</code>。</p>
             {% endcall %}
 
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong><code>dp[i]</code> 是前 i 间房能取得的最高金额。</strong></p>
+            <p data-problem-part="idea" class="problem-callout"><strong><code>dp[i]</code> 是前 i 间房能取得的最高金额。</strong></p>
             <p>跳过第 i 间就沿用前 i−1 间的答案。选它就加上本间金额，并接在前 i−2 间的答案上。</p>
 
-            <figure class="problem-visual" data-standard-demo="robbery">
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="problem-visual" data-standard-demo="robbery">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>跳过第 4 间</small><strong>前 3 间最多 5</strong></li>
@@ -213,27 +218,27 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for i in range(2, len(nums) + 1):
-    dp[i] = max(dp[i - 1], dp[i - 2] + nums[i - 1])</code><code class="language-java" data-code-language="java">for (int i = 2; i &lt;= n; i++) {
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}for i in range(2, len(nums) + 1):
+    dp[i] = max(dp[i - 1], dp[i - 2] + nums[i - 1]){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int i = 2; i <= n; i++) {
     dp[i] = Math.max(dp[i - 1], dp[i - 2] + nums[i - 1]);
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def rob(nums):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def rob(nums):
     dp = [0] * (len(nums) + 1)
     if nums:
         dp[1] = nums[0]
     for i in range(2, len(nums) + 1):
         dp[i] = max(dp[i - 1], dp[i - 2] + nums[i - 1])
-    return dp[-1]</code><code class="language-java" data-code-language="java">int rob(int[] nums) {
+    return dp[-1]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int rob(int[] nums) {
     int n = nums.length;
     if (n == 0) return 0;
     int[] dp = new int[n + 1];
     dp[1] = nums[0];
-    for (int i = 2; i &lt;= n; i++) {
+    for (int i = 2; i <= n; i++) {
         dp[i] = Math.max(dp[i - 1], dp[i - 2] + nums[i - 1]);
     }
     return dp[n];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('method-problem-198-review') %}
@@ -252,6 +257,7 @@
             <p class="problem-callout"><strong><code>dp[i]</code> 是前 i 个字符的解码数。</strong></p>
             <p>先只看最后一次切分。取一位时，末字符必须是 1 至 9，贡献来自 <code>dp[i−1]</code>。取两位时，末两位必须是 10 至 26，贡献来自 <code>dp[i−2]</code>。空前缀有一种切分。</p>
 
+            <h4>算法演示</h4>
             <figure class="problem-visual" data-standard-demo="decode">
               <figcaption>状态依赖图</figcaption>
               <p class="problem-visual-note">先看 <code>106</code> 的前两位，再拖到第三位。比较 <code>10</code> 和 <code>06</code> 能不能作为最后一个编码。</p>
@@ -263,37 +269,37 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">if s[i - 1] != "0":
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}if s[i - 1] != "0":
     dp[i] += dp[i - 1]
-if i &gt;= 2 and 10 &lt;= int(s[i - 2:i]) &lt;= 26:
-    dp[i] += dp[i - 2]</code><code class="language-java" data-code-language="java">char current = s.charAt(i - 1);
+if i >= 2 and 10 <= int(s[i - 2:i]) <= 26:
+    dp[i] += dp[i - 2]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}char current = s.charAt(i - 1);
 if (current != '0') dp[i] += dp[i - 1];
-if (i &gt;= 2) {
+if (i >= 2) {
     int two = 10 * (s.charAt(i - 2) - '0') + current - '0';
-    if (10 &lt;= two &amp;&amp; two &lt;= 26) dp[i] += dp[i - 2];
-}</code></pre>
+    if (10 <= two && two <= 26) dp[i] += dp[i - 2];
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def num_decodings(s):
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def num_decodings(s):
     dp = [1] + [0] * len(s)
     for i in range(1, len(s) + 1):
         if s[i - 1] != "0":
             dp[i] += dp[i - 1]
-        if i &gt;= 2 and 10 &lt;= int(s[i - 2:i]) &lt;= 26:
+        if i >= 2 and 10 <= int(s[i - 2:i]) <= 26:
             dp[i] += dp[i - 2]
-    return dp[-1]</code><code class="language-java" data-code-language="java">int numDecodings(String s) {
+    return dp[-1]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int numDecodings(String s) {
     int n = s.length();
     int[] dp = new int[n + 1];
     dp[0] = 1;
-    for (int i = 1; i &lt;= n; i++) {
+    for (int i = 1; i <= n; i++) {
         char current = s.charAt(i - 1);
         if (current != '0') dp[i] += dp[i - 1];
-        if (i &gt;= 2) {
+        if (i >= 2) {
             int two = 10 * (s.charAt(i - 2) - '0') + current - '0';
-            if (10 &lt;= two &amp;&amp; two &lt;= 26) dp[i] += dp[i - 2];
+            if (10 <= two && two <= 26) dp[i] += dp[i - 2];
         }
     }
     return dp[n];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('method-problem-91-review') %}
@@ -304,22 +310,22 @@ if (i &gt;= 2) {
         <section id="standard-transitions" class="lesson-section" data-toc>
           <h2>Conditional DP</h2>
           <p>把转移拆成两步。先枚举并筛出合法前驱，再按问题要求取最小值、取最大值、累加或取逻辑或。<a href="#standard-bounded">Bounded</a> 从候选步长出发，<a href="#standard-unbounded">Unbounded</a> 从历史下标出发。</p>
-        </section>
-        <section id="standard-bounded" class="lesson-section" data-toc>
-          <h2>Bounded Condition</h2>
+          <section id="standard-bounded" class="lesson-section" data-toc>
+            <h3>Bounded Condition</h3>
           <p>从一组候选偏移量生成前驱 <code>i - step</code>。若候选已按升序排列，遇到 <code>step &gt; i</code> 就可以停止。</p>
 
-          {% call problem('322', 'method-problem-322') %}
+          {% call problem('322', 'method-problem-322', level=4) %}
             <p>每种面额可用任意枚，求凑成指定金额至少需要几枚硬币。</p>
             {% call example() %}
-              <p>示例输入 <code>coins = [1, 3, 4], amount = 6</code>，输出 <code>2</code>。</p>
+              <p data-problem-part="example">示例输入 <code>coins = [1, 3, 4], amount = 6</code>，输出 <code>2</code>。</p>
             {% endcall %}
 
-            <h4>核心思路</h4>
-            <p class="problem-callout"><strong><code>dp[total]</code> 是恰好凑成 total 的最少硬币数。</strong></p>
+            <h5>核心思路</h5>
+            <p data-problem-part="idea" class="problem-callout"><strong><code>dp[total]</code> 是恰好凑成 total 的最少硬币数。</strong></p>
             <p>金额从小到大处理。枚举最后一枚硬币 c，从 dp[total−c] 接一枚。金额 0 需要 0 枚，其余先记为不可达。</p>
 
-            <figure class="problem-visual" data-standard-demo="coins">
+            <h5>算法演示</h5>
+            <figure data-problem-part="demo" class="problem-visual" data-standard-demo="coins">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>最后放 1</small><strong>dp[5] + 1 = 3</strong></li>
@@ -328,50 +334,51 @@ if (i &gt;= 2) {
               </ol>
             </figure>
 
-            <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for coin in coins:
-    if coin &lt;= total:
-        dp[total] = min(dp[total], dp[total - coin] + 1)</code><code class="language-java" data-code-language="java">for (int coin : coins) {
-    if (coin &lt;= total) dp[total] = Math.min(dp[total], dp[total - coin] + 1);
-}</code></pre>
+            <h5>核心代码</h5>
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}for coin in coins:
+    if coin <= total:
+        dp[total] = min(dp[total], dp[total - coin] + 1){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int coin : coins) {
+    if (coin <= total) dp[total] = Math.min(dp[total], dp[total - coin] + 1);
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def coin_change(coins, amount):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def coin_change(coins, amount):
     unreachable = amount + 1
     dp = [0] + [unreachable] * amount
     for total in range(1, amount + 1):
         for coin in coins:
-            if coin &lt;= total:
+            if coin <= total:
                 dp[total] = min(dp[total], dp[total - coin] + 1)
-    return dp[amount] if dp[amount] != unreachable else -1</code><code class="language-java" data-code-language="java">int coinChange(int[] coins, int amount) {
+    return dp[amount] if dp[amount] != unreachable else -1{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int coinChange(int[] coins, int amount) {
     int unreachable = amount + 1;
     int[] dp = new int[amount + 1];
     Arrays.fill(dp, unreachable);
     dp[0] = 0;
-    for (int total = 1; total &lt;= amount; total++) {
+    for (int total = 1; total <= amount; total++) {
         for (int coin : coins) {
-            if (coin &lt;= total) dp[total] = Math.min(dp[total], dp[total - coin] + 1);
+            if (coin <= total) dp[total] = Math.min(dp[total], dp[total - coin] + 1);
         }
     }
     return dp[amount] == unreachable ? -1 : dp[amount];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
-            {% call review('method-problem-322-review') %}
+            {% call review('method-problem-322-review', level=5) %}
               <p>每个金额的候选偏移固定为面额列表。时间 O(amount × 面额数)，空间 O(amount)。</p>
               <p><a href="#minimum">查看 Classic 的最少硬币图解</a></p>
             {% endcall %}
           {% endcall %}
 
-          {% call problem('279', 'method-problem-279') %}
+          {% call problem('279', 'method-problem-279', level=4) %}
             <p>把 n 写成若干完全平方数之和，求最少项数。</p>
             {% call example() %}
               <p>示例输入 <code>n = 13</code>，输出 <code>2</code>。</p>
             {% endcall %}
 
-            <h4>核心思路</h4>
+            <h5>核心思路</h5>
             <p class="problem-callout"><strong><code>dp[total]</code> 是构成 total 所需的最少平方数个数。</strong></p>
             <p>候选偏移是 1、4、9 等平方数。对每个 total 枚举末项 square，比较 dp[total−square] + 1。</p>
 
+            <h5>算法演示</h5>
             <figure class="problem-visual" data-standard-demo="squares">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
@@ -381,53 +388,54 @@ if (i &gt;= 2) {
               </ol>
             </figure>
 
-            <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for square in squares:
-    if square &gt; total:
+            <h5>核心代码</h5>
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}for square in squares:
+    if square > total:
         break
-    dp[total] = min(dp[total], dp[total - square] + 1)</code><code class="language-java" data-code-language="java">for (int i = 1; i &lt;= total / i; i++) {
+    dp[total] = min(dp[total], dp[total - square] + 1){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int i = 1; i <= total / i; i++) {
     int square = i * i;
     dp[total] = Math.min(dp[total], dp[total - square] + 1);
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def num_squares(n):
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def num_squares(n):
     from math import isqrt
     dp = [0] + [n + 1] * n
     squares = [i * i for i in range(1, isqrt(n) + 1)]
     for total in range(1, n + 1):
         for square in squares:
-            if square &gt; total:
+            if square > total:
                 break
             dp[total] = min(dp[total], dp[total - square] + 1)
-    return dp[n]</code><code class="language-java" data-code-language="java">int numSquares(int n) {
+    return dp[n]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int numSquares(int n) {
     int[] dp = new int[n + 1];
     Arrays.fill(dp, n + 1);
     dp[0] = 0;
-    for (int total = 1; total &lt;= n; total++) {
-        for (int i = 1; i &lt;= total / i; i++) {
+    for (int total = 1; total <= n; total++) {
+        for (int i = 1; i <= total / i; i++) {
             int square = i * i;
             dp[total] = Math.min(dp[total], dp[total - square] + 1);
         }
     }
     return dp[n];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
-            {% call review('method-problem-279-review') %}
+            {% call review('method-problem-279-review', level=5) %}
               <p>这与 322 的转移相同。平方数按升序枚举，超过 total 后即可停止。时间 O(n√n)，空间 O(n)。</p>
             {% endcall %}
           {% endcall %}
 
-          {% call problem('377', 'method-problem-377') %}
+          {% call problem('377', 'method-problem-377', level=4) %}
             <p>允许重复选数，统计和等于目标值的有序序列。</p>
             {% call example() %}
               <p>示例输入 <code>nums = [1, 2], target = 3</code>，输出 <code>3</code>。</p>
             {% endcall %}
 
-            <h4>核心思路</h4>
+            <h5>核心思路</h5>
             <p class="problem-callout"><strong><code>dp[total]</code> 是和为 total 的有序序列个数，<code>dp[0] = 1</code>。</strong></p>
             <p>按总和递增枚举，再尝试在已有序列末尾追加哪个数。不同末项属于不同的计数分支。</p>
 
+            <h5>算法演示</h5>
             <figure class="problem-visual" data-standard-demo="orderedSums">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
@@ -437,55 +445,56 @@ if (i &gt;= 2) {
               </ol>
             </figure>
 
-            <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for total in range(1, target + 1):
+            <h5>核心代码</h5>
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}for total in range(1, target + 1):
     for num in nums:
-        if num &lt;= total:
-            dp[total] += dp[total - num]</code><code class="language-java" data-code-language="java">for (int total = 1; total &lt;= target; total++) {
+        if num <= total:
+            dp[total] += dp[total - num]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int total = 1; total <= target; total++) {
     for (int num : nums) {
-        if (num &lt;= total) dp[total] += dp[total - num];
+        if (num <= total) dp[total] += dp[total - num];
     }
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def combination_sum(nums, target):
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def combination_sum(nums, target):
     dp = [1] + [0] * target
     for total in range(1, target + 1):
         for num in nums:
-            if num &lt;= total:
+            if num <= total:
                 dp[total] += dp[total - num]
-    return dp[target]</code><code class="language-java" data-code-language="java">int combinationSum4(int[] nums, int target) {
+    return dp[target]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int combinationSum4(int[] nums, int target) {
     int[] dp = new int[target + 1];
     dp[0] = 1;
-    for (int total = 1; total &lt;= target; total++) {
+    for (int total = 1; total <= target; total++) {
         for (int num : nums) {
-            if (num &lt;= total) dp[total] += dp[total - num];
+            if (num <= total) dp[total] += dp[total - num];
         }
     }
     return dp[target];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
-            {% call review('method-problem-377-review') %}
+            {% call review('method-problem-377-review', level=5) %}
               <p>总和在外层，使 1+2 和 2+1 各计一次。时间 O(target × 数字个数)，空间 O(target)。</p>
               <p><a href="#sequences">查看 Classic 的有序计数示例</a></p>
             {% endcall %}
           {% endcall %}
-        </section>
-        <section id="standard-unbounded" class="lesson-section" data-toc>
-          <h2>Unbounded Condition</h2>
+          </section>
+          <section id="standard-unbounded" class="lesson-section" data-toc>
+            <h3>Unbounded Condition</h3>
           <p>面对当前位置，先检查前面的哪些位置符合条件，再比较这些位置保存的答案。最长递增子序列的个数（673）沿用这个枚举方式，并<a href="#method-problem-673">同时维护长度和计数</a>。</p>
 
-          {% call problem('300', 'method-problem-300') %}
+          {% call problem('300', 'method-problem-300', level=4) %}
             <p>求严格递增子序列的最长长度。</p>
             {% call example() %}
-              <p>示例输入 <code>nums = [3, 1, 2, 5, 0]</code>，输出 <code>3</code>。</p>
+              <p data-problem-part="example">示例输入 <code>nums = [3, 1, 2, 5, 0]</code>，输出 <code>3</code>。</p>
             {% endcall %}
 
-            <h4>核心思路</h4>
-            <p class="problem-callout"><strong><code>dp[i]</code> 是以 nums[i] 结尾的最长递增子序列长度。</strong></p>
+            <h5>核心思路</h5>
+            <p data-problem-part="idea" class="problem-callout"><strong><code>dp[i]</code> 是以 nums[i] 结尾的最长递增子序列长度。</strong></p>
             <p>先把每项设为 1。枚举 j &lt; i，只有 nums[j] &lt; nums[i] 才能接上当前数。最终对全表取最大值。</p>
 
-            <figure class="problem-visual" data-standard-demo="lis">
+            <h5>算法演示</h5>
+            <figure data-problem-part="demo" class="problem-visual" data-standard-demo="lis">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>处理 2</small><strong>可接 1，长度 2</strong></li>
@@ -494,52 +503,53 @@ if (i &gt;= 2) {
               </ol>
             </figure>
 
-            <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for i, end in enumerate(nums):
+            <h5>核心代码</h5>
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}for i, end in enumerate(nums):
     for j in range(i):
-        if nums[j] &lt; end:
-            dp[i] = max(dp[i], dp[j] + 1)</code><code class="language-java" data-code-language="java">for (int i = 0; i &lt; nums.length; i++) {
-    for (int j = 0; j &lt; i; j++) {
-        if (nums[j] &lt; nums[i]) dp[i] = Math.max(dp[i], dp[j] + 1);
+        if nums[j] < end:
+            dp[i] = max(dp[i], dp[j] + 1){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int i = 0; i < nums.length; i++) {
+    for (int j = 0; j < i; j++) {
+        if (nums[j] < nums[i]) dp[i] = Math.max(dp[i], dp[j] + 1);
     }
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def length_of_lis(nums):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def length_of_lis(nums):
     dp = [1] * len(nums)
     for i, end in enumerate(nums):
         for j in range(i):
-            if nums[j] &lt; end:
+            if nums[j] < end:
                 dp[i] = max(dp[i], dp[j] + 1)
-    return max(dp, default=0)</code><code class="language-java" data-code-language="java">int lengthOfLIS(int[] nums) {
+    return max(dp, default=0){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int lengthOfLIS(int[] nums) {
     int[] dp = new int[nums.length];
     Arrays.fill(dp, 1);
-    for (int i = 0; i &lt; nums.length; i++) {
-        for (int j = 0; j &lt; i; j++) {
-            if (nums[j] &lt; nums[i]) dp[i] = Math.max(dp[i], dp[j] + 1);
+    for (int i = 0; i < nums.length; i++) {
+        for (int j = 0; j < i; j++) {
+            if (nums[j] < nums[i]) dp[i] = Math.max(dp[i], dp[j] + 1);
         }
     }
     return Arrays.stream(dp).max().orElse(0);
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
-            {% call review('method-problem-300-review') %}
+            {% call review('method-problem-300-review', level=5) %}
               <p><strong>DP 的复杂度。</strong>设数组长度为 n。计算 <code>dp[i]</code> 时要检查前面的 i 个位置，只有 <code>nums[j] &lt; nums[i]</code> 才能接上。总共比较 <code>0 + 1 + … + (n − 1) = n(n − 1)/2</code> 次，时间为 O(n²)。<code>dp</code> 存储 n 个长度，额外空间为 O(n)。</p>
               <p><strong>贪心 + 二分查找（Greedy + BS）。</strong>让 <code>tails[k]</code> 记录已扫描部分中，长度为 <code>k + 1</code> 的严格递增子序列能达到的最小末尾值。长度相同时，末尾越小，后面能接的数就越多。例如先读到 3，再读到 1，就把长度为 1 的最小末尾从 3 换成 1，这样接下来的 2 就能把长度扩展到 2。</p>
               <p>这些最小末尾值随长度严格递增，因此每读到一个数 <code>x</code>，就能用 <code>bisect_left(tails, x)</code> 找到第一个大于或等于 <code>x</code> 的位置，用 <code>x</code> 替换该处的值。找不到时就追加到末尾。相等时只替换，确保重复值不会增加长度。最终 <code>len(tails)</code> 就是 LIS 长度。每个数最多花 O(log n) 时间定位，总时间为 O(n log n)，额外空间为 O(n)。</p>
             {% endcall %}
           {% endcall %}
 
-          {% call problem('1025', 'method-problem-1025') %}
+          {% call problem('1025', 'method-problem-1025', level=4) %}
             <p>轮流减去当前数的一个真因数，无法操作的人输。判断先手能否获胜。</p>
             {% call example() %}
-              <p>示例输入 <code>n = 3</code>，输出 <code>False</code>。</p>
+              <p data-problem-part="example">示例输入 <code>n = 3</code>，输出 <code>False</code>。</p>
             {% endcall %}
 
-            <h4>核心思路</h4>
-            <p class="problem-callout"><strong><code>dp[value]</code> 表示轮到当前玩家、黑板上是 value 时能否获胜。</strong></p>
+            <h5>核心思路</h5>
+            <p data-problem-part="idea" class="problem-callout"><strong><code>dp[value]</code> 表示轮到当前玩家、黑板上是 value 时能否获胜。</strong></p>
             <p>值为 1 时没有合法操作。筛选所有能整除 value 的 move，找到一个能使对手进入必败态的走法就可以判定必胜。</p>
 
-            <figure class="problem-visual" data-standard-demo="divisors">
+            <h5>算法演示</h5>
+            <figure data-problem-part="demo" class="problem-visual" data-standard-demo="divisors">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>值为 1</small><strong>无法移动，必败</strong></li>
@@ -548,57 +558,58 @@ if (i &gt;= 2) {
               </ol>
             </figure>
 
-            <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for value in range(2, n + 1):
+            <h5>核心代码</h5>
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}for value in range(2, n + 1):
     dp[value] = any(
         value % move == 0 and not dp[value - move]
         for move in range(1, value)
-    )</code><code class="language-java" data-code-language="java">for (int value = 2; value &lt;= n; value++) {
-    for (int move = 1; move &lt; value; move++) {
-        if (value % move == 0 &amp;&amp; !dp[value - move]) {
+    ){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int value = 2; value <= n; value++) {
+    for (int move = 1; move < value; move++) {
+        if (value % move == 0 && !dp[value - move]) {
             dp[value] = true;
             break;
         }
     }
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def divisor_game(n):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def divisor_game(n):
     dp = [False] * (n + 1)
     for value in range(2, n + 1):
         dp[value] = any(
             value % move == 0 and not dp[value - move]
             for move in range(1, value)
         )
-    return dp[n]</code><code class="language-java" data-code-language="java">boolean divisorGame(int n) {
+    return dp[n]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}boolean divisorGame(int n) {
     boolean[] dp = new boolean[n + 1];
-    for (int value = 2; value &lt;= n; value++) {
-        for (int move = 1; move &lt; value; move++) {
-            if (value % move == 0 &amp;&amp; !dp[value - move]) {
+    for (int value = 2; value <= n; value++) {
+        for (int move = 1; move < value; move++) {
+            if (value % move == 0 && !dp[value - move]) {
                 dp[value] = true;
                 break;
             }
         }
     }
     return dp[n];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
-            {% call review('method-problem-1025-review') %}
+            {% call review('method-problem-1025-review', level=5) %}
               <p>枚举法展示了如何从合法前驱判断胜负，时间 O(n²)，空间 O(n)。本题还可用奇偶性化简。</p>
             {% endcall %}
           {% endcall %}
 
-          {% call problem('368', 'method-problem-368') %}
+          {% call problem('368', 'method-problem-368', level=4) %}
             <p>从互异的正整数中挑出最大的子集，任意两数中一个都能整除另一个。</p>
             {% call example() %}
-              <p>示例输入 <code>nums = [9, 2, 1, 4, 8]</code>，输出 <code>[1, 2, 4, 8]</code>。</p>
+              <p data-problem-part="example">示例输入 <code>nums = [9, 2, 1, 4, 8]</code>，输出 <code>[1, 2, 4, 8]</code>。</p>
             {% endcall %}
 
-            <h4>核心思路</h4>
-            <p class="problem-callout"><strong>排序后，<code>dp[i]</code> 是以 nums[i] 结尾的最长整除链长度，<code>prev[i]</code> 保存前驱。</strong></p>
+            <h5>核心思路</h5>
+            <p data-problem-part="idea" class="problem-callout"><strong>排序后，<code>dp[i]</code> 是以 nums[i] 结尾的最长整除链长度，<code>prev[i]</code> 保存前驱。</strong></p>
             <p>若后项能被前项整除，就可接在前项的链尾。整除关系具有传递性。沿最佳结尾的前驱回溯，可还原整条链。</p>
 
-            <figure class="problem-visual" data-standard-demo="divisibleSubset">
+            <h5>算法演示</h5>
+            <figure data-problem-part="demo" class="problem-visual" data-standard-demo="divisibleSubset">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>排序</small><strong>1、2、4、8、9</strong></li>
@@ -607,21 +618,21 @@ if (i &gt;= 2) {
               </ol>
             </figure>
 
-            <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for i, end in enumerate(nums):
+            <h5>核心代码</h5>
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}for i, end in enumerate(nums):
     for j in range(i):
-        if end % nums[j] == 0 and dp[j] + 1 &gt; dp[i]:
+        if end % nums[j] == 0 and dp[j] + 1 > dp[i]:
             dp[i] = dp[j] + 1
-            prev[i] = j</code><code class="language-java" data-code-language="java">for (int i = 0; i &lt; n; i++) {
-    for (int j = 0; j &lt; i; j++) {
-        if (nums[i] % nums[j] == 0 &amp;&amp; dp[j] + 1 &gt; dp[i]) {
+            prev[i] = j{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int i = 0; i < n; i++) {
+    for (int j = 0; j < i; j++) {
+        if (nums[i] % nums[j] == 0 && dp[j] + 1 > dp[i]) {
             dp[i] = dp[j] + 1;
             prev[i] = j;
         }
     }
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def largest_divisible_subset(nums):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def largest_divisible_subset(nums):
     if not nums:
         return []
     nums = sorted(nums)
@@ -629,7 +640,7 @@ if (i &gt;= 2) {
     prev = [-1] * len(nums)
     for i, end in enumerate(nums):
         for j in range(i):
-            if end % nums[j] == 0 and dp[j] + 1 &gt; dp[i]:
+            if end % nums[j] == 0 and dp[j] + 1 > dp[i]:
                 dp[i] = dp[j] + 1
                 prev[i] = j
     index = max(range(len(nums)), key=dp.__getitem__)
@@ -637,49 +648,49 @@ if (i &gt;= 2) {
     while index != -1:
         subset.append(nums[index])
         index = prev[index]
-    return subset[::-1]</code><code class="language-java" data-code-language="java">List&lt;Integer&gt; largestDivisibleSubset(int[] nums) {
+    return subset[::-1]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}List<Integer> largestDivisibleSubset(int[] nums) {
     int n = nums.length;
-    List&lt;Integer&gt; subset = new ArrayList&lt;&gt;();
+    List<Integer> subset = new ArrayList<>();
     if (n == 0) return subset;
     nums = nums.clone();
     Arrays.sort(nums);
     int[] dp = new int[n], prev = new int[n];
     Arrays.fill(dp, 1);
     Arrays.fill(prev, -1);
-    for (int i = 0; i &lt; n; i++) {
-        for (int j = 0; j &lt; i; j++) {
-            if (nums[i] % nums[j] == 0 &amp;&amp; dp[j] + 1 &gt; dp[i]) {
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < i; j++) {
+            if (nums[i] % nums[j] == 0 && dp[j] + 1 > dp[i]) {
                 dp[i] = dp[j] + 1;
                 prev[i] = j;
             }
         }
     }
     int index = 0;
-    for (int i = 1; i &lt; n; i++) {
-        if (dp[i] &gt; dp[index]) index = i;
+    for (int i = 1; i < n; i++) {
+        if (dp[i] > dp[index]) index = i;
     }
     for (; index != -1; index = prev[index]) subset.add(nums[index]);
     Collections.reverse(subset);
     return subset;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
-            {% call review('method-problem-368-review') %}
+            {% call review('method-problem-368-review', level=5) %}
               <p>时间 O(n²)，空间 O(n)。保存前驱才能返回子集本身。</p>
             {% endcall %}
           {% endcall %}
-        </section>
-        <section id="standard-word-break" class="lesson-section" data-toc>
-          <h2>Word Break 前驱对照</h2>
+          </section>
+          <section id="standard-word-break" class="lesson-section" data-toc>
+            <h3>Word Break 前驱对照</h3>
 
-          {% call problem('139', 'method-problem-139') %}
+          {% call problem('139', 'method-problem-139', level=4) %}
             <p>判断字符串能否切成一个或多个字典词，词可以重复使用。</p>
             {% call example() %}
-              <p>示例输入 <code>s = 'catsdog', words = ['cat', 'cats', 'dog']</code>，输出 <code>True</code>。</p>
+              <p data-problem-part="example">示例输入 <code>s = 'catsdog', words = ['cat', 'cats', 'dog']</code>，输出 <code>True</code>。</p>
             {% endcall %}
 
-            <h4>核心思路</h4>
-            <p class="problem-callout"><strong><code>dp[i]</code> 表示前缀 s[:i] 是否能拼出。</strong></p>
+            <h5>核心思路</h5>
+            <p data-problem-part="idea" class="problem-callout"><strong><code>dp[i]</code> 表示前缀 s[:i] 是否能拼出。</strong></p>
             <p>空前缀设为真。每次都要找到一个词恰好贴在末尾，且它之前的前缀已经可以拆分。</p>
             <ul>
               <li><strong>Bounded</strong>（词 → 下标）先选词，再用词长算切分点。适合字典较小的情况。</li>
@@ -687,7 +698,8 @@ if (i &gt;= 2) {
               <li><strong>Hybrid</strong>仍然枚举切分点，但用最长词长缩小搜索范围。词都较短时，可以跳过许多不可能的切分点。</li>
             </ul>
 
-            <figure class="problem-visual" data-standard-demo="words">
+            <h5>算法演示</h5>
+            <figure data-problem-part="demo" class="problem-visual" data-standard-demo="words">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>切到第 3 位</small><strong>cat 可用</strong></li>
@@ -696,67 +708,67 @@ if (i &gt;= 2) {
               </ol>
             </figure>
 
-            <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">if mode == "bounded":
+            <h5>核心代码</h5>
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}if mode == "bounded":
     dp[i] = any(
-        len(word) &lt;= i and dp[i - len(word)] and s.startswith(word, i - len(word))
+        len(word) <= i and dp[i - len(word)] and s.startswith(word, i - len(word))
         for word in words
     )
 else:
     start = max(0, i - max_word_len) if mode == "hybrid" else 0
-    dp[i] = any(dp[j] and s[j:i] in word_set for j in range(start, i))</code><code class="language-java" data-code-language="java">if ("bounded".equals(mode)) {
+    dp[i] = any(dp[j] and s[j:i] in word_set for j in range(start, i)){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}if ("bounded".equals(mode)) {
     for (String word : words) {
         int start = i - word.length();
-        if (start &gt;= 0 &amp;&amp; dp[start] &amp;&amp; s.startsWith(word, start)) {
+        if (start >= 0 && dp[start] && s.startsWith(word, start)) {
             dp[i] = true;
             break;
         }
     }
 } else {
     int start = "hybrid".equals(mode) ? Math.max(0, i - maxWordLength) : 0;
-    for (int j = start; j &lt; i; j++) {
-        if (dp[j] &amp;&amp; wordSet.contains(s.substring(j, i))) {
+    for (int j = start; j < i; j++) {
+        if (dp[j] && wordSet.contains(s.substring(j, i))) {
             dp[i] = true;
             break;
         }
     }
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def word_break(s, words, mode="hybrid"):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def word_break(s, words, mode="hybrid"):
     word_set = set(words)
     max_word_len = max(map(len, words), default=0)
     dp = [True] + [False] * len(s)
     for i in range(1, len(s) + 1):
         if mode == "bounded":
             dp[i] = any(
-                len(word) &lt;= i and dp[i - len(word)] and s.startswith(word, i - len(word))
+                len(word) <= i and dp[i - len(word)] and s.startswith(word, i - len(word))
                 for word in words
             )
         else:
             start = max(0, i - max_word_len) if mode == "hybrid" else 0
             dp[i] = any(dp[j] and s[j:i] in word_set for j in range(start, i))
-    return dp[-1]</code><code class="language-java" data-code-language="java">boolean wordBreak(String s, List&lt;String&gt; words) {
+    return dp[-1]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}boolean wordBreak(String s, List<String> words) {
     return wordBreak(s, words, "hybrid");
 }
 
-boolean wordBreak(String s, List&lt;String&gt; words, String mode) {
-    Set&lt;String&gt; wordSet = new HashSet&lt;&gt;(words);
+boolean wordBreak(String s, List<String> words, String mode) {
+    Set<String> wordSet = new HashSet<>(words);
     int maxWordLength = words.stream().mapToInt(String::length).max().orElse(0);
     boolean[] dp = new boolean[s.length() + 1];
     dp[0] = true;
-    for (int i = 1; i &lt;= s.length(); i++) {
+    for (int i = 1; i <= s.length(); i++) {
         if ("bounded".equals(mode)) {
             for (String word : words) {
                 int start = i - word.length();
-                if (start &gt;= 0 &amp;&amp; dp[start] &amp;&amp; s.startsWith(word, start)) {
+                if (start >= 0 && dp[start] && s.startsWith(word, start)) {
                     dp[i] = true;
                     break;
                 }
             }
         } else {
             int start = "hybrid".equals(mode) ? Math.max(0, i - maxWordLength) : 0;
-            for (int j = start; j &lt; i; j++) {
-                if (dp[j] &amp;&amp; wordSet.contains(s.substring(j, i))) {
+            for (int j = start; j < i; j++) {
+                if (dp[j] && wordSet.contains(s.substring(j, i))) {
                     dp[i] = true;
                     break;
                 }
@@ -764,13 +776,14 @@ boolean wordBreak(String s, List&lt;String&gt; words, String mode) {
         }
     }
     return dp[s.length()];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
-            {% call review('method-problem-139-review') %}
+            {% call review('method-problem-139-review', level=5) %}
               <p>演示列出整组候选，代码找到第一条可行来路就停止。候选数有助于比较搜索范围，实际耗时还取决于字符串匹配、切片和哈希的开销。</p>
             {% endcall %}
           {% endcall %}
+          </section>
         </section>
         <section id="standard-jumping" class="lesson-section" data-toc>
           <h2>Jumping DP</h2>
@@ -786,6 +799,7 @@ boolean wordBreak(String s, List&lt;String&gt; words, String mode) {
             <p class="problem-callout"><strong><code>dp[i]</code> 是 i 的二进制表示中 1 的个数。</strong></p>
             <p>右移一位得到前驱 i // 2，丢掉的最低位就是 i % 2。将前驱计数与最低位相加。</p>
 
+            <h4>算法演示</h4>
             <figure class="problem-visual" data-standard-demo="bits">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
@@ -796,18 +810,18 @@ boolean wordBreak(String s, List&lt;String&gt; words, String mode) {
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for i in range(1, n + 1):
-    dp[i] = dp[i // 2] + i % 2</code><code class="language-java" data-code-language="java">for (int i = 1; i &lt;= n; i++) dp[i] = dp[i / 2] + i % 2;</code></pre>
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}for i in range(1, n + 1):
+    dp[i] = dp[i // 2] + i % 2{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int i = 1; i <= n; i++) dp[i] = dp[i / 2] + i % 2;{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def count_bits(n):
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def count_bits(n):
     dp = [0] * (n + 1)
     for i in range(1, n + 1):
         dp[i] = dp[i // 2] + i % 2
-    return dp</code><code class="language-java" data-code-language="java">int[] countBits(int n) {
+    return dp{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int[] countBits(int n) {
     int[] dp = new int[n + 1];
-    for (int i = 1; i &lt;= n; i++) dp[i] = dp[i / 2] + i % 2;
+    for (int i = 1; i <= n; i++) dp[i] = dp[i / 2] + i % 2;
     return dp;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('method-problem-338-review') %}
@@ -815,7 +829,7 @@ boolean wordBreak(String s, List&lt;String&gt; words, String mode) {
             {% endcall %}
           {% endcall %}
         </section>
-        <section id="standard-practice" class="lesson-section" data-toc>
+        <section id="standard-practice" class="lesson-section" data-toc data-no-heading-number>
           <h2>练习</h2>
           <details class="exercise">
             <summary>1. 斐波那契数的基础状态是 <code>dp[0] = 0</code> 和 <code>dp[1] =</code> <span class="exercise-fill"><strong>1</strong></span>，从下标 2 起每项等于<span class="exercise-fill"><strong>前两项之和</strong></span>。</summary>
@@ -870,4 +884,3 @@ boolean wordBreak(String s, List&lt;String&gt; words, String mode) {
             <p><code>13 // 2 = 6</code> 去掉最低位，<code>13 % 2 = 1</code> 得到被去掉的这一位。</p>
           </details>
         </section>
-        <footer class="source"><a href="../markdown/recursive_DP.md#1-standard-dp">查看 Markdown 原笔记</a></footer>

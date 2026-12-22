@@ -17,7 +17,14 @@
           </nav>
         </section>
 
-        <footer class="source bfs-sources">
-          <a href="../markdown/TS_bfs.md">查看 Markdown 原笔记</a>
-          <a href="https://chatgpt.com/share/6b196de4-406c-83ed-975f-80eee2272c85">查看共享讲解</a>
-        </footer>
+        <section id="bfs-components-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 外层扫描统计连通块，每遇到一个<span class="exercise-fill"><strong>尚未访问</strong></span>的合法格子才启动 BFS。块数等于<span class="exercise-fill"><strong>启动搜索的次数</strong></span>。</summary>
+            <p>一次 BFS 会把整块连通区域标完，同一块后续不会再次开搜。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 图像染色时，邻格的颜色必须等于<span class="exercise-fill"><strong>起点原色</strong></span>。若用改色充当访问标记且新旧色相同，应<span class="exercise-fill"><strong>直接返回</strong></span>。</summary>
+            <p>颜色相同意味着改色无法区分已访问格子，直接返回就能得到正确图像。</p>
+          </details>
+        </section>

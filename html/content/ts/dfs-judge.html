@@ -7,6 +7,18 @@
 
 {{ path_sum('dfs-judge-112') }}
 
-        <footer class="source">
-          <a href="../markdown/TS_dfs.md">查看 Markdown 原笔记</a>
-        </footer>
+        <section id="dfs-judge-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 路径总和的递归参数表示从当前节点到叶子还要凑出的目标值。传给孩子前，需要<span class="exercise-fill"><strong>减去当前节点值</strong></span>。</summary>
+            <p>这一步相当于沿路径消费了当前节点的贡献，孩子只负责凑剩余部分。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 空节点返回<span class="exercise-fill"><strong>假</strong></span>。只有在<span class="exercise-fill"><strong>叶子节点</strong></span>才直接用节点值和剩余目标比较。</summary>
+            <p>内部节点提前凑够目标还不能终止，题目要求路径走到叶子。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 两个子调用的结果用<span class="exercise-fill"><strong>逻辑或</strong></span>合并，左子树返回真后即可<span class="exercise-fill"><strong>短路返回</strong></span>。</summary>
+            <p>题目只需一条满足条件的路径，有了一个成功分支就足够。</p>
+          </details>
+        </section>

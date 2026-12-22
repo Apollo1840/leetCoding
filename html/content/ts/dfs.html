@@ -8,14 +8,14 @@
 
         <section id="dfs-patterns" class="lesson-section" data-toc>
           <h2>DFS 的典型用法</h2>
-          <nav class="standard-map" aria-label="DFS 的典型用法">
-            <a href="#dfs-collect"><strong>收集可达节点</strong><span>从一个起点深入，登记这一趟能到的所有节点。</span></a>
-            <a href="#dfs-judge"><strong>判断路径是否存在</strong><span>带着路径状态往下走，遇到合法终点就返回。</span></a>
-            <a href="#dfs-return"><strong>汇总子树信息（DFS-II）</strong><span>让孩子返回高度、范围等信息，父节点拿来计算自己的结果。</span></a>
+          <nav class="standard-map topic-roadmap" aria-label="DFS 的典型用法">
+            <a class="topic-roadmap-mint" href="#dfs-collect"><strong>收集可达节点</strong><span>从一个起点深入，登记这一趟能到的所有节点。</span></a>
+            <a class="topic-roadmap-mint" href="#dfs-judge"><strong>判断路径是否存在</strong><span>带着路径状态往下走，遇到合法终点就返回。</span></a>
+            <a class="topic-roadmap-lilac topic-roadmap-wide" href="#dfs-return"><strong>汇总子树信息（DFS-II）</strong><span>让孩子返回高度、范围等信息，父节点拿来计算自己的结果。</span></a>
           </nav>
         </section>
 
-        <section id="dfs-template" class="lesson-section" data-toc>
+        <section id="dfs-template" data-code-pair class="lesson-section" data-toc>
           <h2>代码基础写法</h2>
           <p>下面两种图遍历都返回从起点能到达的节点集合。在发现节点时先登记，遇到环也能避免重复处理。</p>
           <div data-code-language="python">
@@ -133,6 +133,18 @@ static TreeInfo diameterAndHeight(TreeNode node) {
           <p><a href="#dfs-tree">树</a>用来练习路径判定和子树回传。<a href="#dfs-board">网格</a>用来练习怎样登记并收集可达区域。</p>
         </section>
 
-        <footer class="source">
-          <a href="../markdown/TS_dfs.md">查看 Markdown 原笔记</a>
-        </footer>
+        <section id="dfs-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 递归处理一般图时，应在<span class="exercise-fill"><strong>进入节点时</strong></span>登记访问，然后沿未访问的邻居深入。</summary>
+            <p>先登记可以阻止回边沿同一批调用反复进入已在处理的节点。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 显式 DFS 用<span class="exercise-fill"><strong>栈</strong></span>保存待访问项。若希望先处理左孩子，通常先将<span class="exercise-fill"><strong>右孩子</strong></span>压入栈。</summary>
+            <p>栈后进先出，后压入的左孩子会先弹出。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 若父节点的结果依赖左右子树的高度，应在两个子调用<span class="exercise-fill"><strong>返回之后</strong></span>再合并。</summary>
+            <p>深入时只知道当前节点信息。返回阶段拿齐各子树的信息，才能计算当前整棵子树。</p>
+          </details>
+        </section>

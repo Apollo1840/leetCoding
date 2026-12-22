@@ -12,16 +12,16 @@
 
         <section id="bfs-roadmap" class="lesson-section" data-toc>
           <h2>BFS 的典型用法</h2>
-          <nav class="standard-map" aria-label="BFS 的典型用法">
-            <a href="#bfs-components"><strong>连通区域</strong><span>找出一个起点能到达的整个色块或连通分量。</span><code>资格：同色或未访问陆地</code></a>
-            <a href="#bfs-level"><strong>显式分层</strong><span>比较同一深度的节点，或读取到目标的最少步数。</span><code>边界：本轮起始队长</code></a>
-            <a href="#bfs-multi"><strong>多源距离</strong><span>求每个位置到最近来源的距离。</span><code>起点：所有来源同在第 0 层</code></a>
-            <a href="#bfs-reverse"><strong>逆向可达</strong><span>目标已知，反过来找所有能到它的位置。</span><code>邻居：沿反向边扩展</code></a>
-            <a href="#bfs-topology"><strong>拓扑排序</strong><span>按依赖顺序处理，先修条件全部满足的节点才入队。</span><code>资格：入度减到 0</code></a>
+          <nav class="standard-map topic-roadmap" aria-label="BFS 的典型用法">
+            <a class="topic-roadmap-mint" href="#bfs-components"><strong>连通区域</strong><span>找出一个起点能到达的整个色块或连通分量。</span><code>资格：同色或未访问陆地</code></a>
+            <a class="topic-roadmap-mint" href="#bfs-reverse"><strong>逆向可达</strong><span>目标已知，反过来找所有能到它的位置。</span><code>邻居：沿反向边扩展</code></a>
+            <a class="topic-roadmap-blue" href="#bfs-level"><strong>显式分层</strong><span>比较同一深度的节点，或读取到目标的最少步数。</span><code>边界：本轮起始队长</code></a>
+            <a class="topic-roadmap-blue" href="#bfs-multi"><strong>多源距离</strong><span>求每个位置到最近来源的距离。</span><code>起点：所有来源同在第 0 层</code></a>
+            <a class="topic-roadmap-lilac topic-roadmap-wide" href="#bfs-topology"><strong>拓扑排序</strong><span>按依赖顺序处理，先修条件全部满足的节点才入队。</span><code>资格：入度减到 0</code></a>
           </nav>
         </section>
 
-        <section id="bfs-template" class="lesson-section" data-toc>
+        <section id="bfs-template" data-code-pair class="lesson-section" data-toc>
           <h2>代码基础写法</h2>
           <div data-code-language="python">
             <h3>初始化、入队、查看队首、出队、判空</h3>
@@ -102,7 +102,18 @@ static Map&lt;Integer, Integer&gt; bfsDistances(Map&lt;Integer, List&lt;Integer&
           <p><a href="#bfs-classic">查看 BFS 经典题</a>，在树、网格和图上练习判断起点、扩展规则和停止条件。</p>
         </section>
 
-        <footer class="source bfs-sources">
-          <a href="../markdown/TS_bfs.md">查看 Markdown 原笔记</a>
-          <a href="https://chatgpt.com/share/6b196de4-406c-83ed-975f-80eee2272c85">查看共享讲解</a>
-        </footer>
+        <section id="bfs-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 每步代价相同，BFS 用<span class="exercise-fill"><strong>先进先出队列</strong></span>保证先处理距离较小的节点。一个节点第一次被发现时记录的是<span class="exercise-fill"><strong>最少步数</strong></span>。</summary>
+            <p>位于距离 d 的节点扩展得到的邻居距离为 d + 1，更远一层必须后处理。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 图中一个节点可能被同层多个节点发现，应该在<span class="exercise-fill"><strong>入队时</strong></span>标为已访问。</summary>
+            <p>如果等到出队才标记，同一节点可能已经被多个前驱重复排进队列。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 若有多个等价起点，初始化把<span class="exercise-fill"><strong>所有起点</strong></span>加入队列，并把它们的距离都设为<span class="exercise-fill"><strong>0</strong></span>。</summary>
+            <p>单次搜索按到最近起点的距离扩展，共用一份访问记录。</p>
+          </details>
+        </section>

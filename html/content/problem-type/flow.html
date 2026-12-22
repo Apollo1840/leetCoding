@@ -1,0 +1,47 @@
+{% macro flow(key, card_id) %}
+{% set diagram = problem_flows[key] %}
+{% if diagram.steps is defined and diagram.height is not defined %}
+<figure class="problem-visual problem-flow">
+  <figcaption>{{ diagram.title }}</figcaption>
+  <ol class="problem-flow-steps">
+    {% for label, state, note in diagram.steps %}
+    <li>
+      <strong>{{ label }}</strong>
+      <span class="problem-flow-state">{{ state }}</span>
+      <span class="problem-flow-note">{{ note }}</span>
+      {% if not loop.last %}<span class="problem-flow-arrow" aria-hidden="true"></span>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</figure>
+{% else %}
+<figure class="problem-visual algorithm-diagram">
+  <figcaption>{{ diagram.title }}</figcaption>
+  <svg viewBox="0 0 360 {{ diagram.height }}" role="img" aria-labelledby="{{ card_id }}-diagram-title {{ card_id }}-diagram-desc">
+    <title id="{{ card_id }}-diagram-title">{{ diagram.title }}</title>
+    <desc id="{{ card_id }}-diagram-desc">{{ diagram.note }}</desc>
+    <defs>
+      <marker id="{{ card_id }}-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    {% for x1, y1, x2, y2, tone, arrow in diagram.edges %}
+    <line class="algorithm-edge {{ tone }}" x1="{{ x1 }}" y1="{{ y1 }}" x2="{{ x2 }}" y2="{{ y2 }}"{% if arrow %} marker-end="url(#{{ card_id }}-arrow)"{% endif %} />
+    {% endfor %}
+    {% for x, y, width, height, label, tone, shape in diagram.nodes %}
+    <g class="algorithm-node {{ tone }}">
+      {% if shape == "circle" %}
+      <circle cx="{{ x }}" cy="{{ y }}" r="{{ width / 2 }}" />
+      {% elif shape == "box" %}
+      <rect x="{{ x - width / 2 }}" y="{{ y - height / 2 }}" width="{{ width }}" height="{{ height }}" rx="5" />
+      {% endif %}
+      {% if label %}
+      <text x="{{ x }}" y="{{ y }}">{{ label }}</text>
+      {% endif %}
+    </g>
+    {% endfor %}
+  </svg>
+  <p class="problem-visual-note">{{ diagram.note }}</p>
+</figure>
+{% endif %}
+{% endmacro %}

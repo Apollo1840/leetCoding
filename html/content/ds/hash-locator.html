@@ -1,41 +1,43 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, solution, review %}
 {% set summary %}<p>当答案依赖某个对象的位置时，把对象当键，用字典直接取回下标。</p>{% endset %}
 <section id="hash-two-sum" class="lesson-section" data-toc>
           <h2>从目标反推查询键</h2>
           {% call problem('1', 'hash-locator-1') %}
             <p>给定数组和目标值，返回两个不同元素的下标，使它们的和等于目标值。</p>
-            <p class="problem-example">[2, 7, 11, 15] 中目标和为 9，返回下标 [0, 1]。</p>
+            <p data-problem-part="example" class="problem-example">[2, 7, 11, 15] 中目标和为 9，返回下标 [0, 1]。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>当前值为 x，只需查历史值 target − x 的下标。</strong></p>
-            <figure class="hash-demo" data-hash-demo="two-sum">
+            <p data-problem-part="idea" class="problem-callout"><strong>当前值为 x，只需查历史值 target − x 的下标。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="hash-demo" data-hash-demo="two-sum">
               <figcaption>补数搜索 · 用历史下标把一对数字连起来</figcaption>
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">need = target - x
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}need = target - x
 if need in index:
     return [index[need], i]
-index[x] = i</code><code class="language-java" data-code-language="java">long need = target - x;
+index[x] = i{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}long need = target - x;
 if (index.containsKey(need)) return new int[] {index.get(need), i};
-index.put(x, i);</code></pre>
+index.put(x, i);{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def two_sum(nums, target):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def two_sum(nums, target):
     index = {}
     for i, x in enumerate(nums):
         need = target - x
         if need in index:
             return [index[need], i]
         index[x] = i
-    return []</code><code class="language-java" data-code-language="java">int[] twoSum(int[] nums, int target) {
-    Map&lt;Long, Integer&gt; index = new HashMap&lt;&gt;();
-    for (int i = 0; i &lt; nums.length; i++) {
+    return []{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int[] twoSum(int[] nums, int target) {
+    Map<Long, Integer> index = new HashMap<>();
+    for (int i = 0; i < nums.length; i++) {
         long x = nums[i];
         long need = target - x;
         if (index.containsKey(need)) return new int[] {index.get(need), i};
         index.put(x, i);
     }
     return new int[0];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             {% call review() %}
               <p>先查后写。当 target = 6 且只有一个 3 时，当前的 3 不会和自己配对。平均时间和额外空间均为 O(n)。</p>
@@ -59,7 +61,22 @@ index.put(x, i);</code></pre>
           </div>
         </section>
 
-        <footer class="source hash-sources">
-          <a href="../markdown/DS_hash.md">查看 Markdown 原笔记</a>
-          <a href="https://chatgpt.com/share/6b182947-cb8c-83eb-9bb5-efdcc47bd327">查看共享讲解</a>
-        </footer>
+        <section id="hash-practice-locator" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 两数之和扫描到 <code>x</code> 时，用<span class="exercise-fill"><strong><code>target - x</code></strong></span>查历史下标。若未命中，再登记<span class="exercise-fill"><strong><code>x</code> 的当前下标</strong></span>。</summary>
+            <p>例如目标为 6，第一次读到 3 时只能登记。第二次读到 3 才能返回两个不同的下标。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 最长无重复子串记录每个字符的<span class="exercise-fill"><strong>最近下标</strong></span>。当前字符曾出现在 <code>prev</code>，窗口左端 <code>left</code> 更新为<span class="exercise-fill"><strong><code>max(left, prev + 1)</code></strong></span>。</summary>
+            <p>用旧记录更新左端后，再写入当前下标。如果上次出现已在窗口外，左端保持原位。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 求 0 和 1 等量的最长连续子数组时，将 0 视为 <code>-1</code>。同一前缀和要保留<span class="exercise-fill"><strong>最早下标</strong></span>，初始时把前缀和 <code>0</code> 的下标设为<span class="exercise-fill"><strong><code>-1</code></strong></span>。</summary>
+            <p>两个相同的前缀和之间，1 和 0 的贡献抵消。右端固定时，越早的匹配下标能得到越长的区间。下标 <code>-1</code> 代表数组开头之前的边界。</p>
+          </details>
+          <details class="exercise">
+            <summary>4. 求与原数组的度相同的最短连续子数组时，只比较频次<span class="exercise-fill"><strong>等于数组的度</strong></span>的元素。对其中每个元素，用<span class="exercise-fill"><strong><code>last - first + 1</code></strong></span>计算覆盖全部出现的长度。</summary>
+            <p>数组的度是任一元素的最大频次。候选区间必须覆盖某个最高频元素的全部出现，所以取这些元素各自覆盖长度的最小值。</p>
+          </details>
+        </section>

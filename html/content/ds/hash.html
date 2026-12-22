@@ -7,15 +7,15 @@
 
         <section id="hash-roadmap" class="lesson-section" data-toc>
           <h2>四种常见用法</h2>
-          <nav class="standard-map hash-roadmap" aria-label="哈希的四种常见用法">
-            <a href="#hash-visited"><strong>Set · Visited（记录已访问）</strong><span>边遍历边记录，问「这个节点或状态以前来过吗？」例如判断链表有没有环。</span><code>node in seen</code></a>
-            <a href="#hash-existence"><strong>Set · Existence（判断是否存在）</strong><span>先把候选值放进集合，再问「我要找的值在里面吗？」例如找最长连续序列时，查 x − 1 是否存在。</span><code>x - 1 in values</code></a>
-            <a href="#hash-counter"><strong>Dict · Counter（记录数量）</strong><span>问「这个键出现了几次？」例如判断两个词是不是字母异位词，就比较每个字母的频次。</span><code>key → count</code></a>
-            <a href="#hash-locator"><strong>Dict · Locator（记录位置）</strong><span>问「我要找的值在哪？」例如两数之和，用补数查到之前存下的下标。</span><code>key → index</code></a>
+          <nav class="standard-map topic-roadmap" aria-label="哈希的四种常见用法">
+            <a class="topic-roadmap-mint" href="#hash-visited"><strong>Set · Visited（记录已访问）</strong><span>边遍历边记录，问「这个节点或状态以前来过吗？」例如判断链表有没有环。</span><code>node in seen</code></a>
+            <a class="topic-roadmap-mint" href="#hash-existence"><strong>Set · Existence（判断是否存在）</strong><span>先把候选值放进集合，再问「我要找的值在里面吗？」例如找最长连续序列时，查 x − 1 是否存在。</span><code>x - 1 in values</code></a>
+            <a class="topic-roadmap-lilac" href="#hash-counter"><strong>Dict · Counter（记录数量）</strong><span>问「这个键出现了几次？」例如判断两个词是不是字母异位词，就比较每个字母的频次。</span><code>key → count</code></a>
+            <a class="topic-roadmap-lilac" href="#hash-locator"><strong>Dict · Locator（记录位置）</strong><span>问「我要找的值在哪？」例如两数之和，用补数查到之前存下的下标。</span><code>key → index</code></a>
           </nav>
         </section>
 
-        <section id="hash-set-map" class="lesson-section" data-toc>
+        <section id="hash-set-map" data-code-pair class="lesson-section" data-toc>
           <h2>代码基础写法</h2>
           <div data-code-language="python">
             <h3>Set</h3>
@@ -67,4 +67,20 @@ int fallback = map.getOrDefault(9, 0);       // 键不存在时返回 0
 map.put(x, map.getOrDefault(x, 0) + 1);      // 读取后加一，再写回
 map.merge(x, 1, Integer::sum);               // 缺键时写 1，已有计数时加 1</code></pre>
           </div>
+        </section>
+
+        <section id="hash-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 只需要判断一个键是否出现过时，使用<span class="exercise-fill"><strong>集合</strong></span>。还要取回这个键对应的频次或下标时，使用<span class="exercise-fill"><strong>字典</strong></span>。</summary>
+            <p>List 也能查成员，但逐个比较会扫描已有元素。集合和字典的哈希查询平均为 O(1)。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 同一数值可能出现在不同位置。若要找任意一对符合条件的下标，映射的键可以是<span class="exercise-fill"><strong>数值</strong></span>，值应保存<span class="exercise-fill"><strong>下标</strong></span>。</summary>
+            <p>如果只存集合，命中时只能知道这个数存在，无法直接返回它的位置。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 向集合重复加入同一个键，集合大小<span class="exercise-fill"><strong>不会变化</strong></span>。要累计出现次数，应对这个键对应的频次<span class="exercise-fill"><strong>加 1</strong></span>。</summary>
+            <p>集合每个键只保留一份，频次表才能保留重复信息。</p>
+          </details>
         </section>

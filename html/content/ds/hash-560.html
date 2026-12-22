@@ -1,13 +1,15 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, solution, review %}
 {% macro subarray_sum(anchor) %}
 {% call problem('560', anchor) %}
             <p>给定整数数组，统计有多少个非空连续子数组的和等于 k。数组中可以有负数。</p>
-            <p class="problem-example"><code>nums = [2, 1, -1, 3]</code>，<code>k = 3</code>。答案是 3。除了开头的 <code>[2, 1]</code>，还有哪两段？</p>
+            <p data-problem-part="example" class="problem-example"><code>nums = [2, 1, -1, 3]</code>，<code>k = 3</code>。答案是 3。除了开头的 <code>[2, 1]</code>，还有哪两段？</p>
             <h4>Counter 里要数什么？</h4>
             <p>从头开始累加，每读入一个数，就得到一个前缀和。读到最后一个 3 时，累计和是 5。想留下和为 3 的一段，就要从开头去掉和为 <code>5 − 3 = 2</code> 的一段。</p>
             <p>前缀和 2 出现过两次。去掉 <code>[2]</code>，剩下 <code>[1, −1, 3]</code>。去掉 <code>[2, 1, −1]</code>，剩下 <code>[3]</code>。两段都以当前数结尾，所以这一次答案加 2。</p>
-            <p class="problem-callout"><strong><code>counter</code> 是一张频次表，键是以前出现过的前缀和，值是它出现的次数。</strong>每次出现都对应一种去掉开头、留下连续子数组的方法。因此只要查出 <code>pre_sum - k</code> 出现过几次，就知道本轮新增几段。</p>
-            <figure class="hash-demo" data-hash-demo="prefix-count">
+            <p data-problem-part="idea" class="problem-callout"><strong><code>counter</code> 是一张频次表，键是以前出现过的前缀和，值是它出现的次数。</strong>每次出现都对应一种去掉开头、留下连续子数组的方法。因此只要查出 <code>pre_sum - k</code> 出现过几次，就知道本轮新增几段。</p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="hash-demo" data-hash-demo="prefix-count">
               <figcaption>累加时沿箭头相加，查表时每条匹配箭头对应一个和为 k 的子数组</figcaption>
               <p class="hash-map-guide">第二排前缀和仅用于示意，展示相同的和出现在哪些位置。实际计算只用 Counter 查询次数，无需保存整排前缀和或逐个查找位置。</p>
             </figure>
@@ -16,20 +18,20 @@
             {% set loop_body %}pre_sum += num
 count += counter.get(pre_sum - k, 0)
 counter[pre_sum] = counter.get(pre_sum, 0) + 1{% endset %}
-            <pre><code class="language-python" data-code-language="python">{{ loop_body }}</code><code class="language-java" data-code-language="java">preSum += num;
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python") %}{{ loop_body }}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}preSum += num;
 count += counter.getOrDefault(preSum - k, 0);
-counter.merge(preSum, 1, Integer::sum);</code></pre>
+counter.merge(preSum, 1, Integer::sum);{% endraw %}{% endcall %}</pre>
             <h4>为什么一开始就有一次 0？</h4>
             <p>还没读入任何数时，累计和已经是 0，所以初始化为 <code>counter = {0: 1}</code>。读完 <code>[2, 1]</code> 时，累计和是 3，查找 <code>3 − 3 = 0</code> 正好得到一次。这就数到了从数组开头开始的那一段。</p>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def subarray_sum(nums, k):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python") %}def subarray_sum(nums, k):
     counter = {0: 1}  # pre_sum: count
     count = 0
     pre_sum = 0
     for num in nums:
 {{ loop_body | indent(8, true) }}
-    return count</code><code class="language-java" data-code-language="java">int subarraySum(int[] nums, int k) {
-    Map&lt;Long, Integer&gt; counter = new HashMap&lt;&gt;();
+    return count{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int subarraySum(int[] nums, int k) {
+    Map<Long, Integer> counter = new HashMap<>();
     counter.put(0L, 1);
     int count = 0;
     long preSum = 0;
@@ -39,7 +41,7 @@ counter.merge(preSum, 1, Integer::sum);</code></pre>
         counter.merge(preSum, 1, Integer::sum);
     }
     return count;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             {% call review() %}
               <p>为什么先查后登记？当 <code>k = 0</code> 时，查找的正是当前前缀和。提前登记会让当前前缀和与自己相减，多算一个空区间。每轮字典查询和更新平均耗时 O(1)，共 n 轮，平均时间 O(n)。字典最多保存 n + 1 个不同的前缀和，额外空间 O(n)。</p>

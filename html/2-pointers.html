@@ -5,13 +5,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>综述 · 2P-双指针 · 观解 · Guanjie</title>
-  <link rel="stylesheet" href="lantai/static/lantai.css?v=fd81efe559bd">
-  <link rel="stylesheet" href="assets/css/problem-card.css?v=b926d1d37698">
-  <link rel="stylesheet" href="assets/css/code-language-picker.css?v=40963b07cb77">
+  <link rel="stylesheet" href="lantai/static/lantai.css?v=5e14616770f1">
+  <link rel="stylesheet" href="assets/css/problem-card.css?v=e764e190fb00">
+  <link rel="stylesheet" href="assets/css/code-language-picker.css?v=64b9b9abda71">
   <link rel="stylesheet" href="assets/css/two-pointers.css?v=92b9a31248ae">
   <script src="lantai/static/lantai.js?v=7ad68f801740" defer></script>
   <script src="assets/js/two-pointers.js?v=15322d4598c6" defer></script>
-  <script src="assets/js/code-language.js?v=eba6de0a1ee8"></script>
+  <script src="assets/js/leetcode-challenges.js?v=76fe42adadeb" defer></script>
+  <script src="assets/js/code-language.js?v=33476ff5b218"></script>
 </head>
 <body>
   <header class="masthead">
@@ -21,14 +22,14 @@
         <a class="top-link" href="ds.html" aria-current="true">Method</a>
         <a class="top-link" href="problem-find.html">Problem</a>
       </nav>
-      <details class="masthead-actions code-settings" data-code-settings>
-        <summary>设置</summary>
-        <fieldset>
-          <legend>编程语言</legend>
-          <label><input type="radio" name="code-language" value="python" checked>Python</label>
-          <label><input type="radio" name="code-language" value="java">Java</label>
-        </fieldset>
-      </details>
+<details class="masthead-actions code-settings" data-code-settings>
+  <summary>设置</summary>
+  <fieldset>
+    <legend>编程语言</legend>
+    <label><input type="radio" name="code-language" value="python" checked>Python</label>
+    <label><input type="radio" name="code-language" value="java">Java</label>
+  </fieldset>
+</details>
     </div>
     <div class="section-bar">
       <nav class="shell section-nav nav-scroll" aria-label="二级导航">
@@ -63,27 +64,30 @@
     <aside class="page-toc">
       <nav data-lesson-toc="overview" aria-label="综述 目录">
         <p>本页目录</p>
-        <a href="#pointer-overview">什么时候用双指针</a>
-        <a href="#pointer-methods">双指针的典型用法</a>
-        <a href="#pointer-template">代码基础写法</a>
+        <a href="#pointer-overview"><span class="heading-number">1</span> 什么时候用双指针</a>
+        <a href="#pointer-methods"><span class="heading-number">2</span> 双指针的典型用法</a>
+        <a href="#pointer-template"><span class="heading-number">3</span> 代码基础写法</a>
+        <a href="#overview-exercises">练习</a>
       </nav>
       <nav data-lesson-toc="slow-fast" aria-label="快慢指针 目录">
         <p>本页目录</p>
-        <a href="#pointer-26">Remove Duplicates · 数组去重</a>
-        <a href="#pointer-3">Longest Substring · 无重子串</a>
+        <a href="#slow-fast-exercises">练习</a>
+        <a href="#slow-fast-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="two-arrays" aria-label="双序列 目录">
         <p>本页目录</p>
-        <a href="#pointer-253">Meeting Rooms II · 会议室数</a>
+        <a href="#two-arrays-exercises">练习</a>
+        <a href="#two-arrays-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="left-right" aria-label="左右指针 目录">
         <p>本页目录</p>
-        <a href="#pointer-167">Two Sum II · 两数和Ⅱ</a>
+        <a href="#left-right-exercises">练习</a>
+        <a href="#left-right-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="binary-search" aria-label="二分法 目录">
         <p>本页目录</p>
-        <a href="#pointer-35">Search Insert · 插入位置</a>
-        <a href="#pointer-875">Koko Eating Bananas · 珂珂吃蕉</a>
+        <a href="#binary-search-exercises">练习</a>
+        <a href="#binary-search-leetcode-challenges">LeetCode 题单</a>
       </nav>
     </aside>
     <main class="document" data-lesson-title="2P-双指针" data-site-title="观解 · Guanjie">
@@ -94,13 +98,13 @@
           <p>解法需要一边扫描一边记录另一个位置，或能根据一次比较排除一批候选时，可以用双指针。先说清两根指针各指向什么，再决定何时移动、移动哪一根。</p>
         </header>
         <section id="pointer-overview" class="lesson-section" data-toc>
-          <h2>什么时候用双指针</h2>
+          <h2><span class="heading-number">1</span> 什么时候用双指针</h2>
           <p><strong>两个位置各有分工。</strong> 例如原地去重时，读指针逐项扫描，写指针指向下一个空位。读到重复值只推进读指针，读到新值才写入。两个位置都只向前，数组扫一遍就够。</p>
           <p><strong>一次比较就能缩小候选范围。</strong> 例如在有序数组 <code>[2, 7, 11, 15]</code> 里找和为 9 的一对。最小的 2 配上 15 都超了目标，剩余候选和 15 相加只会更大，所以可以跳过 15。这里能移动右指针，靠的是数组已有序。</p>
         </section>
 
         <section id="pointer-methods" class="lesson-section" data-toc>
-          <h2>双指针的典型用法</h2>
+          <h2><span class="heading-number">2</span> 双指针的典型用法</h2>
           <nav class="standard-map" aria-label="双指针的典型用法">
             <a href="#slow-fast"><strong>同向 · 快慢指针</strong><span>读写可以分开推进。维护滑动窗口时，右端扩展，左端在需要时收缩。</span></a>
             <a href="#two-arrays"><strong>同向 · 双序列</strong><span>每个序列各走一个指针。判断子序列时，长串逐项扫描，短串只在匹配时前进。</span></a>
@@ -110,10 +114,10 @@
           <p id="pointer-pair-intro">子序列（392）和长按键入（925）都要对照两个序列。扫描两列已排序的会议时间（253）时，则每轮只推进较早发生的事件。</p>
         </section>
 
-        <section id="pointer-template" class="lesson-section" data-toc>
-          <h2>代码基础写法</h2>
+        <section id="pointer-template" data-code-pair class="lesson-section" data-toc>
+          <h2><span class="heading-number">3</span> 代码基础写法</h2>
           <div data-code-language="python">
-            <h3>快慢指针 · 有序数组原地去重</h3>
+            <h3><span class="heading-number">3.1</span> 快慢指针 · 有序数组原地去重</h3>
             <pre><code class="language-python">def deduplicate_sorted(nums):
     slow = 0
     for fast in range(len(nums)):
@@ -121,7 +125,7 @@
             nums[slow] = nums[fast]
             slow += 1
     return slow  # 去重结果在 nums[:slow]</code></pre>
-            <h3>左右指针 · 有序数组找一对</h3>
+            <h3><span class="heading-number">3.2</span> 左右指针 · 有序数组找一对</h3>
             <pre><code class="language-python">def has_sorted_pair(nums, target):
     left, right = 0, len(nums) - 1
     while left &lt; right:
@@ -136,7 +140,7 @@
           </div>
           <div data-code-language="java">
             <p>把下面的方法放进同一个类里。</p>
-            <h3>快慢指针 · 有序数组原地去重</h3>
+            <h3><span class="heading-number">3.1</span> 快慢指针 · 有序数组原地去重</h3>
             <pre><code class="language-java">static int deduplicateSorted(int[] nums) {
     int slow = 0;
     for (int fast = 0; fast &lt; nums.length; fast++) {
@@ -147,7 +151,7 @@
     }
     return slow; // 前 slow 项是去重结果
 }</code></pre>
-            <h3>左右指针 · 有序数组找一对</h3>
+            <h3><span class="heading-number">3.2</span> 左右指针 · 有序数组找一对</h3>
             <pre><code class="language-java">static boolean hasSortedPair(int[] nums, int target) {
     int left = 0;
     int right = nums.length - 1;
@@ -168,6 +172,22 @@
           <p>快慢指针中，<code>fast</code> 每步读一个元素，<code>slow</code> 只在写入时前进。左右指针中，<code>left</code> 和 <code>right</code> 从两端出发，每次比较后只移动能排除的一端。</p>
         </section>
 
+
+        <section id="overview-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 有序数组原地去重时，快指针负责<span class="exercise-fill"><strong>读取原元素</strong></span>，慢指针指向<span class="exercise-fill"><strong>下一处写入位置</strong></span>。</summary>
+            <p>慢指针之前的前缀已去重。遇到一个与有效前缀最后一项不同的值时，才写入并移动慢指针。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 有序数组找一对和时，若当前两数之和太小，应该移动<span class="exercise-fill"><strong>左指针</strong></span>以增大较小数。</summary>
+            <p>对固定左端，当前右端已经是还可搭配的最大值，这个左端可以整体排除。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 双序列扫描时，各指针指向各自序列<span class="exercise-fill"><strong>第一项未处理的元素</strong></span>，本轮只移动<span class="exercise-fill"><strong>已处理元素所在序列</strong></span>的指针。</summary>
+            <p>比较两条序列的当前元素后处理其中一个，另一边仍要留待下一轮比较。</p>
+          </details>
+        </section>
         <footer class="source"><a href="../markdown/2pointers.md">原笔记</a> · <a href="https://chatgpt.com/share/6b1d5888-4738-83ed-b947-2d4a5b1e3b74">参考授课对话</a></footer>
 
       </article>
@@ -178,24 +198,44 @@
           <p>快指针负责逐格读输入。慢指针可以是下一个写入位置，也可以是连续窗口的左边界。</p>
         </header>
         <section class="lesson-section" id="pointer-26" data-toc>
-<section id="pointer-26-card" class="problem-card" aria-labelledby="pointer-26-title">
+<section id="pointer-26-card" class="problem-card" aria-labelledby="pointer-26-title" data-problem-key="26">
   <header class="problem-card-header">
     <h2 id="pointer-26-title"><span lang="en">Remove Duplicates</span> · 数组去重</h2>
     <a href="https://leetcode.com/problems/remove-duplicates-from-sorted-array/">LeetCode 26</a>
   </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定非递减数组 nums，在原数组中把每种值保留一次，并保留各值原有的相对顺序。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回不同值的个数 k。nums 的前 k 项必须恰好是去重结果。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>原地修改。评测忽略 nums 在前 k 项以外的内容。</p>
+        <ul>
+          <li><code>1 ≤ nums.length ≤ 3 * 10⁴</code></li>
+          <li><code>-100 ≤ nums[i] ≤ 100</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums = [0,0,1,3,3]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>k = 3；nums 的前 3 项为 [0,1,3]</code></dd></div>
+    </dl>
+  </div>
+</details>
+
             <p class="problem-prompt">哪些值值得写进数组前缀？</p>
-            <p class="problem-example"><code>nums = [1, 1, 2, 2, 3]</code>。返回长度 <code>3</code>，前 3 格变成 <code>[1, 2, 3]</code>。</p>
+            <p data-problem-part="example" class="problem-example"><code>nums = [1, 1, 2, 2, 3]</code>。返回长度 <code>3</code>，前 3 格变成 <code>[1, 2, 3]</code>。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><code>fast</code> 指向当前读到的元素，<code>slow</code> 指向下一次写入的位置。<code>nums[:slow]</code> 始终是已去重的有效前缀。</p>
+            <p data-problem-part="idea" class="problem-callout"><code>fast</code> 指向当前读到的元素，<code>slow</code> 指向下一次写入的位置。<code>nums[:slow]</code> 始终是已去重的有效前缀。</p>
             <h4>为什么可以移动</h4>
             <p>有序数组的重复项相邻。当前值等于有效前缀的最后一项时，只推进 fast。否则写到 slow，再推进两个指针。</p>
-            <figure class="problem-visual" data-pointer-demo="pointer-26">
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="problem-visual" data-pointer-demo="pointer-26">
               <figcaption>指针移动演示</figcaption>
               <p class="problem-visual-note" data-pointer-fallback>读到第二个 1 时跳过。读到 2 时覆盖下标 1，随后把慢指针移到下标 2。</p>
             </figure>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-              <pre><code class="language-python" data-code-language="python">def remove_duplicates(nums):
+              <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python">def remove_duplicates(nums):
     slow = 0
     for fast, value in enumerate(nums):
         if slow == 0 or value != nums[slow - 1]:
@@ -220,25 +260,44 @@
 </section>
         </section>
         <section class="lesson-section" id="pointer-3" data-toc>
-<section id="pointer-3-card" class="problem-card" aria-labelledby="pointer-3-title">
+<section id="pointer-3-card" class="problem-card" aria-labelledby="pointer-3-title" data-problem-key="3">
   <header class="problem-card-header">
     <h2 id="pointer-3-title"><span lang="en">Longest Substring</span> · 无重子串</h2>
     <a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/">LeetCode 3</a>
   </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定字符串 s，寻找其中字符两两不同的最长连续片段。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回最长片段的长度，空串返回 0。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>片段要求连续。字符允许包含字母、数字、符号和空格。</p>
+        <ul>
+          <li><code>0 ≤ s.length ≤ 5 * 10⁴</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>s = &#34;abcbde&#34;</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>4（&#34;cbde&#34;）</code></dd></div>
+    </dl>
+  </div>
+</details>
+
             <p class="problem-prompt">右边来了一个重复字符，左边要退掉哪些字符？</p>
-            <p class="problem-example"><code>s = "abcb"</code>。最长的无重复子串长度为 <code>3</code>。</p>
+            <p data-problem-part="example" class="problem-example"><code>s = "abcb"</code>。最长的无重复子串长度为 <code>3</code>。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><code>l</code> 和 <code>r</code> 是连续窗口的左右边界。处理完当前字符后，<code>subs</code> 保存窗口里的所有字符，每个字符各出现一次。</p>
+            <p data-problem-part="idea" class="problem-callout"><code>l</code> 和 <code>r</code> 是连续窗口的左右边界。处理完当前字符后，<code>subs</code> 保存窗口里的所有字符，每个字符各出现一次。</p>
             <h4>为什么可以移动</h4>
             <p>右指针每步读一个字符。只要这个字符还在窗口里，就从左侧移除字符，直到旧的重复字符也被移走。再加入新字符，并更新最长长度。</p>
-            <figure class="problem-visual" data-pointer-demo="pointer-3">
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="problem-visual" data-pointer-demo="pointer-3">
               <figcaption>左针连续右移与 <code>subs</code> 的变化</figcaption>
               <p class="problem-visual-note" data-pointer-fallback>读到第二个 b 时，右针停住。左针先移出 a，再移出旧的 b，最后收进新的 b。<code>subs</code> 依次为 <code>{"a", "b", "c"}</code>、<code>{"b", "c"}</code>、<code>{"c"}</code>、<code>{"c", "b"}</code>。</p>
               <p data-pointer-subs hidden><code></code></p>
             </figure>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-              <pre><code class="language-python" data-code-language="python">class Solution:
+              <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python">class Solution:
     def lengthOfLongestSubstring2(self, s: str) -&gt; int:
         l = 0
         subs = set()
@@ -267,7 +326,7 @@
             <details class="problem-card-details">
               <summary>用上次出现的位置直接跳过重复字符</summary>
               <p>记住每个字符上次出现的下标。重复字符仍在窗口内时，左边界直接跳到那个下标之后。取 <code>max</code> 保证左边界不会退回去。</p>
-              <pre><code class="language-python" data-code-language="python">def longest_substring_jumping(s):
+              <pre data-code-pair><code class="language-python" data-code-language="python">def longest_substring_jumping(s):
     left = best = 0
     last = {}
     for right, char in enumerate(s):
@@ -295,8 +354,35 @@
 
 </section>
         </section>
+
+        <section id="slow-fast-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 有序数组去重时，若 slow &gt; 0，当前值要与<span class="exercise-fill"><strong><code>nums[slow - 1]</code></strong></span>比较。不同才写到<span class="exercise-fill"><strong><code>nums[slow]</code></strong></span>并令 slow 加 1。</summary>
+            <p>slow 是有效前缀长度，也是下一个写入位置。扫完返回 slow。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 最长无重复子串中，右指针读到窗口内已有字符，应先从左侧<span class="exercise-fill"><strong>逐个移出字符</strong></span>，直到该字符可以加入。</summary>
+            <p>每移出一格就从集合中删除对应字符。左端可能需要移动多次才能越过冲突位置。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 若清除重复后窗口为闭区间 [l, r]，本轮合法长度是<span class="exercise-fill"><strong><code>r - l + 1</code></strong></span>，用它更新最大值。</summary>
+            <p>两端的字符都计入长度。每格最多被右端加入、被左端移出各一次。</p>
+          </details>
+        </section>
         <footer class="source"><a href="../markdown/2pointers_slowFast.md">快慢指针原笔记</a> · <a href="#two-arrays">下一篇 双序列</a></footer>
 
+        <section id="slow-fast-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="slow-fast-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="slow-fast-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/remove-duplicates-from-sorted-array/" data-challenge-url>26. <span lang="en">Remove Duplicates</span> · 数组去重</a></li>
+            <li><a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/" data-challenge-url>3. <span lang="en">Longest Substring</span> · 无重子串</a></li>
+          </ul>
+        </section>
       </article>
       <article id="two-arrays" data-lesson>
         <header class="chapter">
@@ -305,24 +391,44 @@
           <p>两个有序序列各有一个指针。每轮比较两边尚未处理的第一项，先处理时间更早的事件，只移动对应的指针。</p>
         </header>
         <section class="lesson-section" id="pointer-253" data-toc>
-<section id="pointer-253-card" class="problem-card" aria-labelledby="pointer-253-title">
+<section id="pointer-253-card" class="problem-card" aria-labelledby="pointer-253-title" data-problem-key="253">
   <header class="problem-card-header">
     <h2 id="pointer-253-title"><span lang="en">Meeting Rooms II</span> · 会议室数</h2>
     <a href="https://leetcode.com/problems/meeting-rooms-ii/">LeetCode 253</a>
   </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定若干会议的起止区间 intervals，要原样安排所有会议，并让同一会议室内的会议不重叠。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回所需会议室的最小数量。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>每场会议的开始时刻早于结束时刻。结束与另一场开始正好相同时，可以复用房间。</p>
+        <ul>
+          <li><code>1 ≤ intervals.length ≤ 10⁴</code></li>
+          <li><code>0 ≤ start[i] &lt; end[i] ≤ 10⁶</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>intervals = [[1,5],[2,4],[5,6]]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>2</code></dd></div>
+    </dl>
+  </div>
+</details>
+
             <p class="problem-prompt">一场刚结束，另一场同时开始，要多开一间房吗？</p>
-            <p class="problem-example">给定会议区间 <code>[[0, 3], [1, 5], [3, 6], [4, 7], [8, 10]]</code>，求最少会议室数量。时刻 4 有三场会议同时进行，答案为 <code>3</code>。</p>
+            <p data-problem-part="example" class="problem-example">给定会议区间 <code>[[0, 3], [1, 5], [3, 6], [4, 7], [8, 10]]</code>，求最少会议室数量。时刻 4 有三场会议同时进行，答案为 <code>3</code>。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout">把开始时间和结束时间分别排序。<code>i</code> 指向下一场开始，<code>j</code> 指向下一场结束。已开始的场数减去已结束的场数，恰好是当前占用的房间数 <code>i - j</code>。</p>
+            <p data-problem-part="idea" class="problem-callout">把开始时间和结束时间分别排序。<code>i</code> 指向下一场开始，<code>j</code> 指向下一场结束。已开始的场数减去已结束的场数，恰好是当前占用的房间数 <code>i - j</code>。</p>
             <h4>为什么可以移动</h4>
             <p>若 <code>starts[i] &lt; ends[j]</code>，下一场开始前没有房间释放，推进 <code>i</code> 并更新峰值。否则先推进 <code>j</code>。会议占用区间为 <code>[start, end)</code>，所以时刻 3 先结束旧会议，再开始新会议，房间数从 2 降到 1 又回到 2。</p>
-            <figure class="problem-visual" data-pointer-demo="pointer-253">
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="problem-visual" data-pointer-demo="pointer-253">
               <figcaption>两列时间同步扫描 · 看时刻 3 如何交接</figcaption>
               <p class="problem-visual-note" data-pointer-fallback>开始时间为 0、1、3、4、8，结束时间为 3、5、6、7、10。时刻 4 达到峰值 3。时刻 8 只剩一场会议。</p>
             </figure>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-              <pre><code class="language-python" data-code-language="python">def min_meeting_rooms(intervals):
+              <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python">def min_meeting_rooms(intervals):
     starts = sorted(start for start, end in intervals)
     ends = sorted(end for start, end in intervals)
     i = j = peak = 0
@@ -363,8 +469,30 @@
 
 </section>
         </section>
+
+        <section id="two-arrays-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 会议开始时间与结束时间分别排序后，若下一个开始与下一个结束相等，先推进<span class="exercise-fill"><strong>结束指针</strong></span>。</summary>
+            <p>同一时刻房间先被释放，新会议可以立即使用。否则会把一间房计为同时占用两次。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 开始指针 i 是已开始场数，结束指针 j 是已结束场数，当前占用量为<span class="exercise-fill"><strong><code>i - j</code></strong></span>。答案取扫描中这个量的<span class="exercise-fill"><strong>最大值</strong></span>。</summary>
+            <p>已开始且尚未结束的会议才占房。最后一场开始后，占用量只会下降。</p>
+          </details>
+        </section>
         <footer class="source"><a href="#left-right">下一篇 左右指针</a> · <a href="#overview">回到综述</a></footer>
 
+        <section id="two-arrays-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="two-arrays-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="two-arrays-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/meeting-rooms-ii/" data-challenge-url>253. <span lang="en">Meeting Rooms II</span> · 会议室数</a></li>
+          </ul>
+        </section>
       </article>
       <article id="left-right" data-lesson>
         <header class="chapter">
@@ -373,25 +501,46 @@
           <p>把指针放在两端。每次用当前两端的信息排除一批候选，直到找到答案或没有可比的数对。</p>
         </header>
         <section class="lesson-section" id="pointer-167" data-toc>
-<section id="pointer-167-card" class="problem-card" aria-labelledby="pointer-167-title">
+<section id="pointer-167-card" class="problem-card" aria-labelledby="pointer-167-title" data-problem-key="167">
   <header class="problem-card-header">
     <h2 id="pointer-167-title"><span lang="en">Two Sum II</span> · 两数和Ⅱ</h2>
     <a href="https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/">LeetCode 167</a>
   </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定非递减整数数组 numbers 和目标 target，寻找两个位置不同、和为 target 的数。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>以升序返回这两个从 1 开始的下标。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>保证恰有一解。同一元素不能重复使用，解法只用常量级额外空间。</p>
+        <ul>
+          <li><code>2 ≤ numbers.length ≤ 3 * 10⁴</code></li>
+          <li><code>-1000 ≤ numbers[i] ≤ 1000</code></li>
+          <li><code>-1000 ≤ target ≤ 1000</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>numbers = [-2,0,4,7], target = 5</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>[1,4]</code></dd></div>
+    </dl>
+  </div>
+</details>
+
             <p>在非递减数组中找到两个不同位置，使对应元素之和等于目标值。</p>
             <p class="problem-prompt">两端的和太大，该移动哪一边？</p>
-            <p class="problem-example"><code>nums = [2, 7, 11, 15]</code>，<code>target = 9</code>，返回从 1 开始的下标 <code>[1, 2]</code>。</p>
+            <p data-problem-part="example" class="problem-example"><code>nums = [2, 7, 11, 15]</code>，<code>target = 9</code>，返回从 1 开始的下标 <code>[1, 2]</code>。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><code>left</code> 和 <code>right</code> 夹住仍可能组成答案的下标。初始放在两端。</p>
+            <p data-problem-part="idea" class="problem-callout"><code>left</code> 和 <code>right</code> 夹住仍可能组成答案的下标。初始放在两端。</p>
             <h4>为什么可以移动</h4>
             <p>和太大时，右端已搭配区间里最小的数，换别的搭档只会更大，可以排除右端。同理，和太小时，左端就算搭配最大的数也不够，可以排除左端。</p>
-            <figure class="problem-visual" data-pointer-demo="pointer-167">
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="problem-visual" data-pointer-demo="pointer-167">
               <figcaption>指针移动演示</figcaption>
               <p class="problem-visual-note" data-pointer-fallback>右端从 15 移到 11，再移到 7。这时 2 + 7 = 9。</p>
             </figure>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-              <pre><code class="language-python" data-code-language="python">def two_sum_sorted(nums, target):
+              <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python">def two_sum_sorted(nums, target):
     left, right = 0, len(nums) - 1
     while left &lt; right:
         total = nums[left] + nums[right]
@@ -423,8 +572,30 @@
 
 </section>
         </section>
+
+        <section id="left-right-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 有序数组的两数之和中，若 <code>nums[left] + nums[right] &lt; target</code>，可排除当前<span class="exercise-fill"><strong>left</strong></span>，因为搭配任何更靠左的右端，和都只会<span class="exercise-fill"><strong>更小或相等</strong></span>。</summary>
+            <p>只移动左端并保留当前右端继续尝试。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 当前两数和大于目标时，应让<span class="exercise-fill"><strong>right 减 1</strong></span>。循环条件是<span class="exercise-fill"><strong><code>left &lt; right</code></strong></span>。</summary>
+            <p>固定过大的右端，当前左端已经是剩余候选中最小的。两个下标碰到一起时已无法再组成一对。</p>
+          </details>
+        </section>
         <footer class="source"><a href="../markdown/2pointers_leftRight.md">左右指针原笔记</a> · <a href="#binary-search">下一篇 二分法</a></footer>
 
+        <section id="left-right-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="left-right-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="left-right-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/" data-challenge-url>167. <span lang="en">Two Sum II</span> · 两数和Ⅱ</a></li>
+          </ul>
+        </section>
       </article>
       <article id="binary-search" data-lesson>
         <header class="chapter">
@@ -433,18 +604,39 @@
           <p>先找到从「不满足」到「满足」的分界。这个分界可以是数组下标，也可以是一个可行的答案值。</p>
         </header>
         <section class="lesson-section" id="pointer-35" data-toc>
-<section id="pointer-35-card" class="problem-card" aria-labelledby="pointer-35-title">
+<section id="pointer-35-card" class="problem-card" aria-labelledby="pointer-35-title" data-problem-key="35">
   <header class="problem-card-header">
     <h2 id="pointer-35-title"><span lang="en">Search Insert</span> · 插入位置</h2>
     <a href="https://leetcode.com/problems/search-insert-position/">LeetCode 35</a>
   </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定严格递增数组 nums 和 target。目标已存在时定位它，否则找到保持升序的插入位置。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回从 0 开始的下标，可等于数组长度。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>nums 非空且元素互异。要求对数时间。</p>
+        <ul>
+          <li><code>1 ≤ nums.length ≤ 10⁴</code></li>
+          <li><code>-10⁴ ≤ nums[i] ≤ 10⁴</code></li>
+          <li><code>-10⁴ ≤ target ≤ 10⁴</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums = [2,5,8], target = 6</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>2</code></dd></div>
+    </dl>
+  </div>
+</details>
+
             <p class="problem-prompt">怎么找到第一个大于等于目标的位置？</p>
-            <p class="problem-example">在 [1, 3, 5, 7] 中插入 4，返回下标 2。</p>
+            <p data-problem-part="example" class="problem-example">在 [1, 3, 5, 7] 中插入 4，返回下标 2。</p>
             <h4>核心思路</h4>
             <p><strong>为什么用左闭右开 [left, right)？</strong></p>
             <p>在有序数组里找一条分界线，让左边都 <code>&lt; target</code>，右边都 <code>≥ target</code>。例如找 3，分界线应落在第一个 3 前面。</p>
-            <p class="problem-callout"><strong>看元素用 [left, right)，看插入位置用 [left, right]。</strong> 6 个元素有 7 个空隙，编号从 0 到 6。最右边也能插入，所以初始 <code>right = len(nums)</code>。</p>
-            <figure class="problem-visual" data-pointer-demo="pointer-35">
+            <p data-problem-part="idea" class="problem-callout"><strong>看元素用 [left, right)，看插入位置用 [left, right]。</strong> 6 个元素有 7 个空隙，编号从 0 到 6。最右边也能插入，所以初始 <code>right = len(nums)</code>。</p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="problem-visual" data-pointer-demo="pointer-35">
               <figcaption>把左右两条线移到同一个空隙</figcaption>
               <div class="pointer-controls" data-targets hidden>
                 <span>target</span>
@@ -461,7 +653,7 @@
             </ul>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-              <pre><code class="language-python" data-code-language="python">def search_insert(nums, target):
+              <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python">def search_insert(nums, target):
     left, right = 0, len(nums)
     while left &lt; right:
         mid = (left + right) // 2
@@ -488,24 +680,45 @@
 </section>
         </section>
         <section class="lesson-section" id="pointer-875" data-toc>
-<section id="pointer-875-card" class="problem-card" aria-labelledby="pointer-875-title">
+<section id="pointer-875-card" class="problem-card" aria-labelledby="pointer-875-title" data-problem-key="875">
   <header class="problem-card-header">
     <h2 id="pointer-875-title"><span lang="en">Koko Eating Bananas</span> · 珂珂吃蕉</h2>
     <a href="https://leetcode.com/problems/koko-eating-bananas/">LeetCode 875</a>
   </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定每堆的香蕉数量 piles 和总时间 h。以速度 k 吃香蕉时，一小时只选一堆，最多从中吃 k 根；该堆吃完也要等下小时再选。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回能在 h 小时内吃完的最小正整数 k。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>每堆非空，h 至少等于堆数。</p>
+        <ul>
+          <li><code>1 ≤ piles.length ≤ 10⁴</code></li>
+          <li><code>piles.length ≤ h ≤ 10⁹</code></li>
+          <li><code>1 ≤ piles[i] ≤ 10⁹</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>piles = [4,7], h = 3</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>4</code></dd></div>
+    </dl>
+  </div>
+</details>
+
             <p class="problem-prompt">哪个速度是第一个能按时完成的？</p>
-            <p class="problem-example"><code>piles = [3, 6, 7, 11]</code>，<code>h = 8</code>。最小合格速度是 <code>4</code>。</p>
+            <p data-problem-part="example" class="problem-example"><code>piles = [3, 6, 7, 11]</code>，<code>h = 8</code>。最小合格速度是 <code>4</code>。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout">用 <code>[left, right]</code> 夹住最小可行速度。用整数向上取整算每堆耗时，再相加。</p>
+            <p data-problem-part="idea" class="problem-callout">用 <code>[left, right]</code> 夹住最小可行速度。用整数向上取整算每堆耗时，再相加。</p>
             <h4>为什么可以移动</h4>
             <p>速度越快，总耗时不会增加。中点超时就排除中点和更慢的速度。中点能按时吃完，就保留它并尝试更慢的速度。</p>
-            <figure class="problem-visual" data-pointer-demo="pointer-875">
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="problem-visual" data-pointer-demo="pointer-875">
               <figcaption>指针移动演示</figcaption>
               <p class="problem-visual-note" data-pointer-fallback>速度 3 的耗时为 1 + 2 + 3 + 4 = 10。速度 4 的耗时为 1 + 2 + 2 + 3 = 8。</p>
             </figure>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-              <pre><code class="language-python" data-code-language="python">def min_eating_speed(piles, h):
+              <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python">def min_eating_speed(piles, h):
     left, right = 1, max(piles)
     while left &lt; right:
         speed = (left + right) // 2
@@ -538,8 +751,35 @@
 
 </section>
         </section>
+
+        <section id="binary-search-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 查找第一个大于等于 target 的位置，初始 right 为<span class="exercise-fill"><strong>数组长度</strong></span>。若 <code>nums[mid] &lt; target</code>，令 left 等于<span class="exercise-fill"><strong><code>mid + 1</code></strong></span>。</summary>
+            <p>中点及其左边的值都太小。允许返回数组长度才能表示插在末尾。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 查找第一个合格位置时，若中点恰好等于目标，更新<span class="exercise-fill"><strong><code>right = mid</code></strong></span>。</summary>
+            <p>中点是可行插入位置，它左边也可能还有同值，因此继续缩小右边界。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 珂珂以 speed 吃掉一堆 pile，耗时应将 pile 除以 speed 后<span class="exercise-fill"><strong>向上取整</strong></span>。总耗时不超过 h 时，保留当前速度作为<span class="exercise-fill"><strong>右边界</strong></span>。</summary>
+            <p>一小时只能吃同一堆，余下不足 speed 仍需一小时。当前速度可行时可以继续试更慢的速度。</p>
+          </details>
+        </section>
         <footer class="source"><a href="../markdown/2pointers_BS.md">二分原笔记</a> · <a href="#overview">回到综述</a></footer>
 
+        <section id="binary-search-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="binary-search-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="binary-search-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/search-insert-position/" data-challenge-url>35. <span lang="en">Search Insert</span> · 插入位置</a></li>
+            <li><a href="https://leetcode.com/problems/koko-eating-bananas/" data-challenge-url>875. <span lang="en">Koko Eating Bananas</span> · 珂珂吃蕉</a></li>
+          </ul>
+        </section>
       </article>
     </main>
   </div>

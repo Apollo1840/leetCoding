@@ -4,4 +4,19 @@
 {{ diameter() }}
 {{ balanced_tree() }}
 {{ valid_bst() }}
-<footer class="source"><a href="../markdown/TS_dfs.md">查看 Markdown 原笔记</a></footer>
+
+        <section id="dfs-tree-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 路径总和遇到剩余目标恰好等于当前值时，仍需检查当前节点是否为<span class="exercise-fill"><strong>叶子</strong></span>，才能据此返回成功。</summary>
+            <p>例如路径走到中间正好凑够目标，还要把终点下方节点计入总和。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 子树直径取三者的最大值，分别是左子树直径、右子树直径和<span class="exercise-fill"><strong>穿过当前节点的路径长度</strong></span>。</summary>
+            <p>全树最长路径可能完全位于某一侧，合并时必须保留该子树自己的答案。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 平衡二叉树的父节点合并时需要孩子的<span class="exercise-fill"><strong>高度和是否平衡</strong></span>。验证搜索树时，父节点需要孩子的<span class="exercise-fill"><strong>值域极值和是否合法</strong></span>。</summary>
+            <p>递归返回既要传回子树的检查结果，也要传回父节点执行本层检查所需的数据。</p>
+          </details>
+        </section>

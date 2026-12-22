@@ -1,5 +1,5 @@
-html:not([data-code-language="java"]) [data-code-language="java"],
-html[data-code-language="java"] [data-code-language="python"] {
+html:not([data-code-language="java"]) [data-code-pair] > [data-code-language="java"],
+html[data-code-language="java"] [data-code-pair] > [data-code-language="python"] {
   display: none !important;
 }
 

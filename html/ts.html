@@ -6,15 +6,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>概念与基础代码 · TS-树搜索 · 观解 · Guanjie</title>
   <meta name="description" content="观解算法知识库 · BFS 队列、分层与拓扑排序，DFS 路径、子树汇总与连通区域。">
-  <link rel="stylesheet" href="lantai/static/lantai.css?v=fd81efe559bd">
-  <link rel="stylesheet" href="assets/css/problem-card.css?v=b926d1d37698">
-  <link rel="stylesheet" href="assets/css/code-language-picker.css?v=40963b07cb77">
+  <link rel="stylesheet" href="lantai/static/lantai.css?v=5e14616770f1">
+  <link rel="stylesheet" href="assets/css/problem-card.css?v=e764e190fb00">
+  <link rel="stylesheet" href="assets/css/code-language-picker.css?v=64b9b9abda71">
+  <link rel="stylesheet" href="assets/css/topic-roadmap.css?v=126927a485cb">
   <link rel="stylesheet" href="assets/css/ts-bfs.css?v=433cb3c159da">
   <link rel="stylesheet" href="assets/css/ts-dfs.css?v=145464d97667">
   <script src="lantai/static/lantai.js?v=7ad68f801740" defer></script>
   <script src="assets/js/ts-bfs.js?v=7f11e23dbf71" defer></script>
-  <script src="assets/js/ts-dfs.js?v=d246de52fe19" defer></script>
-  <script src="assets/js/code-language.js?v=eba6de0a1ee8"></script>
+  <script src="assets/js/ts-dfs.js?v=cbfbf5efe34e" defer></script>
+  <script src="assets/js/leetcode-challenges.js?v=76fe42adadeb" defer></script>
+  <script src="assets/js/code-language.js?v=33476ff5b218"></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,14 +26,14 @@
         <a class="top-link" href="ds.html" aria-current="true">Method</a>
         <a class="top-link" href="problem-find.html">Problem</a>
       </nav>
-      <details class="masthead-actions code-settings" data-code-settings>
-        <summary>设置</summary>
-        <fieldset>
-          <legend>编程语言</legend>
-          <label><input type="radio" name="code-language" value="python" checked>Python</label>
-          <label><input type="radio" name="code-language" value="java">Java</label>
-        </fieldset>
-      </details>
+<details class="masthead-actions code-settings" data-code-settings>
+  <summary>设置</summary>
+  <fieldset>
+    <legend>编程语言</legend>
+    <label><input type="radio" name="code-language" value="python" checked>Python</label>
+    <label><input type="radio" name="code-language" value="java">Java</label>
+  </fieldset>
+</details>
     </div>
     <div class="section-bar">
       <nav class="shell section-nav nav-scroll" aria-label="二级导航">
@@ -75,102 +77,109 @@
     <aside class="page-toc">
       <nav data-lesson-toc="bfs" aria-label="概念与基础代码 目录">
         <p>本页目录</p>
-        <a href="#bfs-queue">什么时候需要按层扩展</a>
-        <a href="#bfs-roadmap">BFS 的典型用法</a>
-        <a href="#bfs-template">代码基础写法</a>
-        <a href="#bfs-classic-entry">Classic · 经典题</a>
+        <a href="#bfs-queue"><span class="heading-number">1</span> 什么时候需要按层扩展</a>
+        <a href="#bfs-roadmap"><span class="heading-number">2</span> BFS 的典型用法</a>
+        <a href="#bfs-template"><span class="heading-number">3</span> 代码基础写法</a>
+        <a href="#bfs-classic-entry"><span class="heading-number">4</span> Classic · 经典题</a>
+        <a href="#bfs-exercises">练习</a>
       </nav>
       <nav data-lesson-toc="bfs-components" aria-label="连通区域 目录">
         <p>本页目录</p>
-        <a href="#bfs-components-rule">入队规则</a>
-        <a href="#bfs-components-practice">用图看状态变化</a>
+        <a href="#bfs-components-rule"><span class="heading-number">1</span> 入队规则</a>
+        <a href="#bfs-components-practice"><span class="heading-number">2</span> 用图看状态变化</a>
+        <a href="#bfs-components-exercises">练习</a>
       </nav>
       <nav data-lesson-toc="bfs-level" aria-label="显式分层 目录">
         <p>本页目录</p>
-        <a href="#bfs-level-rule">入队规则</a>
-        <a href="#bfs-level-practice">用图看状态变化</a>
+        <a href="#bfs-level-rule"><span class="heading-number">1</span> 入队规则</a>
+        <a href="#bfs-level-practice"><span class="heading-number">2</span> 用图看状态变化</a>
+        <a href="#bfs-level-exercises">练习</a>
       </nav>
       <nav data-lesson-toc="bfs-multi" aria-label="多源距离 目录">
         <p>本页目录</p>
-        <a href="#bfs-multi-rule">入队规则</a>
-        <a href="#bfs-multi-practice">用图看状态变化</a>
+        <a href="#bfs-multi-rule"><span class="heading-number">1</span> 入队规则</a>
+        <a href="#bfs-multi-practice"><span class="heading-number">2</span> 用图看状态变化</a>
+        <a href="#bfs-multi-exercises">练习</a>
       </nav>
       <nav data-lesson-toc="bfs-reverse" aria-label="逆向可达 目录">
         <p>本页目录</p>
-        <a href="#bfs-reverse-rule">入队规则</a>
-        <a href="#bfs-reverse-practice">用图看状态变化</a>
+        <a href="#bfs-reverse-rule"><span class="heading-number">1</span> 入队规则</a>
+        <a href="#bfs-reverse-practice"><span class="heading-number">2</span> 用图看状态变化</a>
+        <a href="#bfs-reverse-exercises">练习</a>
       </nav>
       <nav data-lesson-toc="bfs-topology" aria-label="拓扑排序 目录">
         <p>本页目录</p>
-        <a href="#bfs-topology-rule">入队规则</a>
-        <a href="#bfs-topology-practice">用图看状态变化</a>
+        <a href="#bfs-topology-rule"><span class="heading-number">1</span> 入队规则</a>
+        <a href="#bfs-topology-practice"><span class="heading-number">2</span> 用图看状态变化</a>
+        <a href="#bfs-topology-exercises">练习</a>
       </nav>
       <nav data-lesson-toc="bfs-layers" aria-label="树遍历 目录">
         <p>本页目录</p>
-        <a href="#bfs-993">Cousins · 堂兄弟</a>
+        <a href="#bfs-layers-exercises">练习</a>
+        <a href="#bfs-layers-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="bfs-graphs" aria-label="图遍历 目录">
         <p>本页目录</p>
-        <a href="#bfs-1971">Valid Path · 路径判定</a>
-        <a href="#bfs-207">Course Schedule · 课程表</a>
-        <a href="#bfs-210">Course Schedule II · 排课顺序</a>
+        <a href="#bfs-graphs-exercises">练习</a>
+        <a href="#bfs-graphs-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="bfs-grid" aria-label="岛屿图 目录">
         <p>本页目录</p>
-        <a href="#bfs-grid-neighbors">工具代码：四邻接</a>
-        <a href="#bfs-200">Number of Islands · 岛屿数量</a>
-        <a href="#bfs-695">Max Island Area · 最大岛屿</a>
-        <a href="#bfs-463">Island Perimeter · 岛屿周长</a>
-        <a href="#bfs-1020">Enclaves · 飞地计数</a>
-        <a href="#bfs-1162">Farthest Water · 地图分析</a>
-        <a href="#bfs-934">Shortest Bridge · 最短桥</a>
+        <a href="#bfs-grid-neighbors"><span class="heading-number">1</span> 工具代码：四邻接</a>
+        <a href="#bfs-grid-exercises">练习</a>
+        <a href="#bfs-grid-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="bfs-grid-flow" aria-label="网格流 GridFlow 目录">
         <p>本页目录</p>
-        <a href="#bfs-fill">图像染色 · 从像素扩展</a>
-        <a href="#bfs-water">逆向水流 · 从海岸反推</a>
+        <a href="#bfs-grid-flow-neighbors"><span class="heading-number">1</span> 工具代码：四邻接</a>
+        <a href="#bfs-fill"><span class="heading-number">2</span> 图像染色 · 从像素扩展</a>
+        <a href="#bfs-water"><span class="heading-number">3</span> 逆向水流 · 从海岸反推</a>
+        <a href="#bfs-grid-flow-exercises">练习</a>
+        <a href="#bfs-grid-flow-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="dfs" aria-label="概念与基础代码 目录">
         <p>本页目录</p>
-        <a href="#dfs-overview">什么时候用 DFS</a>
-        <a href="#dfs-patterns">DFS 的典型用法</a>
-        <a href="#dfs-template">代码基础写法</a>
-        <a href="#dfs-classic-entry">Classic · 经典题</a>
+        <a href="#dfs-overview"><span class="heading-number">1</span> 什么时候用 DFS</a>
+        <a href="#dfs-patterns"><span class="heading-number">2</span> DFS 的典型用法</a>
+        <a href="#dfs-template"><span class="heading-number">3</span> 代码基础写法</a>
+        <a href="#dfs-classic-entry"><span class="heading-number">4</span> Classic · 经典题</a>
+        <a href="#dfs-exercises">练习</a>
       </nav>
       <nav data-lesson-toc="dfs-collect" aria-label="DFS to collect 目录">
         <p>本页目录</p>
-        <a href="#dfs-collect-rule">收集可达节点</a>
-        <a href="#dfs-problem-547">Number of Provinces · 省份数量</a>
+        <a href="#dfs-collect-rule"><span class="heading-number">1</span> 收集可达节点</a>
+        <a href="#dfs-collect-exercises">练习</a>
+        <a href="#dfs-collect-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="dfs-judge" aria-label="DFS to judge 目录">
         <p>本页目录</p>
-        <a href="#dfs-judge-rule">判断路径是否存在</a>
-        <a href="#dfs-judge-112">Path Sum · 路径总和</a>
+        <a href="#dfs-judge-rule"><span class="heading-number">1</span> 判断路径是否存在</a>
+        <a href="#dfs-judge-exercises">练习</a>
+        <a href="#dfs-judge-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="dfs-return" aria-label="DFS-II 目录">
         <p>本页目录</p>
-        <a href="#dfs-return-rule">汇总子树信息（DFS-II）</a>
-        <a href="#dfs-return-543">Diameter of Binary Tree · 二叉树的直径</a>
-        <a href="#dfs-return-110">Balanced Binary Tree · 平衡二叉树</a>
-        <a href="#dfs-return-98">Validate BST · 验证二叉搜索树</a>
+        <a href="#dfs-return-rule"><span class="heading-number">1</span> 汇总子树信息（DFS-II）</a>
+        <a href="#dfs-return-exercises">练习</a>
+        <a href="#dfs-return-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="dfs-tree" aria-label="Tree 目录">
         <p>本页目录</p>
-        <a href="#dfs-problem-112">Path Sum · 路径总和</a>
-        <a href="#dfs-problem-543">Diameter of Binary Tree · 二叉树的直径</a>
-        <a href="#dfs-problem-110">Balanced Binary Tree · 平衡二叉树</a>
-        <a href="#dfs-problem-98">Validate BST · 验证二叉搜索树</a>
+        <a href="#dfs-tree-exercises">练习</a>
+        <a href="#dfs-tree-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="dfs-board" aria-label="Board (Matrix) 目录">
         <p>本页目录</p>
-        <a href="#dfs-problem-130">Surrounded Regions · 被围绕的区域</a>
+        <a href="#dfs-board-exercises">练习</a>
+        <a href="#dfs-board-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="backtracking" aria-label="概念与基础代码 目录">
         <p>本页目录</p>
-        <a href="#backtracking-overview">什么时候需要回溯</a>
-        <a href="#backtracking-patterns">回溯的典型用法</a>
-        <a href="#backtracking-template">代码基础写法</a>
-        <a href="#backtracking-classic-entry">Classic · 经典题</a>
+        <a href="#backtracking-overview"><span class="heading-number">1</span> 什么时候需要回溯</a>
+        <a href="#backtracking-patterns"><span class="heading-number">2</span> 回溯的典型用法</a>
+        <a href="#backtracking-template"><span class="heading-number">3</span> 代码基础写法</a>
+        <a href="#backtracking-classic-entry"><span class="heading-number">4</span> Classic · 经典题</a>
+        <a href="#backtracking-exercises">练习</a>
       </nav>
     </aside>
     <main class="document" data-lesson-title="TS-树搜索" data-site-title="观解 · Guanjie">
@@ -181,7 +190,7 @@
           <p>解法需要从起点按步数一层层扩展时，可以用 BFS。每一步代价相同，先到达的节点就有最少步数。</p>
         </header>
         <section id="bfs-queue" class="lesson-section" data-toc>
-          <h2>什么时候需要按层扩展</h2>
+          <h2><span class="heading-number">1</span> 什么时候需要按层扩展</h2>
           <p>比如走迷宫，每次只能向相邻格走一步。先检查走一步能到的格，再检查走两步能到的格。第一次走到出口时，本层的步数就是答案。同一层的节点也可以一起比较，例如找二叉树每一层的最大值。</p>
           <p><strong>队列把待处理的节点按发现顺序排好。</strong> 起点是第 0 层，当前层发现的新邻居排到队尾。每轮开始时记下队列长度，这一轮只处理这么多个节点。</p>
           <p>只求可达范围或面积时，可以一直出队到队列为空，也可以用 <a href="#dfs">DFS</a> 收集可达点。边的代价不同时，最短路可以参考 <a href="ds.html#heap-network">Dijkstra</a>。</p>
@@ -192,20 +201,20 @@
         </section>
 
         <section id="bfs-roadmap" class="lesson-section" data-toc>
-          <h2>BFS 的典型用法</h2>
-          <nav class="standard-map" aria-label="BFS 的典型用法">
-            <a href="#bfs-components"><strong>连通区域</strong><span>找出一个起点能到达的整个色块或连通分量。</span><code>资格：同色或未访问陆地</code></a>
-            <a href="#bfs-level"><strong>显式分层</strong><span>比较同一深度的节点，或读取到目标的最少步数。</span><code>边界：本轮起始队长</code></a>
-            <a href="#bfs-multi"><strong>多源距离</strong><span>求每个位置到最近来源的距离。</span><code>起点：所有来源同在第 0 层</code></a>
-            <a href="#bfs-reverse"><strong>逆向可达</strong><span>目标已知，反过来找所有能到它的位置。</span><code>邻居：沿反向边扩展</code></a>
-            <a href="#bfs-topology"><strong>拓扑排序</strong><span>按依赖顺序处理，先修条件全部满足的节点才入队。</span><code>资格：入度减到 0</code></a>
+          <h2><span class="heading-number">2</span> BFS 的典型用法</h2>
+          <nav class="standard-map topic-roadmap" aria-label="BFS 的典型用法">
+            <a class="topic-roadmap-mint" href="#bfs-components"><strong>连通区域</strong><span>找出一个起点能到达的整个色块或连通分量。</span><code>资格：同色或未访问陆地</code></a>
+            <a class="topic-roadmap-mint" href="#bfs-reverse"><strong>逆向可达</strong><span>目标已知，反过来找所有能到它的位置。</span><code>邻居：沿反向边扩展</code></a>
+            <a class="topic-roadmap-blue" href="#bfs-level"><strong>显式分层</strong><span>比较同一深度的节点，或读取到目标的最少步数。</span><code>边界：本轮起始队长</code></a>
+            <a class="topic-roadmap-blue" href="#bfs-multi"><strong>多源距离</strong><span>求每个位置到最近来源的距离。</span><code>起点：所有来源同在第 0 层</code></a>
+            <a class="topic-roadmap-lilac topic-roadmap-wide" href="#bfs-topology"><strong>拓扑排序</strong><span>按依赖顺序处理，先修条件全部满足的节点才入队。</span><code>资格：入度减到 0</code></a>
           </nav>
         </section>
 
-        <section id="bfs-template" class="lesson-section" data-toc>
-          <h2>代码基础写法</h2>
+        <section id="bfs-template" data-code-pair class="lesson-section" data-toc>
+          <h2><span class="heading-number">3</span> 代码基础写法</h2>
           <div data-code-language="python">
-            <h3>初始化、入队、查看队首、出队、判空</h3>
+            <h3><span class="heading-number">3.1</span> 初始化、入队、查看队首、出队、判空</h3>
             <pre><code class="language-python">from collections import deque
 
 queue = deque([0])                 # 初始化，起点入队
@@ -213,7 +222,7 @@ queue.append(1)                    # 加到队尾
 front = queue[0] if queue else None
 node = queue.popleft() if queue else None
 is_empty = not queue</code></pre>
-            <h3>分层扩展与访问登记</h3>
+            <h3><span class="heading-number">3.2</span> 分层扩展与访问登记</h3>
             <pre><code class="language-python">from collections import deque
 
 def bfs_distances(graph, start):
@@ -234,7 +243,7 @@ def bfs_distances(graph, start):
           </div>
           <div data-code-language="java">
             <p>把导入语句放在文件开头，队列操作写在方法体里，遍历方法写在类里。</p>
-            <h3>初始化、入队、查看队首、出队、判空</h3>
+            <h3><span class="heading-number">3.1</span> 初始化、入队、查看队首、出队、判空</h3>
             <pre><code class="language-java">import java.util.ArrayDeque;
 import java.util.Deque;
 
@@ -244,7 +253,7 @@ queue.offerLast(1);                // 加到队尾
 Integer front = queue.peekFirst(); // 空队列返回 null
 Integer node = queue.pollFirst();  // 空队列返回 null
 boolean isEmpty = queue.isEmpty();</code></pre>
-            <h3>分层扩展与访问登记</h3>
+            <h3><span class="heading-number">3.2</span> 分层扩展与访问登记</h3>
             <pre><code class="language-java">import java.util.ArrayDeque;
 import java.util.Collections;
 import java.util.Deque;
@@ -279,14 +288,25 @@ static Map&lt;Integer, Integer&gt; bfsDistances(Map&lt;Integer, List&lt;Integer&
         </section>
 
         <section id="bfs-classic-entry" class="lesson-section" data-toc>
-          <h2>Classic · 经典题</h2>
+          <h2><span class="heading-number">4</span> Classic · 经典题</h2>
           <p><a href="#bfs-classic">查看 BFS 经典题</a>，在树、网格和图上练习判断起点、扩展规则和停止条件。</p>
         </section>
 
-        <footer class="source bfs-sources">
-          <a href="../markdown/TS_bfs.md">查看 Markdown 原笔记</a>
-          <a href="https://chatgpt.com/share/6b196de4-406c-83ed-975f-80eee2272c85">查看共享讲解</a>
-        </footer>
+        <section id="bfs-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 每步代价相同，BFS 用<span class="exercise-fill"><strong>先进先出队列</strong></span>保证先处理距离较小的节点。一个节点第一次被发现时记录的是<span class="exercise-fill"><strong>最少步数</strong></span>。</summary>
+            <p>位于距离 d 的节点扩展得到的邻居距离为 d + 1，更远一层必须后处理。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 图中一个节点可能被同层多个节点发现，应该在<span class="exercise-fill"><strong>入队时</strong></span>标为已访问。</summary>
+            <p>如果等到出队才标记，同一节点可能已经被多个前驱重复排进队列。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 若有多个等价起点，初始化把<span class="exercise-fill"><strong>所有起点</strong></span>加入队列，并把它们的距离都设为<span class="exercise-fill"><strong>0</strong></span>。</summary>
+            <p>单次搜索按到最近起点的距离扩展，共用一份访问记录。</p>
+          </details>
+        </section>
 
       </article>
       <nav class="badges" id="bfs-methodology" data-lesson-topics aria-label="Methodology 专题">
@@ -303,13 +323,13 @@ static Map&lt;Integer, Integer&gt; bfsDistances(Map&lt;Integer, List&lt;Integer&
           <p>一颗种子占领整个连通区域。外层扫描只在仍没访问的格子上启动下一次搜索。</p>
         </header>
         <section id="bfs-components-rule" class="lesson-section" data-toc>
-          <h2>入队规则</h2>
+          <h2><span class="heading-number">1</span> 入队规则</h2>
           <p class="lesson-panel">以起点原色作为邻居条件。染色把格子从待发现改成已发现；新旧色相同时应直接返回。</p>
           <p>200 数启动次数，695 数单次搜索的格子数，463 量外露边。</p>
         </section>
 
         <section id="bfs-components-practice" class="lesson-section" data-toc>
-          <h2>用图看状态变化</h2>
+          <h2><span class="heading-number">2</span> 用图看状态变化</h2>
           <figure class="bfs-demo" data-bfs-demo="fill">
             <figcaption>向四个方向染色</figcaption>
             <noscript><p>对角的同色格保持原样。</p></noscript>
@@ -320,10 +340,17 @@ static Map&lt;Integer, Integer&gt; bfsDistances(Map&lt;Integer, List&lt;Integer&
           </nav>
         </section>
 
-        <footer class="source bfs-sources">
-          <a href="../markdown/TS_bfs.md">查看 Markdown 原笔记</a>
-          <a href="https://chatgpt.com/share/6b196de4-406c-83ed-975f-80eee2272c85">查看共享讲解</a>
-        </footer>
+        <section id="bfs-components-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 外层扫描统计连通块，每遇到一个<span class="exercise-fill"><strong>尚未访问</strong></span>的合法格子才启动 BFS。块数等于<span class="exercise-fill"><strong>启动搜索的次数</strong></span>。</summary>
+            <p>一次 BFS 会把整块连通区域标完，同一块后续不会再次开搜。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 图像染色时，邻格的颜色必须等于<span class="exercise-fill"><strong>起点原色</strong></span>。若用改色充当访问标记且新旧色相同，应<span class="exercise-fill"><strong>直接返回</strong></span>。</summary>
+            <p>颜色相同意味着改色无法区分已访问格子，直接返回就能得到正确图像。</p>
+          </details>
+        </section>
 
       </article>
       <article id="bfs-level" data-lesson data-lesson-group="bfs-methodology">
@@ -333,13 +360,13 @@ static Map&lt;Integer, Integer&gt; bfsDistances(Map&lt;Integer, List&lt;Integer&
           <p>需要比较同一深度、或用步数解释队列进度时，固定当前层宽，再批量出队。</p>
         </header>
         <section id="bfs-level-rule" class="lesson-section" data-toc>
-          <h2>入队规则</h2>
+          <h2><span class="heading-number">1</span> 入队规则</h2>
           <p class="lesson-panel">先把本轮的 len(q) 保存下来。新加入的子节点在队尾等待下一轮。</p>
           <p>993 应在同一层结束后比较两个父节点。只看到其中一个就意味着另一个位于不同层。</p>
         </section>
 
         <section id="bfs-level-practice" class="lesson-section" data-toc>
-          <h2>用图看状态变化</h2>
+          <h2><span class="heading-number">2</span> 用图看状态变化</h2>
           <figure class="bfs-demo" data-bfs-demo="cousins">
             <figcaption>看蓝色层窗如何向下移</figcaption>
             <noscript><p>当队列切换到下一层，才处理这一批的孩子。</p></noscript>
@@ -350,10 +377,17 @@ static Map&lt;Integer, Integer&gt; bfsDistances(Map&lt;Integer, List&lt;Integer&
           </nav>
         </section>
 
-        <footer class="source bfs-sources">
-          <a href="../markdown/TS_bfs.md">查看 Markdown 原笔记</a>
-          <a href="https://chatgpt.com/share/6b196de4-406c-83ed-975f-80eee2272c85">查看共享讲解</a>
-        </footer>
+        <section id="bfs-level-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 显式分层时，在本轮开始保存<span class="exercise-fill"><strong>当时的队列长度</strong></span>。本轮新入队的孩子留给<span class="exercise-fill"><strong>下一轮</strong></span>处理。</summary>
+            <p>实时队长会随出队和入队变化，固定层宽才能只处理一层。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 如果某一层只找到两个目标节点中的一个，就可判定两个节点深度<span class="exercise-fill"><strong>不同</strong></span>。</summary>
+            <p>每轮已覆盖完整的一层。同层若找到两个目标，还要比较它们是不是同一个父节点。</p>
+          </details>
+        </section>
 
       </article>
       <article id="bfs-multi" data-lesson data-lesson-group="bfs-methodology">
@@ -363,13 +397,13 @@ static Map&lt;Integer, Integer&gt; bfsDistances(Map&lt;Integer, List&lt;Integer&
           <p>把所有起点一起标成第 0 层，波前在同一个时钟下向外扩张。</p>
         </header>
         <section id="bfs-multi-rule" class="lesson-section" data-toc>
-          <h2>入队规则</h2>
+          <h2><span class="heading-number">1</span> 入队规则</h2>
           <p class="lesson-panel">每格第一次被发现对应它到所有起点中的最短距离。多个波前相遇时，先入队的一侧已给出最小距离。</p>
           <p>1162 取海域的最大层数；934 在第二座岛首次出现在波前时，只数翻过的水格。</p>
         </section>
 
         <section id="bfs-multi-practice" class="lesson-section" data-toc>
-          <h2>用图看状态变化</h2>
+          <h2><span class="heading-number">2</span> 用图看状态变化</h2>
           <figure class="bfs-demo" data-bfs-demo="distance">
             <figcaption>同时点亮全部起点</figcaption>
             <noscript><p>每个起点都标为 0，其他格的数字表示首次到达距离。</p></noscript>
@@ -380,10 +414,17 @@ static Map&lt;Integer, Integer&gt; bfsDistances(Map&lt;Integer, List&lt;Integer&
           </nav>
         </section>
 
-        <footer class="source bfs-sources">
-          <a href="../markdown/TS_bfs.md">查看 Markdown 原笔记</a>
-          <a href="https://chatgpt.com/share/6b196de4-406c-83ed-975f-80eee2272c85">查看共享讲解</a>
-        </footer>
+        <section id="bfs-multi-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 所有源点在搜索前标为第<span class="exercise-fill"><strong>0</strong></span>层。一个未访问邻格由第 d 层首次发现，它到最近源点的距离为<span class="exercise-fill"><strong><code>d + 1</code></strong></span>。</summary>
+            <p>单位步长下，较短路径的波前会先到，因此首次发现已得到最近距离。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 将最短桥的第一座岛整个放进第 0 层。扩展时遇到第二座岛，当前层数只计算经过的<span class="exercise-fill"><strong>水格</strong></span>。</summary>
+            <p>如果隔着一个水格，相邻的第二座岛从第 1 层就能发现，只需要翻一个格子。</p>
+          </details>
+        </section>
 
       </article>
       <article id="bfs-reverse" data-lesson data-lesson-group="bfs-methodology">
@@ -393,13 +434,13 @@ static Map&lt;Integer, Integer&gt; bfsDistances(Map&lt;Integer, List&lt;Integer&
           <p>已知出口或汇点时，可以沿反向边从目标出发，一次找齐所有能到它的位置。</p>
         </header>
         <section id="bfs-reverse-rule" class="lesson-section" data-toc>
-          <h2>入队规则</h2>
+          <h2><span class="heading-number">1</span> 入队规则</h2>
           <p class="lesson-panel">1020 的陆地连通无向，从边界陆地反向清除；417 的水流有方向，从海岸反推时只走到等高或更高处。</p>
           <p>两片海分别得到一份逆向可达集合。格子要同时属于两份集合，才可以流向两片海。</p>
         </section>
 
         <section id="bfs-reverse-practice" class="lesson-section" data-toc>
-          <h2>用图看状态变化</h2>
+          <h2><span class="heading-number">2</span> 用图看状态变化</h2>
           <figure class="bfs-demo" data-bfs-demo="enclaves">
             <figcaption>从出口向内标记</figcaption>
             <noscript><p>最后剩下的是无法经由陆地到达外边的格子。</p></noscript>
@@ -410,10 +451,17 @@ static Map&lt;Integer, Integer&gt; bfsDistances(Map&lt;Integer, List&lt;Integer&
           </nav>
         </section>
 
-        <footer class="source bfs-sources">
-          <a href="../markdown/TS_bfs.md">查看 Markdown 原笔记</a>
-          <a href="https://chatgpt.com/share/6b196de4-406c-83ed-975f-80eee2272c85">查看共享讲解</a>
-        </footer>
+        <section id="bfs-reverse-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 若原图有边 u → v，求所有能到出口的点时，反向邻接表在<span class="exercise-fill"><strong>v</strong></span>的邻居里放入<span class="exercise-fill"><strong>u</strong></span>。</summary>
+            <p>从出口逆着边走到某节点，反转整条搜索路径就是它通往出口的原图路径。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 从海岸反向搜索水流，只能走向高度<span class="exercise-fill"><strong>大于或等于</strong></span>当前格的邻格。能到两片海的位置是两份结果的<span class="exercise-fill"><strong>交集</strong></span>。</summary>
+            <p>反向走高处对应原方向向低处流。两次搜索各自记录可达位置。</p>
+          </details>
+        </section>
 
       </article>
       <article id="bfs-topology" data-lesson data-lesson-group="bfs-methodology">
@@ -423,13 +471,13 @@ static Map&lt;Integer, Integer&gt; bfsDistances(Map&lt;Integer, List&lt;Integer&
           <p>让课程等到所有先修都完成后才入队。队列存的是可执行的课程。</p>
         </header>
         <section id="bfs-topology-rule" class="lesson-section" data-toc>
-          <h2>入队规则</h2>
+          <h2><span class="heading-number">1</span> 入队规则</h2>
           <p class="lesson-panel">边从先修指向后修。初始零入度入队，每完成一门课就划掉它的出边，后修课程的剩余入度减到 0 才解锁。</p>
           <p>队列耗尽后，207 检查剩余入度之和是否为 0。210 还要记录出队顺序，只有所有课程都已出队时才返回这个顺序。</p>
         </section>
 
         <section id="bfs-topology-practice" class="lesson-section" data-toc>
-          <h2>用图看状态变化</h2>
+          <h2><span class="heading-number">2</span> 用图看状态变化</h2>
           <figure class="bfs-demo" data-bfs-demo="courses">
             <figcaption>先修边被划掉后才解锁</figcaption>
             <noscript><p>入度从 1 变成 0 的节点进入队尾。</p></noscript>
@@ -440,10 +488,21 @@ static Map&lt;Integer, Integer&gt; bfsDistances(Map&lt;Integer, List&lt;Integer&
           </nav>
         </section>
 
-        <footer class="source bfs-sources">
-          <a href="../markdown/TS_bfs.md">查看 Markdown 原笔记</a>
-          <a href="https://chatgpt.com/share/6b196de4-406c-83ed-975f-80eee2272c85">查看共享讲解</a>
-        </footer>
+        <section id="bfs-topology-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 课程依赖边由<span class="exercise-fill"><strong>先修课</strong></span>指向后修课。初始将当前入度为<span class="exercise-fill"><strong>0</strong></span>的课程加入队列。</summary>
+            <p>入度表示还有多少先修课未完成，零入度课程可以立即修读。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 出队一门课程后，把它每个后继的剩余入度<span class="exercise-fill"><strong>减 1</strong></span>，只有入度刚变成<span class="exercise-fill"><strong>0</strong></span>才入队。</summary>
+            <p>有多个先修时，要等最后一门完成后才能解锁。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 如果队列耗尽时仍有课程未出队，说明剩余依赖中存在<span class="exercise-fill"><strong>环</strong></span>。</summary>
+            <p>剩下的节点都还有未满足的先修，一路沿剩余先修关系回溯终将重复节点。</p>
+          </details>
+        </section>
 
       </article>
       <nav class="badges" id="bfs-classic" data-lesson-topics aria-label="Classic 专题">
@@ -459,22 +518,43 @@ static Map&lt;Integer, Integer&gt; bfsDistances(Map&lt;Integer, List&lt;Integer&
           <p>用每轮开始时的队长划定一层，在同一深度比较节点和它们的父节点。</p>
         </header>
         <section class="lesson-section">
-          <h2>深度与父节点</h2>
-<section id="bfs-993" class="problem-card" aria-labelledby="bfs-993-title" data-toc>
+          <h2><span class="heading-number">1</span> 深度与父节点</h2>
+<section id="bfs-993" class="problem-card" aria-labelledby="bfs-993-title" data-problem-key="993" data-toc>
   <header class="problem-card-header">
     <h3 id="bfs-993-title"><span lang="en">Cousins</span> · 堂兄弟</h3>
     <a href="https://leetcode.com/problems/cousins-in-binary-tree/">LeetCode 993</a>
   </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定节点值互不相同的二叉树 root 与其中两个值 x、y，判断对应节点是不是堂兄弟。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>深度相同且父节点不同则返回 true，否则返回 false。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>根的深度为 0，节点用值唯一定位。</p>
+        <ul>
+          <li><code>2 ≤ 树的节点数 ≤ 100</code></li>
+          <li><code>1 ≤ Node.val ≤ 100</code></li>
+          <li><code>x != y</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>root = [1,2,3,4,null,null,5], x = 4, y = 5</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
             <p>判断 x、y 是否同深度而且父节点不同。</p>
-            <p class="problem-example">根的左右孩子各有一个孩子，这两个孙节点深度相同、父节点不同，返回 True。</p>
+            <p data-problem-part="example" class="problem-example">根的左右孩子各有一个孩子，这两个孙节点深度相同、父节点不同，返回 True。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>按层处理父节点，发现 x 或 y 时记录父亲。当前这一批父节点全部扩展完，再做判断。</strong></p>
-            <figure class="bfs-demo" data-bfs-demo="cousins">
+            <p data-problem-part="idea" class="problem-callout"><strong>按层处理父节点，发现 x 或 y 时记录父亲。当前这一批父节点全部扩展完，再做判断。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="bfs-demo" data-bfs-demo="cousins">
               <figcaption>层窗向下移动 · 同一行比较父节点连线</figcaption>
               <noscript><p>切换三对节点，分别观察同层异父、同层同父、不同层。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for _ in range(len(queue)):
+            <pre data-code-pair data-problem-part="core-code"><code class="language-python" data-code-language="python">for _ in range(len(queue)):
     node = queue.popleft()
     for child in (node.left, node.right):
         if child is None:
@@ -494,7 +574,7 @@ if parents:
 if (!parents.isEmpty()) return parents.size() == 2 &amp;&amp; parents.get(x) != parents.get(y);</code></pre>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-              <pre><code class="language-python" data-code-language="python">from collections import deque
+              <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python">from collections import deque
 
 def is_cousins(root, x, y):
     if root is None or root.val in (x, y):
@@ -541,6 +621,28 @@ def is_cousins(root, x, y):
 </section>
         </section>
 
+        <section id="bfs-layers-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 二叉树的堂兄弟要求深度<span class="exercise-fill"><strong>相同</strong></span>，父节点<span class="exercise-fill"><strong>不同</strong></span>。</summary>
+            <p>同一层的节点深度相同。亲兄弟出现在同一层，但会记录到同一个父节点。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 遍历一批父节点时，从它们的<span class="exercise-fill"><strong>孩子</strong></span>中收集两个目标及父节点。本批结束只找到一个目标，就返回<span class="exercise-fill"><strong>假</strong></span>。</summary>
+            <p>同一批父节点的孩子构成下一层，这时这一层的候选已经全部检查过。</p>
+          </details>
+        </section>
+
+        <section id="bfs-layers-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="bfs-layers-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="bfs-layers-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/cousins-in-binary-tree/" data-challenge-url>993. <span lang="en">Cousins</span> · 堂兄弟</a></li>
+          </ul>
+        </section>
       </article>
       <article id="bfs-graphs" data-lesson data-lesson-group="bfs-classic">
         <header class="chapter">
@@ -549,22 +651,46 @@ def is_cousins(root, x, y):
           <p>在无向图中沿边探索可达节点，在依赖图中按入度判断哪些节点可以入队。</p>
         </header>
         <section class="lesson-section">
-          <h2>无向图的可达性</h2>
-<section id="bfs-1971" class="problem-card" aria-labelledby="bfs-1971-title" data-toc>
+          <h2><span class="heading-number">1</span> 无向图的可达性</h2>
+<section id="bfs-1971" class="problem-card" aria-labelledby="bfs-1971-title" data-problem-key="1971" data-toc>
   <header class="problem-card-header">
     <h3 id="bfs-1971-title"><span lang="en">Valid Path</span> · 路径判定</h3>
     <a href="https://leetcode.com/problems/find-if-path-exists-in-graph/">LeetCode 1971</a>
   </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定有 n 个节点的无向图，边列表 edges 以及起点 source 和终点 destination。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回是否存在从 source 到 destination 的路径。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>节点编号 0 到 n − 1，图可以不连通。起终点相同则存在长度 0 的路径。</p>
+        <ul>
+          <li><code>1 ≤ n ≤ 2 * 10⁵</code></li>
+          <li><code>0 ≤ edges.length ≤ 2 * 10⁵</code></li>
+          <li><code>edges[i].length == 2</code></li>
+          <li><code>0 ≤ u[i], v[i] ≤ n - 1</code></li>
+          <li><code>u[i] != v[i]</code></li>
+          <li><code>0 ≤ source, destination ≤ n - 1</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>n = 4, edges = [[0,1],[2,3]], source = 0, destination = 3</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>false</code></dd></div>
+    </dl>
+  </div>
+</details>
+
             <p>已知无向边，判断从 source 到 destination 能不能走到。</p>
-            <p class="problem-example">只有边 0 — 1 和 1 — 2，从 0 可以到达 2。</p>
+            <p data-problem-part="example" class="problem-example">只有边 0 — 1 和 1 — 2，从 0 可以到达 2。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>每条边双向加入邻接表。起点先入队并登记，遇到未访问的节点才扩展。</strong></p>
-            <figure class="bfs-demo" data-bfs-demo="reach">
+            <p data-problem-part="idea" class="problem-callout"><strong>每条边双向加入邻接表。起点先入队并登记，遇到未访问的节点才扩展。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="bfs-demo" data-bfs-demo="reach">
               <figcaption>图上点亮可达区 · 有边绕路，也有彼此断开的分量</figcaption>
               <noscript><p>切换目标所在的分量。到不了时，源点所在的连通分量会全部亮起，目标仍在外面。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for neighbor in graph[node]:
+            <pre data-code-pair data-problem-part="core-code"><code class="language-python" data-code-language="python">for neighbor in graph[node]:
     if neighbor == destination:
         return True
     if neighbor not in seen:
@@ -578,7 +704,7 @@ def is_cousins(root, x, y):
 }</code></pre>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-              <pre><code class="language-python" data-code-language="python">from collections import deque
+              <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python">from collections import deque
 
 def valid_path(n, edges, source, destination):
     if source == destination:
@@ -633,22 +759,44 @@ def valid_path(n, edges, source, destination):
         </section>
 
         <section class="lesson-section">
-          <h2>有向图的依赖顺序</h2>
-<section id="bfs-207" class="problem-card" aria-labelledby="bfs-207-title" data-toc>
+          <h2><span class="heading-number">2</span> 有向图的依赖顺序</h2>
+<section id="bfs-207" class="problem-card" aria-labelledby="bfs-207-title" data-problem-key="207" data-toc>
   <header class="problem-card-header">
     <h3 id="bfs-207-title"><span lang="en">Course Schedule</span> · 课程表</h3>
     <a href="https://leetcode.com/problems/course-schedule/">LeetCode 207</a>
   </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>有 numCourses 门课程，编号为 0 到 numCourses − 1。prerequisites 的每个 [a,b] 表示必须先学 b 才能学 a。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回能否完成全部课程。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>一门课可有多个先修要求，某些课程可能不出现在任何依赖中。</p>
+        <ul>
+          <li><code>1 ≤ numCourses ≤ 2000</code></li>
+          <li><code>0 ≤ prerequisites.length ≤ 5000</code></li>
+          <li><code>prerequisites[i].length == 2</code></li>
+          <li><code>0 ≤ a[i], b[i] &lt; numCourses</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>numCourses = 3, prerequisites = [[1,0],[2,1],[0,2]]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>false</code></dd></div>
+    </dl>
+  </div>
+</details>
+
             <p>每对 [course, prerequisite] 表示先完成 prerequisite，再学习 course。求能否学完。</p>
-            <p class="problem-example">两门课互为先修课，没有课程可以先修，返回 False。</p>
+            <p data-problem-part="example" class="problem-example">两门课互为先修课，没有课程可以先修，返回 False。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>初始零入度课程入队。上完一门课，划掉它指向后续课程的边，后续入度从 1 变 0 时就绪。</strong></p>
-            <figure class="bfs-demo" data-bfs-demo="courses">
+            <p data-problem-part="idea" class="problem-callout"><strong>初始零入度课程入队。上完一门课，划掉它指向后续课程的边，后续入度从 1 变 0 时就绪。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="bfs-demo" data-bfs-demo="courses">
               <figcaption>先修闸门 · 最后一把锁移走，课程才进入就绪队列</figcaption>
               <noscript><p>完成前驱后，出边变为虚线，后修课程的剩余入度减一。含环时队列耗尽但仍有锁。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">while q:
+            <pre data-code-pair data-problem-part="core-code"><code class="language-python" data-code-language="python">while q:
     c = q.popleft()
     for i in graph[c]:
         in_degree[i] -= 1
@@ -664,12 +812,12 @@ return sum(in_degree) == 0</code><code class="language-java" data-code-language=
 return Arrays.stream(inDegree).sum() == 0;</code></pre>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-              <pre><code class="language-python" data-code-language="python">from collections import deque
+              <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python">from collections import deque
 from typing import List
 
 class Solution:
     def canFinish(self, numCourses: int,
-                  prerequisites: List[List[int]]) -> bool:
+                  prerequisites: List[List[int]]) -&gt; bool:
         # 从先修课指向后修课
         graph = [[] for _ in range(numCourses)]
         in_degree = [0] * numCourses
@@ -718,18 +866,40 @@ class Solution:
 </aside>
 
 </section>
-<section id="bfs-210" class="problem-card" aria-labelledby="bfs-210-title" data-toc>
+<section id="bfs-210" class="problem-card" aria-labelledby="bfs-210-title" data-problem-key="210" data-toc>
   <header class="problem-card-header">
     <h3 id="bfs-210-title"><span lang="en">Course Schedule II</span> · 排课顺序</h3>
     <a href="https://leetcode.com/problems/course-schedule-ii/">LeetCode 210</a>
   </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>有 numCourses 门课程，prerequisites 中的 [a,b] 表示在学 a 之前必须完成 b。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回任一包含所有课程的合法顺序。无法排完时返回空列表。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>课程编号 0 到 numCourses − 1。课程没有依赖时也要出现在结果中。</p>
+        <ul>
+          <li><code>1 ≤ numCourses ≤ 2000</code></li>
+          <li><code>0 ≤ prerequisites.length ≤ numCourses * (numCourses - 1)</code></li>
+          <li><code>prerequisites[i].length == 2</code></li>
+          <li><code>0 ≤ a[i], b[i] &lt; numCourses</code></li>
+          <li><code>a[i] != b[i]</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>numCourses = 3, prerequisites = [[2,0],[2,1]]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>[0,1,2]（或 [1,0,2]）</code></dd></div>
+    </dl>
+  </div>
+</details>
+
             <p>返回任意满足依赖关系的完整课程顺序。若不能学完则返回空列表。</p>
-            <p class="problem-example">课程 1 依赖课程 0，唯一可行顺序为 [0, 1]。</p>
+            <p data-problem-part="example" class="problem-example">课程 1 依赖课程 0，唯一可行顺序为 [0, 1]。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>与 207 使用相同的解锁动作，用列表保存每一门课的出队顺序。</strong></p>
+            <p data-problem-part="idea" class="problem-callout"><strong>与 207 使用相同的解锁动作，用列表保存每一门课的出队顺序。</strong></p>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">take = queue.popleft()
+            <pre data-code-pair data-problem-part="core-code"><code class="language-python" data-code-language="python">take = queue.popleft()
 order.append(take)
 for course in dependents[take]:
     indegree[course] -= 1
@@ -741,7 +911,7 @@ for (int course : dependents.get(take)) {
 }</code></pre>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-              <pre><code class="language-python" data-code-language="python">from collections import deque
+              <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python">from collections import deque
 
 def find_course_order(num_courses, prerequisites):
     dependents = [[] for _ in range(num_courses)]
@@ -792,6 +962,34 @@ def find_course_order(num_courses, prerequisites):
 </section>
         </section>
 
+        <section id="bfs-graphs-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 在无向图中添加边 (u, v) 时，邻接表中应写入<span class="exercise-fill"><strong>两个方向</strong></span>。从起点搜索到目标即可返回成功。</summary>
+            <p>每条无向边两端都能出发。若队列耗尽仍未遇到目标，它就不在起点的连通分量内。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 课程安排中，如果只要判断是否可行，检查处理的节点数是否等于<span class="exercise-fill"><strong>课程总数</strong></span>。若要输出排课顺序，还需保存<span class="exercise-fill"><strong>出队顺序</strong></span>。</summary>
+            <p>节点出队时其先修均已出队，所以完整的出队序列就是一个合法拓扑序。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 当 A 和 B 都是 C 的先修课，C 的初始入度是<span class="exercise-fill"><strong>2</strong></span>，处理完其中一门后 C <span class="exercise-fill"><strong>仍不入队</strong></span>。</summary>
+            <p>剩余入度此时为 1，另一门先修课完成才会让它归零。</p>
+          </details>
+        </section>
+
+        <section id="bfs-graphs-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="bfs-graphs-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="bfs-graphs-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/find-if-path-exists-in-graph/" data-challenge-url>1971. <span lang="en">Valid Path</span> · 路径判定</a></li>
+            <li><a href="https://leetcode.com/problems/course-schedule/" data-challenge-url>207. <span lang="en">Course Schedule</span> · 课程表</a></li>
+            <li><a href="https://leetcode.com/problems/course-schedule-ii/" data-challenge-url>210. <span lang="en">Course Schedule II</span> · 排课顺序</a></li>
+          </ul>
+        </section>
       </article>
       <article id="bfs-grid" data-lesson data-lesson-group="bfs-classic">
         <header class="chapter">
@@ -804,9 +1002,9 @@ def find_course_order(num_courses, prerequisites):
   <figcaption>图中有三座岛。陆地要上下左右相连才算同一座，左上和中间两块陆地在对角相邻，仍各算一座。</figcaption>
 </figure>
 <section id="bfs-grid-neighbors" class="lesson-section" data-toc>
-          <h2>工具代码：四邻接</h2>
+          <h2><span class="heading-number">1</span> 工具代码：四邻接</h2>
           <p>在一个 <code>m</code> 行 <code>n</code> 列的网格里，<code>(x, y)</code> 表示行、列。将 <code>DIRECTIONS</code> 中的四个偏移量逐个加到当前位置，就得到下、上、右、左四个候选邻格。<code>children</code> 用 <code>yield</code> 逐个返回没有越界的坐标。</p>
-          <pre><code class="language-python" data-code-language="python">class Solution:
+          <pre data-code-pair><code class="language-python" data-code-language="python">class Solution:
     DIRECTIONS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
 
     def children(self, x, y, m, n):
@@ -830,30 +1028,51 @@ private List&lt;int[]&gt; children(int r, int c, int rows, int cols) {
         </section>
 
         <section class="lesson-section">
-          <h2>识别岛屿与边界</h2>
-<section id="bfs-200" class="problem-card" aria-labelledby="bfs-200-title" data-toc>
+          <h2><span class="heading-number">2</span> 识别岛屿与边界</h2>
+<section id="bfs-200" class="problem-card" aria-labelledby="bfs-200-title" data-problem-key="200" data-toc>
   <header class="problem-card-header">
     <h3 id="bfs-200-title"><span lang="en">Number of Islands</span> · 岛屿数量</h3>
     <a href="https://leetcode.com/problems/number-of-islands/">LeetCode 200</a>
   </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定仅含字符 &#34;1&#34; 和 &#34;0&#34; 的网格 grid，分别代表陆地和水。将互相连通的陆地视为同一岛屿。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回岛屿的个数。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>只按上下左右连通，对角接触算不同岛屿。网格外侧视为水。</p>
+        <ul>
+          <li><code>m == grid.length</code></li>
+          <li><code>n == grid[i].length</code></li>
+          <li><code>1 ≤ m, n ≤ 300</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>grid = [[&#34;1&#34;,&#34;0&#34;],[&#34;0&#34;,&#34;1&#34;]]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>2</code></dd></div>
+    </dl>
+  </div>
+</details>
+
             <p>数出由上下左右相连的陆地组成的岛屿。输入字符 <code>"1"</code> 表示陆地。</p>
-            <p class="problem-example">两行网格 "10"、"01" 的陆地仅对角相邻，共 2 座岛。</p>
+            <p data-problem-part="example" class="problem-example">两行网格 "10"、"01" 的陆地仅对角相邻，共 2 座岛。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>外层扫描找到新岛就加一。一次 BFS 将整座岛的陆地在入队时置为 "0"。</strong></p>
-            <figure class="bfs-demo" data-bfs-demo="islands">
+            <p data-problem-part="idea" class="problem-callout"><strong>外层扫描找到新岛就加一。一次 BFS 将整座岛的陆地在入队时置为 "0"。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="bfs-demo" data-bfs-demo="islands">
               <figcaption>一张海图，两种读法 · 数启动次数或量岛屿面积</figcaption>
               <noscript><p>外层只在第一次发现某座岛时计数，内层队列覆盖全部连通陆地。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">if grid[r][c] == "1":
+            <pre data-code-pair data-problem-part="core-code"><code class="language-python" data-code-language="python">if grid[r][c] == &#34;1&#34;:
     count += 1
-    erase_island(r, c)</code><code class="language-java" data-code-language="java">if (grid[r][c] == '1') {
+    erase_island(r, c)</code><code class="language-java" data-code-language="java">if (grid[r][c] == &#39;1&#39;) {
     count++;
     eraseIsland(grid, r, c);
 }</code></pre>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-              <pre><code class="language-python" data-code-language="python">from collections import deque
+              <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python">from collections import deque
 
 class Solution:
     DIRECTIONS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
@@ -870,19 +1089,19 @@ class Solution:
         rows, cols = len(grid), len(grid[0])
 
         def erase_island(sr, sc):
-            grid[sr][sc] = "0"
+            grid[sr][sc] = &#34;0&#34;
             queue = deque([(sr, sc)])
             while queue:
                 r, c = queue.popleft()
                 for nr, nc in self.children(r, c, rows, cols):
-                    if grid[nr][nc] == "1":
-                        grid[nr][nc] = "0"
+                    if grid[nr][nc] == &#34;1&#34;:
+                        grid[nr][nc] = &#34;0&#34;
                         queue.append((nr, nc))
 
         count = 0
         for r in range(rows):
             for c in range(cols):
-                if grid[r][c] == "1":
+                if grid[r][c] == &#34;1&#34;:
                     count += 1
                     erase_island(r, c)
         return count</code><code class="language-java" data-code-language="java">private static final int[][] DIRECTIONS = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
@@ -903,7 +1122,7 @@ int numIslands(char[][] grid) {
     int rows = grid.length, cols = grid[0].length, count = 0;
     for (int r = 0; r &lt; rows; r++) {
         for (int c = 0; c &lt; cols; c++) {
-            if (grid[r][c] == '1') {
+            if (grid[r][c] == &#39;1&#39;) {
                 count++;
                 eraseIsland(grid, r, c);
             }
@@ -915,13 +1134,13 @@ int numIslands(char[][] grid) {
 private void eraseIsland(char[][] grid, int sr, int sc) {
     int rows = grid.length, cols = grid[0].length;
     Deque&lt;int[]&gt; queue = new ArrayDeque&lt;&gt;();
-    grid[sr][sc] = '0';
+    grid[sr][sc] = &#39;0&#39;;
     queue.addLast(new int[] {sr, sc});
     while (!queue.isEmpty()) {
         int[] cell = queue.removeFirst();
         for (int[] next : children(cell[0], cell[1], rows, cols)) {
-            if (grid[next[0]][next[1]] == '1') {
-                grid[next[0]][next[1]] = '0';
+            if (grid[next[0]][next[1]] == &#39;1&#39;) {
+                grid[next[0]][next[1]] = &#39;0&#39;;
                 queue.addLast(next);
             }
         }
@@ -936,18 +1155,38 @@ private void eraseIsland(char[][] grid, int sr, int sc) {
 </aside>
 
 </section>
-<section id="bfs-695" class="problem-card" aria-labelledby="bfs-695-title" data-toc>
+<section id="bfs-695" class="problem-card" aria-labelledby="bfs-695-title" data-problem-key="695" data-toc>
   <header class="problem-card-header">
     <h3 id="bfs-695-title"><span lang="en">Max Island Area</span> · 最大岛屿</h3>
     <a href="https://leetcode.com/problems/max-area-of-island/">LeetCode 695</a>
   </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定由 0 和 1 组成的矩阵 grid，1 代表陆地。一座岛是通过四邻接连成的一组陆地。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回最大岛屿占用的格数。全是水时返回 0。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>四邻接不含对角线，矩阵外视为水。</p>
+        <ul>
+          <li><code>m == grid.length</code></li>
+          <li><code>n == grid[i].length</code></li>
+          <li><code>1 ≤ m, n ≤ 50</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>grid = [[1,1,0],[0,1,0],[0,0,1]]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>3</code></dd></div>
+    </dl>
+  </div>
+</details>
+
             <p>找由整数 1 表示的最大四连通陆地块，返回它的格数。</p>
-            <p class="problem-example">[[1, 1], [0, 1]] 的 3 个陆地格相连，最大面积为 3。</p>
+            <p data-problem-part="example" class="problem-example">[[1, 1], [0, 1]] 的 3 个陆地格相连，最大面积为 3。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>和 200 共用同一套扫描思路。每次 BFS 单独记面积，结束后刷新最大值。</strong></p>
+            <p data-problem-part="idea" class="problem-callout"><strong>和 200 共用同一套扫描思路。每次 BFS 单独记面积，结束后刷新最大值。</strong></p>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for nr, nc in self.children(r, c, rows, cols):
+            <pre data-code-pair data-problem-part="core-code"><code class="language-python" data-code-language="python">for nr, nc in self.children(r, c, rows, cols):
     if grid[nr][nc] == 1:
         grid[nr][nc] = 0
         area += 1
@@ -960,7 +1199,7 @@ private void eraseIsland(char[][] grid, int sr, int sc) {
 }</code></pre>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-              <pre><code class="language-python" data-code-language="python">from collections import deque
+              <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python">from collections import deque
 
 class Solution:
     DIRECTIONS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
@@ -1038,21 +1277,42 @@ int maxAreaOfIsland(int[][] grid) {
 </aside>
 
 </section>
-<section id="bfs-463" class="problem-card" aria-labelledby="bfs-463-title" data-toc>
+<section id="bfs-463" class="problem-card" aria-labelledby="bfs-463-title" data-problem-key="463" data-toc>
   <header class="problem-card-header">
     <h3 id="bfs-463-title"><span lang="en">Island Perimeter</span> · 岛屿周长</h3>
     <a href="https://leetcode.com/problems/island-perimeter/">LeetCode 463</a>
   </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定由 1 和 0 表示陆地和水的矩阵 grid，题目保证只有一座岛且岛内没有湖。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回这座岛的周长。每一条接水或接网格外部的陆地边长度为 1。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>连通只看上下左右，每格是边长为 1 的正方形。</p>
+        <ul>
+          <li><code>row == grid.length</code></li>
+          <li><code>col == grid[i].length</code></li>
+          <li><code>1 ≤ row, col ≤ 100</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>grid = [[1,1],[1,0]]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>8</code></dd></div>
+    </dl>
+  </div>
+</details>
+
             <p>题目只有一座岛，求陆地与海水或地图外部相接的边数。</p>
-            <p class="problem-example">两个相邻陆地格共用一条边，周长为 4 + 4 − 2 = 6。</p>
+            <p data-problem-part="example" class="problem-example">两个相邻陆地格共用一条边，周长为 4 + 4 − 2 = 6。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>每处理一格陆地，先加上它的四条边，再为每个陆地邻格减去一条共边。访问过的陆地用 −1 标记，仍然会盖住共边。</strong></p>
-            <figure class="bfs-demo" data-bfs-demo="perimeter">
+            <p data-problem-part="idea" class="problem-callout"><strong>每处理一格陆地，先加上它的四条边，再为每个陆地邻格减去一条共边。访问过的陆地用 −1 标记，仍然会盖住共边。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="bfs-demo" data-bfs-demo="perimeter">
               <figcaption>沿海岸描边 · 只点亮陆地朝水或越界的一侧</figcaption>
               <noscript><p>共边留在陆地内部。访问过的陆地记为 −1，继续遮住对应的内部边。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">perimeter += 4
+            <pre data-code-pair data-problem-part="core-code"><code class="language-python" data-code-language="python">perimeter += 4
 for nr, nc in self.children(r, c, rows, cols):
     if grid[nr][nc] != 0:
         perimeter -= 1
@@ -1069,7 +1329,7 @@ for (int[] next : children(cell[0], cell[1], rows, cols)) {
 }</code></pre>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-              <pre><code class="language-python" data-code-language="python">from collections import deque
+              <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python">from collections import deque
 
 class Solution:
     DIRECTIONS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
@@ -1153,21 +1413,42 @@ private int measure(int[][] grid, int sr, int sc) {
 </aside>
 
 </section>
-<section id="bfs-1020" class="problem-card" aria-labelledby="bfs-1020-title" data-toc>
+<section id="bfs-1020" class="problem-card" aria-labelledby="bfs-1020-title" data-problem-key="1020" data-toc>
   <header class="problem-card-header">
     <h3 id="bfs-1020-title"><span lang="en">Enclaves</span> · 飞地计数</h3>
     <a href="https://leetcode.com/problems/number-of-enclaves/">LeetCode 1020</a>
   </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定由 0 和 1 组成的网格 grid。站在陆地上，每一步可以走到相邻陆地，也可从边界陆地走出网格。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回无论怎样走都不能离开网格的陆地格数。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>只走上下左右。一个内陆格只要与任何边界陆地连通，就能离开。</p>
+        <ul>
+          <li><code>m == grid.length</code></li>
+          <li><code>n == grid[i].length</code></li>
+          <li><code>1 ≤ m, n ≤ 500</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>grid = [[0,0,0],[0,1,0],[0,0,0]]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>1</code></dd></div>
+    </dl>
+  </div>
+</details>
+
             <p>数出无法沿四邻接陆地走出矩阵的格子。</p>
             <p class="problem-example">3 × 3 网格中只有中心是陆地，飞地数量为 1。</p>
             <h4>核心思路</h4>
             <p class="problem-callout"><strong>从所有边界陆地同步出发，把能走到边界的陆地清掉。剩下的陆地格数就是答案。</strong></p>
+            <h4>算法演示</h4>
             <figure class="bfs-demo" data-bfs-demo="enclaves">
               <figcaption>从地图出口向内退潮 · 最后浮出的陆地是飞地</figcaption>
               <noscript><p>边界格先亮起，颜色沿陆地向内传。传播停下后，剩下的是无法走出边界的陆地。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">if boundary and grid[r][c] == 1:
+            <pre data-code-pair><code class="language-python" data-code-language="python">if boundary and grid[r][c] == 1:
     grid[r][c] = 0
     queue.append((r, c))</code><code class="language-java" data-code-language="java">if (boundary &amp;&amp; grid[r][c] == 1) {
     grid[r][c] = 0;
@@ -1175,7 +1456,7 @@ private int measure(int[][] grid, int sr, int sc) {
 }</code></pre>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-              <pre><code class="language-python" data-code-language="python">from collections import deque
+              <pre data-code-pair><code class="language-python" data-code-language="python">from collections import deque
 
 class Solution:
     DIRECTIONS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
@@ -1254,22 +1535,43 @@ int numEnclaves(int[][] grid) {
         </section>
 
         <section class="lesson-section">
-          <h2>计算跨海距离</h2>
-<section id="bfs-1162" class="problem-card" aria-labelledby="bfs-1162-title" data-toc>
+          <h2><span class="heading-number">3</span> 计算跨海距离</h2>
+<section id="bfs-1162" class="problem-card" aria-labelledby="bfs-1162-title" data-problem-key="1162" data-toc>
   <header class="problem-card-header">
     <h3 id="bfs-1162-title"><span lang="en">Farthest Water</span> · 地图分析</h3>
     <a href="https://leetcode.com/problems/as-far-from-land-as-possible/">LeetCode 1162</a>
   </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定由 0 和 1 表示水和陆地的方阵 grid。对每个水格求与最近陆地的曼哈顿距离。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回所有水格到其最近陆地的距离中的最大值。全是水或全是陆地返回 −1。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>曼哈顿距离是行坐标差和列坐标差的绝对值之和。</p>
+        <ul>
+          <li><code>n == grid.length</code></li>
+          <li><code>n == grid[i].length</code></li>
+          <li><code>1 ≤ n ≤ 100</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>grid = [[1,0],[0,0]]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>2</code></dd></div>
+    </dl>
+  </div>
+</details>
+
             <p>对每格海水求它到最近陆地的曼哈顿距离，返回这些最短距离中的最大值。</p>
-            <p class="problem-example">3 × 3 网格仅左上角是陆地，右下角距离最远，答案为 4。</p>
+            <p data-problem-part="example" class="problem-example">3 × 3 网格仅左上角是陆地，右下角距离最远，答案为 4。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>所有陆地同时入队，距离都是 0。最后被波前触及的海格距离最大。</strong></p>
-            <figure class="bfs-demo" data-bfs-demo="distance">
+            <p data-problem-part="idea" class="problem-callout"><strong>所有陆地同时入队，距离都是 0。最后被波前触及的海格距离最大。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="bfs-demo" data-bfs-demo="distance">
               <figcaption>同一时钟启动灯塔 · 海格只记录第一束到达的光</figcaption>
               <noscript><p>每个海格上的数字表示它到最近陆地的步数。多个波前会合时不用重写已登记的距离。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for _ in range(len(queue)):
+            <pre data-code-pair data-problem-part="core-code"><code class="language-python" data-code-language="python">for _ in range(len(queue)):
     r, c = queue.popleft()
     for nr, nc in self.children(r, c, rows, cols):
         if grid[nr][nc] == 0:
@@ -1288,7 +1590,7 @@ distance += 1</code><code class="language-java" data-code-language="java">for (i
 distance++;</code></pre>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-              <pre><code class="language-python" data-code-language="python">from collections import deque
+              <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python">from collections import deque
 
 class Solution:
     DIRECTIONS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
@@ -1362,21 +1664,41 @@ int maxDistance(int[][] grid) {
 </aside>
 
 </section>
-<section id="bfs-934" class="problem-card" aria-labelledby="bfs-934-title" data-toc>
+<section id="bfs-934" class="problem-card" aria-labelledby="bfs-934-title" data-problem-key="934" data-toc>
   <header class="problem-card-header">
     <h3 id="bfs-934-title"><span lang="en">Shortest Bridge</span> · 最短桥</h3>
     <a href="https://leetcode.com/problems/shortest-bridge/">LeetCode 934</a>
   </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定恰好有两座岛的二进制方阵 grid。可选择若干水格，把它们改成陆地使两座岛连通。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回最少要改动的水格数。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>两座岛分别按四邻接定义，改动后也必须用四邻接连通。</p>
+        <ul>
+          <li><code>n == grid.length == grid[i].length</code></li>
+          <li><code>2 ≤ n ≤ 100</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>grid = [[1,0,0],[0,0,0],[0,0,1]]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>3</code></dd></div>
+    </dl>
+  </div>
+</details>
+
             <p>已知恰好两座岛，求至少翻转多少个水格，才能用四邻接连通它们。</p>
-            <p class="problem-example">[[0, 1], [1, 0]] 中翻转任一水格就能连通两座岛，答案为 1。</p>
+            <p data-problem-part="example" class="problem-example">[[0, 1], [1, 0]] 中翻转任一水格就能连通两座岛，答案为 1。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>先用 DFS 把第一座岛的所有格子加入 <code>visited</code>，再把它们作为多源 BFS 的第 0 层。第一次遇到未访问的陆地时，当前层数就是最少翻转的水格数。</strong></p>
-            <figure class="bfs-demo" data-bfs-demo="bridge">
+            <p data-problem-part="idea" class="problem-callout"><strong>先用 DFS 把第一座岛的所有格子加入 <code>visited</code>，再把它们作为多源 BFS 的第 0 层。第一次遇到未访问的陆地时，当前层数就是最少翻转的水格数。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="bfs-demo" data-bfs-demo="bridge">
               <figcaption>整座岛同时铺桥 · 最先触岸后回放真正需要翻的格</figcaption>
               <noscript><p>先识别第一座岛，再将这些格子同时设为第 0 层，波前触岸后沿前驱找出一条最短桥。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for ni, nj in self.children(i, j, m, n):
+            <pre data-code-pair data-problem-part="core-code"><code class="language-python" data-code-language="python">for ni, nj in self.children(i, j, m, n):
     if (ni, nj) in self.visited:
         continue
     elif grid[ni][nj] == 1:
@@ -1391,7 +1713,7 @@ int maxDistance(int[][] grid) {
 }</code></pre>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-              <pre><code class="language-python" data-code-language="python">from collections import deque
+              <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python">from collections import deque
 
 class Solution:
     DIRECTIONS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
@@ -1503,12 +1825,45 @@ private int expand(int[][] grid, boolean[][] visited, Deque&lt;int[]&gt; queue) 
 </section>
         </section>
 
-        <footer class="source bfs-sources">
-          <a href="../markdown/special_topics/input_island.md">查看岛屿专题原笔记</a>
-          <a href="../markdown/TS_bfs.md">查看 Markdown 原笔记</a>
-          <a href="https://chatgpt.com/share/6b196de4-406c-83ed-975f-80eee2272c85">查看共享讲解</a>
-        </footer>
+        <section id="bfs-grid-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 岛屿数量在发现一块新陆地并启动搜索时<span class="exercise-fill"><strong>加 1</strong></span>。最大岛屿面积则统计单次搜索访问的<span class="exercise-fill"><strong>陆地格数</strong></span>。</summary>
+            <p>两题的外层扫描和四邻接扩展相同，要累积的量不同。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 求海岸周长时，每格先计 4 条边，遇到相邻陆地就减<span class="exercise-fill"><strong>1 条边</strong></span>。已访问的陆地仍须视为<span class="exercise-fill"><strong>陆地</strong></span>。</summary>
+            <p>相邻的两个陆地格各扣掉自己的一条内侧边。若把已访问标成海水，共边就会被多算。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 飞地无法沿陆地走到边界。先从所有<span class="exercise-fill"><strong>边界陆地</strong></span>出发清除可达格，剩下的陆地格数即为答案。</summary>
+            <p>陆地连通是双向的。从边界可达与能走回边界等价。</p>
+          </details>
+          <details class="exercise">
+            <summary>4. 求最远海域时，把所有<span class="exercise-fill"><strong>陆地</strong></span>一起作为距离 0 的源点，取首次到达海格的<span class="exercise-fill"><strong>最大距离</strong></span>。</summary>
+            <p>每个海格的首次距离都是到最近陆地的距离。网格没有陆地或没有海洋时返回 -1。</p>
+          </details>
+          <details class="exercise">
+            <summary>5. 最短桥先收集第一座岛的<span class="exercise-fill"><strong>所有格子</strong></span>作为第 0 层，然后扩展到第二座岛，只计<span class="exercise-fill"><strong>翻过的水格数</strong></span>。</summary>
+            <p>桥可以从第一座岛的任一位置接出，所以整座岛共同作为搜索起点。</p>
+          </details>
+        </section>
 
+        <section id="bfs-grid-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="bfs-grid-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="bfs-grid-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/number-of-islands/" data-challenge-url>200. <span lang="en">Number of Islands</span> · 岛屿数量</a></li>
+            <li><a href="https://leetcode.com/problems/max-area-of-island/" data-challenge-url>695. <span lang="en">Max Island Area</span> · 最大岛屿</a></li>
+            <li><a href="https://leetcode.com/problems/island-perimeter/" data-challenge-url>463. <span lang="en">Island Perimeter</span> · 岛屿周长</a></li>
+            <li><a href="https://leetcode.com/problems/number-of-enclaves/" data-challenge-url>1020. <span lang="en">Enclaves</span> · 飞地计数</a></li>
+            <li><a href="https://leetcode.com/problems/as-far-from-land-as-possible/" data-challenge-url>1162. <span lang="en">Farthest Water</span> · 地图分析</a></li>
+            <li><a href="https://leetcode.com/problems/shortest-bridge/" data-challenge-url>934. <span lang="en">Shortest Bridge</span> · 最短桥</a></li>
+          </ul>
+        </section>
       </article>
       <article id="bfs-grid-flow" data-lesson data-lesson-group="bfs-classic">
         <header class="chapter">
@@ -1516,33 +1871,90 @@ private int expand(int[][] grid, boolean[][] visited, Deque&lt;int[]&gt; queue) 
           <h1>网格流 GridFlow</h1>
           <p>在网格上做 BFS，先选起点，再决定能走进哪些相邻格。图像染色从一个像素向原色区域扩展。逆向水流从两片海岸向等高或更高处反推，再取两组可达位置的交集。</p>
         </header>
-        <section id="bfs-fill" class="lesson-section" data-toc>
-          <h2>图像染色 · 从像素扩展</h2>
-<section id="bfs-733" class="problem-card" aria-labelledby="bfs-733-title">
+        <section id="bfs-grid-flow-neighbors" class="lesson-section" data-toc>
+          <h2><span class="heading-number">1</span> 工具代码：四邻接</h2>
+          <p><code>children(r, c, rows, cols)</code> 枚举上下左右四个方向，返回没有越界的邻格，和<a href="#bfs-grid-neighbors">岛屿图的工具代码</a>是同一个做法。</p>
+          <pre data-code-pair><code class="language-python" data-code-language="python">DIRECTIONS = ((1, 0), (-1, 0), (0, 1), (0, -1))
+
+def children(r, c, rows, cols):
+    for dr, dc in DIRECTIONS:
+        nr, nc = r + dr, c + dc
+        if 0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols:
+            yield nr, nc</code><code class="language-java" data-code-language="java">private static final int[][] DIRECTIONS = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
+
+private List&lt;int[]&gt; children(int r, int c, int rows, int cols) {
+    List&lt;int[]&gt; neighbors = new ArrayList&lt;&gt;(4);
+    for (int[] d : DIRECTIONS) {
+        int nr = r + d[0], nc = c + d[1];
+        if (0 &lt;= nr &amp;&amp; nr &lt; rows &amp;&amp; 0 &lt;= nc &amp;&amp; nc &lt; cols) {
+            neighbors.add(new int[] {nr, nc});
+        }
+    }
+    return neighbors;
+}</code></pre>
+          <p>两道题的完整代码都包含并直接调用这个工具。得到邻格后，染色检查原色，逆向水流检查高度和访问状态。</p>
+</section>
+<section id="bfs-fill" class="lesson-section" data-toc>
+          <h2><span class="heading-number">2</span> 图像染色 · 从像素扩展</h2>
+<section id="bfs-733" class="problem-card" aria-labelledby="bfs-733-title" data-problem-key="733">
   <header class="problem-card-header">
     <h3 id="bfs-733-title"><span lang="en">Flood Fill</span> · 图像渲染</h3>
     <a href="https://leetcode.com/problems/flood-fill/">LeetCode 733</a>
   </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定图像矩阵 image、起点 (sr,sc) 和颜色 color。把与起点同色且通过上下左右连通的整片区域改成 color。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回改色后的整张图像。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>连通条件使用改色前的起点颜色。对角线不算相邻，目标色与原色相同时图像自然保持原状。</p>
+        <ul>
+          <li><code>m == image.length</code></li>
+          <li><code>n == image[i].length</code></li>
+          <li><code>1 ≤ m, n ≤ 50</code></li>
+          <li><code>0 ≤ image[i][j], color &lt; 2¹⁶</code></li>
+          <li><code>0 ≤ sr &lt; m</code></li>
+          <li><code>0 ≤ sc &lt; n</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>image = [[1,1],[1,2]], sr = 0, sc = 0, color = 3</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>[[3,3],[3,2]]</code></dd></div>
+    </dl>
+  </div>
+</details>
+
             <p>将和起点同色、且与它四方向连通的格子染成新颜色。</p>
-            <p class="problem-example">[[1, 0], [0, 1]] 从左上角染成 2，右下角仍为 1。</p>
+            <p data-problem-part="example" class="problem-example">[[1, 0], [0, 1]] 从左上角染成 2，右下角仍为 1。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>在入队时改色，后续邻居检查会自动跳过已经染过的格子。</strong></p>
-            <figure class="bfs-demo" data-bfs-demo="fill">
+            <p data-problem-part="idea" class="problem-callout"><strong>在入队时改色，后续邻居检查会自动跳过已经染过的格子。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="bfs-demo" data-bfs-demo="fill">
               <figcaption>染色波前 · 斜角外的同色格始终留在原色</figcaption>
               <noscript><p>队列从起点向四个方向扩张，右下的同色格因只有斜向接触而保留。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">if 0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols and image[nr][nc] == old:
-    image[nr][nc] = color
-    queue.append((nr, nc))</code><code class="language-java" data-code-language="java">if (0 &lt;= nr &amp;&amp; nr &lt; rows &amp;&amp; 0 &lt;= nc &amp;&amp; nc &lt; cols &amp;&amp; image[nr][nc] == old) {
-    image[nr][nc] = color;
-    queue.addLast(new int[] {nr, nc});
+            <pre data-code-pair data-problem-part="core-code"><code class="language-python" data-code-language="python">for nr, nc in children(r, c, rows, cols):
+    if image[nr][nc] == old:
+        image[nr][nc] = color
+        queue.append((nr, nc))</code><code class="language-java" data-code-language="java">for (int[] neighbor : children(r, c, rows, cols)) {
+    int nr = neighbor[0], nc = neighbor[1];
+    if (image[nr][nc] == old) {
+        image[nr][nc] = color;
+        queue.addLast(neighbor);
+    }
 }</code></pre>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-              <pre><code class="language-python" data-code-language="python">from collections import deque
+              <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python">from collections import deque
 
-DIRS = ((1, 0), (-1, 0), (0, 1), (0, -1))
+DIRECTIONS = ((1, 0), (-1, 0), (0, 1), (0, -1))
+
+def children(r, c, rows, cols):
+    for dr, dc in DIRECTIONS:
+        nr, nc = r + dr, c + dc
+        if 0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols:
+            yield nr, nc
 
 def flood_fill(image, sr, sc, color):
     rows, cols = len(image), len(image[0])
@@ -1553,12 +1965,22 @@ def flood_fill(image, sr, sc, color):
     queue = deque([(sr, sc)])
     while queue:
         r, c = queue.popleft()
-        for dr, dc in DIRS:
-            nr, nc = r + dr, c + dc
-            if 0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols and image[nr][nc] == old:
+        for nr, nc in children(r, c, rows, cols):
+            if image[nr][nc] == old:
                 image[nr][nc] = color
                 queue.append((nr, nc))
     return image</code><code class="language-java" data-code-language="java">private static final int[][] DIRECTIONS = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
+
+private List&lt;int[]&gt; children(int r, int c, int rows, int cols) {
+    List&lt;int[]&gt; neighbors = new ArrayList&lt;&gt;(4);
+    for (int[] d : DIRECTIONS) {
+        int nr = r + d[0], nc = c + d[1];
+        if (0 &lt;= nr &amp;&amp; nr &lt; rows &amp;&amp; 0 &lt;= nc &amp;&amp; nc &lt; cols) {
+            neighbors.add(new int[] {nr, nc});
+        }
+    }
+    return neighbors;
+}
 
 int[][] floodFill(int[][] image, int sr, int sc, int color) {
     int rows = image.length, cols = image[0].length, old = image[sr][sc];
@@ -1568,11 +1990,11 @@ int[][] floodFill(int[][] image, int sr, int sc, int color) {
     queue.addLast(new int[] {sr, sc});
     while (!queue.isEmpty()) {
         int[] cell = queue.removeFirst();
-        for (int[] d : DIRECTIONS) {
-            int nr = cell[0] + d[0], nc = cell[1] + d[1];
-            if (0 &lt;= nr &amp;&amp; nr &lt; rows &amp;&amp; 0 &lt;= nc &amp;&amp; nc &lt; cols &amp;&amp; image[nr][nc] == old) {
+        for (int[] neighbor : children(cell[0], cell[1], rows, cols)) {
+            int nr = neighbor[0], nc = neighbor[1];
+            if (image[nr][nc] == old) {
                 image[nr][nc] = color;
-                queue.addLast(new int[] {nr, nc});
+                queue.addLast(neighbor);
             }
         }
     }
@@ -1590,34 +2012,64 @@ int[][] floodFill(int[][] image, int sr, int sc, int color) {
         </section>
 
 <section id="bfs-water" class="lesson-section" data-toc>
-          <h2>逆向水流 · 从海岸反推</h2>
-<section id="bfs-417" class="problem-card" aria-labelledby="bfs-417-title">
+          <h2><span class="heading-number">3</span> 逆向水流 · 从海岸反推</h2>
+<section id="bfs-417" class="problem-card" aria-labelledby="bfs-417-title" data-problem-key="417">
   <header class="problem-card-header">
     <h3 id="bfs-417-title"><span lang="en">Pacific Atlantic</span> · 双洋水流</h3>
     <a href="https://leetcode.com/problems/pacific-atlantic-water-flow/">LeetCode 417</a>
   </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定高程矩阵 heights，太平洋沿上边和左边，大西洋沿下边和右边。雨水可向四邻接中高度不超过当前位置的格流动。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回所有能沿某条路径流入太平洋、也能沿某条路径流入大西洋的格坐标。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>坐标从 0 开始。等高格之间可流动，两洋使用的路径可以不同。</p>
+        <ul>
+          <li><code>m == heights.length</code></li>
+          <li><code>n == heights[r].length</code></li>
+          <li><code>1 ≤ m, n ≤ 200</code></li>
+          <li><code>0 ≤ heights[r][c] ≤ 10⁵</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>heights = [[3,1],[2,4]]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>[[0,0],[0,1],[1,0],[1,1]]</code></dd></div>
+    </dl>
+  </div>
+</details>
+
             <p>雨水沿四邻接只能往等高或更低处流。求既能流入左、上侧太平洋，又能流入右、下侧大西洋的格子。</p>
-            <p class="problem-example">单格地图同时接触两片海，返回 [[0, 0]]。</p>
+            <p data-problem-part="example" class="problem-example">单格地图同时接触两片海，返回 [[0, 0]]。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>沿水流反方向从两片海分别搜索，只能踏上等高或更高的邻格。两次可达集合取交集。</strong></p>
-            <figure class="bfs-demo" data-bfs-demo="oceans">
+            <p data-problem-part="idea" class="problem-callout"><strong>沿水流反方向从两片海分别搜索，只能踏上等高或更高的邻格。两次可达集合取交集。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="bfs-demo" data-bfs-demo="oceans">
               <figcaption>两股潮从海岸向高处推 · 双色交汇处都能流到两片海</figcaption>
               <noscript><p>上边、左边和下边、右边各自作为多源起点。只从低处向等高或更高处反推。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">if (0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols
-        and (nr, nc) not in seen and heights[nr][nc] &gt;= heights[r][c]):
-    seen.add((nr, nc))
-    queue.append((nr, nc))</code><code class="language-java" data-code-language="java">if (0 &lt;= nr &amp;&amp; nr &lt; rows &amp;&amp; 0 &lt;= nc &amp;&amp; nc &lt; cols
-        &amp;&amp; !seen[nr][nc] &amp;&amp; heights[nr][nc] &gt;= heights[r][c]) {
-    seen[nr][nc] = true;
-    queue.addLast(new int[] {nr, nc});
+            <pre data-code-pair data-problem-part="core-code"><code class="language-python" data-code-language="python">for nr, nc in children(r, c, rows, cols):
+    if (nr, nc) not in seen and heights[nr][nc] &gt;= heights[r][c]:
+        seen.add((nr, nc))
+        queue.append((nr, nc))</code><code class="language-java" data-code-language="java">for (int[] neighbor : children(r, c, rows, cols)) {
+    int nr = neighbor[0], nc = neighbor[1];
+    if (!seen[nr][nc] &amp;&amp; heights[nr][nc] &gt;= heights[r][c]) {
+        seen[nr][nc] = true;
+        queue.addLast(neighbor);
+    }
 }</code></pre>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-              <pre><code class="language-python" data-code-language="python">from collections import deque
+              <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python">from collections import deque
 
-DIRS = ((1, 0), (-1, 0), (0, 1), (0, -1))
+DIRECTIONS = ((1, 0), (-1, 0), (0, 1), (0, -1))
+
+def children(r, c, rows, cols):
+    for dr, dc in DIRECTIONS:
+        nr, nc = r + dr, c + dc
+        if 0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols:
+            yield nr, nc
 
 def pacific_atlantic(heights):
     rows, cols = len(heights), len(heights[0])
@@ -1627,11 +2079,8 @@ def pacific_atlantic(heights):
         queue = deque(seen)
         while queue:
             r, c = queue.popleft()
-            for dr, dc in DIRS:
-                nr, nc = r + dr, c + dc
-                if (0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols
-                        and (nr, nc) not in seen
-                        and heights[nr][nc] &gt;= heights[r][c]):
+            for nr, nc in children(r, c, rows, cols):
+                if (nr, nc) not in seen and heights[nr][nc] &gt;= heights[r][c]:
                     seen.add((nr, nc))
                     queue.append((nr, nc))
         return seen
@@ -1639,6 +2088,17 @@ def pacific_atlantic(heights):
     pacific = [(0, c) for c in range(cols)] + [(r, 0) for r in range(rows)]
     atlantic = [(rows - 1, c) for c in range(cols)] + [(r, cols - 1) for r in range(rows)]
     return [list(cell) for cell in climb(pacific) &amp; climb(atlantic)]</code><code class="language-java" data-code-language="java">private static final int[][] DIRECTIONS = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
+
+private List&lt;int[]&gt; children(int r, int c, int rows, int cols) {
+    List&lt;int[]&gt; neighbors = new ArrayList&lt;&gt;(4);
+    for (int[] d : DIRECTIONS) {
+        int nr = r + d[0], nc = c + d[1];
+        if (0 &lt;= nr &amp;&amp; nr &lt; rows &amp;&amp; 0 &lt;= nc &amp;&amp; nc &lt; cols) {
+            neighbors.add(new int[] {nr, nc});
+        }
+    }
+    return neighbors;
+}
 
 List&lt;List&lt;Integer&gt;&gt; pacificAtlantic(int[][] heights) {
     int rows = heights.length, cols = heights[0].length;
@@ -1666,12 +2126,11 @@ private boolean[][] climb(int[][] heights, Deque&lt;int[]&gt; queue) {
     while (!queue.isEmpty()) {
         int[] cell = queue.removeFirst();
         int r = cell[0], c = cell[1];
-        for (int[] d : DIRECTIONS) {
-            int nr = r + d[0], nc = c + d[1];
-            if (0 &lt;= nr &amp;&amp; nr &lt; rows &amp;&amp; 0 &lt;= nc &amp;&amp; nc &lt; cols
-                    &amp;&amp; !seen[nr][nc] &amp;&amp; heights[nr][nc] &gt;= heights[r][c]) {
+        for (int[] neighbor : children(r, c, rows, cols)) {
+            int nr = neighbor[0], nc = neighbor[1];
+            if (!seen[nr][nc] &amp;&amp; heights[nr][nc] &gt;= heights[r][c]) {
                 seen[nr][nc] = true;
-                queue.addLast(new int[] {nr, nc});
+                queue.addLast(neighbor);
             }
         }
     }
@@ -1688,6 +2147,29 @@ private boolean[][] climb(int[][] heights, Deque&lt;int[]&gt; queue) {
 </section>
         </section>
 
+        <section id="bfs-grid-flow-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 图像染色先保存<span class="exercise-fill"><strong>起点原色</strong></span>，之后只接受与它同色的四邻格。确认新旧色不同后，应该在<span class="exercise-fill"><strong>入队时</strong></span>完成改色。</summary>
+            <p>改色既是输出的一部分，也用来防止重复入队。只有对角相接的格子不在同一四邻接区域内。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 太平洋和大西洋各自从邻接它的<span class="exercise-fill"><strong>海岸格子</strong></span>启动搜索。逆向扩展时，邻格高度必须<span class="exercise-fill"><strong>不低于当前格</strong></span>。</summary>
+            <p>反方向可以走平坡和上坡。分别标记两片海，再找同时被标记的格子。</p>
+          </details>
+        </section>
+
+        <section id="bfs-grid-flow-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="bfs-grid-flow-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="bfs-grid-flow-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/flood-fill/" data-challenge-url>733. <span lang="en">Flood Fill</span> · 图像渲染</a></li>
+            <li><a href="https://leetcode.com/problems/pacific-atlantic-water-flow/" data-challenge-url>417. <span lang="en">Pacific Atlantic</span> · 双洋水流</a></li>
+          </ul>
+        </section>
       </article>
       <article id="dfs" data-lesson>
         <header class="chapter">
@@ -1696,26 +2178,26 @@ private boolean[][] climb(int[][] heights, Deque&lt;int[]&gt; queue) {
           <p>解法需要沿一条路径深入，或等子树处理完再汇总结果时，可以用 DFS。向下走时传入当前路径的信息，返回时把子树的结果交给父节点。</p>
         </header>
         <section id="dfs-overview" class="lesson-section" data-toc>
-          <h2>什么时候用 DFS</h2>
+          <h2><span class="heading-number">1</span> 什么时候用 DFS</h2>
           <p><strong>沿着路径找结果。</strong> 比如判断树上有没有一条从根到叶子的路径，路径和等于目标。沿当前分支走时维护剩余目标，走到叶子再判断。一个分支返回后，可以接着试另一个分支。</p>
           <p><strong>等子树返回信息。</strong> 比如求二叉树直径，父节点要先知道左右子树的高度，才能算出穿过自己的路径有多长。递归先处理孩子，返回时再合并左右结果。</p>
           <p>只求从起点能到哪里时，DFS 和 BFS 都能收集可达节点。问无权图的最少步数时，用 <a href="#bfs">BFS</a> 按距离逐层扩展。需要枚举多种选择并恢复当前状态时，可以把 DFS 扩展成 <a href="#backtracking">回溯</a>。</p>
         </section>
 
         <section id="dfs-patterns" class="lesson-section" data-toc>
-          <h2>DFS 的典型用法</h2>
-          <nav class="standard-map" aria-label="DFS 的典型用法">
-            <a href="#dfs-collect"><strong>收集可达节点</strong><span>从一个起点深入，登记这一趟能到的所有节点。</span></a>
-            <a href="#dfs-judge"><strong>判断路径是否存在</strong><span>带着路径状态往下走，遇到合法终点就返回。</span></a>
-            <a href="#dfs-return"><strong>汇总子树信息（DFS-II）</strong><span>让孩子返回高度、范围等信息，父节点拿来计算自己的结果。</span></a>
+          <h2><span class="heading-number">2</span> DFS 的典型用法</h2>
+          <nav class="standard-map topic-roadmap" aria-label="DFS 的典型用法">
+            <a class="topic-roadmap-mint" href="#dfs-collect"><strong>收集可达节点</strong><span>从一个起点深入，登记这一趟能到的所有节点。</span></a>
+            <a class="topic-roadmap-mint" href="#dfs-judge"><strong>判断路径是否存在</strong><span>带着路径状态往下走，遇到合法终点就返回。</span></a>
+            <a class="topic-roadmap-lilac topic-roadmap-wide" href="#dfs-return"><strong>汇总子树信息（DFS-II）</strong><span>让孩子返回高度、范围等信息，父节点拿来计算自己的结果。</span></a>
           </nav>
         </section>
 
-        <section id="dfs-template" class="lesson-section" data-toc>
-          <h2>代码基础写法</h2>
+        <section id="dfs-template" data-code-pair class="lesson-section" data-toc>
+          <h2><span class="heading-number">3</span> 代码基础写法</h2>
           <p>下面两种图遍历都返回从起点能到达的节点集合。在发现节点时先登记，遇到环也能避免重复处理。</p>
           <div data-code-language="python">
-            <h3>递归 · 登记、深入和返回</h3>
+            <h3><span class="heading-number">3.1</span> 递归 · 登记、深入和返回</h3>
             <pre><code class="language-python">def dfs_recursive(graph, start):
     seen = set()
 
@@ -1727,7 +2209,7 @@ private boolean[][] climb(int[][] heights, Deque&lt;int[]&gt; queue) {
 
     visit(start)
     return seen</code></pre>
-            <h3>显式栈 · 初始化、入栈和出栈</h3>
+            <h3><span class="heading-number">3.2</span> 显式栈 · 初始化、入栈和出栈</h3>
             <pre><code class="language-python">def dfs_iterative(graph, start):
     seen = {start}
     stack = [start]
@@ -1739,7 +2221,7 @@ private boolean[][] climb(int[][] heights, Deque&lt;int[]&gt; queue) {
                 seen.add(neighbor)
                 stack.append(neighbor)
     return seen</code></pre>
-            <h3>从子树返回 · 高度和直径</h3>
+            <h3><span class="heading-number">3.3</span> 从子树返回 · 高度和直径</h3>
             <pre><code class="language-python">def diameter_and_height(node):
     if node is None:
         return 0, 0
@@ -1753,7 +2235,7 @@ private boolean[][] climb(int[][] heights, Deque&lt;int[]&gt; queue) {
           </div>
           <div data-code-language="java">
             <p>把导入语句放在文件开头，方法和辅助类放在同一个类里。</p>
-            <h3>递归 · 登记、深入和返回</h3>
+            <h3><span class="heading-number">3.1</span> 递归 · 登记、深入和返回</h3>
             <pre><code class="language-java">import java.util.ArrayDeque;
 import java.util.Collections;
 import java.util.Deque;
@@ -1776,7 +2258,7 @@ static void visit(Map&lt;Integer, List&lt;Integer&gt;&gt; graph, int node, Set&l
         }
     }
 }</code></pre>
-            <h3>显式栈 · 初始化、入栈和出栈</h3>
+            <h3><span class="heading-number">3.2</span> 显式栈 · 初始化、入栈和出栈</h3>
             <pre><code class="language-java">static Set&lt;Integer&gt; dfsIterative(Map&lt;Integer, List&lt;Integer&gt;&gt; graph, int start) {
     Set&lt;Integer&gt; seen = new HashSet&lt;&gt;();
     Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
@@ -1793,7 +2275,7 @@ static void visit(Map&lt;Integer, List&lt;Integer&gt;&gt; graph, int node, Set&l
     }
     return seen;
 }</code></pre>
-            <h3>从子树返回 · 高度和直径</h3>
+            <h3><span class="heading-number">3.3</span> 从子树返回 · 高度和直径</h3>
             <pre><code class="language-java">static class TreeNode {
     TreeNode left;
     TreeNode right;
@@ -1825,13 +2307,25 @@ static TreeInfo diameterAndHeight(TreeNode node) {
         </section>
 
         <section id="dfs-classic-entry" class="lesson-section" data-toc>
-          <h2>Classic · 经典题</h2>
+          <h2><span class="heading-number">4</span> Classic · 经典题</h2>
           <p><a href="#dfs-tree">树</a>用来练习路径判定和子树回传。<a href="#dfs-board">网格</a>用来练习怎样登记并收集可达区域。</p>
         </section>
 
-        <footer class="source">
-          <a href="../markdown/TS_dfs.md">查看 Markdown 原笔记</a>
-        </footer>
+        <section id="dfs-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 递归处理一般图时，应在<span class="exercise-fill"><strong>进入节点时</strong></span>登记访问，然后沿未访问的邻居深入。</summary>
+            <p>先登记可以阻止回边沿同一批调用反复进入已在处理的节点。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 显式 DFS 用<span class="exercise-fill"><strong>栈</strong></span>保存待访问项。若希望先处理左孩子，通常先将<span class="exercise-fill"><strong>右孩子</strong></span>压入栈。</summary>
+            <p>栈后进先出，后压入的左孩子会先弹出。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 若父节点的结果依赖左右子树的高度，应在两个子调用<span class="exercise-fill"><strong>返回之后</strong></span>再合并。</summary>
+            <p>深入时只知道当前节点信息。返回阶段拿齐各子树的信息，才能计算当前整棵子树。</p>
+          </details>
+        </section>
 
       </article>
       <nav class="badges" id="dfs-methodology" data-lesson-topics aria-label="Methodology 专题">
@@ -1846,25 +2340,48 @@ static TreeInfo diameterAndHeight(TreeNode node) {
           <p>把访问记录放在递归外，各个分支共享同一份集合。进入节点就登记，返回时保留记录。这样沿另一条边再次遇到它时，可以直接跳过。</p>
         </header>
         <section id="dfs-collect-rule" class="lesson-section" data-toc>
-          <h2>收集可达节点</h2>
+          <h2><span class="heading-number">1</span> 收集可达节点</h2>
           <p><strong>省份数量（547）</strong>。城市是节点，直接相连的城市是邻居。每碰到一座还没访问的城市，就从那里搜完整个连通分量，把省份数加一。网格也可以用同样的思路，只要把邻居换成合法的相邻格。</p>
           <p><a href="#dfs-problem-130">被围绕的区域（130）</a>。从边界的 <code>O</code> 出发，先标记所有能连到边界的 <code>O</code>。最后翻转那些没有被标记的 <code>O</code>。</p>
         </section>
 
-<section id="dfs-problem-547" class="problem-card" aria-labelledby="dfs-problem-547-title" data-toc>
+<section id="dfs-problem-547" class="problem-card" aria-labelledby="dfs-problem-547-title" data-problem-key="547" data-toc>
   <header class="problem-card-header">
     <h2 id="dfs-problem-547-title"><span lang="en">Number of Provinces</span> · 省份数量</h2>
     <a href="https://leetcode.com/problems/number-of-provinces/">LeetCode 547</a>
   </header>
-  <p class="problem-example">城市 0 和 1 相连，城市 2 独立。第一次搜索收集 {0, 1}，第二次收集 {2}，共两个省份。</p>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定对称矩阵 isConnected，isConnected[i][j] = 1 表示城市 i 和 j 直接相连。直接或经其他城市连通的城市属于同一个省份。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回省份数量。孤立城市也单独算一个省份。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>矩阵为方阵，对角线是 1，连通关系是无向的。</p>
+        <ul>
+          <li><code>1 ≤ n ≤ 200</code></li>
+          <li><code>n == isConnected.length</code></li>
+          <li><code>n == isConnected[i].length</code></li>
+          <li><code>isConnected[i][i] == 1</code></li>
+          <li><code>isConnected[i][j] == isConnected[j][i]</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>isConnected = [[1,1,0],[1,1,0],[0,0,1]]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>2</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+  <p data-problem-part="example" class="problem-example">城市 0 和 1 相连，城市 2 独立。第一次搜索收集 {0, 1}，第二次收集 {2}，共两个省份。</p>
   <h4>核心思路</h4>
-  <p class="problem-callout">扫描邻接矩阵，每从一个未访问城市出发，就发现一个新的连通分量。</p>
-  <figure class="dfs-demo" data-dfs-demo="547">
+  <p data-problem-part="idea" class="problem-callout">扫描邻接矩阵，每从一个未访问城市出发，就发现一个新的连通分量。</p>
+  <h4>算法演示</h4>
+  <figure data-problem-part="demo" class="dfs-demo" data-dfs-demo="547">
     <figcaption>访问过的城市留在原来的省份里</figcaption>
   </figure>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-  <pre><code class="language-python" data-code-language="python">def findCircleNum(isConnected):
+  <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python">def findCircleNum(isConnected):
     seen = set()
     count = 0
 <span data-dfs-code="scan">    for city in range(len(isConnected)):
@@ -1908,8 +2425,29 @@ static TreeInfo diameterAndHeight(TreeNode node) {
 </aside>
 
 </section>
-<footer class="source"><a href="../markdown/TS_dfs.md">查看 Markdown 原笔记</a></footer>
 
+        <section id="dfs-collect-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. DFS 收集普通图的连通分量时，每进入一个未见节点即标记，回到父节点后<span class="exercise-fill"><strong>保留标记</strong></span>。</summary>
+            <p>访问状态表示全局已经收集过的节点，经由其他路径再次到达时可以跳过。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 统计省份数量时，外层每从一个未标记的城市启动 DFS，就将省份数<span class="exercise-fill"><strong>加 1</strong></span>。</summary>
+            <p>一次搜索会覆盖该城市所在的连通分量，外层随后跳过其中其他城市。</p>
+          </details>
+        </section>
+
+        <section id="dfs-collect-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="dfs-collect-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="dfs-collect-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/number-of-provinces/" data-challenge-url>547. <span lang="en">Number of Provinces</span> · 省份数量</a></li>
+          </ul>
+        </section>
       </article>
       <article id="dfs-judge" data-lesson data-lesson-group="dfs-methodology">
         <header class="chapter">
@@ -1918,24 +2456,45 @@ static TreeInfo diameterAndHeight(TreeNode node) {
           <p>把问题写成「从当前节点到某个叶子，能否凑出剩余目标？」空节点返回假，叶子直接比较，内部节点对两个分支取逻辑或。左侧成功就能短路返回。</p>
         </header>
         <section id="dfs-judge-rule" class="lesson-section" data-toc>
-          <h2>判断路径是否存在</h2>
+          <h2><span class="heading-number">1</span> 判断路径是否存在</h2>
           <p>先定义一次调用回答的问题，再把它交给孩子。在<a href="#dfs-judge-112">路径总和（112）</a>中，根的调用是「从 5 到某个叶子能凑出 8 吗？」扣掉 5 后，左右子树各自回答能否凑出 3。每个子树都能用同一个函数求解。</p>
         </section>
 
-<section id="dfs-judge-112" class="problem-card" aria-labelledby="dfs-judge-112-title" data-toc>
+<section id="dfs-judge-112" class="problem-card" aria-labelledby="dfs-judge-112-title" data-problem-key="112" data-toc>
   <header class="problem-card-header">
     <h2 id="dfs-judge-112-title"><span lang="en">Path Sum</span> · 路径总和</h2>
     <a href="https://leetcode.com/problems/path-sum/">LeetCode 112</a>
   </header>
-  <p class="problem-example">目标是 8。沿 5 → 3 时已凑够 8，但还要走到叶子 1，整条路径的和是 9。沿右边的 5 → 2 → 1 才能在叶子凑够 8。</p>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定二叉树根节点 root 和目标和 targetSum，判断能否沿父子边从根走到某个叶子，并让所有途经节点值之和恰好等于目标。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>存在这样的根到叶路径时返回 true，否则返回 false。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>叶子没有任何孩子。途中已凑够也要走到叶子，节点值可为负。空树没有合法路径。</p>
+        <ul>
+          <li><code>0 ≤ 树的节点数 ≤ 5000</code></li>
+          <li><code>-1000 ≤ Node.val ≤ 1000</code></li>
+          <li><code>-1000 ≤ targetSum ≤ 1000</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>root = [5,3,2,1,null,1], targetSum = 8</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true（右侧路径 5 → 2 → 1）</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+  <p data-problem-part="example" class="problem-example">目标是 8。沿 5 → 3 时已凑够 8，但还要走到叶子 1，整条路径的和是 9。沿右边的 5 → 2 → 1 才能在叶子凑够 8。</p>
   <h4>核心思路</h4>
-  <p class="problem-callout"><code>hasPathSum(node, target)</code> 问从 <code>node</code> 到某个叶子能否凑出 <code>target</code>。扣掉当前节点后，把同一个问题交给左右子树，任一侧返回真即可。</p>
-  <figure class="dfs-demo" data-dfs-demo="112">
+  <p data-problem-part="idea" class="problem-callout"><code>hasPathSum(node, target)</code> 问从 <code>node</code> 到某个叶子能否凑出 <code>target</code>。扣掉当前节点后，把同一个问题交给左右子树，任一侧返回真即可。</p>
+  <h4>算法演示</h4>
+  <figure data-problem-part="demo" class="dfs-demo" data-dfs-demo="112">
     <figcaption>扣掉当前值，把剩余目标传给子树</figcaption>
   </figure>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-  <pre><code class="language-python" data-code-language="python"><span data-dfs-code="contract">def hasPathSum(root, targetSum):</span>
+  <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python"><span data-dfs-code="contract">def hasPathSum(root, targetSum):</span>
 <span data-dfs-code="empty">    if root is None:
         return False</span>
 <span data-dfs-code="leaf">    if root.left is None and root.right is None:
@@ -1960,10 +2519,32 @@ static TreeInfo diameterAndHeight(TreeNode node) {
 </section>
 
 
-        <footer class="source">
-          <a href="../markdown/TS_dfs.md">查看 Markdown 原笔记</a>
-        </footer>
+        <section id="dfs-judge-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 路径总和的递归参数表示从当前节点到叶子还要凑出的目标值。传给孩子前，需要<span class="exercise-fill"><strong>减去当前节点值</strong></span>。</summary>
+            <p>这一步相当于沿路径消费了当前节点的贡献，孩子只负责凑剩余部分。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 空节点返回<span class="exercise-fill"><strong>假</strong></span>。只有在<span class="exercise-fill"><strong>叶子节点</strong></span>才直接用节点值和剩余目标比较。</summary>
+            <p>内部节点提前凑够目标还不能终止，题目要求路径走到叶子。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 两个子调用的结果用<span class="exercise-fill"><strong>逻辑或</strong></span>合并，左子树返回真后即可<span class="exercise-fill"><strong>短路返回</strong></span>。</summary>
+            <p>题目只需一条满足条件的路径，有了一个成功分支就足够。</p>
+          </details>
+        </section>
 
+        <section id="dfs-judge-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="dfs-judge-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="dfs-judge-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/path-sum/" data-challenge-url>112. <span lang="en">Path Sum</span> · 路径总和</a></li>
+          </ul>
+        </section>
       </article>
       <article id="dfs-return" data-lesson data-lesson-group="dfs-methodology">
         <header class="chapter">
@@ -1972,26 +2553,46 @@ static TreeInfo diameterAndHeight(TreeNode node) {
           <p>先写出父节点需要什么，再确定递归返回值。用一项记录子树自己的答案，另一项保留父节点合并时还要用的信息。空树也要返回相同结构。</p>
         </header>
         <section id="dfs-return-rule" class="lesson-section" data-toc>
-          <h2>汇总子树信息（DFS-II）</h2>
+          <h2><span class="heading-number">1</span> 汇总子树信息（DFS-II）</h2>
           <p><a href="#dfs-return-543">二叉树的直径（543）</a>。每个节点收到左右子树各自的最长路径和高度。比较三条候选：完全在左子树内、完全在右子树内、穿过当前节点。最后一种的边数是左右高度之和。例如两边向下分别有 2 条边和 1 条边，穿过当前节点的候选就是 3 条边。<a href="#dfs-template">综述中的代码</a>对空树返回高度 0，每往上一层高度加 1。</p>
           <p><a href="#dfs-return-110">平衡二叉树（110）</a>。每棵子树返回「是否平衡」和高度。左右都平衡，且高度差不超过 1，当前子树才平衡。</p>
           <p><a href="#dfs-return-98">验证二叉搜索树（98）</a>。每棵子树返回「是否合法」及其最小、最大值。左子树最大值必须小于当前节点，右子树最小值必须大于当前节点。空子树省略对应的比较。</p>
         </section>
 
-<section id="dfs-return-543" class="problem-card" aria-labelledby="dfs-return-543-title" data-toc>
+<section id="dfs-return-543" class="problem-card" aria-labelledby="dfs-return-543-title" data-problem-key="543" data-toc>
   <header class="problem-card-header">
     <h2 id="dfs-return-543-title"><span lang="en">Diameter of Binary Tree</span> · 二叉树的直径</h2>
     <a href="https://leetcode.com/problems/diameter-of-binary-tree/">LeetCode 543</a>
   </header>
-  <p class="problem-example">树 [1, 2, 3, 4, 5] 中，路径 4 → 2 → 1 → 3 有 3 条边。</p>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定二叉树 root，寻找任意两个节点之间最长的简单路径。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回路径包含的边数。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>两端可以是任意节点，路径可以经过根，也可以完全位于某个子树。只有一个节点时直径为 0。</p>
+        <ul>
+          <li><code>1 ≤ 树的节点数 ≤ 10⁴</code></li>
+          <li><code>-100 ≤ Node.val ≤ 100</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>root = [1,2,3,4,5]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>3（例如 4 → 2 → 1 → 3）</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+  <p data-problem-part="example" class="problem-example">树 [1, 2, 3, 4, 5] 中，路径 4 → 2 → 1 → 3 有 3 条边。</p>
   <h4>核心思路</h4>
-  <p class="problem-callout">每次返回子树直径和高度。比较左子树直径、右子树直径与穿过当前节点的路径长度。</p>
-  <figure class="dfs-demo" data-dfs-demo="543">
+  <p data-problem-part="idea" class="problem-callout">每次返回子树直径和高度。比较左子树直径、右子树直径与穿过当前节点的路径长度。</p>
+  <h4>算法演示</h4>
+  <figure data-problem-part="demo" class="dfs-demo" data-dfs-demo="543">
     <figcaption>两侧各走一段，在当前节点接成一条路径</figcaption>
   </figure>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-  <pre><code class="language-python" data-code-language="python">def diameterOfBinaryTree(root):
+  <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python">def diameterOfBinaryTree(root):
 <span data-dfs-code="contract">    def visit(node):</span>
 <span data-dfs-code="empty">        if node is None:
             return 0, 0</span>
@@ -2025,20 +2626,40 @@ int diameterOfBinaryTree(TreeNode root) {
 
 </section>
 
-<section id="dfs-return-110" class="problem-card" aria-labelledby="dfs-return-110-title" data-toc>
+<section id="dfs-return-110" class="problem-card" aria-labelledby="dfs-return-110-title" data-problem-key="110" data-toc>
   <header class="problem-card-header">
     <h2 id="dfs-return-110-title"><span lang="en">Balanced Binary Tree</span> · 平衡二叉树</h2>
     <a href="https://leetcode.com/problems/balanced-binary-tree/">LeetCode 110</a>
   </header>
-  <p class="problem-example">一条向左延伸的三节点链，根的左右子树高度分别为 2 和 0，返回 False。</p>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定二叉树 root，判断整棵树是否高度平衡。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>所有节点的左右子树高度差都不超过 1 时返回 true，否则返回 false。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>条件须在每个节点成立，空树也算平衡。高度可按节点数计，空树高度为 0。</p>
+        <ul>
+          <li><code>0 ≤ 树的节点数 ≤ 5000</code></li>
+          <li><code>-10⁴ ≤ Node.val ≤ 10⁴</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>root = [1,2,null,3]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>false</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+  <p data-problem-part="example" class="problem-example">一条向左延伸的三节点链，根的左右子树高度分别为 2 和 0，返回 False。</p>
   <h4>核心思路</h4>
-  <p class="problem-callout">返回平衡标记和高度。左右子树都平衡，且高度差至多为 1，当前子树才平衡。</p>
-  <figure class="dfs-demo" data-dfs-demo="110">
+  <p data-problem-part="idea" class="problem-callout">返回平衡标记和高度。左右子树都平衡，且高度差至多为 1，当前子树才平衡。</p>
+  <h4>算法演示</h4>
+  <figure data-problem-part="demo" class="dfs-demo" data-dfs-demo="110">
     <figcaption>孩子都平衡，父节点还要比较两边高度</figcaption>
   </figure>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-  <pre><code class="language-python" data-code-language="python">def isBalanced(root):
+  <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python">def isBalanced(root):
 <span data-dfs-code="contract">    def visit(node):</span>
 <span data-dfs-code="empty">        if node is None:
             return True, 0</span>
@@ -2071,20 +2692,40 @@ boolean isBalanced(TreeNode root) {
 
 </section>
 
-<section id="dfs-return-98" class="problem-card" aria-labelledby="dfs-return-98-title" data-toc>
+<section id="dfs-return-98" class="problem-card" aria-labelledby="dfs-return-98-title" data-problem-key="98" data-toc>
   <header class="problem-card-header">
     <h2 id="dfs-return-98-title"><span lang="en">Validate BST</span> · 验证二叉搜索树</h2>
     <a href="https://leetcode.com/problems/validate-binary-search-tree/">LeetCode 98</a>
   </header>
-  <p class="problem-example">树 [5, 1, 7, null, null, 4, 8] 中，4 位于 5 的右子树，却小于 5，返回 False。</p>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定二叉树 root，判断它是否符合二叉搜索树的定义。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>若每个节点都满足严格顺序则返回 true，否则返回 false。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>左子树的全部值都必须小于当前值，右子树的全部值都必须大于当前值。不能只与直接孩子比较，也不接受相等值。</p>
+        <ul>
+          <li><code>1 ≤ 树的节点数 ≤ 10⁴</code></li>
+          <li><code>-2³¹ ≤ Node.val ≤ 2³¹ - 1</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>root = [5,1,7,null,null,4,8]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>false（4 在 5 的右子树）</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+  <p data-problem-part="example" class="problem-example">树 [5, 1, 7, null, null, 4, 8] 中，4 位于 5 的右子树，却小于 5，返回 False。</p>
   <h4>核心思路</h4>
-  <p class="problem-callout">把子树是否合法、最小值和最大值一起返回。检查左子树最大值和右子树最小值是否严格分居当前值两侧。</p>
-  <figure class="dfs-demo" data-dfs-demo="98">
+  <p data-problem-part="idea" class="problem-callout">把子树是否合法、最小值和最大值一起返回。检查左子树最大值和右子树最小值是否严格分居当前值两侧。</p>
+  <h4>算法演示</h4>
+  <figure data-problem-part="demo" class="dfs-demo" data-dfs-demo="98">
     <figcaption>右子树最小值会一路传到根</figcaption>
   </figure>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-  <pre><code class="language-python" data-code-language="python">def isValidBST(root):
+  <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python">def isValidBST(root):
 <span data-dfs-code="contract">    def visit(node):</span>
 <span data-dfs-code="empty">        if node is None:
             return True, float(&quot;inf&quot;), float(&quot;-inf&quot;)</span>
@@ -2118,10 +2759,34 @@ boolean isValidBST(TreeNode root) {
 </section>
 
 
-        <footer class="source">
-          <a href="../markdown/TS_dfs.md">查看 Markdown 原笔记</a>
-        </footer>
+        <section id="dfs-return-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 二叉树直径的子调用返回子树高度和<span class="exercise-fill"><strong>子树直径</strong></span>。穿过当前节点的路径长度等于<span class="exercise-fill"><strong>左、右子树高度之和</strong></span>。</summary>
+            <p>若空树高度为 0、叶子高度为 1，两侧高度相加恰好是穿过当前节点的边数。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 判断平衡时，除了两个子树各自平衡，还要求它们的高度差绝对值<span class="exercise-fill"><strong>不超过 1</strong></span>。</summary>
+            <p>根节点左右高度相近时，某个子树的内部仍可能早已失衡。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 验证二叉搜索树时，要检查左子树的<span class="exercise-fill"><strong>最大值</strong></span>小于当前值，右子树的<span class="exercise-fill"><strong>最小值</strong></span>大于当前值。</summary>
+            <p>只对比直接孩子会漏掉更深处越过边界的节点，重复值也不满足严格顺序。</p>
+          </details>
+        </section>
 
+        <section id="dfs-return-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="dfs-return-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="dfs-return-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/diameter-of-binary-tree/" data-challenge-url>543. <span lang="en">Diameter of Binary Tree</span> · 二叉树的直径</a></li>
+            <li><a href="https://leetcode.com/problems/balanced-binary-tree/" data-challenge-url>110. <span lang="en">Balanced Binary Tree</span> · 平衡二叉树</a></li>
+            <li><a href="https://leetcode.com/problems/validate-binary-search-tree/" data-challenge-url>98. <span lang="en">Validate BST</span> · 验证二叉搜索树</a></li>
+          </ul>
+        </section>
       </article>
       <nav class="badges" id="dfs-classic" data-lesson-topics aria-label="Classic 专题">
         <a href="ts.html#dfs-tree">Tree</a>
@@ -2133,20 +2798,41 @@ boolean isValidBST(TreeNode root) {
           <h1>Tree</h1>
           <p>路径总和把目标向下传。直径、平衡性与搜索树验证则在返回时把子树信息向上交。</p>
         </header>
-        <section id="dfs-problem-112" class="problem-card" aria-labelledby="dfs-problem-112-title" data-toc>
+        <section id="dfs-problem-112" class="problem-card" aria-labelledby="dfs-problem-112-title" data-problem-key="112" data-toc>
   <header class="problem-card-header">
     <h2 id="dfs-problem-112-title"><span lang="en">Path Sum</span> · 路径总和</h2>
     <a href="https://leetcode.com/problems/path-sum/">LeetCode 112</a>
   </header>
-  <p class="problem-example">目标是 8。沿 5 → 3 时已凑够 8，但还要走到叶子 1，整条路径的和是 9。沿右边的 5 → 2 → 1 才能在叶子凑够 8。</p>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定二叉树根节点 root 和目标和 targetSum，判断能否沿父子边从根走到某个叶子，并让所有途经节点值之和恰好等于目标。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>存在这样的根到叶路径时返回 true，否则返回 false。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>叶子没有任何孩子。途中已凑够也要走到叶子，节点值可为负。空树没有合法路径。</p>
+        <ul>
+          <li><code>0 ≤ 树的节点数 ≤ 5000</code></li>
+          <li><code>-1000 ≤ Node.val ≤ 1000</code></li>
+          <li><code>-1000 ≤ targetSum ≤ 1000</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>root = [5,3,2,1,null,1], targetSum = 8</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true（右侧路径 5 → 2 → 1）</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+  <p data-problem-part="example" class="problem-example">目标是 8。沿 5 → 3 时已凑够 8，但还要走到叶子 1，整条路径的和是 9。沿右边的 5 → 2 → 1 才能在叶子凑够 8。</p>
   <h4>核心思路</h4>
-  <p class="problem-callout"><code>hasPathSum(node, target)</code> 问从 <code>node</code> 到某个叶子能否凑出 <code>target</code>。扣掉当前节点后，把同一个问题交给左右子树，任一侧返回真即可。</p>
-  <figure class="dfs-demo" data-dfs-demo="112">
+  <p data-problem-part="idea" class="problem-callout"><code>hasPathSum(node, target)</code> 问从 <code>node</code> 到某个叶子能否凑出 <code>target</code>。扣掉当前节点后，把同一个问题交给左右子树，任一侧返回真即可。</p>
+  <h4>算法演示</h4>
+  <figure data-problem-part="demo" class="dfs-demo" data-dfs-demo="112">
     <figcaption>扣掉当前值，把剩余目标传给子树</figcaption>
   </figure>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-  <pre><code class="language-python" data-code-language="python"><span data-dfs-code="contract">def hasPathSum(root, targetSum):</span>
+  <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python"><span data-dfs-code="contract">def hasPathSum(root, targetSum):</span>
 <span data-dfs-code="empty">    if root is None:
         return False</span>
 <span data-dfs-code="leaf">    if root.left is None and root.right is None:
@@ -2170,20 +2856,40 @@ boolean isValidBST(TreeNode root) {
 
 </section>
 
-<section id="dfs-problem-543" class="problem-card" aria-labelledby="dfs-problem-543-title" data-toc>
+<section id="dfs-problem-543" class="problem-card" aria-labelledby="dfs-problem-543-title" data-problem-key="543" data-toc>
   <header class="problem-card-header">
     <h2 id="dfs-problem-543-title"><span lang="en">Diameter of Binary Tree</span> · 二叉树的直径</h2>
     <a href="https://leetcode.com/problems/diameter-of-binary-tree/">LeetCode 543</a>
   </header>
-  <p class="problem-example">树 [1, 2, 3, 4, 5] 中，路径 4 → 2 → 1 → 3 有 3 条边。</p>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定二叉树 root，寻找任意两个节点之间最长的简单路径。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回路径包含的边数。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>两端可以是任意节点，路径可以经过根，也可以完全位于某个子树。只有一个节点时直径为 0。</p>
+        <ul>
+          <li><code>1 ≤ 树的节点数 ≤ 10⁴</code></li>
+          <li><code>-100 ≤ Node.val ≤ 100</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>root = [1,2,3,4,5]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>3（例如 4 → 2 → 1 → 3）</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+  <p data-problem-part="example" class="problem-example">树 [1, 2, 3, 4, 5] 中，路径 4 → 2 → 1 → 3 有 3 条边。</p>
   <h4>核心思路</h4>
-  <p class="problem-callout">每次返回子树直径和高度。比较左子树直径、右子树直径与穿过当前节点的路径长度。</p>
-  <figure class="dfs-demo" data-dfs-demo="543">
+  <p data-problem-part="idea" class="problem-callout">每次返回子树直径和高度。比较左子树直径、右子树直径与穿过当前节点的路径长度。</p>
+  <h4>算法演示</h4>
+  <figure data-problem-part="demo" class="dfs-demo" data-dfs-demo="543">
     <figcaption>两侧各走一段，在当前节点接成一条路径</figcaption>
   </figure>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-  <pre><code class="language-python" data-code-language="python">def diameterOfBinaryTree(root):
+  <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python">def diameterOfBinaryTree(root):
 <span data-dfs-code="contract">    def visit(node):</span>
 <span data-dfs-code="empty">        if node is None:
             return 0, 0</span>
@@ -2217,20 +2923,40 @@ int diameterOfBinaryTree(TreeNode root) {
 
 </section>
 
-<section id="dfs-problem-110" class="problem-card" aria-labelledby="dfs-problem-110-title" data-toc>
+<section id="dfs-problem-110" class="problem-card" aria-labelledby="dfs-problem-110-title" data-problem-key="110" data-toc>
   <header class="problem-card-header">
     <h2 id="dfs-problem-110-title"><span lang="en">Balanced Binary Tree</span> · 平衡二叉树</h2>
     <a href="https://leetcode.com/problems/balanced-binary-tree/">LeetCode 110</a>
   </header>
-  <p class="problem-example">一条向左延伸的三节点链，根的左右子树高度分别为 2 和 0，返回 False。</p>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定二叉树 root，判断整棵树是否高度平衡。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>所有节点的左右子树高度差都不超过 1 时返回 true，否则返回 false。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>条件须在每个节点成立，空树也算平衡。高度可按节点数计，空树高度为 0。</p>
+        <ul>
+          <li><code>0 ≤ 树的节点数 ≤ 5000</code></li>
+          <li><code>-10⁴ ≤ Node.val ≤ 10⁴</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>root = [1,2,null,3]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>false</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+  <p data-problem-part="example" class="problem-example">一条向左延伸的三节点链，根的左右子树高度分别为 2 和 0，返回 False。</p>
   <h4>核心思路</h4>
-  <p class="problem-callout">返回平衡标记和高度。左右子树都平衡，且高度差至多为 1，当前子树才平衡。</p>
-  <figure class="dfs-demo" data-dfs-demo="110">
+  <p data-problem-part="idea" class="problem-callout">返回平衡标记和高度。左右子树都平衡，且高度差至多为 1，当前子树才平衡。</p>
+  <h4>算法演示</h4>
+  <figure data-problem-part="demo" class="dfs-demo" data-dfs-demo="110">
     <figcaption>孩子都平衡，父节点还要比较两边高度</figcaption>
   </figure>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-  <pre><code class="language-python" data-code-language="python">def isBalanced(root):
+  <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python">def isBalanced(root):
 <span data-dfs-code="contract">    def visit(node):</span>
 <span data-dfs-code="empty">        if node is None:
             return True, 0</span>
@@ -2263,20 +2989,40 @@ boolean isBalanced(TreeNode root) {
 
 </section>
 
-<section id="dfs-problem-98" class="problem-card" aria-labelledby="dfs-problem-98-title" data-toc>
+<section id="dfs-problem-98" class="problem-card" aria-labelledby="dfs-problem-98-title" data-problem-key="98" data-toc>
   <header class="problem-card-header">
     <h2 id="dfs-problem-98-title"><span lang="en">Validate BST</span> · 验证二叉搜索树</h2>
     <a href="https://leetcode.com/problems/validate-binary-search-tree/">LeetCode 98</a>
   </header>
-  <p class="problem-example">树 [5, 1, 7, null, null, 4, 8] 中，4 位于 5 的右子树，却小于 5，返回 False。</p>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定二叉树 root，判断它是否符合二叉搜索树的定义。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>若每个节点都满足严格顺序则返回 true，否则返回 false。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>左子树的全部值都必须小于当前值，右子树的全部值都必须大于当前值。不能只与直接孩子比较，也不接受相等值。</p>
+        <ul>
+          <li><code>1 ≤ 树的节点数 ≤ 10⁴</code></li>
+          <li><code>-2³¹ ≤ Node.val ≤ 2³¹ - 1</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>root = [5,1,7,null,null,4,8]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>false（4 在 5 的右子树）</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+  <p data-problem-part="example" class="problem-example">树 [5, 1, 7, null, null, 4, 8] 中，4 位于 5 的右子树，却小于 5，返回 False。</p>
   <h4>核心思路</h4>
-  <p class="problem-callout">把子树是否合法、最小值和最大值一起返回。检查左子树最大值和右子树最小值是否严格分居当前值两侧。</p>
-  <figure class="dfs-demo" data-dfs-demo="98">
+  <p data-problem-part="idea" class="problem-callout">把子树是否合法、最小值和最大值一起返回。检查左子树最大值和右子树最小值是否严格分居当前值两侧。</p>
+  <h4>算法演示</h4>
+  <figure data-problem-part="demo" class="dfs-demo" data-dfs-demo="98">
     <figcaption>右子树最小值会一路传到根</figcaption>
   </figure>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-  <pre><code class="language-python" data-code-language="python">def isValidBST(root):
+  <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python">def isValidBST(root):
 <span data-dfs-code="contract">    def visit(node):</span>
 <span data-dfs-code="empty">        if node is None:
             return True, float(&quot;inf&quot;), float(&quot;-inf&quot;)</span>
@@ -2309,8 +3055,36 @@ boolean isValidBST(TreeNode root) {
 
 </section>
 
-<footer class="source"><a href="../markdown/TS_dfs.md">查看 Markdown 原笔记</a></footer>
 
+        <section id="dfs-tree-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 路径总和遇到剩余目标恰好等于当前值时，仍需检查当前节点是否为<span class="exercise-fill"><strong>叶子</strong></span>，才能据此返回成功。</summary>
+            <p>例如路径走到中间正好凑够目标，还要把终点下方节点计入总和。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 子树直径取三者的最大值，分别是左子树直径、右子树直径和<span class="exercise-fill"><strong>穿过当前节点的路径长度</strong></span>。</summary>
+            <p>全树最长路径可能完全位于某一侧，合并时必须保留该子树自己的答案。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 平衡二叉树的父节点合并时需要孩子的<span class="exercise-fill"><strong>高度和是否平衡</strong></span>。验证搜索树时，父节点需要孩子的<span class="exercise-fill"><strong>值域极值和是否合法</strong></span>。</summary>
+            <p>递归返回既要传回子树的检查结果，也要传回父节点执行本层检查所需的数据。</p>
+          </details>
+        </section>
+
+        <section id="dfs-tree-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="dfs-tree-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="dfs-tree-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/path-sum/" data-challenge-url>112. <span lang="en">Path Sum</span> · 路径总和</a></li>
+            <li><a href="https://leetcode.com/problems/diameter-of-binary-tree/" data-challenge-url>543. <span lang="en">Diameter of Binary Tree</span> · 二叉树的直径</a></li>
+            <li><a href="https://leetcode.com/problems/balanced-binary-tree/" data-challenge-url>110. <span lang="en">Balanced Binary Tree</span> · 平衡二叉树</a></li>
+            <li><a href="https://leetcode.com/problems/validate-binary-search-tree/" data-challenge-url>98. <span lang="en">Validate BST</span> · 验证二叉搜索树</a></li>
+          </ul>
+        </section>
       </article>
       <article id="dfs-board" data-lesson data-lesson-group="dfs-classic">
         <header class="chapter">
@@ -2318,20 +3092,41 @@ boolean isValidBST(TreeNode root) {
           <h1>Board (Matrix)</h1>
           <p>把格子看成节点，四邻接关系看成边。先想清楚从哪里开始搜索，再决定哪些格子要保留。</p>
         </header>
-        <section id="dfs-problem-130" class="problem-card" aria-labelledby="dfs-problem-130-title" data-toc>
+        <section id="dfs-problem-130" class="problem-card" aria-labelledby="dfs-problem-130-title" data-problem-key="130" data-toc>
   <header class="problem-card-header">
     <h2 id="dfs-problem-130-title"><span lang="en">Surrounded Regions</span> · 被围绕的区域</h2>
     <a href="https://leetcode.com/problems/surrounded-regions/">LeetCode 130</a>
   </header>
-  <p class="problem-example">隔着一整行 X，上方两个 O 无法连到边界。底边格的 O 可以沿相邻格连到另外两个 O，因此这三个 O 都保留。</p>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定只含 &#34;X&#34; 和 &#34;O&#34; 的二维 board，把所有被包围的 O 改成 X。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>原地修改 board。与任何边界 O 相连的整片 O 都保留。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>连通关系只看上下左右，不能走对角线。边界 O 本身不会被包围。</p>
+        <ul>
+          <li><code>m == board.length</code></li>
+          <li><code>n == board[i].length</code></li>
+          <li><code>1 ≤ m, n ≤ 200</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>board = [&#34;XXXX&#34;,&#34;XOOX&#34;,&#34;XXXX&#34;,&#34;XOXX&#34;]（每串表示一行）</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>[&#34;XXXX&#34;,&#34;XXXX&#34;,&#34;XXXX&#34;,&#34;XOXX&#34;]</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+  <p data-problem-part="example" class="problem-example">隔着一整行 X，上方两个 O 无法连到边界。底边格的 O 可以沿相邻格连到另外两个 O，因此这三个 O 都保留。</p>
   <h4>核心思路</h4>
-  <p class="problem-callout">从四条边上的 O 开始深搜，把所有与边界连通的 O 标成 #。最后恢复标记，把其余 O 翻成 X。</p>
-  <figure class="dfs-demo" data-dfs-demo="130">
+  <p data-problem-part="idea" class="problem-callout">从四条边上的 O 开始深搜，把所有与边界连通的 O 标成 #。最后恢复标记，把其余 O 翻成 X。</p>
+  <h4>算法演示</h4>
+  <figure data-problem-part="demo" class="dfs-demo" data-dfs-demo="130">
     <figcaption>从边界沿着 O 走，走到的格子都能保留</figcaption>
   </figure>
 <details class="problem-card-details">
   <summary>完整代码</summary>
-  <pre><code class="language-python" data-code-language="python">def solve(board):
+  <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python">def solve(board):
     if not board or not board[0]:
         return
     rows, cols = len(board), len(board[0])
@@ -2397,8 +3192,29 @@ void solve(char[][] board) {
 </aside>
 
 </section>
-<footer class="source"><a href="../markdown/TS_dfs.md">查看 Markdown 原笔记</a></footer>
 
+        <section id="dfs-board-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 被围绕区域应从<span class="exercise-fill"><strong>边界上的 O</strong></span>出发沿四邻接做 DFS。搜到的 O 都可以<span class="exercise-fill"><strong>保留</strong></span>。</summary>
+            <p>能走到边界的 O 没有被 X 围住，对角相邻无法形成通路。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 若把安全 O 标成 #，最后应把未标记的 O 改为<span class="exercise-fill"><strong>X</strong></span>，再把 # 恢复为<span class="exercise-fill"><strong>O</strong></span>。</summary>
+            <p>先临时标记让两类 O 可区分，最后再恢复输入棋盘使用的字符。</p>
+          </details>
+        </section>
+
+        <section id="dfs-board-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="dfs-board-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="dfs-board-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/surrounded-regions/" data-challenge-url>130. <span lang="en">Surrounded Regions</span> · 被围绕的区域</a></li>
+          </ul>
+        </section>
       </article>
       <article id="backtracking" data-lesson>
         <header class="chapter">
@@ -2407,13 +3223,13 @@ void solve(char[][] board) {
           <p>解法需要反复做选择、沿一条分支试到底，再恢复现场去试其他分支时，可以用回溯。它常用于枚举所有合法方案，也能判断有没有一条合法路径。</p>
         </header>
         <section id="backtracking-overview" class="lesson-section" data-toc>
-          <h2>什么时候需要回溯</h2>
+          <h2><span class="heading-number">1</span> 什么时候需要回溯</h2>
           <p>例如枚举 <code>[1, 2, 3]</code> 的排列。选了 1 和 2 之后，当前分支只能再选 3。记录 <code>[1, 2, 3]</code> 后逐步撤销选择，就能回到只选了 1 的状态，继续尝试先选 3 的分支。</p>
           <p>写题前先定三件事：当前路径存什么，这一步有哪些可选项，什么时候记录答案或停止。当前分支临时占用的元素或格子，要在返回时释放，其他分支才能继续使用。</p>
         </section>
 
         <section id="backtracking-patterns" class="lesson-section" data-toc>
-          <h2>回溯的典型用法</h2>
+          <h2><span class="heading-number">2</span> 回溯的典型用法</h2>
           <ul>
             <li><strong>枚举全部方案。</strong> 全排列每层挑一个未用元素，子集对当前元素分别尝试选和不选，切分题则枚举下一段的终点。找到一个合法方案就保存，然后继续搜索。</li>
             <li><strong>判断是否存在合法路径。</strong> 单词搜索在当前路径内占用格子，返回时释放。找到一条拼出单词的路径就可以结束。</li>
@@ -2422,8 +3238,8 @@ void solve(char[][] board) {
           <p><a href="dfs-backtracking.html#backtracking-tutorial">查看回溯方法演示</a>，跟着一条路径看选择、递归和撤销各发生在哪一步。</p>
         </section>
 
-        <section id="backtracking-template" class="lesson-section" data-toc>
-          <h2>代码基础写法</h2>
+        <section id="backtracking-template" data-code-pair class="lesson-section" data-toc>
+          <h2><span class="heading-number">3</span> 代码基础写法</h2>
           <p>用元素互异的全排列作为例子。初始化时准备路径、占用标记和答案列表。每一层依次做资格检查、选择、递归和撤销。路径凑满时复制一份再保存，后续撤销就不会改动已保存的答案。</p>
           <div data-code-language="python">
             <pre><code class="language-python">def permutations(nums):
@@ -2480,7 +3296,7 @@ static void visit(int[] nums, boolean[] used, List&lt;Integer&gt; path,
         </section>
 
         <section id="backtracking-classic-entry" class="lesson-section" data-toc>
-          <h2>Classic · 经典题</h2>
+          <h2><span class="heading-number">4</span> Classic · 经典题</h2>
           <nav class="standard-map" aria-label="回溯经典题">
             <a href="dfs-backtracking.html#bt-array"><strong>数组与字符串</strong><span>全排列、子集、回文切分和单词接龙。</span></a>
             <a href="dfs-backtracking.html#bt-grid"><strong>网格</strong><span>在当前路径上占用格子，返回时恢复。</span></a>
@@ -2488,9 +3304,21 @@ static void visit(int[] nums, boolean[] used, List&lt;Integer&gt; path,
           </nav>
         </section>
 
-        <footer class="source">
-          <a href="../markdown/TS_dfs_backtracking.md">查看 Markdown 原笔记</a>
-        </footer>
+        <section id="backtracking-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 枚举型题目若将同一个可变 path 存进结果，递归返回后路径会变化。因此应收集 path 的<span class="exercise-fill"><strong>副本</strong></span>。</summary>
+            <p>一份快照记录当时的方案，后续 pop 不会移除已经收集的内容。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 进入递归前做出选择，递归返回后要<span class="exercise-fill"><strong>撤销这次选择</strong></span>。</summary>
+            <p>同层的下一个候选应从同一份起始状态出发，例如把路径末项弹掉并释放占用。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 发现当前分支已经违反约束时，可立即<span class="exercise-fill"><strong>剪枝返回</strong></span>。</summary>
+            <p>只有确定任何后续选择都无法补救时，才能提前停止这条分支。</p>
+          </details>
+        </section>
 
       </article>
     </main>

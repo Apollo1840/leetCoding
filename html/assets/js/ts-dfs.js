@@ -426,7 +426,7 @@
       <details class="dfs-demo-code">
         <summary>对应代码</summary>
         <p class="dfs-demo-code-context" data-dfs-code-context></p>
-        <pre><code class="language-python" data-code-language="python" data-dfs-code-current></code><code class="language-java" data-code-language="java" data-dfs-code-current></code></pre>
+        <pre data-code-pair><code class="language-python" data-code-language="python" data-dfs-code-current></code><code class="language-java" data-code-language="java" data-dfs-code-current></code></pre>
       </details>`);
     const stage = figure.querySelector(".dfs-demo-stage");
     const draw = demo.board ? drawBoard(stage, demo.board) : drawGraph(stage, demo);

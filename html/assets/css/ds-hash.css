@@ -1,5 +1,4 @@
 .hash-sources { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; }
-.hash-roadmap a code { justify-self: start; color: #584681; }
 .ds-topic-illustration {
   width: min(100%, 30rem);
   margin: 1rem auto 1.25rem;

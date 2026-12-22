@@ -93,8 +93,11 @@ details[open] summary { margin-bottom:.6rem }
 <template id="problem-card">
   <section class="problem-card">
     <header class="card-head"><h3><span lang="en" data-field="en"></span> · <span data-field="zh"></span></h3><a data-field="source"></a></header>
-    <div><h4>题意</h4><p data-field="task"></p></div>
-    <div class="example"><h4>示例</h4><p><code data-field="example"></code></p><p data-field="explanation"></p></div>
+    <details class="problem-statement">
+      <summary>完整题目</summary>
+      <div><h4>题意</h4><p data-field="task"></p><p data-field="rules"></p></div>
+      <div class="example"><h4>示例</h4><p><code data-field="example"></code></p><p data-field="explanation"></p></div>
+    </details>
     <div class="idea"><h4>核心思路</h4><p data-field="idea"></p></div>
     <div><h4>为什么成立</h4><p data-field="reason"></p></div>
     <figure><figcaption><strong>走一遍</strong></figcaption><ol data-field="steps"></ol></figure>
@@ -109,6 +112,7 @@ const problems = {
     en: "Two Sum II", zh: "两数和Ⅱ", number: 167,
     slug: "two-sum-ii-input-array-is-sorted",
     task: "在非递减数组中找两个不同位置，使元素之和等于目标值。题目保证恰有一组解，返回从 1 开始的两个下标。",
+    rules: "两个下标按升序返回，不得使用同一位置两次。数组有 2 到 30,000 项，元素值与目标值都在 −1,000 到 1,000 之间，额外空间须为常量。",
     example: "numbers = [2, 7, 11, 15], target = 9 → [1, 2]",
     explanation: "第 1 个数 2 与第 2 个数 7 的和是 9。",
     idea: "从两端开始。和太大就左移右指针，和太小就右移左指针。",
@@ -132,6 +136,7 @@ const problems = {
   coins: {
     en: "Coin Change", zh: "零钱兑换", number: 322, slug: "coin-change",
     task: "每种正整数面额都能重复使用。凑出目标金额最少需要多少枚硬币？无法凑出时返回 −1。",
+    rules: "输入有 1 到 12 种面额，目标金额在 0 到 10,000 之间。目标是 0 时返回 0。",
     example: "coins = [1, 3, 4], amount = 6 → 2",
     explanation: "拿两枚 3 就能凑出 6。先拿最大面额 4，反而还要再拿两枚 1。",
     idea: "令 dp[i] 表示凑出金额 i 的最少枚数。枚举最后一枚硬币 c，用 dp[i − c] + 1 更新最小值。",

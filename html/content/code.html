@@ -1,0 +1,11 @@
+{% macro variant(language, body) -%}
+<code class="language-{{ language }}" data-code-language="{{ language }}">{{ body }}</code>
+{%- endmacro %}
+
+{% macro code_variant(language, literal=false) -%}
+{{ variant(language, (caller() | forceescape) if literal else caller()) }}
+{%- endmacro %}
+
+{% macro language_code(python, java) -%}
+<pre data-code-pair>{{ variant("python", python | trim | forceescape) }}{{ variant("java", java | trim | forceescape) }}</pre>
+{%- endmacro %}

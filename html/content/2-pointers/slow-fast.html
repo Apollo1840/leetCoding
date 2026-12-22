@@ -1,25 +1,27 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, solution, review %}
 {% set summary %}<p>快指针负责逐格读输入。慢指针可以是下一个写入位置，也可以是连续窗口的左边界。</p>{% endset %}
 <section class="lesson-section" id="pointer-26" data-toc>
           {% call problem('26', 'pointer-26-card', title_id='pointer-26-title', level=2) %}
             <p class="problem-prompt">哪些值值得写进数组前缀？</p>
-            <p class="problem-example"><code>nums = [1, 1, 2, 2, 3]</code>。返回长度 <code>3</code>，前 3 格变成 <code>[1, 2, 3]</code>。</p>
+            <p data-problem-part="example" class="problem-example"><code>nums = [1, 1, 2, 2, 3]</code>。返回长度 <code>3</code>，前 3 格变成 <code>[1, 2, 3]</code>。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><code>fast</code> 指向当前读到的元素，<code>slow</code> 指向下一次写入的位置。<code>nums[:slow]</code> 始终是已去重的有效前缀。</p>
+            <p data-problem-part="idea" class="problem-callout"><code>fast</code> 指向当前读到的元素，<code>slow</code> 指向下一次写入的位置。<code>nums[:slow]</code> 始终是已去重的有效前缀。</p>
             <h4>为什么可以移动</h4>
             <p>有序数组的重复项相邻。当前值等于有效前缀的最后一项时，只推进 fast。否则写到 slow，再推进两个指针。</p>
-            <figure class="problem-visual" data-pointer-demo="pointer-26">
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="problem-visual" data-pointer-demo="pointer-26">
               <figcaption>指针移动演示</figcaption>
               <p class="problem-visual-note" data-pointer-fallback>读到第二个 1 时跳过。读到 2 时覆盖下标 1，随后把慢指针移到下标 2。</p>
             </figure>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def remove_duplicates(nums):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def remove_duplicates(nums):
     slow = 0
     for fast, value in enumerate(nums):
         if slow == 0 or value != nums[slow - 1]:
             nums[slow] = nums[fast]
             slow += 1
-    return slow</code><code class="language-java" data-code-language="java">int removeDuplicates(int[] nums) {
+    return slow{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int removeDuplicates(int[] nums) {
     int slow = 0;
     for (int value : nums) {
         if (slow == 0 || value != nums[slow - 1]) {
@@ -27,7 +29,7 @@
         }
     }
     return slow;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             {% call review() %}<p>返回的是有效前缀的长度。尾部的值无关紧要。一次扫描，时间 O(n)，额外空间 O(1)。</p>{% endcall %}
           {% endcall %}
@@ -35,19 +37,20 @@
         <section class="lesson-section" id="pointer-3" data-toc>
           {% call problem('3', 'pointer-3-card', title_id='pointer-3-title', level=2) %}
             <p class="problem-prompt">右边来了一个重复字符，左边要退掉哪些字符？</p>
-            <p class="problem-example"><code>s = "abcb"</code>。最长的无重复子串长度为 <code>3</code>。</p>
+            <p data-problem-part="example" class="problem-example"><code>s = "abcb"</code>。最长的无重复子串长度为 <code>3</code>。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><code>l</code> 和 <code>r</code> 是连续窗口的左右边界。处理完当前字符后，<code>subs</code> 保存窗口里的所有字符，每个字符各出现一次。</p>
+            <p data-problem-part="idea" class="problem-callout"><code>l</code> 和 <code>r</code> 是连续窗口的左右边界。处理完当前字符后，<code>subs</code> 保存窗口里的所有字符，每个字符各出现一次。</p>
             <h4>为什么可以移动</h4>
             <p>右指针每步读一个字符。只要这个字符还在窗口里，就从左侧移除字符，直到旧的重复字符也被移走。再加入新字符，并更新最长长度。</p>
-            <figure class="problem-visual" data-pointer-demo="pointer-3">
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="problem-visual" data-pointer-demo="pointer-3">
               <figcaption>左针连续右移与 <code>subs</code> 的变化</figcaption>
               <p class="problem-visual-note" data-pointer-fallback>读到第二个 b 时，右针停住。左针先移出 a，再移出旧的 b，最后收进新的 b。<code>subs</code> 依次为 <code>{"a", "b", "c"}</code>、<code>{"b", "c"}</code>、<code>{"c"}</code>、<code>{"c", "b"}</code>。</p>
               <p data-pointer-subs hidden><code></code></p>
             </figure>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">class Solution:
-    def lengthOfLongestSubstring2(self, s: str) -&gt; int:
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}class Solution:
+    def lengthOfLongestSubstring2(self, s: str) -> int:
         l = 0
         subs = set()
         maxlen = 0
@@ -57,10 +60,10 @@
                 l += 1
             subs.add(s[r])
             maxlen = max(maxlen, r - l + 1)
-        return maxlen</code><code class="language-java" data-code-language="java">int lengthOfLongestSubstring(String s) {
-    Set&lt;Character&gt; window = new HashSet&lt;&gt;();
+        return maxlen{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int lengthOfLongestSubstring(String s) {
+    Set<Character> window = new HashSet<>();
     int left = 0, best = 0;
-    for (int right = 0; right &lt; s.length(); right++) {
+    for (int right = 0; right < s.length(); right++) {
         char c = s.charAt(right);
         while (window.contains(c)) {
             window.remove(s.charAt(left++));
@@ -69,34 +72,50 @@
         best = Math.max(best, right - left + 1);
     }
     return best;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             <details class="problem-card-details">
               <summary>用上次出现的位置直接跳过重复字符</summary>
               <p>记住每个字符上次出现的下标。重复字符仍在窗口内时，左边界直接跳到那个下标之后。取 <code>max</code> 保证左边界不会退回去。</p>
-              <pre><code class="language-python" data-code-language="python">def longest_substring_jumping(s):
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def longest_substring_jumping(s):
     left = best = 0
     last = {}
     for right, char in enumerate(s):
         left = max(left, last.get(char, -1) + 1)
         last[char] = right
         best = max(best, right - left + 1)
-    return best</code><code class="language-java" data-code-language="java">int lengthOfLongestSubstring(String s) {
-    Map&lt;Character, Integer&gt; last = new HashMap&lt;&gt;();
+    return best{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int lengthOfLongestSubstring(String s) {
+    Map<Character, Integer> last = new HashMap<>();
     int left = 0, best = 0;
-    for (int right = 0; right &lt; s.length(); right++) {
+    for (int right = 0; right < s.length(); right++) {
         char c = s.charAt(right);
         left = Math.max(left, last.getOrDefault(c, -1) + 1);
         last.put(c, right);
         best = Math.max(best, right - left + 1);
     }
     return best;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             </details>
             {% call review() %}
               <p>每个字符最多进窗和出窗各一次，时间 O(n)，额外空间取决于窗口内不同字符的数量。</p>
               <p>也可以用 Locator 记录每个字符最近一次出现的下标。如果旧位置还在窗口内，左针就直接跳到旧位置的下一格。如果旧位置已在窗口外，左针留在原位。例如读到 <code>abcb</code> 的第二个 <code>b</code> 时，左针可以从下标 0 直接跳到下标 2。<a href="ds.html#hash-longest-substring">查看 DS 里的 Locator 解法</a></p>
             {% endcall %}
           {% endcall %}
+        </section>
+
+        <section id="slow-fast-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 有序数组去重时，若 slow &gt; 0，当前值要与<span class="exercise-fill"><strong><code>nums[slow - 1]</code></strong></span>比较。不同才写到<span class="exercise-fill"><strong><code>nums[slow]</code></strong></span>并令 slow 加 1。</summary>
+            <p>slow 是有效前缀长度，也是下一个写入位置。扫完返回 slow。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 最长无重复子串中，右指针读到窗口内已有字符，应先从左侧<span class="exercise-fill"><strong>逐个移出字符</strong></span>，直到该字符可以加入。</summary>
+            <p>每移出一格就从集合中删除对应字符。左端可能需要移动多次才能越过冲突位置。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 若清除重复后窗口为闭区间 [l, r]，本轮合法长度是<span class="exercise-fill"><strong><code>r - l + 1</code></strong></span>，用它更新最大值。</summary>
+            <p>两端的字符都计入长度。每格最多被右端加入、被左端移出各一次。</p>
+          </details>
         </section>
         <footer class="source"><a href="../markdown/2pointers_slowFast.md">快慢指针原笔记</a> · <a href="#two-arrays">下一篇 双序列</a></footer>

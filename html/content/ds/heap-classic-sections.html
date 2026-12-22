@@ -1,3 +1,4 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, solution, review %}
 {% set summary %}<p>堆顶可以是最早释放的资源、最早到达的路径候选，也可以是当前最高的建筑。先明确根表示什么，再确定何时写入、何时丢弃。</p>{% endset %}
 <section id="heap-sections" class="lesson-section" data-toc>
@@ -8,37 +9,38 @@
             <p class="problem-example">[0, 3) 和 [3, 6) 首尾相接，只需 1 间会议室。</p>
             <h4>核心思路</h4>
             <p class="problem-callout"><strong>按开始时间扫描。最早能空出的房间在堆顶，结束时间不晚于当前开始时间时可以复用。</strong></p>
+          <h4>算法演示</h4>
           <figure class="pq-demo" data-pq-demo="rooms">
             <figcaption>同一条时间线 · 对照已分配房间和正在开的会议</figcaption>
             <noscript><p>一条轨道代表一间房。会议结束时刻等于下一场开始时刻时，房间可以复用。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">if release and release[0] &lt;= start:
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}if release and release[0] <= start:
     heapreplace(release, end)
 else:
-    heappush(release, end)</code><code class="language-java" data-code-language="java">if (!release.isEmpty() &amp;&amp; release.peek() &lt;= start) release.remove();
-release.add(end);</code></pre>
+    heappush(release, end){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}if (!release.isEmpty() && release.peek() <= start) release.remove();
+release.add(end);{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from heapq import heappush, heapreplace
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}from heapq import heappush, heapreplace
 
 def min_meeting_rooms(intervals):
     release = []
     for start, end in sorted(intervals):
-        if release and release[0] &lt;= start:
+        if release and release[0] <= start:
             heapreplace(release, end)
         else:
             heappush(release, end)
-    return len(release)</code><code class="language-java" data-code-language="java">int minMeetingRooms(int[][] intervals) {
+    return len(release){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int minMeetingRooms(int[][] intervals) {
     int[][] sorted = intervals.clone();
-    Arrays.sort(sorted, Comparator.comparingInt(interval -&gt; interval[0]));
-    PriorityQueue&lt;Integer&gt; release = new PriorityQueue&lt;&gt;();
+    Arrays.sort(sorted, Comparator.comparingInt(interval -> interval[0]));
+    PriorityQueue<Integer> release = new PriorityQueue<>();
     for (int[] interval : sorted) {
         int start = interval[0], end = interval[1];
-        if (!release.isEmpty() &amp;&amp; release.peek() &lt;= start) release.remove();
+        if (!release.isEmpty() && release.peek() <= start) release.remove();
         release.add(end);
     }
     return release.size();
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review() %}
@@ -48,52 +50,53 @@ def min_meeting_rooms(intervals):
           {% endcall %}
           {% call problem('1094', 'heap-problem-1094') %}
             <p>每组 passengers 人从 start 上车、在 end 下车，判断是否超过容量。</p>
-            <p class="problem-example">两名乘客从 1 坐到 5，另三名从 3 坐到 7，容量 4 无法满足。</p>
+            <p data-problem-part="example" class="problem-example">两名乘客从 1 坐到 5，另三名从 3 坐到 7，容量 4 无法满足。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>堆存 (下车点, 人数)。来到上车点，先释放所有已结束的行程，再把这一组加进去。</strong></p>
-          <figure class="pq-demo" data-pq-demo="carpool">
+            <p data-problem-part="idea" class="problem-callout"><strong>堆存 (下车点, 人数)。来到上车点，先释放所有已结束的行程，再把这一组加进去。</strong></p>
+          <h4>算法演示</h4>
+          <figure data-problem-part="demo" class="pq-demo" data-pq-demo="carpool">
             <figcaption>车辆容量 · 一整组人先下车，车座再接下一组</figcaption>
             <noscript><p>同站下车的人先离开。车内人数是当前活动区间的权重之和。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">while dropoffs and dropoffs[0][0] &lt;= start:
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}while dropoffs and dropoffs[0][0] <= start:
     _, leaving = heappop(dropoffs)
     onboard -= leaving
 heappush(dropoffs, (end, passengers))
-onboard += passengers</code><code class="language-java" data-code-language="java">while (!dropoffs.isEmpty() &amp;&amp; dropoffs.peek()[0] &lt;= start) {
+onboard += passengers{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}while (!dropoffs.isEmpty() && dropoffs.peek()[0] <= start) {
     onboard -= dropoffs.remove()[1];
 }
 dropoffs.add(new int[] {end, passengers});
-onboard += passengers;</code></pre>
+onboard += passengers;{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from heapq import heappop, heappush
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from heapq import heappop, heappush
 
 def car_pooling(trips, capacity):
     dropoffs, onboard = [], 0
     for passengers, start, end in sorted(trips, key=lambda trip: trip[1]):
-        while dropoffs and dropoffs[0][0] &lt;= start:
+        while dropoffs and dropoffs[0][0] <= start:
             _, leaving = heappop(dropoffs)
             onboard -= leaving
         heappush(dropoffs, (end, passengers))
         onboard += passengers
-        if onboard &gt; capacity:
+        if onboard > capacity:
             return False
-    return True</code><code class="language-java" data-code-language="java">boolean carPooling(int[][] trips, int capacity) {
+    return True{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}boolean carPooling(int[][] trips, int capacity) {
     int[][] sorted = trips.clone();
-    Arrays.sort(sorted, Comparator.comparingInt(trip -&gt; trip[1]));
-    PriorityQueue&lt;int[]&gt; dropoffs = new PriorityQueue&lt;&gt;(Comparator.comparingInt(stop -&gt; stop[0]));
+    Arrays.sort(sorted, Comparator.comparingInt(trip -> trip[1]));
+    PriorityQueue<int[]> dropoffs = new PriorityQueue<>(Comparator.comparingInt(stop -> stop[0]));
     int onboard = 0;
     for (int[] trip : sorted) {
         int passengers = trip[0], start = trip[1], end = trip[2];
-        while (!dropoffs.isEmpty() &amp;&amp; dropoffs.peek()[0] &lt;= start) {
+        while (!dropoffs.isEmpty() && dropoffs.peek()[0] <= start) {
             onboard -= dropoffs.remove()[1];
         }
         dropoffs.add(new int[] {end, passengers});
         onboard += passengers;
-        if (onboard &gt; capacity) return false;
+        if (onboard > capacity) return false;
     }
     return true;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review() %}
@@ -102,6 +105,18 @@ def car_pooling(trips, capacity):
           {% endcall %}
         </section>
 
-        <footer class="source hash-sources">
-          <a href="../markdown/DS_priority_queue.md">查看 Markdown 原笔记</a>
-        </footer>
+        <section id="heap-classic-sections-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 给新会议分配房间时，若最早结束时间<span class="exercise-fill"><strong>小于或等于</strong></span>新会议开始时间，就能复用那间房。</summary>
+            <p>区间结束的时刻即释放资源。同一时刻先处理结束，再处理开始。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 用堆为每间已分配的房保留一个可用时刻时，复用房间等于<span class="exercise-fill"><strong>弹出最早时刻并压入新结束时刻</strong></span>。</summary>
+            <p>这次占用更新了一间房的可用时刻，堆大小仍等于已分配房间数。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 接送乘客时，站点 x 有人下车也有人上车，应先<span class="exercise-fill"><strong>扣除下车人数</strong></span>，再添加上车人数并检查容量。</summary>
+            <p>车上人数只统计当前仍在车里的乘客，同站下车的人已腾出座位。</p>
+          </details>
+        </section>

@@ -1,0 +1,630 @@
+{% set python_345 %}
+def reverse_vowels(s):
+    vowels = set('aeiouAEIOU')
+    chars = list(s)
+    left, right = 0, len(chars) - 1
+    while left < right:
+        while left < right and chars[left] not in vowels:
+            left += 1
+        while left < right and chars[right] not in vowels:
+            right -= 1
+        chars[left], chars[right] = chars[right], chars[left]
+        left += 1
+        right -= 1
+    return ''.join(chars)
+{% endset %}
+
+{% set java_345 %}
+String reverseVowels(String s) {
+    String vowels = "aeiouAEIOU";
+    char[] chars = s.toCharArray();
+    int left = 0, right = chars.length - 1;
+    while (left < right) {
+        while (left < right && vowels.indexOf(chars[left]) < 0) left++;
+        while (left < right && vowels.indexOf(chars[right]) < 0) right--;
+        char value = chars[left];
+        chars[left++] = chars[right];
+        chars[right--] = value;
+    }
+    return new String(chars);
+}
+{% endset %}
+
+{% set python_917 %}
+from string import ascii_letters
+
+def reverse_only_letters(s):
+    letters = set(ascii_letters)
+    chars = list(s)
+    left, right = 0, len(chars) - 1
+    while left < right:
+        while left < right and chars[left] not in letters:
+            left += 1
+        while left < right and chars[right] not in letters:
+            right -= 1
+        chars[left], chars[right] = chars[right], chars[left]
+        left += 1
+        right -= 1
+    return ''.join(chars)
+{% endset %}
+
+{% set java_917 %}
+String reverseOnlyLetters(String s) {
+    char[] chars = s.toCharArray();
+    int left = 0, right = chars.length - 1;
+    while (left < right) {
+        while (left < right && !isAsciiLetter(chars[left])) left++;
+        while (left < right && !isAsciiLetter(chars[right])) right--;
+        char value = chars[left];
+        chars[left++] = chars[right];
+        chars[right--] = value;
+    }
+    return new String(chars);
+}
+
+private boolean isAsciiLetter(char c) {
+    return ('a' <= c && c <= 'z') || ('A' <= c && c <= 'Z');
+}
+{% endset %}
+
+{% set python_443 %}
+def compress(chars):
+    read = write = 0
+    while read < len(chars):
+        start = read
+        char = chars[read]
+        while read < len(chars) and chars[read] == char:
+            read += 1
+        chars[write] = char
+        write += 1
+        count = read - start
+        if count > 1:
+            place = 1
+            while count // place >= 10:
+                place *= 10
+            while place:
+                chars[write] = chr(ord('0') + count // place % 10)
+                write += 1
+                place //= 10
+    return write
+{% endset %}
+
+{% set java_443 %}
+int compress(char[] chars) {
+    int read = 0, write = 0;
+    while (read < chars.length) {
+        int start = read;
+        char value = chars[read];
+        while (read < chars.length && chars[read] == value) read++;
+        chars[write++] = value;
+        int count = read - start;
+        if (count > 1) {
+            int place = 1;
+            while (count / place >= 10) place *= 10;
+            while (place > 0) {
+                chars[write++] = (char) ('0' + count / place % 10);
+                place /= 10;
+            }
+        }
+    }
+    return write;
+}
+{% endset %}
+
+{% set python_88 %}
+def merge_sorted_arrays(nums1, m, nums2, n):
+    i, j, write = m - 1, n - 1, m + n - 1
+    while j >= 0:
+        if i >= 0 and nums1[i] > nums2[j]:
+            nums1[write] = nums1[i]
+            i -= 1
+        else:
+            nums1[write] = nums2[j]
+            j -= 1
+        write -= 1
+{% endset %}
+
+{% set java_88 %}
+void merge(int[] nums1, int m, int[] nums2, int n) {
+    int i = m - 1, j = n - 1, write = m + n - 1;
+    while (j >= 0) {
+        if (i >= 0 && nums1[i] > nums2[j]) {
+            nums1[write--] = nums1[i--];
+        } else {
+            nums1[write--] = nums2[j--];
+        }
+    }
+}
+{% endset %}
+
+{% set python_73 %}
+def set_zeroes(matrix):
+    rows, cols = len(matrix), len(matrix[0])
+    first_row = any(value == 0 for value in matrix[0])
+    first_col = any(line[0] == 0 for line in matrix)
+    for row in range(1, rows):
+        for col in range(1, cols):
+            if matrix[row][col] == 0:
+                matrix[row][0] = matrix[0][col] = 0
+    for row in range(1, rows):
+        for col in range(1, cols):
+            if matrix[row][0] == 0 or matrix[0][col] == 0:
+                matrix[row][col] = 0
+    if first_row:
+        for col in range(cols):
+            matrix[0][col] = 0
+    if first_col:
+        for row in range(rows):
+            matrix[row][0] = 0
+{% endset %}
+
+{% set java_73 %}
+void setZeroes(int[][] matrix) {
+    int rows = matrix.length, cols = matrix[0].length;
+    boolean firstRow = false, firstCol = false;
+    for (int value : matrix[0]) firstRow |= value == 0;
+    for (int[] line : matrix) firstCol |= line[0] == 0;
+    for (int row = 1; row < rows; row++) {
+        for (int col = 1; col < cols; col++) {
+            if (matrix[row][col] == 0) {
+                matrix[row][0] = 0;
+                matrix[0][col] = 0;
+            }
+        }
+    }
+    for (int row = 1; row < rows; row++) {
+        for (int col = 1; col < cols; col++) {
+            if (matrix[row][0] == 0 || matrix[0][col] == 0) matrix[row][col] = 0;
+        }
+    }
+    if (firstRow) java.util.Arrays.fill(matrix[0], 0);
+    if (firstCol) {
+        for (int[] line : matrix) line[0] = 0;
+    }
+}
+{% endset %}
+
+{% set python_48 %}
+def rotate(matrix):
+    for row in range(len(matrix)):
+        for col in range(row + 1, len(matrix)):
+            matrix[row][col], matrix[col][row] = matrix[col][row], matrix[row][col]
+    for line in matrix:
+        line.reverse()
+{% endset %}
+
+{% set java_48 %}
+void rotate(int[][] matrix) {
+    int n = matrix.length;
+    for (int row = 0; row < n; row++) {
+        for (int col = row + 1; col < n; col++) {
+            int value = matrix[row][col];
+            matrix[row][col] = matrix[col][row];
+            matrix[col][row] = value;
+        }
+    }
+    for (int[] line : matrix) {
+        for (int left = 0, right = n - 1; left < right; left++, right--) {
+            int value = line[left];
+            line[left] = line[right];
+            line[right] = value;
+        }
+    }
+}
+{% endset %}
+
+{% set python_151 %}
+def reverse_words(s):
+    return ' '.join(reversed(s.split()))
+{% endset %}
+
+{% set java_151 %}
+String reverseWords(String s) {
+    String[] words = s.trim().split(" +");
+    StringBuilder result = new StringBuilder();
+    for (int i = words.length - 1; i >= 0; i--) {
+        if (i != words.length - 1) result.append(' ');
+        result.append(words[i]);
+    }
+    return result.toString();
+}
+{% endset %}
+
+{% set python_67 %}
+def add_binary(a, b):
+    i, j = len(a) - 1, len(b) - 1
+    carry = 0
+    result = []
+    while i >= 0 or j >= 0 or carry:
+        total = carry
+        if i >= 0:
+            total += a[i] == '1'
+            i -= 1
+        if j >= 0:
+            total += b[j] == '1'
+            j -= 1
+        carry, bit = divmod(total, 2)
+        result.append(str(bit))
+    return ''.join(reversed(result))
+{% endset %}
+
+{% set java_67 %}
+String addBinary(String a, String b) {
+    int i = a.length() - 1, j = b.length() - 1, carry = 0;
+    StringBuilder result = new StringBuilder();
+    while (i >= 0 || j >= 0 || carry > 0) {
+        int total = carry;
+        if (i >= 0) total += a.charAt(i--) - '0';
+        if (j >= 0) total += b.charAt(j--) - '0';
+        result.append(total % 2);
+        carry = total / 2;
+    }
+    return result.reverse().toString();
+}
+{% endset %}
+
+{% set python_56 %}
+def merge_intervals(intervals):
+    intervals.sort(key=lambda interval: interval[0])
+    result = []
+    for start, end in intervals:
+        if result and start <= result[-1][1]:
+            result[-1][1] = max(result[-1][1], end)
+        else:
+            result.append([start, end])
+    return result
+{% endset %}
+
+{% set java_56 %}
+int[][] merge(int[][] intervals) {
+    java.util.Arrays.sort(intervals, java.util.Comparator.comparingInt(interval -> interval[0]));
+    java.util.List<int[]> result = new java.util.ArrayList<>();
+    for (int[] interval : intervals) {
+        int[] last = result.isEmpty() ? null : result.get(result.size() - 1);
+        if (last != null && interval[0] <= last[1]) {
+            last[1] = Math.max(last[1], interval[1]);
+        } else {
+            result.add(interval.clone());
+        }
+    }
+    return result.toArray(new int[0][]);
+}
+{% endset %}
+
+{% set python_57 %}
+def insert_interval(intervals, new_interval):
+    start, end = new_interval
+    result = []
+    i = 0
+    while i < len(intervals) and intervals[i][1] < start:
+        result.append(intervals[i])
+        i += 1
+    while i < len(intervals) and intervals[i][0] <= end:
+        start = min(start, intervals[i][0])
+        end = max(end, intervals[i][1])
+        i += 1
+    result.append([start, end])
+    while i < len(intervals):
+        result.append(intervals[i])
+        i += 1
+    return result
+{% endset %}
+
+{% set java_57 %}
+int[][] insert(int[][] intervals, int[] newInterval) {
+    int start = newInterval[0], end = newInterval[1], i = 0;
+    java.util.List<int[]> result = new java.util.ArrayList<>();
+    while (i < intervals.length && intervals[i][1] < start) result.add(intervals[i++]);
+    while (i < intervals.length && intervals[i][0] <= end) {
+        start = Math.min(start, intervals[i][0]);
+        end = Math.max(end, intervals[i][1]);
+        i++;
+    }
+    result.add(new int[] {start, end});
+    while (i < intervals.length) result.add(intervals[i++]);
+    return result.toArray(new int[0][]);
+}
+{% endset %}
+
+{% set python_435 %}
+def erase_overlap_intervals(intervals):
+    intervals.sort(key=lambda interval: interval[1])
+    kept = 0
+    last_end = float('-inf')
+    for start, end in intervals:
+        if start >= last_end:
+            kept += 1
+            last_end = end
+    return len(intervals) - kept
+{% endset %}
+
+{% set java_435 %}
+int eraseOverlapIntervals(int[][] intervals) {
+    java.util.Arrays.sort(intervals, java.util.Comparator.comparingInt(interval -> interval[1]));
+    int lastEnd = Integer.MIN_VALUE, kept = 0;
+    for (int[] interval : intervals) {
+        if (interval[0] >= lastEnd) {
+            lastEnd = interval[1];
+            kept++;
+        }
+    }
+    return intervals.length - kept;
+}
+{% endset %}
+
+{% set python_31 %}
+def next_permutation(nums):
+    pivot = len(nums) - 2
+    while pivot >= 0 and nums[pivot] >= nums[pivot + 1]:
+        pivot -= 1
+    if pivot >= 0:
+        successor = len(nums) - 1
+        while nums[successor] <= nums[pivot]:
+            successor -= 1
+        nums[pivot], nums[successor] = nums[successor], nums[pivot]
+    left, right = pivot + 1, len(nums) - 1
+    while left < right:
+        nums[left], nums[right] = nums[right], nums[left]
+        left += 1
+        right -= 1
+{% endset %}
+
+{% set java_31 %}
+void nextPermutation(int[] nums) {
+    int pivot = nums.length - 2;
+    while (pivot >= 0 && nums[pivot] >= nums[pivot + 1]) pivot--;
+    if (pivot >= 0) {
+        int successor = nums.length - 1;
+        while (nums[successor] <= nums[pivot]) successor--;
+        swap(nums, pivot, successor);
+    }
+    for (int left = pivot + 1, right = nums.length - 1; left < right; left++, right--) {
+        swap(nums, left, right);
+    }
+}
+
+private void swap(int[] nums, int i, int j) {
+    int value = nums[i];
+    nums[i] = nums[j];
+    nums[j] = value;
+}
+{% endset %}
+
+{% set python_54 %}
+def spiral_order(matrix):
+    top, bottom = 0, len(matrix) - 1
+    left, right = 0, len(matrix[0]) - 1
+    result = []
+    while top <= bottom and left <= right:
+        for col in range(left, right + 1):
+            result.append(matrix[top][col])
+        top += 1
+        for row in range(top, bottom + 1):
+            result.append(matrix[row][right])
+        right -= 1
+        if top <= bottom:
+            for col in range(right, left - 1, -1):
+                result.append(matrix[bottom][col])
+            bottom -= 1
+        if left <= right:
+            for row in range(bottom, top - 1, -1):
+                result.append(matrix[row][left])
+            left += 1
+    return result
+{% endset %}
+
+{% set java_54 %}
+java.util.List<Integer> spiralOrder(int[][] matrix) {
+    int top = 0, bottom = matrix.length - 1, left = 0, right = matrix[0].length - 1;
+    java.util.List<Integer> result = new java.util.ArrayList<>();
+    while (top <= bottom && left <= right) {
+        for (int col = left; col <= right; col++) result.add(matrix[top][col]);
+        top++;
+        for (int row = top; row <= bottom; row++) result.add(matrix[row][right]);
+        right--;
+        if (top <= bottom) {
+            for (int col = right; col >= left; col--) result.add(matrix[bottom][col]);
+            bottom--;
+        }
+        if (left <= right) {
+            for (int row = bottom; row >= top; row--) result.add(matrix[row][left]);
+            left++;
+        }
+    }
+    return result;
+}
+{% endset %}
+
+{% set python_113 %}
+def path_sum(root, target_sum):
+    if root is None:
+        return []
+    result, path = [], []
+    stack = [(root, target_sum, True)]
+    while stack:
+        node, remaining, entering = stack.pop()
+        if not entering:
+            path.pop()
+            continue
+        path.append(node.val)
+        remaining -= node.val
+        if node.left is None and node.right is None and remaining == 0:
+            result.append(path[:])
+        stack.append((node, remaining, False))
+        if node.right:
+            stack.append((node.right, remaining, True))
+        if node.left:
+            stack.append((node.left, remaining, True))
+    return result
+{% endset %}
+
+{% set java_113 %}
+private static final class PathStep {
+    final TreeNode node;
+    final int remaining;
+    final boolean entering;
+
+    PathStep(TreeNode node, int remaining, boolean entering) {
+        this.node = node;
+        this.remaining = remaining;
+        this.entering = entering;
+    }
+}
+
+java.util.List<java.util.List<Integer>> pathSum(TreeNode root, int targetSum) {
+    java.util.List<java.util.List<Integer>> result = new java.util.ArrayList<>();
+    if (root == null) return result;
+    java.util.List<Integer> path = new java.util.ArrayList<>();
+    java.util.ArrayDeque<PathStep> stack = new java.util.ArrayDeque<>();
+    stack.push(new PathStep(root, targetSum, true));
+    while (!stack.isEmpty()) {
+        PathStep step = stack.pop();
+        if (!step.entering) {
+            path.remove(path.size() - 1);
+            continue;
+        }
+        TreeNode node = step.node;
+        int remaining = step.remaining - node.val;
+        path.add(node.val);
+        if (node.left == null && node.right == null && remaining == 0) {
+            result.add(new java.util.ArrayList<>(path));
+        }
+        stack.push(new PathStep(node, remaining, false));
+        if (node.right != null) stack.push(new PathStep(node.right, remaining, true));
+        if (node.left != null) stack.push(new PathStep(node.left, remaining, true));
+    }
+    return result;
+}
+{% endset %}
+
+{% set python_12 %}
+def int_to_roman(num):
+    symbols = ((1000, 'M'), (900, 'CM'), (500, 'D'), (400, 'CD'),
+               (100, 'C'), (90, 'XC'), (50, 'L'), (40, 'XL'),
+               (10, 'X'), (9, 'IX'), (5, 'V'), (4, 'IV'), (1, 'I'))
+    result = []
+    for value, symbol in symbols:
+        count, num = divmod(num, value)
+        result.append(symbol * count)
+    return ''.join(result)
+{% endset %}
+
+{% set java_12 %}
+String intToRoman(int num) {
+    int[] values = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};
+    String[] symbols = {"M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"};
+    StringBuilder result = new StringBuilder();
+    for (int i = 0; i < values.length; i++) {
+        while (num >= values[i]) {
+            result.append(symbols[i]);
+            num -= values[i];
+        }
+    }
+    return result.toString();
+}
+{% endset %}
+
+{% set python_13 %}
+def roman_to_int(s):
+    values = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}
+    total = 0
+    for i, symbol in enumerate(s):
+        value = values[symbol]
+        if i + 1 < len(s) and value < values[s[i + 1]]:
+            total -= value
+        else:
+            total += value
+    return total
+{% endset %}
+
+{% set java_13 %}
+int romanToInt(String s) {
+    int total = 0, next = 0;
+    for (int i = s.length() - 1; i >= 0; i--) {
+        int value = romanValue(s.charAt(i));
+        total += value < next ? -value : value;
+        next = value;
+    }
+    return total;
+}
+
+private int romanValue(char symbol) {
+    switch (symbol) {
+        case 'I': return 1;
+        case 'V': return 5;
+        case 'X': return 10;
+        case 'L': return 50;
+        case 'C': return 100;
+        case 'D': return 500;
+        case 'M': return 1000;
+        default: throw new IllegalArgumentException("Invalid Roman numeral");
+    }
+}
+{% endset %}
+
+{% set python_238 %}
+def product_except_self(nums):
+    result = [1] * len(nums)
+    prefix = 1
+    for i, value in enumerate(nums):
+        result[i] = prefix
+        prefix *= value
+    suffix = 1
+    for i in range(len(nums) - 1, -1, -1):
+        result[i] *= suffix
+        suffix *= nums[i]
+    return result
+{% endset %}
+
+{% set java_238 %}
+int[] productExceptSelf(int[] nums) {
+    int[] result = new int[nums.length];
+    int prefix = 1, suffix = 1;
+    for (int i = 0; i < nums.length; i++) {
+        result[i] = prefix;
+        prefix *= nums[i];
+    }
+    for (int i = nums.length - 1; i >= 0; i--) {
+        result[i] *= suffix;
+        suffix *= nums[i];
+    }
+    return result;
+}
+{% endset %}
+
+{% set python_114 %}
+def flatten(root):
+    if root is None:
+        return
+    stack = [root]
+    previous = None
+    while stack:
+        node = stack.pop()
+        if node.right:
+            stack.append(node.right)
+        if node.left:
+            stack.append(node.left)
+        if previous:
+            previous.left = None
+            previous.right = node
+        previous = node
+{% endset %}
+
+{% set java_114 %}
+void flatten(TreeNode root) {
+    if (root == null) return;
+    java.util.ArrayDeque<TreeNode> stack = new java.util.ArrayDeque<>();
+    stack.push(root);
+    TreeNode previous = null;
+    while (!stack.isEmpty()) {
+        TreeNode node = stack.pop();
+        if (node.right != null) stack.push(node.right);
+        if (node.left != null) stack.push(node.left);
+        if (previous != null) {
+            previous.left = null;
+            previous.right = node;
+        }
+        previous = node;
+    }
+}
+{% endset %}

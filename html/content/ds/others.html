@@ -1,11 +1,26 @@
 {% set summary %}<p>根据题目要维护的关系选择数据结构。</p>{% endset %}
 <section id="others-overview" class="lesson-section" data-toc>
   <h2>什么时候用哪一种</h2>
-  <nav class="standard-map" aria-label="DS 第 3 章学习路线">
-    <a href="#stack"><strong>栈（Stack）</strong><span>最近加入的待处理项要最先取出，例如用右括号匹配最近的左括号。</span></a>
-    <a href="#monotonic-stack"><strong>单调栈（Monotonic Stack）</strong><span>按数值维护还在等待的元素，例如找每个元素右侧第一个更大的值。</span></a>
-    <a href="#union-find"><strong>并查集（Union-Find）</strong><span>关系不断加入，要反复判断两点是否已连通，例如识别会形成环的无向边。</span></a>
-    <a href="#trie"><strong>字典树（Trie）</strong><span>要反复按前缀查找字符串，例如输入每多一个字母就更新一轮搜索推荐。</span></a>
+  <nav class="standard-map topic-roadmap" aria-label="DS 第 3 章学习路线">
+    <a class="topic-roadmap-mint" href="#stack"><strong>栈（Stack）</strong><span>最近加入的待处理项要最先取出，例如用右括号匹配最近的左括号。</span></a>
+    <a class="topic-roadmap-mint" href="#monotonic-stack"><strong>单调栈（Monotonic Stack）</strong><span>按数值维护还在等待的元素，例如找每个元素右侧第一个更大的值。</span></a>
+    <a class="topic-roadmap-blue" href="#union-find"><strong>并查集（Union-Find）</strong><span>关系不断加入，要反复判断两点是否已连通，例如识别会形成环的无向边。</span></a>
+    <a class="topic-roadmap-lilac" href="#trie"><strong>字典树（Trie）</strong><span>要反复按前缀查找字符串，例如输入每多一个字母就更新一轮搜索推荐。</span></a>
   </nav>
-  <p><a href="../markdown/DS_others.md">查看 Markdown 原笔记</a></p>
 </section>
+
+        <section id="others-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 匹配嵌套括号时用<span class="exercise-fill"><strong>栈</strong></span>，因为下一个右括号要关掉最近未匹配的左括号。</summary>
+            <p>最近入栈的左括号始终在栈顶，匹配成功后弹出它。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 随着无向边不断加入而维护连通分组时，用<span class="exercise-fill"><strong>并查集</strong></span>。</summary>
+            <p>新边只会连接原有分组，合并两个端点的集合即可。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 判断很多词是否共享某个前缀时，可以将共同的一段字符路径保存在<span class="exercise-fill"><strong>Trie 字典树</strong></span>中。</summary>
+            <p>查询按字符向下走。若还要判断完整单词，需要检查路径末端的词尾标记。</p>
+          </details>
+        </section>

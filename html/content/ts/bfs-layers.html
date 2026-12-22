@@ -1,18 +1,20 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, solution, review %}
 {% set summary %}<p>用每轮开始时的队长划定一层，在同一深度比较节点和它们的父节点。</p>{% endset %}
 <section class="lesson-section">
           <h2>深度与父节点</h2>
           {% call problem('993', 'bfs-993', toc=True) %}
             <p>判断 x、y 是否同深度而且父节点不同。</p>
-            <p class="problem-example">根的左右孩子各有一个孩子，这两个孙节点深度相同、父节点不同，返回 True。</p>
+            <p data-problem-part="example" class="problem-example">根的左右孩子各有一个孩子，这两个孙节点深度相同、父节点不同，返回 True。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>按层处理父节点，发现 x 或 y 时记录父亲。当前这一批父节点全部扩展完，再做判断。</strong></p>
-            <figure class="bfs-demo" data-bfs-demo="cousins">
+            <p data-problem-part="idea" class="problem-callout"><strong>按层处理父节点，发现 x 或 y 时记录父亲。当前这一批父节点全部扩展完，再做判断。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="bfs-demo" data-bfs-demo="cousins">
               <figcaption>层窗向下移动 · 同一行比较父节点连线</figcaption>
               <noscript><p>切换三对节点，分别观察同层异父、同层同父、不同层。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for _ in range(len(queue)):
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}for _ in range(len(queue)):
     node = queue.popleft()
     for child in (node.left, node.right):
         if child is None:
@@ -21,7 +23,7 @@
             parents[child.val] = node
         queue.append(child)
 if parents:
-    return len(parents) == 2 and parents[x] is not parents[y]</code><code class="language-java" data-code-language="java">for (int width = queue.size(); width &gt; 0; width--) {
+    return len(parents) == 2 and parents[x] is not parents[y]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int width = queue.size(); width > 0; width--) {
     TreeNode node = queue.removeFirst();
     for (TreeNode child : new TreeNode[] {node.left, node.right}) {
         if (child == null) continue;
@@ -29,9 +31,9 @@ if parents:
         queue.addLast(child);
     }
 }
-if (!parents.isEmpty()) return parents.size() == 2 &amp;&amp; parents.get(x) != parents.get(y);</code></pre>
+if (!parents.isEmpty()) return parents.size() == 2 && parents.get(x) != parents.get(y);{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from collections import deque
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from collections import deque
 
 def is_cousins(root, x, y):
     if root is None or root.val in (x, y):
@@ -49,13 +51,13 @@ def is_cousins(root, x, y):
                 queue.append(child)
         if parents:
             return len(parents) == 2 and parents[x] is not parents[y]
-    return False</code><code class="language-java" data-code-language="java">boolean isCousins(TreeNode root, int x, int y) {
+    return False{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}boolean isCousins(TreeNode root, int x, int y) {
     if (root == null || root.val == x || root.val == y) return false;
-    Deque&lt;TreeNode&gt; queue = new ArrayDeque&lt;&gt;();
+    Deque<TreeNode> queue = new ArrayDeque<>();
     queue.addLast(root);
     while (!queue.isEmpty()) {
-        Map&lt;Integer, TreeNode&gt; parents = new HashMap&lt;&gt;();
-        for (int width = queue.size(); width &gt; 0; width--) {
+        Map<Integer, TreeNode> parents = new HashMap<>();
+        for (int width = queue.size(); width > 0; width--) {
             TreeNode node = queue.removeFirst();
             for (TreeNode child : new TreeNode[] {node.left, node.right}) {
                 if (child == null) continue;
@@ -63,13 +65,25 @@ def is_cousins(root, x, y):
                 queue.addLast(child);
             }
         }
-        if (!parents.isEmpty()) return parents.size() == 2 &amp;&amp; parents.get(x) != parents.get(y);
+        if (!parents.isEmpty()) return parents.size() == 2 && parents.get(x) != parents.get(y);
     }
     return false;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             {% call review() %}
               <p>若本层只发现一个目标，另一个无论何时出现都不会同深度，可以直接返回 False。时间 O(n)，队列额外空间与树的最大宽度同阶。</p>
             {% endcall %}
           {% endcall %}
+        </section>
+
+        <section id="bfs-layers-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 二叉树的堂兄弟要求深度<span class="exercise-fill"><strong>相同</strong></span>，父节点<span class="exercise-fill"><strong>不同</strong></span>。</summary>
+            <p>同一层的节点深度相同。亲兄弟出现在同一层，但会记录到同一个父节点。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 遍历一批父节点时，从它们的<span class="exercise-fill"><strong>孩子</strong></span>中收集两个目标及父节点。本批结束只找到一个目标，就返回<span class="exercise-fill"><strong>假</strong></span>。</summary>
+            <p>同一批父节点的孩子构成下一层，这时这一层的候选已经全部检查过。</p>
+          </details>
         </section>

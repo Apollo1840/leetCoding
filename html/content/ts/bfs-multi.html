@@ -17,7 +17,14 @@
           </nav>
         </section>
 
-        <footer class="source bfs-sources">
-          <a href="../markdown/TS_bfs.md">查看 Markdown 原笔记</a>
-          <a href="https://chatgpt.com/share/6b196de4-406c-83ed-975f-80eee2272c85">查看共享讲解</a>
-        </footer>
+        <section id="bfs-multi-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 所有源点在搜索前标为第<span class="exercise-fill"><strong>0</strong></span>层。一个未访问邻格由第 d 层首次发现，它到最近源点的距离为<span class="exercise-fill"><strong><code>d + 1</code></strong></span>。</summary>
+            <p>单位步长下，较短路径的波前会先到，因此首次发现已得到最近距离。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 将最短桥的第一座岛整个放进第 0 层。扩展时遇到第二座岛，当前层数只计算经过的<span class="exercise-fill"><strong>水格</strong></span>。</summary>
+            <p>如果隔着一个水格，相邻的第二座岛从第 1 层就能发现，只需要翻一个格子。</p>
+          </details>
+        </section>

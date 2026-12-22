@@ -1,31 +1,33 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, solution, review %}
 {% set summary %}<p>在无向图中沿边探索可达节点，在依赖图中按入度判断哪些节点可以入队。</p>{% endset %}
 <section class="lesson-section">
           <h2>无向图的可达性</h2>
           {% call problem('1971', 'bfs-1971', toc=True) %}
             <p>已知无向边，判断从 source 到 destination 能不能走到。</p>
-            <p class="problem-example">只有边 0 — 1 和 1 — 2，从 0 可以到达 2。</p>
+            <p data-problem-part="example" class="problem-example">只有边 0 — 1 和 1 — 2，从 0 可以到达 2。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>每条边双向加入邻接表。起点先入队并登记，遇到未访问的节点才扩展。</strong></p>
-            <figure class="bfs-demo" data-bfs-demo="reach">
+            <p data-problem-part="idea" class="problem-callout"><strong>每条边双向加入邻接表。起点先入队并登记，遇到未访问的节点才扩展。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="bfs-demo" data-bfs-demo="reach">
               <figcaption>图上点亮可达区 · 有边绕路，也有彼此断开的分量</figcaption>
               <noscript><p>切换目标所在的分量。到不了时，源点所在的连通分量会全部亮起，目标仍在外面。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for neighbor in graph[node]:
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}for neighbor in graph[node]:
     if neighbor == destination:
         return True
     if neighbor not in seen:
         seen.add(neighbor)
-        queue.append(neighbor)</code><code class="language-java" data-code-language="java">for (int neighbor : graph.get(node)) {
+        queue.append(neighbor){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int neighbor : graph.get(node)) {
     if (neighbor == destination) return true;
     if (!seen[neighbor]) {
         seen[neighbor] = true;
         queue.addLast(neighbor);
     }
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from collections import deque
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from collections import deque
 
 def valid_path(n, edges, source, destination):
     if source == destination:
@@ -44,15 +46,15 @@ def valid_path(n, edges, source, destination):
             if neighbor not in seen:
                 seen.add(neighbor)
                 queue.append(neighbor)
-    return False</code><code class="language-java" data-code-language="java">boolean validPath(int n, int[][] edges, int source, int destination) {
+    return False{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}boolean validPath(int n, int[][] edges, int source, int destination) {
     if (source == destination) return true;
-    List&lt;List&lt;Integer&gt;&gt; graph = new ArrayList&lt;&gt;();
-    for (int i = 0; i &lt; n; i++) graph.add(new ArrayList&lt;&gt;());
+    List<List<Integer>> graph = new ArrayList<>();
+    for (int i = 0; i < n; i++) graph.add(new ArrayList<>());
     for (int[] edge : edges) {
         graph.get(edge[0]).add(edge[1]);
         graph.get(edge[1]).add(edge[0]);
     }
-    Deque&lt;Integer&gt; queue = new ArrayDeque&lt;&gt;();
+    Deque<Integer> queue = new ArrayDeque<>();
     boolean[] seen = new boolean[n];
     queue.addLast(source);
     seen[source] = true;
@@ -67,7 +69,7 @@ def valid_path(n, edges, source, destination):
         }
     }
     return false;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             {% call review() %}
               <p>边有环也能正常处理，因为每个节点最多入队一次。时间和建图后的总空间为 O(V + E)。</p>
@@ -79,30 +81,31 @@ def valid_path(n, edges, source, destination):
           <h2>有向图的依赖顺序</h2>
           {% call problem('207', 'bfs-207', toc=True) %}
             <p>每对 [course, prerequisite] 表示先完成 prerequisite，再学习 course。求能否学完。</p>
-            <p class="problem-example">两门课互为先修课，没有课程可以先修，返回 False。</p>
+            <p data-problem-part="example" class="problem-example">两门课互为先修课，没有课程可以先修，返回 False。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>初始零入度课程入队。上完一门课，划掉它指向后续课程的边，后续入度从 1 变 0 时就绪。</strong></p>
-            <figure class="bfs-demo" data-bfs-demo="courses">
+            <p data-problem-part="idea" class="problem-callout"><strong>初始零入度课程入队。上完一门课，划掉它指向后续课程的边，后续入度从 1 变 0 时就绪。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="bfs-demo" data-bfs-demo="courses">
               <figcaption>先修闸门 · 最后一把锁移走，课程才进入就绪队列</figcaption>
               <noscript><p>完成前驱后，出边变为虚线，后修课程的剩余入度减一。含环时队列耗尽但仍有锁。</p></noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">while q:
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}while q:
     c = q.popleft()
     for i in graph[c]:
         in_degree[i] -= 1
         if in_degree[i] == 0:
             q.append(i)
 
-return sum(in_degree) == 0</code><code class="language-java" data-code-language="java">while (!queue.isEmpty()) {
+return sum(in_degree) == 0{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}while (!queue.isEmpty()) {
     int course = queue.removeFirst();
     for (int next : graph.get(course)) {
         if (--inDegree[next] == 0) queue.addLast(next);
     }
 }
-return Arrays.stream(inDegree).sum() == 0;</code></pre>
+return Arrays.stream(inDegree).sum() == 0;{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from collections import deque
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from collections import deque
 from typing import List
 
 class Solution:
@@ -124,16 +127,16 @@ class Solution:
                     q.append(i)
 
         # 入度之和等于尚未解除的依赖数
-        return sum(in_degree) == 0</code><code class="language-java" data-code-language="java">boolean canFinish(int numCourses, int[][] prerequisites) {
-    List&lt;List&lt;Integer&gt;&gt; graph = new ArrayList&lt;&gt;();
-    for (int i = 0; i &lt; numCourses; i++) graph.add(new ArrayList&lt;&gt;());
+        return sum(in_degree) == 0{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}boolean canFinish(int numCourses, int[][] prerequisites) {
+    List<List<Integer>> graph = new ArrayList<>();
+    for (int i = 0; i < numCourses; i++) graph.add(new ArrayList<>());
     int[] inDegree = new int[numCourses];
     for (int[] edge : prerequisites) {
         graph.get(edge[1]).add(edge[0]);
         inDegree[edge[0]]++;
     }
-    Deque&lt;Integer&gt; queue = new ArrayDeque&lt;&gt;();
-    for (int i = 0; i &lt; numCourses; i++) {
+    Deque<Integer> queue = new ArrayDeque<>();
+    for (int i = 0; i < numCourses; i++) {
         if (inDegree[i] == 0) queue.addLast(i);
     }
     while (!queue.isEmpty()) {
@@ -143,7 +146,7 @@ class Solution:
         }
     }
     return Arrays.stream(inDegree).sum() == 0;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             {% call review() %}
               <p><strong>为什么最后看入度之和？</strong> 每条边只给终点贡献 1 个入度。每划掉一条边，入度之和就减 1。队列耗尽后，和为 0 表示所有依赖都已解除。若仍有边，每门未完成的课都还有未完成的先修课。沿着先修关系一直往回找，有限门课程中必然有一门重复出现，说明存在环。</p>
@@ -154,23 +157,23 @@ class Solution:
           {% endcall %}
           {% call problem('210', 'bfs-210', toc=True) %}
             <p>返回任意满足依赖关系的完整课程顺序。若不能学完则返回空列表。</p>
-            <p class="problem-example">课程 1 依赖课程 0，唯一可行顺序为 [0, 1]。</p>
+            <p data-problem-part="example" class="problem-example">课程 1 依赖课程 0，唯一可行顺序为 [0, 1]。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>与 207 使用相同的解锁动作，用列表保存每一门课的出队顺序。</strong></p>
+            <p data-problem-part="idea" class="problem-callout"><strong>与 207 使用相同的解锁动作，用列表保存每一门课的出队顺序。</strong></p>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">take = queue.popleft()
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}take = queue.popleft()
 order.append(take)
 for course in dependents[take]:
     indegree[course] -= 1
     if indegree[course] == 0:
-        queue.append(course)</code><code class="language-java" data-code-language="java">int take = queue.removeFirst();
+        queue.append(course){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int take = queue.removeFirst();
 order[size++] = take;
 for (int course : dependents.get(take)) {
     if (--inDegree[course] == 0) queue.addLast(course);
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from collections import deque
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from collections import deque
 
 def find_course_order(num_courses, prerequisites):
     dependents = [[] for _ in range(num_courses)]
@@ -187,16 +190,16 @@ def find_course_order(num_courses, prerequisites):
             indegree[course] -= 1
             if indegree[course] == 0:
                 queue.append(course)
-    return order if len(order) == num_courses else []</code><code class="language-java" data-code-language="java">int[] findOrder(int numCourses, int[][] prerequisites) {
-    List&lt;List&lt;Integer&gt;&gt; dependents = new ArrayList&lt;&gt;();
-    for (int i = 0; i &lt; numCourses; i++) dependents.add(new ArrayList&lt;&gt;());
+    return order if len(order) == num_courses else []{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int[] findOrder(int numCourses, int[][] prerequisites) {
+    List<List<Integer>> dependents = new ArrayList<>();
+    for (int i = 0; i < numCourses; i++) dependents.add(new ArrayList<>());
     int[] inDegree = new int[numCourses];
     for (int[] edge : prerequisites) {
         dependents.get(edge[1]).add(edge[0]);
         inDegree[edge[0]]++;
     }
-    Deque&lt;Integer&gt; queue = new ArrayDeque&lt;&gt;();
-    for (int i = 0; i &lt; numCourses; i++) {
+    Deque<Integer> queue = new ArrayDeque<>();
+    for (int i = 0; i < numCourses; i++) {
         if (inDegree[i] == 0) queue.addLast(i);
     }
     int[] order = new int[numCourses];
@@ -209,10 +212,26 @@ def find_course_order(num_courses, prerequisites):
         }
     }
     return size == numCourses ? order : new int[0];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             {% call review() %}
               <p>同时就绪的课程可以按任意顺序处理。图有环时，已经处理的前缀仍可能合法，但长度不足，不能用作完整答案。<a href="#bfs-207">回看出队序列</a>。</p>
             {% endcall %}
           {% endcall %}
+        </section>
+
+        <section id="bfs-graphs-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 在无向图中添加边 (u, v) 时，邻接表中应写入<span class="exercise-fill"><strong>两个方向</strong></span>。从起点搜索到目标即可返回成功。</summary>
+            <p>每条无向边两端都能出发。若队列耗尽仍未遇到目标，它就不在起点的连通分量内。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 课程安排中，如果只要判断是否可行，检查处理的节点数是否等于<span class="exercise-fill"><strong>课程总数</strong></span>。若要输出排课顺序，还需保存<span class="exercise-fill"><strong>出队顺序</strong></span>。</summary>
+            <p>节点出队时其先修均已出队，所以完整的出队序列就是一个合法拓扑序。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 当 A 和 B 都是 C 的先修课，C 的初始入度是<span class="exercise-fill"><strong>2</strong></span>，处理完其中一门后 C <span class="exercise-fill"><strong>仍不入队</strong></span>。</summary>
+            <p>剩余入度此时为 1，另一门先修课完成才会让它归零。</p>
+          </details>
         </section>

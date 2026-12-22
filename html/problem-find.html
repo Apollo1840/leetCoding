@@ -5,12 +5,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>查找元素 · Find/Search · 查找 · 观解 · Guanjie</title>
-  <link rel="stylesheet" href="lantai/static/lantai.css?v=fd81efe559bd">
-  <link rel="stylesheet" href="assets/css/problem-card.css?v=b926d1d37698">
-  <link rel="stylesheet" href="assets/css/code-language-picker.css?v=40963b07cb77">
-  <link rel="stylesheet" href="assets/css/problem-type.css?v=c36a4b86b639">
+  <link rel="stylesheet" href="lantai/static/lantai.css?v=5e14616770f1">
+  <link rel="stylesheet" href="assets/css/problem-card.css?v=e764e190fb00">
+  <link rel="stylesheet" href="assets/css/code-language-picker.css?v=64b9b9abda71">
+  <link rel="stylesheet" href="assets/css/ds-hash.css?v=1283e7360782">
+  <link rel="stylesheet" href="assets/css/ds-heap.css?v=29ac2f64ed21">
+  <link rel="stylesheet" href="assets/css/ds-structure.css?v=f2a01d494ec2">
+  <link rel="stylesheet" href="assets/css/ts-bfs.css?v=433cb3c159da">
+  <link rel="stylesheet" href="assets/css/ts-dfs.css?v=145464d97667">
+  <link rel="stylesheet" href="assets/css/dfs-backtracking.css?v=6ebab1693d81">
+  <link rel="stylesheet" href="assets/css/two-pointers.css?v=92b9a31248ae">
+  <link rel="stylesheet" href="assets/css/recursive.css?v=f4b2fa9ef902">
   <script src="lantai/static/lantai.js?v=7ad68f801740" defer></script>
-  <script src="assets/js/code-language.js?v=eba6de0a1ee8"></script>
+  <script src="assets/js/ds-hash-demos.js?v=7f0813103d52" defer></script>
+  <script src="assets/js/ds-heap.js?v=3c59663603cf" defer></script>
+  <script src="assets/js/ds-structure.js?v=c5c0c64cb304" defer></script>
+  <script src="assets/js/ts-bfs.js?v=7f11e23dbf71" defer></script>
+  <script src="assets/js/ts-dfs.js?v=cbfbf5efe34e" defer></script>
+  <script src="assets/js/dfs-backtracking.js?v=f5729dc96654" defer></script>
+  <script src="assets/js/two-pointers.js?v=15322d4598c6" defer></script>
+  <script src="assets/js/standard-dp.js?v=8c1f1e68eaee" defer></script>
+  <script src="assets/js/dp-grids.js?v=3fa8b606aadc" defer></script>
+  <script src="assets/js/leetcode-challenges.js?v=76fe42adadeb" defer></script>
+  <script src="assets/js/code-language.js?v=33476ff5b218"></script>
 </head>
 <body>
   <header class="masthead">
@@ -20,14 +37,14 @@
         <a class="top-link" href="ds.html">Method</a>
         <a class="top-link" href="problem-find.html" aria-current="true">Problem</a>
       </nav>
-      <details class="masthead-actions code-settings" data-code-settings>
-        <summary>设置</summary>
-        <fieldset>
-          <legend>编程语言</legend>
-          <label><input type="radio" name="code-language" value="python" checked>Python</label>
-          <label><input type="radio" name="code-language" value="java">Java</label>
-        </fieldset>
-      </details>
+<details class="masthead-actions code-settings" data-code-settings>
+  <summary>设置</summary>
+  <fieldset>
+    <legend>编程语言</legend>
+    <label><input type="radio" name="code-language" value="python" checked>Python</label>
+    <label><input type="radio" name="code-language" value="java">Java</label>
+  </fieldset>
+</details>
     </div>
     <div class="section-bar">
       <nav class="shell section-nav nav-scroll" aria-label="二级导航">
@@ -73,47 +90,55 @@
     <aside class="page-toc">
       <nav data-lesson-toc="find-item" aria-label="查找元素 目录">
         <p>本页目录</p>
-        <a href="#find-item-1">按返回数量选择候选</a>
+        <a href="#find-item-1"><span class="heading-number">1</span> 按返回数量选择候选</a>
       </nav>
       <nav data-lesson-toc="find-single-item" aria-label="单个元素 目录">
         <p>本页目录</p>
-        <a href="#find-single-item-1">例题</a>
+        <a href="#find-single-item-1"><span class="heading-number">1</span> 例题</a>
+        <a href="#find-single-item-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="find-top-k" aria-label="第 k 个与 Top K 目录">
         <p>本页目录</p>
-        <a href="#find-top-k-1">例题</a>
+        <a href="#find-top-k-1"><span class="heading-number">1</span> 例题</a>
+        <a href="#find-top-k-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="find-item-set" aria-label="多个元素 目录">
         <p>本页目录</p>
-        <a href="#find-item-set-1">例题</a>
+        <a href="#find-item-set-1"><span class="heading-number">1</span> 例题</a>
+        <a href="#find-item-set-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="find-index" aria-label="定位下标 目录">
         <p>本页目录</p>
-        <a href="#find-index-1">先确定定位条件</a>
+        <a href="#find-index-1"><span class="heading-number">1</span> 先确定定位条件</a>
       </nav>
       <nav data-lesson-toc="find-one-index" aria-label="一个下标 目录">
         <p>本页目录</p>
-        <a href="#find-one-index-1">例题</a>
+        <a href="#find-one-index-1"><span class="heading-number">1</span> 例题</a>
+        <a href="#find-one-index-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="find-two-indices" aria-label="两个下标 目录">
         <p>本页目录</p>
-        <a href="#find-two-indices-1">例题</a>
+        <a href="#find-two-indices-1"><span class="heading-number">1</span> 例题</a>
+        <a href="#find-two-indices-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="find-many-indices" aria-label="多个位置或候选 目录">
         <p>本页目录</p>
-        <a href="#find-many-indices-1">例题</a>
+        <a href="#find-many-indices-1"><span class="heading-number">1</span> 例题</a>
+        <a href="#find-many-indices-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="find-range" aria-label="定位连续区间 目录">
         <p>本页目录</p>
-        <a href="#find-range-1">先确定边界如何推进</a>
+        <a href="#find-range-1"><span class="heading-number">1</span> 先确定边界如何推进</a>
       </nav>
       <nav data-lesson-toc="find-one-range" aria-label="前缀与单个区间 目录">
         <p>本页目录</p>
-        <a href="#find-one-range-1">例题</a>
+        <a href="#find-one-range-1"><span class="heading-number">1</span> 例题</a>
+        <a href="#find-one-range-leetcode-challenges">LeetCode 题单</a>
       </nav>
       <nav data-lesson-toc="find-many-ranges" aria-label="多个区间 目录">
         <p>本页目录</p>
-        <a href="#find-many-ranges-1">例题</a>
+        <a href="#find-many-ranges-1"><span class="heading-number">1</span> 例题</a>
+        <a href="#find-many-ranges-leetcode-challenges">LeetCode 题单</a>
       </nav>
     </aside>
     <main class="document" data-lesson-title="Find/Search · 查找" data-site-title="观解 · Guanjie">
@@ -124,8 +149,9 @@
           <p>先确认需要返回值还是位置。唯一候选可从缺失、频次或关系约束中找出；第 k 名还要确定排序依据和边界。</p>
         </header>
         <section class="lesson-section" id="find-item-1" data-toc>
-  <h2>按返回数量选择候选</h2>
-<p>找唯一值时利用输入保证缩减候选。找前 k 项时先确定比较规则及平局处理。求交集时判断答案是否保留重复项。</p></section>
+  <h2><span class="heading-number">1</span> 按返回数量选择候选</h2>
+  <p>找唯一值时利用输入保证缩减候选。找前 k 项时先确定比较规则及平局处理。求交集时判断答案是否保留重复项。</p>
+</section>
 <footer class="source"><a href="../markdown/problem_type/find.md">题型原笔记</a></footer>
 
       </article>
@@ -136,18 +162,463 @@
           <p>用输入的约束消掉候选。缺失值看全集差异，统计类看频次，图上的特殊节点看入度和出度。</p>
         </header>
         <section class="lesson-section" id="find-single-item-1" data-toc>
-  <h2>例题</h2>
-      <p><a href="https://leetcode.com/problems/missing-number/">268 · 丢失的数字</a>。在 0 到 n 的完整范围里找唯一缺项，可用异或抵消已出现的数。</p>
-      <p><a href="https://leetcode.com/problems/majority-element/">169 · 多数元素</a>。两两抵消不同值，保留可能占严格多数的候选。</p>
-      <p><a href="https://leetcode.com/problems/first-unique-character-in-a-string/">387 · 字符串中的第一个唯一字符</a>。先计频，再按原顺序定位第一个频次为 1 的字符。原题返回其位置。</p>
-      <details class="problem-card" id="find-single-item-problem-997">
-        <summary>997 · 小镇法官 <span lang="en">Find The Town Judge</span></summary>
+  <h2><span class="heading-number">1</span> 例题</h2>
+<section id="find-single-item-problem-268" class="problem-card" aria-labelledby="find-single-item-problem-268-title" data-problem-key="268">
+  <header class="problem-card-header">
+    <h3 id="find-single-item-problem-268-title"><span lang="en">Missing Number</span> · 丢失的数字</h3>
+    <a href="https://leetcode.com/problems/missing-number/">LeetCode 268</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定 n 个互不相同的整数 nums。它们都来自闭区间 [0,n]，恰有一个数没出现。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回唯一缺失的整数。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>输入可以无序，0 或 n 本身也可能是缺项。</p>
+        <ul>
+          <li><code>n == nums.length</code></li>
+          <li><code>1 ≤ n ≤ 10⁴</code></li>
+          <li><code>0 ≤ nums[i] ≤ n</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums = [4,0,1,3]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>2</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>长度为 n 的数组包含 0 到 n 中互不相同的 n 个整数，返回缺少的那个整数。</p>
+        <p class="problem-example">nums = [3, 0, 1] → 2。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">在 0 到 n 的完整范围里找唯一缺项，可用异或抵消已出现的数。</p>
+        <p>把完整范围与输入一起异或。出现两次的值互相抵消，最终只剩没有配对的那个值。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>用异或抵消成对整数</figcaption>
+  <svg viewBox="0 0 360 138" role="img" aria-labelledby="find-single-item-problem-268-diagram-title find-single-item-problem-268-diagram-desc">
+    <title id="find-single-item-problem-268-diagram-title">用异或抵消成对整数</title>
+    <desc id="find-single-item-problem-268-diagram-desc">对齐相同的数。三对相同的值异或后消失，范围里未配对的 2 就是缺项。</desc>
+    <defs>
+      <marker id="find-single-item-problem-268-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge dim" x1="115.9" y1="37" x2="115.9" y2="55" marker-end="url(#find-single-item-problem-268-arrow)" />
+    <line class="algorithm-edge dim" x1="181.6" y1="37" x2="181.6" y2="55" marker-end="url(#find-single-item-problem-268-arrow)" />
+    <line class="algorithm-edge dim" x1="313.1" y1="37" x2="313.1" y2="55" marker-end="url(#find-single-item-problem-268-arrow)" />
+    <line class="algorithm-edge keep" x1="247.4" y1="37" x2="247.4" y2="103" marker-end="url(#find-single-item-problem-268-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">完整范围</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="85.5" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="115.9" y="22">0</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="151.2" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="181.6" y="22">1</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="217.0" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="247.4" y="22">2</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="282.70000000000005" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="313.1" y="22">3</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">输入排序后</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="85.5" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="115.9" y="70">0</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="151.2" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="181.6" y="70">1</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="282.70000000000005" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="313.1" y="70">3</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="118">抵消后</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="217.0" y="104.0" width="60.8" height="28" rx="5" />
+      <text x="247.4" y="118">2</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">对齐相同的数。三对相同的值异或后消失，范围里未配对的 2 就是缺项。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def missing_number(nums):
+    missing = len(nums)
+    for i, value in enumerate(nums):
+        missing ^= i ^ value
+    return missing</code><code class="language-java" data-code-language="java">int missingNumber(int[] nums) {
+    int missing = nums.length;
+    for (int i = 0; i &lt; nums.length; i++) {
+        missing ^= i ^ nums[i];
+    }
+    return missing;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>时间 O(n)，额外空间 O(1)。初值取 n，使完整范围包含 n。</p>
+</aside>
+
+</section>
+<section id="find-single-item-problem-169" class="problem-card" aria-labelledby="find-single-item-problem-169-title" data-problem-key="169">
+  <header class="problem-card-header">
+    <h3 id="find-single-item-problem-169-title"><span lang="en">Majority Element</span> · 多数元素</h3>
+    <a href="https://leetcode.com/problems/majority-element/">LeetCode 169</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定整数数组 nums，找出出现次数严格超过数组一半的元素。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回这个多数元素的值。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>nums 非空，保证多数元素存在并且唯一。</p>
+        <ul>
+          <li><code>n == nums.length</code></li>
+          <li><code>1 ≤ n ≤ 5 * 10⁴</code></li>
+          <li><code>-10⁹ ≤ nums[i] ≤ 10⁹</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums = [4,4,2,4,7]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>4</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>返回出现次数严格超过数组长度一半的元素，题目保证它存在。</p>
+        <p class="problem-example">nums = [2, 2, 1, 1, 1, 2, 2] → 2。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">两两抵消不同值，保留可能占严格多数的候选。</p>
+        <p>每次抵消两个不同元素，严格多数仍然是剩余元素中的多数。计数归零时，用下一个值重新开始。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>沿扫描过程累积与抵消票数</figcaption>
+  <svg viewBox="0 0 360 138" role="img" aria-labelledby="find-single-item-problem-169-diagram-title find-single-item-problem-169-diagram-desc">
+    <title id="find-single-item-problem-169-diagram-title">沿扫描过程累积与抵消票数</title>
+    <desc id="find-single-item-problem-169-diagram-desc">每遇到与候选不同的元素就抵消一票。票数降到 0 后重开一组，最后留下 2。</desc>
+    <defs>
+      <marker id="find-single-item-problem-169-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge reject" x1="176.9" y1="37" x2="176.9" y2="55" marker-end="url(#find-single-item-problem-169-arrow)" />
+    <line class="algorithm-edge reject" x1="214.5" y1="37" x2="214.5" y2="55" marker-end="url(#find-single-item-problem-169-arrow)" />
+    <line class="algorithm-edge keep" x1="327.2" y1="37" x2="327.2" y2="55" marker-end="url(#find-single-item-problem-169-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">读入值</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="85.5" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="101.8" y="22">2</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="123.10000000000001" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="139.4" y="22">2</text>
+    </g>
+    <g class="algorithm-node reject">
+      <rect x="160.6" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="176.9" y="22">1</text>
+    </g>
+    <g class="algorithm-node reject">
+      <rect x="198.2" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="214.5" y="22">1</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="235.79999999999998" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="252.1" y="22">1</text>
+    </g>
+    <g class="algorithm-node reject">
+      <rect x="273.3" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="289.6" y="22">2</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="310.9" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="327.2" y="22">2</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">票数</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="85.5" y="56.0" width="32.6" height="28" rx="5" />
+      <text x="101.8" y="70">1</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="123.10000000000001" y="56.0" width="32.6" height="28" rx="5" />
+      <text x="139.4" y="70">2</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="160.6" y="56.0" width="32.6" height="28" rx="5" />
+      <text x="176.9" y="70">1</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="198.2" y="56.0" width="32.6" height="28" rx="5" />
+      <text x="214.5" y="70">0</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="235.79999999999998" y="56.0" width="32.6" height="28" rx="5" />
+      <text x="252.1" y="70">1</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="273.3" y="56.0" width="32.6" height="28" rx="5" />
+      <text x="289.6" y="70">0</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="310.9" y="56.0" width="32.6" height="28" rx="5" />
+      <text x="327.2" y="70">1</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="118">当前候选</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="85.5" y="104.0" width="32.6" height="28" rx="5" />
+      <text x="101.8" y="118">2</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="123.10000000000001" y="104.0" width="32.6" height="28" rx="5" />
+      <text x="139.4" y="118">2</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="160.6" y="104.0" width="32.6" height="28" rx="5" />
+      <text x="176.9" y="118">2</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="235.79999999999998" y="104.0" width="32.6" height="28" rx="5" />
+      <text x="252.1" y="118">1</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="310.9" y="104.0" width="32.6" height="28" rx="5" />
+      <text x="327.2" y="118">2</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">每遇到与候选不同的元素就抵消一票。票数降到 0 后重开一组，最后留下 2。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def majority_element(nums):
+    votes = 0
+    candidate = None
+    for value in nums:
+        if votes == 0:
+            candidate = value
+        votes += 1 if value == candidate else -1
+    return candidate</code><code class="language-java" data-code-language="java">int majorityElement(int[] nums) {
+    int candidate = 0;
+    int votes = 0;
+    for (int value : nums) {
+        if (votes == 0) candidate = value;
+        votes += value == candidate ? 1 : -1;
+    }
+    return candidate;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>时间 O(n)，额外空间 O(1)。若题目不保证存在多数，需要再扫描一次验证候选。</p>
+</aside>
+
+</section>
+<section id="find-single-item-problem-387" class="problem-card" aria-labelledby="find-single-item-problem-387-title" data-problem-key="387">
+  <header class="problem-card-header">
+    <h3 id="find-single-item-problem-387-title"><span lang="en">First Unique Character</span> · 字符串中的第一个唯一字符</h3>
+    <a href="https://leetcode.com/problems/first-unique-character-in-a-string/">LeetCode 387</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定字符串 s，找出从左向右第一个在整串中只出现一次的字符。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回它从 0 开始的下标。没有符合条件的字符时返回 −1。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>输入由小写英文字母组成。是否唯一要看整串频次。</p>
+        <ul>
+          <li><code>1 ≤ s.length ≤ 10⁵</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>s = &#34;aabbcdd&#34;</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>4</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>返回字符串中首次只出现一次的字符下标。所有字符都重复时返回 −1。</p>
+        <p class="problem-example">s = &#34;loveleetcode&#34; → 2，对应 v。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">先计频，再按原顺序定位第一个频次为 1 的字符。原题返回其位置。</p>
+        <p>先统计整个字符串的频次，再从左向右检查。这样返回的是原字符串里下标最小的唯一字符。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>频次表和原顺序各负责一趟</figcaption>
+  <svg viewBox="0 0 360 138" role="img" aria-labelledby="find-single-item-problem-387-diagram-title find-single-item-problem-387-diagram-desc">
+    <title id="find-single-item-problem-387-diagram-title">频次表和原顺序各负责一趟</title>
+    <desc id="find-single-item-problem-387-diagram-desc">先数频次，再按原下标找第一个频次为 1 的字符。下标 4 的 c 是首个命中。</desc>
+    <defs>
+      <marker id="find-single-item-problem-387-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge keep" x1="280.2" y1="37" x2="280.2" y2="55" marker-end="url(#find-single-item-problem-387-arrow)" />
+    <line class="algorithm-edge keep" x1="280.2" y1="85" x2="280.2" y2="103" marker-end="url(#find-single-item-problem-387-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">下标</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="85.5" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="104.9" y="22">0</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="129.4" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="148.8" y="22">1</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="173.2" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="192.6" y="22">2</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="217.0" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="236.4" y="22">3</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="260.8" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="280.2" y="22">4</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="304.70000000000005" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="324.1" y="22">5</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">字符</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="85.5" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="104.9" y="70">a</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="129.4" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="148.8" y="70">a</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="173.2" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="192.6" y="70">b</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="217.0" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="236.4" y="70">b</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="260.8" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="280.2" y="70">c</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="304.70000000000005" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="324.1" y="70">d</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="118">频次</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="85.5" y="104.0" width="38.8" height="28" rx="5" />
+      <text x="104.9" y="118">2</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="129.4" y="104.0" width="38.8" height="28" rx="5" />
+      <text x="148.8" y="118">2</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="173.2" y="104.0" width="38.8" height="28" rx="5" />
+      <text x="192.6" y="118">2</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="217.0" y="104.0" width="38.8" height="28" rx="5" />
+      <text x="236.4" y="118">2</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="260.8" y="104.0" width="38.8" height="28" rx="5" />
+      <text x="280.2" y="118">1</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="304.70000000000005" y="104.0" width="38.8" height="28" rx="5" />
+      <text x="324.1" y="118">1</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">先数频次，再按原下标找第一个频次为 1 的字符。下标 4 的 c 是首个命中。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">from collections import Counter
+
+def first_uniq_char(s):
+    counts = Counter(s)
+    return next((i for i, char in enumerate(s) if counts[char] == 1), -1)</code><code class="language-java" data-code-language="java">int firstUniqChar(String s) {
+    int[] counts = new int[26];
+    for (int i = 0; i &lt; s.length(); i++) counts[s.charAt(i) - &#39;a&#39;]++;
+    for (int i = 0; i &lt; s.length(); i++) {
+        if (counts[s.charAt(i) - &#39;a&#39;] == 1) return i;
+    }
+    return -1;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>时间 O(n)，小写英文字母表固定，额外空间 O(1)。</p>
+</aside>
+
+</section>
+<section id="find-single-item-problem-997" class="problem-card" aria-labelledby="find-single-item-problem-997-title" data-problem-key="997">
+  <header class="problem-card-header">
+    <h3 id="find-single-item-problem-997-title"><span lang="en">Find The Town Judge</span> · 小镇法官</h3>
+    <a href="https://leetcode.com/problems/find-the-town-judge/">LeetCode 997</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>镇上有编号 1 到 n 的居民。trust 中的 [a,b] 表示 a 信任 b。法官不信任任何人，其他每个人都信任法官。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回符合条件的居民编号。不存在时返回 −1。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>信任是有方向的，没人信任自己。n 为 1 且没有关系时，居民 1 满足条件。</p>
+        <ul>
+          <li><code>1 ≤ n ≤ 1000</code></li>
+          <li><code>0 ≤ trust.length ≤ 10⁴</code></li>
+          <li><code>trust[i].length == 2</code></li>
+          <li><code>a[i] != b[i]</code></li>
+          <li><code>1 ≤ a[i], b[i] ≤ n</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>n = 3, trust = [[1,3],[2,3]]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>3</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>分别统计被信任和信任他人的次数。</p>
         <p class="problem-example">3 人中 1 和 2 都只信任 3，3 不信任任何人，返回 3。</p>
         <p class="problem-callout">对每条 a → b，给 a 的净入度减一，给 b 加一。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="hash-demo" data-hash-demo="judge" data-problem-part="demo">
+<figcaption>信任箭头 · 两端同时记账</figcaption>
+<noscript>开启 JavaScript 后可操作演示。</noscript>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">from collections import Counter
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">from collections import Counter
 
 def find_judge(n, trust):
     degree = Counter()
@@ -166,16 +637,111 @@ def find_judge(n, trust):
     return -1;
 }</code></pre>
         </details>
-        <p><a href="ds.html#hash-counter-997">查看完整题卡</a></p>
-      </details>
-      <details class="problem-card" id="find-single-item-problem-684">
-        <summary>684 · 冗余连接 <span lang="en">Redundant Connection</span></summary>
+
+</section>
+<section id="find-single-item-problem-684" class="problem-card" aria-labelledby="find-single-item-problem-684-title" data-problem-key="684">
+  <header class="problem-card-header">
+    <h3 id="find-single-item-problem-684-title"><span lang="en">Redundant Connection</span> · 冗余连接</h3>
+    <a href="https://leetcode.com/problems/redundant-connection/">LeetCode 684</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>从一棵 n 个节点的无向树出发，多加了一条原来不存在的边。给定加边后的边表 edges。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回删掉后能恢复成一棵树的边。合法候选有多条时，取输入顺序中最后出现的一条。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>节点编号 1 到 n，边无重边、自环，图连通。</p>
+        <ul>
+          <li><code>n == edges.length</code></li>
+          <li><code>3 ≤ n ≤ 1000</code></li>
+          <li><code>edges[i].length == 2</code></li>
+          <li><code>1 ≤ a[i] &lt; b[i] ≤ edges.length</code></li>
+          <li><code>a[i] != b[i]</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>edges = [[1,2],[1,3],[2,3]]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>[2,3]</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>按输入顺序合并边，找出端点已经连通的那一条。</p>
         <p class="problem-example">依次加入 [[1, 2], [1, 3], [2, 3]]，返回 [2, 3]。</p>
         <p class="problem-callout">先查边的两个端点。如果根不同，合并两个集合。如果根相同，两点已有路径，新边会闭合成环。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="problem-visual ds-flow" data-problem-part="demo" data-structure-flow="">
+<figcaption>按顺序加边，比较两端的根</figcaption>
+<section aria-label="尝试 [1, 2] · 根不同" class="ds-flow-step">
+<p class="ds-flow-title"><strong>尝试 [1, 2] · 根不同</strong></p>
+<div class="ds-flow-picture">
+<div aria-label="候选边，按输入顺序" class="ds-flow-tokens" role="group">
+<span aria-current="true" class="ds-flow-token is-current">[1, 2]</span>
+<span class="ds-flow-token">[1, 3]</span>
+<span class="ds-flow-token">[2, 3]</span>
+</div>
+<div class="ds-flow-grid">
+<div><small>已加入的无向边</small><div aria-label="已加入的边" class="ds-flow-tokens" role="group">
+<span class="ds-flow-token">1 — 2</span>
+</div>
+</div>
+<div><small>并查集 · 箭头指向父节点</small><div aria-label="合并后的父指针" class="ds-flow-tokens" role="group">
+<span class="ds-flow-token">1 ← 2</span>
+<span class="ds-flow-token">3</span>
+</div>
+</div>
+</div>
+</div>
+<p class="problem-visual-note">find(1) = 1，find(2) = 2。将根 2 接到根 1。</p>
+</section>
+<section aria-label="尝试 [1, 3] · 根不同" class="ds-flow-step">
+<p class="ds-flow-title"><strong>尝试 [1, 3] · 根不同</strong></p>
+<div class="ds-flow-picture">
+<div aria-label="候选边，按输入顺序" class="ds-flow-tokens" role="group">
+<span class="ds-flow-token">[1, 2]</span>
+<span aria-current="true" class="ds-flow-token is-current">[1, 3]</span>
+<span class="ds-flow-token">[2, 3]</span>
+</div>
+<div class="ds-flow-grid">
+<div><small>已加入的无向边</small><div aria-label="已加入的边" class="ds-flow-tokens" role="group">
+<span class="ds-flow-token">1 — 2</span>
+<span class="ds-flow-token">1 — 3</span>
+</div>
+</div>
+<div><small>并查集 · 箭头指向父节点</small><div aria-label="合并后的父指针" class="ds-flow-tokens" role="group">
+<span class="ds-flow-token">2 → 1 ← 3</span>
+</div>
+</div>
+</div>
+</div>
+<p class="problem-visual-note">find(1) = 1，find(3) = 3。将根 3 接到根 1。</p>
+</section>
+<section aria-label="尝试 [2, 3] · 根相同" class="ds-flow-step">
+<p class="ds-flow-title"><strong>尝试 [2, 3] · 根相同</strong></p>
+<div class="ds-flow-picture">
+<div aria-label="候选边，按输入顺序" class="ds-flow-tokens" role="group">
+<span class="ds-flow-token">[1, 2]</span>
+<span class="ds-flow-token">[1, 3]</span>
+<span aria-current="true" class="ds-flow-token is-current">[2, 3]</span>
+</div>
+<div class="ds-flow-grid">
+<div><small>已加入的无向边</small><div aria-label="已加入的边" class="ds-flow-tokens" role="group">
+<span class="ds-flow-token">2 — 1 — 3</span>
+</div>
+</div>
+<div><small>并查集 · 箭头指向父节点</small><div aria-label="合并后的父指针" class="ds-flow-tokens" role="group">
+<span class="ds-flow-token">2 → 1 ← 3</span>
+</div>
+</div>
+</div>
+<p class="ds-flow-reject">候选边 2 — 3 会闭合成环</p>
+</div>
+<p class="problem-visual-note">find(2) = find(3) = 1。沿现有路径 2 — 1 — 3 已能连通，返回 [2, 3]。</p>
+</section>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">def find_redundant_connection(edges: list[list[int]]) -&gt; list[int]:
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">def find_redundant_connection(edges: list[list[int]]) -&gt; list[int]:
     parent = list(range(len(edges) + 1))
     size = [1] * len(parent)
 
@@ -219,11 +785,25 @@ private int find(int[] parent, int node) {
     return node;
 }</code></pre>
         </details>
-        <p><a href="ds.html#union-find-example">查看完整题卡</a></p>
-      </details>
+
+</section>
 </section>
 <footer class="source"><a href="../markdown/problem_type/find.md">题型原笔记</a></footer>
 
+        <section id="find-single-item-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="find-single-item-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="find-single-item-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/missing-number/" data-challenge-url>268. <span lang="en">Missing Number</span> · 丢失的数字</a></li>
+            <li><a href="https://leetcode.com/problems/majority-element/" data-challenge-url>169. <span lang="en">Majority Element</span> · 多数元素</a></li>
+            <li><a href="https://leetcode.com/problems/first-unique-character-in-a-string/" data-challenge-url>387. <span lang="en">First Unique Character</span> · 字符串中的第一个唯一字符</a></li>
+            <li><a href="https://leetcode.com/problems/find-the-town-judge/" data-challenge-url>997. <span lang="en">Find The Town Judge</span> · 小镇法官</a></li>
+            <li><a href="https://leetcode.com/problems/redundant-connection/" data-challenge-url>684. <span lang="en">Redundant Connection</span> · 冗余连接</a></li>
+          </ul>
+        </section>
       </article>
       <article id="find-top-k" data-lesson>
         <header class="chapter">
@@ -232,15 +812,101 @@ private int find(int[] parent, int node) {
           <p>区分第 k 名和前 k 项。候选有序时可以维护前沿，需要频次时先计数再排名。</p>
         </header>
         <section class="lesson-section" id="find-top-k-1" data-toc>
-  <h2>例题</h2>
-      <details class="problem-card" id="find-top-k-problem-1337">
-        <summary>1337 · 最弱K行 <span lang="en">K Weakest Rows</span></summary>
+  <h2><span class="heading-number">1</span> 例题</h2>
+<section id="find-top-k-problem-1337" class="problem-card" aria-labelledby="find-top-k-problem-1337-title" data-problem-key="1337">
+  <header class="problem-card-header">
+    <h3 id="find-top-k-problem-1337-title"><span lang="en">K Weakest Rows</span> · 最弱K行</h3>
+    <a href="https://leetcode.com/problems/the-k-weakest-rows-in-a-matrix/">LeetCode 1337</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定 0、1 矩阵 mat 和整数 k。每行的 1 是士兵，0 是平民，士兵在同一行都排在平民之前。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>按由弱到强返回最弱的 k 个行号。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>士兵数少者更弱，人数相同时原行号较小者更弱。行号从 0 开始。</p>
+        <ul>
+          <li><code>m == mat.length</code></li>
+          <li><code>n == mat[i].length</code></li>
+          <li><code>2 ≤ n, m ≤ 100</code></li>
+          <li><code>1 ≤ k ≤ m</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>mat = [[1,1],[1,0],[1,0]], k = 2</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>[1,2]</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>先按士兵数排序，再用原行号打破平局。</p>
         <p class="problem-example">三行士兵数依次为 2、0、1，最弱两行的下标为 [1, 2]。</p>
         <p class="problem-callout">直接用 (士兵数, 行号) 当最小堆的比较键。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>用士兵数和行号共同排序</figcaption>
+  <svg viewBox="0 0 360 78" role="img" aria-labelledby="find-top-k-problem-1337-diagram-title find-top-k-problem-1337-diagram-desc">
+    <title id="find-top-k-problem-1337-diagram-title">用士兵数和行号共同排序</title>
+    <desc id="find-top-k-problem-1337-diagram-desc">把每行的 1 计数后，以“士兵数、行号”排序。行 1 和行 2 平局，按行号先取 1。</desc>
+    <defs>
+      <marker id="find-top-k-problem-1337-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge focus" x1="115.0" y1="37.0" x2="129.0" y2="37.0" marker-end="url(#find-top-k-problem-1337-arrow)" />
+    <line class="algorithm-edge focus" x1="231.0" y1="37.0" x2="245.0" y2="37.0" marker-end="url(#find-top-k-problem-1337-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="64.0" y="14">行0：2个</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="14.5" y="21.5" width="31" height="31" rx="5" />
+      <text x="30.0" y="37">1</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="48.5" y="21.5" width="31" height="31" rx="5" />
+      <text x="64.0" y="37">1</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="82.5" y="21.5" width="31" height="31" rx="5" />
+      <text x="98.0" y="37">0</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="180.0" y="14">行1：1个</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="130.5" y="21.5" width="31" height="31" rx="5" />
+      <text x="146.0" y="37">1</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="164.5" y="21.5" width="31" height="31" rx="5" />
+      <text x="180.0" y="37">0</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="198.5" y="21.5" width="31" height="31" rx="5" />
+      <text x="214.0" y="37">0</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="296.0" y="14">行2：1个</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="246.5" y="21.5" width="31" height="31" rx="5" />
+      <text x="262.0" y="37">1</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="280.5" y="21.5" width="31" height="31" rx="5" />
+      <text x="296.0" y="37">0</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="314.5" y="21.5" width="31" height="31" rx="5" />
+      <text x="330.0" y="37">0</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">把每行的 1 计数后，以“士兵数、行号”排序。行 1 和行 2 平局，按行号先取 1。</p>
+</figure>
+
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">from heapq import heapify, heappop
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">from heapq import heapify, heappop
 
 def weakest_rows_all(mat, k):
     heap = [(sum(row), i) for i, row in enumerate(mat)]
@@ -263,16 +929,45 @@ int[] kWeakestRows(int[][] mat, int k) {
     return result;
 }</code></pre>
         </details>
-        <p><a href="ds.html#heap-problem-1337">查看完整题卡</a></p>
-      </details>
-      <details class="problem-card" id="find-top-k-problem-373">
-        <summary>373 · 最小和对 <span lang="en">K Smallest Pairs</span></summary>
+
+</section>
+<section id="find-top-k-problem-373" class="problem-card" aria-labelledby="find-top-k-problem-373-title" data-problem-key="373">
+  <header class="problem-card-header">
+    <h3 id="find-top-k-problem-373-title"><span lang="en">K Smallest Pairs</span> · 最小和对</h3>
+    <a href="https://leetcode.com/problems/find-k-pairs-with-smallest-sums/">LeetCode 373</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定两个非递减数组 nums1、nums2 和整数 k。每个数对从第一个数组和第二个数组各取一个位置。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回和最小的 k 个数对，每对按两个数组的顺序列出。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>可有重复值。同一个数可与另一数组的不同位置组合。题目保证有至少 k 个位置对。</p>
+        <ul>
+          <li><code>1 ≤ nums1.length, nums2.length ≤ 10⁵</code></li>
+          <li><code>-10⁹ ≤ nums1[i], nums2[i] ≤ 10⁹</code></li>
+          <li><code>1 ≤ k ≤ 10⁴</code></li>
+          <li><code>k ≤ nums1.length * nums2.length</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums1 = [1,4], nums2 = [2,3], k = 2</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>[[1,2],[1,3]]</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>按数对之和逐次扩展有序候选。</p>
         <p class="problem-example">[1, 7] 和 [2, 4] 中和最小的两对是 [1, 2] 和 [1, 4]。</p>
         <p class="problem-callout">把 nums1 的每个值固定成一行。每行只暴露第一项未取的数对，弹出后推进该行的 j。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="pq-demo" data-pq-demo="frontier" data-problem-part="demo">
+<figcaption>滑动门矩阵 · 一扇门取走，只有同行下一扇打开</figcaption>
+<noscript><p>蓝色格是每行前沿。堆顶从暴露的格子中选最小和。</p></noscript>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">from heapq import heapify, heappop, heappush
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">from heapq import heapify, heappop, heappush
 
 def k_smallest_pairs(nums1, nums2, k):
     if not nums1 or not nums2 or k &lt;= 0:
@@ -300,16 +995,111 @@ def k_smallest_pairs(nums1, nums2, k):
     return result;
 }</code></pre>
         </details>
-        <p><a href="ds.html#heap-problem-373">查看完整题卡</a></p>
-      </details>
-      <details class="problem-card" id="find-top-k-problem-378">
-        <summary>378 · 第K小值 <span lang="en">Kth Smallest</span></summary>
-        <p>矩阵行列有序，可以数出小于等于给定值的元素数。</p>
+
+</section>
+<section id="find-top-k-problem-378" class="problem-card" aria-labelledby="find-top-k-problem-378-title" data-problem-key="378">
+  <header class="problem-card-header">
+    <h3 id="find-top-k-problem-378-title"><span lang="en">Kth Smallest</span> · 第K小值</h3>
+    <a href="https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/">LeetCode 378</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定一个 n × n 整数矩阵 matrix，每行每列均按非递减顺序排列。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回把所有元素按升序排在一起时的第 k 项。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>k 从 1 计数。重复值各占一个位置，题目要求使用少于 O(n²) 的额外内存。</p>
+        <ul>
+          <li><code>n == matrix.length == matrix[i].length</code></li>
+          <li><code>1 ≤ n ≤ 300</code></li>
+          <li><code>-10⁹ ≤ matrix[i][j] ≤ 10⁹</code></li>
+          <li><code>1 ≤ k ≤ n²</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>matrix = [[1,2],[2,5]], k = 3</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>2</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>各行有序，先用小顶堆维护每行尚未取出的最小值。</p>
         <p class="problem-example">有序矩阵 [[1, 3], [2, 4]] 的第 3 小元素是 3。</p>
         <p class="problem-callout">复用 373 的有序前沿。堆保存每行还未取出的最小格，弹出后推进该行。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>每行只保留第一个未取值，让堆产生全局顺序</figcaption>
+  <svg viewBox="0 0 360 138" role="img" aria-labelledby="find-top-k-problem-378-diagram-title find-top-k-problem-378-diagram-desc">
+    <title id="find-top-k-problem-378-diagram-title">每行只保留第一个未取值，让堆产生全局顺序</title>
+    <desc id="find-top-k-problem-378-diagram-desc">每次弹出后只推进所在行：先取第一行的 1，再取第二行的 2，第三次弹出的 3 是答案。</desc>
+    <defs>
+      <marker id="find-top-k-problem-378-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge focus" x1="115.9" y1="37" x2="181.6" y2="55" marker-end="url(#find-top-k-problem-378-arrow)" />
+    <line class="algorithm-edge focus" x1="247.4" y1="37" x2="313.1" y2="55" marker-end="url(#find-top-k-problem-378-arrow)" />
+    <line class="algorithm-edge keep" x1="181.6" y1="85" x2="247.4" y2="103" marker-end="url(#find-top-k-problem-378-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">矩阵前沿</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="85.5" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="115.9" y="22">1</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="151.2" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="181.6" y="22">3</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="217.0" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="247.4" y="22">2</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="282.70000000000005" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="313.1" y="22">5</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">按行推进</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="85.5" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="115.9" y="70">1</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="151.2" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="181.6" y="70">3</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="217.0" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="247.4" y="70">2</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="282.70000000000005" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="313.1" y="70">5</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="118">出堆顺序</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="85.5" y="104.0" width="60.8" height="28" rx="5" />
+      <text x="115.9" y="118">1</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="151.2" y="104.0" width="60.8" height="28" rx="5" />
+      <text x="181.6" y="118">2</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="217.0" y="104.0" width="60.8" height="28" rx="5" />
+      <text x="247.4" y="118">3</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">每次弹出后只推进所在行：先取第一行的 1，再取第二行的 2，第三次弹出的 3 是答案。</p>
+</figure>
+
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">from heapq import heapify, heappop, heappush
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">from heapq import heapify, heappop, heappush
 
 def kth_smallest(matrix, k):
     heap = [(row[0], r, 0) for r, row in enumerate(matrix[:k])]
@@ -333,16 +1123,99 @@ def kth_smallest(matrix, k):
     return value;
 }</code></pre>
         </details>
-        <p><a href="ds.html#heap-problem-378">查看完整题卡</a></p>
-      </details>
-      <details class="problem-card" id="find-top-k-problem-347">
-        <summary>347 · 高频前K <span lang="en">Top K Frequent Elements</span></summary>
+
+</section>
+<section id="find-top-k-problem-347" class="problem-card" aria-labelledby="find-top-k-problem-347-title" data-problem-key="347">
+  <header class="problem-card-header">
+    <h3 id="find-top-k-problem-347-title"><span lang="en">Top K Frequent Elements</span> · 高频前K</h3>
+    <a href="https://leetcode.com/problems/top-k-frequent-elements/">LeetCode 347</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定整数数组 nums 和 k，按出现次数从高到低选择 k 个不同元素。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回这 k 个元素，顺序任意。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>k 不超过不同值的数量，保证前 k 名组成的集合唯一。</p>
+        <ul>
+          <li><code>1 ≤ nums.length ≤ 10⁵</code></li>
+          <li><code>-10⁴ ≤ nums[i] ≤ 10⁴</code></li>
+          <li><code>1 ≤ k ≤ nums 中不同值的个数</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums = [5,5,5,2,2,8], k = 2</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>[5,2]</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>先按频率聚合，再选频率最高的 k 个元素。</p>
         <p class="problem-example">[1, 1, 1, 2, 2, 3] 中频次最高的两项是 1 和 2。</p>
         <p class="problem-callout">先聚合频次，再把 (-频次, 值) 一次建堆。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>先聚合频次，再比较频次键</figcaption>
+  <svg viewBox="0 0 360 138" role="img" aria-labelledby="find-top-k-problem-347-diagram-title find-top-k-problem-347-diagram-desc">
+    <title id="find-top-k-problem-347-diagram-title">先聚合频次，再比较频次键</title>
+    <desc id="find-top-k-problem-347-diagram-desc">把重复值聚合为三条频次记录。最大堆取出最高频的两条，得到 1 和 2。</desc>
+    <defs>
+      <marker id="find-top-k-problem-347-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge focus" x1="115.9" y1="37" x2="115.9" y2="55" marker-end="url(#find-top-k-problem-347-arrow)" />
+    <line class="algorithm-edge focus" x1="181.6" y1="37" x2="181.6" y2="55" marker-end="url(#find-top-k-problem-347-arrow)" />
+    <line class="algorithm-edge keep" x1="115.9" y1="85" x2="115.9" y2="103" marker-end="url(#find-top-k-problem-347-arrow)" />
+    <line class="algorithm-edge keep" x1="181.6" y1="85" x2="181.6" y2="103" marker-end="url(#find-top-k-problem-347-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">不同值</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="85.5" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="115.9" y="22">1</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="151.2" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="181.6" y="22">2</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="217.0" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="247.4" y="22">3</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">次数</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="85.5" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="115.9" y="70">3</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="151.2" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="181.6" y="70">2</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="217.0" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="247.4" y="70">1</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="118">前两名</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="85.5" y="104.0" width="60.8" height="28" rx="5" />
+      <text x="115.9" y="118">1</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="151.2" y="104.0" width="60.8" height="28" rx="5" />
+      <text x="181.6" y="118">2</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">把重复值聚合为三条频次记录。最大堆取出最高频的两条，得到 1 和 2。</p>
+</figure>
+
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">from collections import Counter
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">from collections import Counter
 from heapq import heapify, heappop
 
 def top_k_all(nums, k):
@@ -366,12 +1239,162 @@ int[] topKFrequent(int[] nums, int k) {
     return result;
 }</code></pre>
         </details>
-        <p><a href="ds.html#heap-problem-347">查看完整题卡</a></p>
-      </details>
-      <p><a href="https://leetcode.com/problems/find-k-closest-elements/">658 · 找到 K 个最接近的元素</a>。在有序数组中比较长度为 k 的候选窗口，两边距离相同时保留较小值。</p>
+
+</section>
+<section id="find-top-k-problem-658" class="problem-card" aria-labelledby="find-top-k-problem-658-title" data-problem-key="658">
+  <header class="problem-card-header">
+    <h3 id="find-top-k-problem-658-title"><span lang="en">Find K Closest Elements</span> · 找到 K 个最接近的元素</h3>
+    <a href="https://leetcode.com/problems/find-k-closest-elements/">LeetCode 658</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定按非递减顺序排列的数组 arr，找出离 x 最近的 k 个元素。距离按与 x 的绝对差计算。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>将选出的 k 个值按升序返回。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>绝对差相同则值较小的更近。允许重复元素，k 不超过数组长度。</p>
+        <ul>
+          <li><code>1 ≤ k ≤ arr.length</code></li>
+          <li><code>1 ≤ arr.length ≤ 10⁴</code></li>
+          <li><code>-10⁴ ≤ arr[i], x ≤ 10⁴</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>arr = [1,2,4,6,8], k = 2, x = 5</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>[4,6]</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>从升序数组中选出离 x 最近的 k 个元素，距离相同时优先取较小者，按升序返回。</p>
+        <p class="problem-example">arr = [1, 2, 3, 4, 5], k = 4, x = 3 → [1, 2, 3, 4]。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">在有序数组中比较长度为 k 的候选窗口，两边距离相同时保留较小值。</p>
+        <p>答案是连续窗口。比较当前窗口左端与紧邻窗口的右侧候选。只有右侧候选更值得保留时，才把起点往右移。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>比较相邻窗口直接确定起点</figcaption>
+  <svg viewBox="0 0 360 138" role="img" aria-labelledby="find-top-k-problem-658-diagram-title find-top-k-problem-658-diagram-desc">
+    <title id="find-top-k-problem-658-diagram-title">比较相邻窗口直接确定起点</title>
+    <desc id="find-top-k-problem-658-diagram-desc">两个长度为 4 的窗口只在两端不同。1 和 5 离 3 都是 2，按题意保留较小的 1。</desc>
+    <defs>
+      <marker id="find-top-k-problem-658-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge keep" x1="109.3" y1="37" x2="109.3" y2="55" marker-end="url(#find-top-k-problem-658-arrow)" />
+    <line class="algorithm-edge reject" x1="319.7" y1="37" x2="319.7" y2="103" marker-end="url(#find-top-k-problem-658-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">原数组</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="85.5" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="109.3" y="22">1</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="138.1" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="161.9" y="22">2</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="190.7" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="214.5" y="22">3</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="243.3" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="267.1" y="22">4</text>
+    </g>
+    <g class="algorithm-node reject">
+      <rect x="295.9" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="319.7" y="22">5</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">左窗口</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="85.5" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="109.3" y="70">1</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="138.1" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="161.9" y="70">2</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="190.7" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="214.5" y="70">3</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="243.3" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="267.1" y="70">4</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="118">右窗口</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="138.1" y="104.0" width="47.6" height="28" rx="5" />
+      <text x="161.9" y="118">2</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="190.7" y="104.0" width="47.6" height="28" rx="5" />
+      <text x="214.5" y="118">3</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="243.3" y="104.0" width="47.6" height="28" rx="5" />
+      <text x="267.1" y="118">4</text>
+    </g>
+    <g class="algorithm-node reject">
+      <rect x="295.9" y="104.0" width="47.6" height="28" rx="5" />
+      <text x="319.7" y="118">5</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">两个长度为 4 的窗口只在两端不同。1 和 5 离 3 都是 2，按题意保留较小的 1。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def find_closest_elements(arr, k, x):
+    lo, hi = 0, len(arr) - k
+    while lo &lt; hi:
+        mid = (lo + hi) // 2
+        if x - arr[mid] &gt; arr[mid + k] - x:
+            lo = mid + 1
+        else:
+            hi = mid
+    return arr[lo:lo + k]</code><code class="language-java" data-code-language="java">java.util.List&lt;Integer&gt; findClosestElements(int[] arr, int k, int x) {
+    int lo = 0, hi = arr.length - k;
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        if ((long) x - arr[mid] &gt; (long) arr[mid + k] - x) lo = mid + 1;
+        else hi = mid;
+    }
+    java.util.List&lt;Integer&gt; result = new java.util.ArrayList&lt;&gt;(k);
+    for (int i = lo; i &lt; lo + k; i++) result.add(arr[i]);
+    return result;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>时间 O(log(n − k + 1) + k)，除输出外额外空间 O(1)。相等时保留靠左窗口。</p>
+</aside>
+
+</section>
 </section>
 <footer class="source"><a href="../markdown/problem_type/find.md">题型原笔记</a></footer>
 
+        <section id="find-top-k-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="find-top-k-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="find-top-k-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/the-k-weakest-rows-in-a-matrix/" data-challenge-url>1337. <span lang="en">K Weakest Rows</span> · 最弱K行</a></li>
+            <li><a href="https://leetcode.com/problems/find-k-pairs-with-smallest-sums/" data-challenge-url>373. <span lang="en">K Smallest Pairs</span> · 最小和对</a></li>
+            <li><a href="https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/" data-challenge-url>378. <span lang="en">Kth Smallest</span> · 第K小值</a></li>
+            <li><a href="https://leetcode.com/problems/top-k-frequent-elements/" data-challenge-url>347. <span lang="en">Top K Frequent Elements</span> · 高频前K</a></li>
+            <li><a href="https://leetcode.com/problems/find-k-closest-elements/" data-challenge-url>658. <span lang="en">Find K Closest Elements</span> · 找到 K 个最接近的元素</a></li>
+          </ul>
+        </section>
       </article>
       <article id="find-item-set" data-lesson>
         <header class="chapter">
@@ -380,16 +1403,164 @@ int[] topKFrequent(int[] nums, int k) {
           <p>先确认重复值在答案中能出现几次。</p>
         </header>
         <section class="lesson-section" id="find-item-set-1" data-toc>
-  <h2>例题</h2>
-      <p><a href="https://leetcode.com/problems/intersection-of-two-arrays/">349 · 两个数组的交集</a>。交集每个值只输出一次，可先把两侧去重。</p>
-      <details class="problem-card" id="find-item-set-problem-350">
-        <summary>350 · 多重交集 <span lang="en">Intersection II</span></summary>
+  <h2><span class="heading-number">1</span> 例题</h2>
+<section id="find-item-set-problem-349" class="problem-card" aria-labelledby="find-item-set-problem-349-title" data-problem-key="349">
+  <header class="problem-card-header">
+    <h3 id="find-item-set-problem-349-title"><span lang="en">Intersection of Two Arrays</span> · 两个数组的交集</h3>
+    <a href="https://leetcode.com/problems/intersection-of-two-arrays/">LeetCode 349</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定整数数组 nums1、nums2，找出两边都出现的值。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回不同的公共值组成的列表，顺序任意。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>即使某值在两边都重复出现，也只输出一次。</p>
+        <ul>
+          <li><code>1 ≤ nums1.length, nums2.length ≤ 1000</code></li>
+          <li><code>0 ≤ nums1[i], nums2[i] ≤ 1000</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums1 = [4,4,7,9], nums2 = [7,4,4,2]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>[4,7]</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>返回两数组共有的值，每个值只保留一次，输出顺序任意。</p>
+        <p class="problem-example">nums1 = [4, 9, 5], nums2 = [9, 4, 9, 8, 4] → [4, 9]，顺序可交换。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">交集每个值只输出一次，可先把两侧去重。</p>
+        <p>把第一组值放进集合，扫描第二组时匹配并删除该值。删除后，同值再次出现时不会重复输出。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>用集合避免重复输出</figcaption>
+  <svg viewBox="0 0 360 138" role="img" aria-labelledby="find-item-set-problem-349-diagram-title find-item-set-problem-349-diagram-desc">
+    <title id="find-item-set-problem-349-diagram-title">用集合避免重复输出</title>
+    <desc id="find-item-set-problem-349-diagram-desc">第二组的 9 第一次命中后从集合删除，随后再出现的 9 不会重复输出。</desc>
+    <defs>
+      <marker id="find-item-set-problem-349-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge keep" x1="109.3" y1="37" x2="109.3" y2="55" marker-end="url(#find-item-set-problem-349-arrow)" />
+    <line class="algorithm-edge keep" x1="161.9" y1="37" x2="161.9" y2="55" marker-end="url(#find-item-set-problem-349-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">第二组</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="85.5" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="109.3" y="22">9</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="138.1" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="161.9" y="22">4</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="190.7" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="214.5" y="22">9</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="243.3" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="267.1" y="22">8</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="295.9" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="319.7" y="22">4</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">输出</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="85.5" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="109.3" y="70">9</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="138.1" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="161.9" y="70">4</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="118">未命中</text>
+    </g>
+    <g class="algorithm-node reject">
+      <rect x="190.7" y="104.0" width="47.6" height="28" rx="5" />
+      <text x="214.5" y="118">9</text>
+    </g>
+    <g class="algorithm-node reject">
+      <rect x="243.3" y="104.0" width="47.6" height="28" rx="5" />
+      <text x="267.1" y="118">8</text>
+    </g>
+    <g class="algorithm-node reject">
+      <rect x="295.9" y="104.0" width="47.6" height="28" rx="5" />
+      <text x="319.7" y="118">4</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">第二组的 9 第一次命中后从集合删除，随后再出现的 9 不会重复输出。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def intersection(nums1, nums2):
+    remaining = set(nums1)
+    result = []
+    for value in nums2:
+        if value in remaining:
+            result.append(value)
+            remaining.remove(value)
+    return result</code><code class="language-java" data-code-language="java">int[] intersection(int[] nums1, int[] nums2) {
+    java.util.Set&lt;Integer&gt; remaining = new java.util.HashSet&lt;&gt;();
+    for (int value : nums1) remaining.add(value);
+    int[] result = new int[Math.min(remaining.size(), nums2.length)];
+    int size = 0;
+    for (int value : nums2) {
+        if (remaining.remove(value)) result[size++] = value;
+    }
+    return java.util.Arrays.copyOf(result, size);
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>平均时间 O(n + m)，除输出外额外空间 O(n)。</p>
+</aside>
+
+</section>
+<section id="find-item-set-problem-350" class="problem-card" aria-labelledby="find-item-set-problem-350-title" data-problem-key="350">
+  <header class="problem-card-header">
+    <h3 id="find-item-set-problem-350-title"><span lang="en">Intersection II</span> · 多重交集</h3>
+    <a href="https://leetcode.com/problems/intersection-of-two-arrays-ii/">LeetCode 350</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定两个整数数组 nums1 和 nums2，计算保留重复次数的交集。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回交集列表，顺序任意。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>一个值出现的次数取它在两边出现次数的较小值。两数组可以未排序。</p>
+        <ul>
+          <li><code>1 ≤ nums1.length, nums2.length ≤ 1000</code></li>
+          <li><code>0 ≤ nums1[i], nums2[i] ≤ 1000</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums1 = [3,3,8], nums2 = [3,8,8]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>[3,8]</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>同一个值的输出次数取两侧频次的较小值。</p>
         <p class="problem-example">[1, 2, 2] 与 [2, 2, 3] 的交集是 [2, 2]。</p>
         <p class="problem-callout">先建立库存。匹配一次就消耗一个，库存归零后跳过该元素。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="hash-demo" data-hash-demo="intersection" data-problem-part="demo">
+<figcaption>库存与传送带 · 第三个 2 没有货可取</figcaption>
+<noscript>开启 JavaScript 后可操作演示。</noscript>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">from collections import Counter
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">from collections import Counter
 
 def intersect(nums1, nums2):
     stock = Counter(nums1)
@@ -411,11 +1582,22 @@ def intersect(nums1, nums2):
     return result.stream().mapToInt(Integer::intValue).toArray();
 }</code></pre>
         </details>
-        <p><a href="ds.html#hash-counter-350">查看完整题卡</a></p>
-      </details>
+
+</section>
 </section>
 <footer class="source"><a href="../markdown/problem_type/find.md">题型原笔记</a></footer>
 
+        <section id="find-item-set-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="find-item-set-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="find-item-set-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/intersection-of-two-arrays/" data-challenge-url>349. <span lang="en">Intersection of Two Arrays</span> · 两个数组的交集</a></li>
+            <li><a href="https://leetcode.com/problems/intersection-of-two-arrays-ii/" data-challenge-url>350. <span lang="en">Intersection II</span> · 多重交集</a></li>
+          </ul>
+        </section>
       </article>
       <article id="find-index" data-lesson>
         <header class="chapter">
@@ -424,8 +1606,9 @@ def intersect(nums1, nums2):
           <p>确定下标数量，再利用单调性、有序区间或者互补关系缩小候选。数组下标和矩阵坐标都属于定位结果。</p>
         </header>
         <section class="lesson-section" id="find-index-1" data-toc>
-  <h2>先确定定位条件</h2>
-<p>一个下标常是单调区间的分界。两个下标可以用互补值配对，也可以分别搜索左右边界。三数和与四数和可以固定部分下标后复用数对搜索。</p></section>
+  <h2><span class="heading-number">1</span> 先确定定位条件</h2>
+  <p>一个下标常是单调区间的分界。两个下标可以用互补值配对，也可以分别搜索左右边界。三数和与四数和可以固定部分下标后复用数对搜索。</p>
+</section>
 <footer class="source"><a href="../markdown/problem_type/find.md">题型原笔记</a></footer>
 
       </article>
@@ -436,15 +1619,49 @@ def intersect(nums1, nums2):
           <p>先写清下标满足的边界条件。例如，第一个不小于目标的位置可以等于数组长度。</p>
         </header>
         <section class="lesson-section" id="find-one-index-1" data-toc>
-  <h2>例题</h2>
-      <details class="problem-card" id="find-one-index-problem-35">
-        <summary>35 · 插入位置 <span lang="en">Search Insert</span></summary>
+  <h2><span class="heading-number">1</span> 例题</h2>
+<section id="find-one-index-problem-35" class="problem-card" aria-labelledby="find-one-index-problem-35-title" data-problem-key="35">
+  <header class="problem-card-header">
+    <h3 id="find-one-index-problem-35-title"><span lang="en">Search Insert</span> · 插入位置</h3>
+    <a href="https://leetcode.com/problems/search-insert-position/">LeetCode 35</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定严格递增数组 nums 和 target。目标已存在时定位它，否则找到保持升序的插入位置。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回从 0 开始的下标，可等于数组长度。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>nums 非空且元素互异。要求对数时间。</p>
+        <ul>
+          <li><code>1 ≤ nums.length ≤ 10⁴</code></li>
+          <li><code>-10⁴ ≤ nums[i] ≤ 10⁴</code></li>
+          <li><code>-10⁴ ≤ target ≤ 10⁴</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums = [2,5,8], target = 6</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>2</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>找第一个不小于目标的下标。</p>
         <p class="problem-example">在 [1, 3, 5, 7] 中插入 4，返回下标 2。</p>
         <p class="problem-callout">看元素用 [left, right)，看插入位置用 [left, right]。 6 个元素有 7 个空隙，编号从 0 到 6。最右边也能插入，所以初始 right = len(nums)。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="problem-visual" data-pointer-demo="pointer-35" data-problem-part="demo">
+<figcaption>把左右两条线移到同一个空隙</figcaption>
+<div class="pointer-controls" data-targets="" hidden="">
+<span>target</span>
+<button aria-pressed="true" value="3">3 · 重复</button>
+<button aria-pressed="false" value="4">4 · 中间</button>
+<button aria-pressed="false" value="10">10 · 末尾</button>
+</div>
+<p class="problem-visual-note" data-pointer-fallback="">1 ｜ 3　3　5　7　9　分界线左边只有 1，返回 1。</p>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">def search_insert(nums, target):
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">def search_insert(nums, target):
     left, right = 0, len(nums)
     while left &lt; right:
         mid = (left + right) // 2
@@ -465,14 +1682,454 @@ def intersect(nums1, nums2):
     return left;
 }</code></pre>
         </details>
-        <p><a href="2-pointers.html#pointer-35-card">查看完整题卡</a></p>
-      </details>
-      <p><a href="https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/">153 · 寻找旋转排序数组中的最小值</a>。用中点与右端比较，定位旋转断点对应的最小值。</p>
-      <p><a href="https://leetcode.com/problems/search-in-rotated-sorted-array/">33 · 搜索旋转排序数组</a>。判断哪一半有序，再看目标是否落在其范围内。</p>
-      <p><a href="https://leetcode.com/problems/find-peak-element/">162 · 寻找峰值</a>。比较中点与下一项，沿上坡方向保留至少一个峰值。</p>
+
+</section>
+<section id="find-one-index-problem-153" class="problem-card" aria-labelledby="find-one-index-problem-153-title" data-problem-key="153">
+  <header class="problem-card-header">
+    <h3 id="find-one-index-problem-153-title"><span lang="en">Find Minimum in Rotated Sorted Array</span> · 寻找旋转排序数组中的最小值</h3>
+    <a href="https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/">LeetCode 153</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定一个严格递增数组旋转若干次后的结果 nums，例如把开头一段移到末尾。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回 nums 中的最小值，而不是它的下标。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>数组非空且元素互异，可能保持原顺序。要求 O(log n) 时间。</p>
+        <ul>
+          <li><code>n == nums.length</code></li>
+          <li><code>1 ≤ n ≤ 5000</code></li>
+          <li><code>-5000 ≤ nums[i] ≤ 5000</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums = [8,11,2,3,5]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>2</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>在由升序数组旋转得到的无重复数组中找最小值。</p>
+        <p class="problem-example">nums = [4, 5, 6, 7, 0, 1, 2] → 0。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">用中点与右端比较，定位旋转断点对应的最小值。</p>
+        <p>若中点比右端大，最小值必须在中点右边。否则中点右侧有序且比中点大，可以把中点当作新的右端。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>用右端区分旋转断点在哪边</figcaption>
+  <svg viewBox="0 0 360 138" role="img" aria-labelledby="find-one-index-problem-153-diagram-title find-one-index-problem-153-diagram-desc">
+    <title id="find-one-index-problem-153-diagram-title">用右端区分旋转断点在哪边</title>
+    <desc id="find-one-index-problem-153-diagram-desc">中点 1 小于右端 3，先把右边界缩到中点。余下区间里的 5 大于右端 1，再排除 5 及左侧。</desc>
+    <defs>
+      <marker id="find-one-index-problem-153-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge focus" x1="214.5" y1="37" x2="214.5" y2="55" marker-end="url(#find-one-index-problem-153-arrow)" />
+    <line class="algorithm-edge keep" x1="161.9" y1="85" x2="214.5" y2="103" marker-end="url(#find-one-index-problem-153-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">初始范围</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="85.5" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="109.3" y="22">4</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="138.1" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="161.9" y="22">5</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="190.7" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="214.5" y="22">1</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="243.3" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="267.1" y="22">2</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="295.9" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="319.7" y="22">3</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">右界左移</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="85.5" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="109.3" y="70">4</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="138.1" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="161.9" y="70">5</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="190.7" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="214.5" y="70">1</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="243.3" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="267.1" y="70">2</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="295.9" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="319.7" y="70">3</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="118">锁定答案</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="85.5" y="104.0" width="47.6" height="28" rx="5" />
+      <text x="109.3" y="118">4</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="138.1" y="104.0" width="47.6" height="28" rx="5" />
+      <text x="161.9" y="118">5</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="190.7" y="104.0" width="47.6" height="28" rx="5" />
+      <text x="214.5" y="118">1</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="243.3" y="104.0" width="47.6" height="28" rx="5" />
+      <text x="267.1" y="118">2</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="295.9" y="104.0" width="47.6" height="28" rx="5" />
+      <text x="319.7" y="118">3</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">中点 1 小于右端 3，先把右边界缩到中点。余下区间里的 5 大于右端 1，再排除 5 及左侧。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def find_min(nums):
+    lo, hi = 0, len(nums) - 1
+    while lo &lt; hi:
+        mid = (lo + hi) // 2
+        if nums[mid] &gt; nums[hi]:
+            lo = mid + 1
+        else:
+            hi = mid
+    return nums[lo]</code><code class="language-java" data-code-language="java">int findMin(int[] nums) {
+    int lo = 0, hi = nums.length - 1;
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (nums[mid] &gt; nums[hi]) lo = mid + 1;
+        else hi = mid;
+    }
+    return nums[lo];
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>时间 O(log n)，额外空间 O(1)。中点可能是最小值，收紧右端时保留它。</p>
+</aside>
+
+</section>
+<section id="find-one-index-problem-33" class="problem-card" aria-labelledby="find-one-index-problem-33-title" data-problem-key="33">
+  <header class="problem-card-header">
+    <h3 id="find-one-index-problem-33-title"><span lang="en">Search in Rotated Sorted Array</span> · 搜索旋转排序数组</h3>
+    <a href="https://leetcode.com/problems/search-in-rotated-sorted-array/">LeetCode 33</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定由严格递增数组旋转得到的 nums 和整数 target，寻找目标在当前数组中的位置。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>存在时返回从 0 开始的下标，不存在返回 −1。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>元素互异。数组也可能没有实际旋转，要求 O(log n) 时间。</p>
+        <ul>
+          <li><code>1 ≤ nums.length ≤ 5000</code></li>
+          <li><code>-10⁴ ≤ nums[i] ≤ 10⁴</code></li>
+          <li><code>-10⁴ ≤ target ≤ 10⁴</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums = [7,9,12,1,3,5], target = 3</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>4</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>给定旋转后的无重复升序数组，返回目标的下标；找不到时返回 −1。</p>
+        <p class="problem-example">nums = [4, 5, 6, 7, 0, 1, 2], target = 0 → 4。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">判断哪一半有序，再看目标是否落在其范围内。</p>
+        <p>至少有一半仍然有序。判断目标是否落在有序半区的端点范围内，就能保留唯一可能含目标的一半。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>先找有序半区，再判断目标是否落入</figcaption>
+  <svg viewBox="0 0 360 138" role="img" aria-labelledby="find-one-index-problem-33-diagram-title find-one-index-problem-33-diagram-desc">
+    <title id="find-one-index-problem-33-diagram-title">先找有序半区，再判断目标是否落入</title>
+    <desc id="find-one-index-problem-33-diagram-desc">先看中点 7。左半区 [4,7] 有序，目标 0 不在其中，所以只保留右半区。</desc>
+    <defs>
+      <marker id="find-one-index-problem-33-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge focus" x1="214.5" y1="37" x2="289.6" y2="55" marker-end="url(#find-one-index-problem-33-arrow)" />
+    <line class="algorithm-edge keep" x1="252.1" y1="85" x2="252.1" y2="103" marker-end="url(#find-one-index-problem-33-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">中点值</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="85.5" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="101.8" y="22">4</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="123.10000000000001" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="139.4" y="22">5</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="160.6" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="176.9" y="22">6</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="198.2" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="214.5" y="22">7</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="235.79999999999998" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="252.1" y="22">0</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="273.3" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="289.6" y="22">1</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="310.9" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="327.2" y="22">2</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">剩余范围</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="85.5" y="56.0" width="32.6" height="28" rx="5" />
+      <text x="101.8" y="70">4</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="123.10000000000001" y="56.0" width="32.6" height="28" rx="5" />
+      <text x="139.4" y="70">5</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="160.6" y="56.0" width="32.6" height="28" rx="5" />
+      <text x="176.9" y="70">6</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="198.2" y="56.0" width="32.6" height="28" rx="5" />
+      <text x="214.5" y="70">7</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="235.79999999999998" y="56.0" width="32.6" height="28" rx="5" />
+      <text x="252.1" y="70">0</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="273.3" y="56.0" width="32.6" height="28" rx="5" />
+      <text x="289.6" y="70">1</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="310.9" y="56.0" width="32.6" height="28" rx="5" />
+      <text x="327.2" y="70">2</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="118">命中下标</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="235.79999999999998" y="104.0" width="32.6" height="28" rx="5" />
+      <text x="252.1" y="118">4</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">先看中点 7。左半区 [4,7] 有序，目标 0 不在其中，所以只保留右半区。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def search_rotated(nums, target):
+    lo, hi = 0, len(nums) - 1
+    while lo &lt;= hi:
+        mid = (lo + hi) // 2
+        if nums[mid] == target:
+            return mid
+        if nums[lo] &lt;= nums[mid]:
+            keep_left = nums[lo] &lt;= target &lt; nums[mid]
+        else:
+            keep_left = not (nums[mid] &lt; target &lt;= nums[hi])
+        if keep_left:
+            hi = mid - 1
+        else:
+            lo = mid + 1
+    return -1</code><code class="language-java" data-code-language="java">int search(int[] nums, int target) {
+    int lo = 0, hi = nums.length - 1;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (nums[mid] == target) return mid;
+        boolean keepLeft = nums[lo] &lt;= nums[mid]
+            ? nums[lo] &lt;= target &amp;&amp; target &lt; nums[mid]
+            : !(nums[mid] &lt; target &amp;&amp; target &lt;= nums[hi]);
+        if (keepLeft) hi = mid - 1;
+        else lo = mid + 1;
+    }
+    return -1;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>时间 O(log n)，额外空间 O(1)。先检查中点是否等于目标，随后两侧都可以排除中点。</p>
+</aside>
+
+</section>
+<section id="find-one-index-problem-162" class="problem-card" aria-labelledby="find-one-index-problem-162-title" data-problem-key="162">
+  <header class="problem-card-header">
+    <h3 id="find-one-index-problem-162-title"><span lang="en">Find Peak Element</span> · 寻找峰值</h3>
+    <a href="https://leetcode.com/problems/find-peak-element/">LeetCode 162</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定整数数组 nums，找一个比两侧相邻元素都大的位置。数组外的两个虚拟相邻项视为负无穷。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回任一峰值从 0 开始的下标。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>数组非空且任意相邻项不相等。要求 O(log n) 时间。</p>
+        <ul>
+          <li><code>1 ≤ nums.length ≤ 1000</code></li>
+          <li><code>-2³¹ ≤ nums[i] ≤ 2³¹ - 1</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums = [2,7,4,3]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>1</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>返回任意一个严格大于相邻元素的峰值下标。数组两端以外视为负无穷。</p>
+        <p class="problem-example">nums = [1, 2, 1, 3, 5, 6, 4] → 1 或 5。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">比较中点与下一项，沿上坡方向保留至少一个峰值。</p>
+        <p>若中点右侧是上坡，沿着上坡继续走必会遇到一个峰值，因而保留右半边。若是下坡，则在左半边（含中点）寻找。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>比较中点和下一项寻找上坡方向</figcaption>
+  <svg viewBox="0 0 360 138" role="img" aria-labelledby="find-one-index-problem-162-diagram-title find-one-index-problem-162-diagram-desc">
+    <title id="find-one-index-problem-162-diagram-title">比较中点和下一项寻找上坡方向</title>
+    <desc id="find-one-index-problem-162-diagram-desc">比较相邻高度决定保留哪一半。3 到 5 是上坡，改看右半边，再收敛到峰值 6。</desc>
+    <defs>
+      <marker id="find-one-index-problem-162-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge focus" x1="214.5" y1="37" x2="289.6" y2="55" marker-end="url(#find-one-index-problem-162-arrow)" />
+    <line class="algorithm-edge keep" x1="289.6" y1="85" x2="289.6" y2="103" marker-end="url(#find-one-index-problem-162-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">中点比较</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="85.5" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="101.8" y="22">1</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="123.10000000000001" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="139.4" y="22">2</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="160.6" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="176.9" y="22">1</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="198.2" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="214.5" y="22">3</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="235.79999999999998" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="252.1" y="22">5</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="273.3" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="289.6" y="22">6</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="310.9" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="327.2" y="22">4</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">右半范围</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="235.79999999999998" y="56.0" width="32.6" height="28" rx="5" />
+      <text x="252.1" y="70">5</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="273.3" y="56.0" width="32.6" height="28" rx="5" />
+      <text x="289.6" y="70">6</text>
+    </g>
+    <g class="algorithm-node reject">
+      <rect x="310.9" y="56.0" width="32.6" height="28" rx="5" />
+      <text x="327.2" y="70">4</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="118">峰值</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="235.79999999999998" y="104.0" width="32.6" height="28" rx="5" />
+      <text x="252.1" y="118">5</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="273.3" y="104.0" width="32.6" height="28" rx="5" />
+      <text x="289.6" y="118">6</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="310.9" y="104.0" width="32.6" height="28" rx="5" />
+      <text x="327.2" y="118">4</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">比较相邻高度决定保留哪一半。3 到 5 是上坡，改看右半边，再收敛到峰值 6。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def find_peak_element(nums):
+    lo, hi = 0, len(nums) - 1
+    while lo &lt; hi:
+        mid = (lo + hi) // 2
+        if nums[mid] &lt; nums[mid + 1]:
+            lo = mid + 1
+        else:
+            hi = mid
+    return lo</code><code class="language-java" data-code-language="java">int findPeakElement(int[] nums) {
+    int lo = 0, hi = nums.length - 1;
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (nums[mid] &lt; nums[mid + 1]) lo = mid + 1;
+        else hi = mid;
+    }
+    return lo;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>时间 O(log n)，额外空间 O(1)。题目保证相邻元素不相等。</p>
+</aside>
+
+</section>
 </section>
 <footer class="source"><a href="../markdown/problem_type/find.md">题型原笔记</a></footer>
 
+        <section id="find-one-index-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="find-one-index-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="find-one-index-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/search-insert-position/" data-challenge-url>35. <span lang="en">Search Insert</span> · 插入位置</a></li>
+            <li><a href="https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/" data-challenge-url>153. <span lang="en">Find Minimum in Rotated Sorted Array</span> · 寻找旋转排序数组中的最小值</a></li>
+            <li><a href="https://leetcode.com/problems/search-in-rotated-sorted-array/" data-challenge-url>33. <span lang="en">Search in Rotated Sorted Array</span> · 搜索旋转排序数组</a></li>
+            <li><a href="https://leetcode.com/problems/find-peak-element/" data-challenge-url>162. <span lang="en">Find Peak Element</span> · 寻找峰值</a></li>
+          </ul>
+        </section>
       </article>
       <article id="find-two-indices" data-lesson>
         <header class="chapter">
@@ -481,15 +2138,43 @@ def intersect(nums1, nums2):
           <p>数对题要确保位置互异。区间题通常可以把两端分开求。</p>
         </header>
         <section class="lesson-section" id="find-two-indices-1" data-toc>
-  <h2>例题</h2>
-      <details class="problem-card" id="find-two-indices-problem-1">
-        <summary>1 · 两数之和 <span lang="en">Two Sum</span></summary>
+  <h2><span class="heading-number">1</span> 例题</h2>
+<section id="find-two-indices-problem-1" class="problem-card" aria-labelledby="find-two-indices-problem-1-title" data-problem-key="1">
+  <header class="problem-card-header">
+    <h3 id="find-two-indices-problem-1-title"><span lang="en">Two Sum</span> · 两数之和</h3>
+    <a href="https://leetcode.com/problems/two-sum/">LeetCode 1</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定整数数组 nums 和整数 target，从两个不同位置取数，使它们的和为 target。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回这两个元素从 0 开始的下标，顺序任意。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>每组输入恰有一解。同一个位置不能使用两次，两个位置上的值可以相同。</p>
+        <ul>
+          <li><code>2 ≤ nums.length ≤ 10⁴</code></li>
+          <li><code>-10⁹ ≤ nums[i] ≤ 10⁹</code></li>
+          <li><code>-10⁹ ≤ target ≤ 10⁹</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums = [4, 1, 6, 9], target = 10</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>[0, 2]</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>扫描时先查补数的位置，再记录当前值。</p>
         <p class="problem-example">[2, 7, 11, 15] 中目标和为 9，返回下标 [0, 1]。</p>
         <p class="problem-callout">当前值为 x，只需查历史值 target − x 的下标。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="hash-demo" data-hash-demo="two-sum" data-problem-part="demo">
+<figcaption>补数搜索 · 用历史下标把一对数字连起来</figcaption>
+<noscript>开启 JavaScript 后可操作演示。</noscript>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">def two_sum(nums, target):
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">def two_sum(nums, target):
     index = {}
     for i, x in enumerate(nums):
         need = target - x
@@ -507,16 +2192,44 @@ def intersect(nums1, nums2):
     return new int[0];
 }</code></pre>
         </details>
-        <p><a href="ds.html#hash-locator-1">查看完整题卡</a></p>
-      </details>
-      <details class="problem-card" id="find-two-indices-problem-167">
-        <summary>167 · 两数和Ⅱ <span lang="en">Two Sum II</span></summary>
+
+</section>
+<section id="find-two-indices-problem-167" class="problem-card" aria-labelledby="find-two-indices-problem-167-title" data-problem-key="167">
+  <header class="problem-card-header">
+    <h3 id="find-two-indices-problem-167-title"><span lang="en">Two Sum II</span> · 两数和Ⅱ</h3>
+    <a href="https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/">LeetCode 167</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定非递减整数数组 numbers 和目标 target，寻找两个位置不同、和为 target 的数。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>以升序返回这两个从 1 开始的下标。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>保证恰有一解。同一元素不能重复使用，解法只用常量级额外空间。</p>
+        <ul>
+          <li><code>2 ≤ numbers.length ≤ 3 * 10⁴</code></li>
+          <li><code>-1000 ≤ numbers[i] ≤ 1000</code></li>
+          <li><code>-1000 ≤ target ≤ 1000</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>numbers = [-2,0,4,7], target = 5</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>[1,4]</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>有序性使两端的和成为移动任一指针的依据。</p>
         <p class="problem-example">nums = [2, 7, 11, 15]，target = 9，返回从 1 开始的下标 [1, 2]。</p>
         <p class="problem-callout">left 和 right 夹住仍可能组成答案的下标。初始放在两端。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="problem-visual" data-pointer-demo="pointer-167" data-problem-part="demo">
+<figcaption>指针移动演示</figcaption>
+<p class="problem-visual-note" data-pointer-fallback="">右端从 15 移到 11，再移到 7。这时 2 + 7 = 9。</p>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">def two_sum_sorted(nums, target):
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">def two_sum_sorted(nums, target):
     left, right = 0, len(nums) - 1
     while left &lt; right:
         total = nums[left] + nums[right]
@@ -540,13 +2253,307 @@ def intersect(nums1, nums2):
     return new int[0];
 }</code></pre>
         </details>
-        <p><a href="2-pointers.html#pointer-167-card">查看完整题卡</a></p>
-      </details>
-      <p><a href="https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/">34 · 查找元素的第一个和最后一个位置</a>。分别找第一个大于等于目标、以及第一个大于目标的位置。</p>
-      <p><a href="https://leetcode.com/problems/search-a-2d-matrix/">74 · 搜索二维矩阵</a>。原题判定是否存在。若要返回坐标，可以把二分得到的一维下标按列数换算为行号和列号。</p>
+
+</section>
+<section id="find-two-indices-problem-34" class="problem-card" aria-labelledby="find-two-indices-problem-34-title" data-problem-key="34">
+  <header class="problem-card-header">
+    <h3 id="find-two-indices-problem-34-title"><span lang="en">Find First and Last Position</span> · 查找元素的第一个和最后一个位置</h3>
+    <a href="https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/">LeetCode 34</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定非递减数组 nums 和目标 target，查找 target 第一次、最后一次出现的位置。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回 [首下标, 末下标]，找不到返回 [-1,-1]。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>下标从 0 开始，数组可为空，同一值可出现多次。要求 O(log n) 时间。</p>
+        <ul>
+          <li><code>0 ≤ nums.length ≤ 10⁵</code></li>
+          <li><code>-10⁹ ≤ nums[i] ≤ 10⁹</code></li>
+          <li><code>-10⁹ ≤ target ≤ 10⁹</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums = [0,3,3,3,9], target = 3</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>[1,3]</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>在非递减数组中返回目标值的首尾下标，找不到时返回 [−1, −1]。</p>
+        <p class="problem-example">nums = [5, 7, 7, 8, 8, 10], target = 8 → [3, 4]。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">分别找第一个大于等于目标、以及第一个大于目标的位置。</p>
+        <p>第一个大于等于目标的位置是左边界，第一个严格大于目标的位置前一格是右边界。左边界处没有目标时直接返回。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>两次二分精确定位重复值的边界</figcaption>
+  <svg viewBox="0 0 360 138" role="img" aria-labelledby="find-two-indices-problem-34-diagram-title find-two-indices-problem-34-diagram-desc">
+    <title id="find-two-indices-problem-34-diagram-title">两次二分精确定位重复值的边界</title>
+    <desc id="find-two-indices-problem-34-diagram-desc">第一个不小于 8 的位置是 3，第一个严格大于 8 的位置是 5，所以末位是 5 − 1。</desc>
+    <defs>
+      <marker id="find-two-indices-problem-34-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge keep" x1="236.4" y1="85" x2="236.4" y2="103" marker-end="url(#find-two-indices-problem-34-arrow)" />
+    <line class="algorithm-edge reject" x1="324.1" y1="85" x2="324.1" y2="103" marker-end="url(#find-two-indices-problem-34-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">索引</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="85.5" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="104.9" y="22">0</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="129.4" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="148.8" y="22">1</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="173.2" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="192.6" y="22">2</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="217.0" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="236.4" y="22">3</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="260.8" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="280.2" y="22">4</text>
+    </g>
+    <g class="algorithm-node reject">
+      <rect x="304.70000000000005" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="324.1" y="22">5</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">有序数组</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="85.5" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="104.9" y="70">5</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="129.4" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="148.8" y="70">7</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="173.2" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="192.6" y="70">7</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="217.0" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="236.4" y="70">8</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="260.8" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="280.2" y="70">8</text>
+    </g>
+    <g class="algorithm-node reject">
+      <rect x="304.70000000000005" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="324.1" y="70">10</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="118">目标区间</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="217.0" y="104.0" width="38.8" height="28" rx="5" />
+      <text x="236.4" y="118">≥8</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="260.8" y="104.0" width="38.8" height="28" rx="5" />
+      <text x="280.2" y="118">8</text>
+    </g>
+    <g class="algorithm-node reject">
+      <rect x="304.70000000000005" y="104.0" width="38.8" height="28" rx="5" />
+      <text x="324.1" y="118">&gt;8</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">第一个不小于 8 的位置是 3，第一个严格大于 8 的位置是 5，所以末位是 5 − 1。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">from bisect import bisect_left, bisect_right
+
+def search_range(nums, target):
+    first = bisect_left(nums, target)
+    if first == len(nums) or nums[first] != target:
+        return [-1, -1]
+    return [first, bisect_right(nums, target) - 1]</code><code class="language-java" data-code-language="java">int[] searchRange(int[] nums, int target) {
+    int first = boundary(nums, target, false);
+    if (first == nums.length || nums[first] != target) return new int[] {-1, -1};
+    return new int[] {first, boundary(nums, target, true) - 1};
+}
+
+private int boundary(int[] nums, int target, boolean strict) {
+    int lo = 0, hi = nums.length;
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (nums[mid] &lt; target || (strict &amp;&amp; nums[mid] == target)) lo = mid + 1;
+        else hi = mid;
+    }
+    return lo;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>时间 O(log n)，额外空间 O(1)。二分允许边界落到数组末尾之外。</p>
+</aside>
+
+</section>
+<section id="find-two-indices-problem-74" class="problem-card" aria-labelledby="find-two-indices-problem-74-title" data-problem-key="74">
+  <header class="problem-card-header">
+    <h3 id="find-two-indices-problem-74-title"><span lang="en">Search a 2D Matrix</span> · 搜索二维矩阵</h3>
+    <a href="https://leetcode.com/problems/search-a-2d-matrix/">LeetCode 74</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定矩阵 matrix，每行按非递减排列，且下一行的首项严格大于上一行末项。判断目标 target 是否出现。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回布尔值。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>矩阵至少一行一列。要求 O(log(mn)) 时间。</p>
+        <ul>
+          <li><code>m == matrix.length</code></li>
+          <li><code>n == matrix[i].length</code></li>
+          <li><code>1 ≤ m, n ≤ 100</code></li>
+          <li><code>-10⁴ ≤ matrix[i][j], target ≤ 10⁴</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>matrix = [[1,3,5],[9,12,15]], target = 12</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>true</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>判断一个整数是否在给定矩阵中。每行升序，且下一行首元素大于上一行末元素。</p>
+        <p class="problem-example">matrix = [[1, 3, 5], [7, 9, 11]], target = 9 → true。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">原题判定是否存在。若要返回坐标，可以把二分得到的一维下标按列数换算为行号和列号。</p>
+        <p>按行展开后的序列整体有序。通过整除与取余将一维中点换算回行列位置，无需真的展开矩阵。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>用一维下标访问有序矩阵</figcaption>
+  <svg viewBox="0 0 360 114" role="img" aria-labelledby="find-two-indices-problem-74-diagram-title find-two-indices-problem-74-diagram-desc">
+    <title id="find-two-indices-problem-74-diagram-title">用一维下标访问有序矩阵</title>
+    <desc id="find-two-indices-problem-74-diagram-desc">用下标 3 整除和取余 3，定位 (1,0)；7 比 9 小，继续向右。下标 4 对应 (1,1)。</desc>
+    <defs>
+      <marker id="find-two-indices-problem-74-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge focus" x1="173.0" y1="54.5" x2="187.0" y2="54.5" marker-end="url(#find-two-indices-problem-74-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="93.0" y="14">中点索引 3</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="42.0" y="21.0" width="32" height="32" rx="5" />
+      <text x="58.0" y="37">1</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="77.0" y="21.0" width="32" height="32" rx="5" />
+      <text x="93.0" y="37">3</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="112.0" y="21.0" width="32" height="32" rx="5" />
+      <text x="128.0" y="37">5</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="42.0" y="56.0" width="32" height="32" rx="5" />
+      <text x="58.0" y="72">7</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="77.0" y="56.0" width="32" height="32" rx="5" />
+      <text x="93.0" y="72">9</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="112.0" y="56.0" width="32" height="32" rx="5" />
+      <text x="128.0" y="72">11</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="267.0" y="14">命中索引 4</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="216.0" y="21.0" width="32" height="32" rx="5" />
+      <text x="232.0" y="37">1</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="251.0" y="21.0" width="32" height="32" rx="5" />
+      <text x="267.0" y="37">3</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="286.0" y="21.0" width="32" height="32" rx="5" />
+      <text x="302.0" y="37">5</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="216.0" y="56.0" width="32" height="32" rx="5" />
+      <text x="232.0" y="72">7</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="251.0" y="56.0" width="32" height="32" rx="5" />
+      <text x="267.0" y="72">9</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="286.0" y="56.0" width="32" height="32" rx="5" />
+      <text x="302.0" y="72">11</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">用下标 3 整除和取余 3，定位 (1,0)；7 比 9 小，继续向右。下标 4 对应 (1,1)。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def search_matrix(matrix, target):
+    cols = len(matrix[0])
+    lo, hi = 0, len(matrix) * cols
+    while lo &lt; hi:
+        mid = (lo + hi) // 2
+        row, col = divmod(mid, cols)
+        value = matrix[row][col]
+        if value == target:
+            return True
+        if value &lt; target:
+            lo = mid + 1
+        else:
+            hi = mid
+    return False</code><code class="language-java" data-code-language="java">boolean searchMatrix(int[][] matrix, int target) {
+    int cols = matrix[0].length;
+    int lo = 0, hi = matrix.length * cols;
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        int value = matrix[mid / cols][mid % cols];
+        if (value == target) return true;
+        if (value &lt; target) lo = mid + 1;
+        else hi = mid;
+    }
+    return false;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>在 m 行 n 列上耗时 O(log(mn))，额外空间 O(1)。若只保证各行各列分别有序，需要其他搜索策略。</p>
+</aside>
+
+</section>
 </section>
 <footer class="source"><a href="../markdown/problem_type/find.md">题型原笔记</a></footer>
 
+        <section id="find-two-indices-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="find-two-indices-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="find-two-indices-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/two-sum/" data-challenge-url>1. <span lang="en">Two Sum</span> · 两数之和</a></li>
+            <li><a href="https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/" data-challenge-url>167. <span lang="en">Two Sum II</span> · 两数和Ⅱ</a></li>
+            <li><a href="https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/" data-challenge-url>34. <span lang="en">Find First and Last Position</span> · 查找元素的第一个和最后一个位置</a></li>
+            <li><a href="https://leetcode.com/problems/search-a-2d-matrix/" data-challenge-url>74. <span lang="en">Search a 2D Matrix</span> · 搜索二维矩阵</a></li>
+          </ul>
+        </section>
       </article>
       <article id="find-many-indices" data-lesson>
         <header class="chapter">
@@ -555,19 +2562,372 @@ def intersect(nums1, nums2):
           <p>固定部分候选可把多维搜索降成双指针。若题目给的是网格或集合，答案也可能是一组坐标或元素。</p>
         </header>
         <section class="lesson-section" id="find-many-indices-1" data-toc>
-  <h2>例题</h2>
-      <p><a href="https://leetcode.com/problems/3sum-closest/">16 · 最接近的三数之和</a>。固定一个数，用双指针比较三数和与目标的差。</p>
-      <p><a href="https://leetcode.com/problems/4sum/">18 · 四数之和</a>。固定前两个数，再搜索剩余数对并去重。</p>
-      <details class="problem-card" id="find-many-indices-problem-417">
-        <summary>417 · 双洋水流 <span lang="en">Pacific Atlantic</span></summary>
+  <h2><span class="heading-number">1</span> 例题</h2>
+<section id="find-many-indices-problem-16" class="problem-card" aria-labelledby="find-many-indices-problem-16-title" data-problem-key="16">
+  <header class="problem-card-header">
+    <h3 id="find-many-indices-problem-16-title"><span lang="en">3Sum Closest</span> · 最接近的三数之和</h3>
+    <a href="https://leetcode.com/problems/3sum-closest/">LeetCode 16</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定整数数组 nums 和整数 target，从不同的三个位置选数，使这三个数的和尽可能接近 target。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回这个最接近的三数和。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>至少有三个元素，题目保证最接近的和唯一。元素值允许重复。</p>
+        <ul>
+          <li><code>3 ≤ nums.length ≤ 500</code></li>
+          <li><code>-1000 ≤ nums[i] ≤ 1000</code></li>
+          <li><code>-10⁴ ≤ target ≤ 10⁴</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums = [-2,0,3,7], target = 6</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>5</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>选三个互异下标，使对应元素之和最接近目标，返回该和。</p>
+        <p class="problem-example">nums = [−1, 2, 1, −4], target = 1 → 2。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">固定一个数，用双指针比较三数和与目标的差。</p>
+        <p>排序后固定第一项。三数和偏小时增大左侧值，偏大时减小右侧值。每一步都更新当前最接近的三数和。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>固定一项后用双指针逼近目标</figcaption>
+  <svg viewBox="0 0 360 138" role="img" aria-labelledby="find-many-indices-problem-16-diagram-title find-many-indices-problem-16-diagram-desc">
+    <title id="find-many-indices-problem-16-diagram-title">固定一项后用双指针逼近目标</title>
+    <desc id="find-many-indices-problem-16-diagram-desc">排序后固定 −4；三数和偏小就右移左指针。换成固定 −1 时找到和 2，与目标 1 只差 1。</desc>
+    <defs>
+      <marker id="find-many-indices-problem-16-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge focus" x1="181.6" y1="37" x2="247.4" y2="55" marker-end="url(#find-many-indices-problem-16-arrow)" />
+    <line class="algorithm-edge focus" x1="181.6" y1="85" x2="181.6" y2="103" marker-end="url(#find-many-indices-problem-16-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">排序后</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="85.5" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="115.9" y="22">-4</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="151.2" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="181.6" y="22">-1</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="217.0" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="247.4" y="22">1</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="282.70000000000005" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="313.1" y="22">2</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">固定−4</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="85.5" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="115.9" y="70">-4</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="151.2" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="181.6" y="70">-1</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="217.0" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="247.4" y="70">1</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="282.70000000000005" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="313.1" y="70">2</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="118">固定−1</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="151.2" y="104.0" width="60.8" height="28" rx="5" />
+      <text x="181.6" y="118">-1</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="217.0" y="104.0" width="60.8" height="28" rx="5" />
+      <text x="247.4" y="118">1</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="282.70000000000005" y="104.0" width="60.8" height="28" rx="5" />
+      <text x="313.1" y="118">2</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">排序后固定 −4；三数和偏小就右移左指针。换成固定 −1 时找到和 2，与目标 1 只差 1。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def three_sum_closest(nums, target):
+    nums.sort()
+    best = sum(nums[:3])
+    for i in range(len(nums) - 2):
+        left, right = i + 1, len(nums) - 1
+        while left &lt; right:
+            total = nums[i] + nums[left] + nums[right]
+            if abs(total - target) &lt; abs(best - target):
+                best = total
+            if total == target:
+                return total
+            if total &lt; target:
+                left += 1
+            else:
+                right -= 1
+    return best</code><code class="language-java" data-code-language="java">int threeSumClosest(int[] nums, int target) {
+    java.util.Arrays.sort(nums);
+    int best = nums[0] + nums[1] + nums[2];
+    for (int i = 0; i &lt; nums.length - 2; i++) {
+        int left = i + 1, right = nums.length - 1;
+        while (left &lt; right) {
+            int total = nums[i] + nums[left] + nums[right];
+            if (Math.abs(total - target) &lt; Math.abs(best - target)) best = total;
+            if (total == target) return total;
+            if (total &lt; target) left++;
+            else right--;
+        }
+    }
+    return best;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>时间 O(n²)，排序空间取决于实现。恰好匹配目标时可以立即返回。</p>
+</aside>
+
+</section>
+<section id="find-many-indices-problem-18" class="problem-card" aria-labelledby="find-many-indices-problem-18-title" data-problem-key="18">
+  <header class="problem-card-header">
+    <h3 id="find-many-indices-problem-18-title"><span lang="en">4Sum</span> · 四数之和</h3>
+    <a href="https://leetcode.com/problems/4sum/">LeetCode 18</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定整数数组 nums 和 target，找出所有能用四个不同位置凑出 target 的四元组。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回不重复的四元组列表，外层顺序任意。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>选四个不同下标，数值可以重复。只因元素排列或下标选择不同而值相同的四元组只计一次。</p>
+        <ul>
+          <li><code>1 ≤ nums.length ≤ 200</code></li>
+          <li><code>-10⁹ ≤ nums[i] ≤ 10⁹</code></li>
+          <li><code>-10⁹ ≤ target ≤ 10⁹</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums = [0,0,0,0,0,1], target = 0</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>[[0,0,0,0]]</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>找出所有由四个互异下标组成且和为目标值的四元组，按值去重。</p>
+        <p class="problem-example">nums = [1, 0, −1, 0, −2, 2], target = 0 → [−2, −1, 1, 2]、[−2, 0, 0, 2]、[−1, 0, 0, 1]。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">固定前两个数，再搜索剩余数对并去重。</p>
+        <p>排序后固定前两项，双指针查找剩余两项。固定项跳过同层重复值，命中后同时跳过两端已经使用的值。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>固定两项后查找剩余数对并跳过重复</figcaption>
+  <svg viewBox="0 0 360 138" role="img" aria-labelledby="find-many-indices-problem-18-diagram-title find-many-indices-problem-18-diagram-desc">
+    <title id="find-many-indices-problem-18-diagram-title">固定两项后查找剩余数对并跳过重复</title>
+    <desc id="find-many-indices-problem-18-diagram-desc">固定 −2 和 −1，剩余区间双指针找和为 3 的数对。和小就右移左端，命中后跳过重复 0。</desc>
+    <defs>
+      <marker id="find-many-indices-problem-18-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge focus" x1="192.6" y1="37" x2="280.2" y2="55" marker-end="url(#find-many-indices-problem-18-arrow)" />
+    <line class="algorithm-edge keep" x1="280.2" y1="85" x2="280.2" y2="103" marker-end="url(#find-many-indices-problem-18-arrow)" />
+    <line class="algorithm-edge keep" x1="324.1" y1="85" x2="324.1" y2="103" marker-end="url(#find-many-indices-problem-18-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">固定两项</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="85.5" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="104.9" y="22">-2</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="129.4" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="148.8" y="22">-1</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="173.2" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="192.6" y="22">0</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="217.0" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="236.4" y="22">0</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="260.8" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="280.2" y="22">1</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="304.70000000000005" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="324.1" y="22">2</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">移动左端</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="85.5" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="104.9" y="70">-2</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="129.4" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="148.8" y="70">-1</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="173.2" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="192.6" y="70">0</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="217.0" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="236.4" y="70">0</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="260.8" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="280.2" y="70">1</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="304.70000000000005" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="324.1" y="70">2</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="118">输出</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="85.5" y="104.0" width="38.8" height="28" rx="5" />
+      <text x="104.9" y="118">-2</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="129.4" y="104.0" width="38.8" height="28" rx="5" />
+      <text x="148.8" y="118">-1</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="260.8" y="104.0" width="38.8" height="28" rx="5" />
+      <text x="280.2" y="118">1</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="304.70000000000005" y="104.0" width="38.8" height="28" rx="5" />
+      <text x="324.1" y="118">2</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">固定 −2 和 −1，剩余区间双指针找和为 3 的数对。和小就右移左端，命中后跳过重复 0。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def four_sum(nums, target):
+    nums.sort()
+    result = []
+    n = len(nums)
+    for i in range(n - 3):
+        if i &gt; 0 and nums[i] == nums[i - 1]:
+            continue
+        for j in range(i + 1, n - 2):
+            if j &gt; i + 1 and nums[j] == nums[j - 1]:
+                continue
+            left, right = j + 1, n - 1
+            while left &lt; right:
+                total = nums[i] + nums[j] + nums[left] + nums[right]
+                if total &lt; target:
+                    left += 1
+                elif total &gt; target:
+                    right -= 1
+                else:
+                    result.append([nums[i], nums[j], nums[left], nums[right]])
+                    lv, rv = nums[left], nums[right]
+                    while left &lt; right and nums[left] == lv:
+                        left += 1
+                    while left &lt; right and nums[right] == rv:
+                        right -= 1
+    return result</code><code class="language-java" data-code-language="java">java.util.List&lt;java.util.List&lt;Integer&gt;&gt; fourSum(int[] nums, int target) {
+    java.util.Arrays.sort(nums);
+    java.util.List&lt;java.util.List&lt;Integer&gt;&gt; result = new java.util.ArrayList&lt;&gt;();
+    for (int i = 0; i &lt; nums.length - 3; i++) {
+        if (i &gt; 0 &amp;&amp; nums[i] == nums[i - 1]) continue;
+        for (int j = i + 1; j &lt; nums.length - 2; j++) {
+            if (j &gt; i + 1 &amp;&amp; nums[j] == nums[j - 1]) continue;
+            int left = j + 1, right = nums.length - 1;
+            while (left &lt; right) {
+                long total = (long) nums[i] + nums[j] + nums[left] + nums[right];
+                if (total &lt; target) {
+                    left++;
+                } else if (total &gt; target) {
+                    right--;
+                } else {
+                    result.add(java.util.List.of(nums[i], nums[j], nums[left], nums[right]));
+                    int lv = nums[left], rv = nums[right];
+                    while (left &lt; right &amp;&amp; nums[left] == lv) left++;
+                    while (left &lt; right &amp;&amp; nums[right] == rv) right--;
+                }
+            }
+        }
+    }
+    return result;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>时间 O(n³)，除输出及排序外额外空间 O(1)。Java 用 long 累加四个值防止溢出。</p>
+</aside>
+
+</section>
+<section id="find-many-indices-problem-417" class="problem-card" aria-labelledby="find-many-indices-problem-417-title" data-problem-key="417">
+  <header class="problem-card-header">
+    <h3 id="find-many-indices-problem-417-title"><span lang="en">Pacific Atlantic</span> · 双洋水流</h3>
+    <a href="https://leetcode.com/problems/pacific-atlantic-water-flow/">LeetCode 417</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定高程矩阵 heights，太平洋沿上边和左边，大西洋沿下边和右边。雨水可向四邻接中高度不超过当前位置的格流动。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回所有能沿某条路径流入太平洋、也能沿某条路径流入大西洋的格坐标。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>坐标从 0 开始。等高格之间可流动，两洋使用的路径可以不同。</p>
+        <ul>
+          <li><code>m == heights.length</code></li>
+          <li><code>n == heights[r].length</code></li>
+          <li><code>1 ≤ m, n ≤ 200</code></li>
+          <li><code>0 ≤ heights[r][c] ≤ 10⁵</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>heights = [[3,1],[2,4]]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>[[0,0],[0,1],[1,0],[1,1]]</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>从两个海洋分别逆向搜索，取两组可达坐标的交集。</p>
         <p class="problem-example">单格地图同时接触两片海，返回 [[0, 0]]。</p>
         <p class="problem-callout">沿水流反方向从两片海分别搜索，只能踏上等高或更高的邻格。两次可达集合取交集。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="bfs-demo" data-bfs-demo="oceans" data-problem-part="demo">
+<figcaption>两股潮从海岸向高处推 · 双色交汇处都能流到两片海</figcaption>
+<noscript><p>上边、左边和下边、右边各自作为多源起点。只从低处向等高或更高处反推。</p></noscript>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">from collections import deque
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">from collections import deque
 
-DIRS = ((1, 0), (-1, 0), (0, 1), (0, -1))
+DIRECTIONS = ((1, 0), (-1, 0), (0, 1), (0, -1))
+
+def children(r, c, rows, cols):
+    for dr, dc in DIRECTIONS:
+        nr, nc = r + dr, c + dc
+        if 0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols:
+            yield nr, nc
 
 def pacific_atlantic(heights):
     rows, cols = len(heights), len(heights[0])
@@ -577,11 +2937,8 @@ def pacific_atlantic(heights):
         queue = deque(seen)
         while queue:
             r, c = queue.popleft()
-            for dr, dc in DIRS:
-                nr, nc = r + dr, c + dc
-                if (0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols
-                        and (nr, nc) not in seen
-                        and heights[nr][nc] &gt;= heights[r][c]):
+            for nr, nc in children(r, c, rows, cols):
+                if (nr, nc) not in seen and heights[nr][nc] &gt;= heights[r][c]:
                     seen.add((nr, nc))
                     queue.append((nr, nc))
         return seen
@@ -589,6 +2946,17 @@ def pacific_atlantic(heights):
     pacific = [(0, c) for c in range(cols)] + [(r, 0) for r in range(rows)]
     atlantic = [(rows - 1, c) for c in range(cols)] + [(r, cols - 1) for r in range(rows)]
     return [list(cell) for cell in climb(pacific) &amp; climb(atlantic)]</code><code class="language-java" data-code-language="java">private static final int[][] DIRECTIONS = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
+
+private List&lt;int[]&gt; children(int r, int c, int rows, int cols) {
+    List&lt;int[]&gt; neighbors = new ArrayList&lt;&gt;(4);
+    for (int[] d : DIRECTIONS) {
+        int nr = r + d[0], nc = c + d[1];
+        if (0 &lt;= nr &amp;&amp; nr &lt; rows &amp;&amp; 0 &lt;= nc &amp;&amp; nc &lt; cols) {
+            neighbors.add(new int[] {nr, nc});
+        }
+    }
+    return neighbors;
+}
 
 List&lt;List&lt;Integer&gt;&gt; pacificAtlantic(int[][] heights) {
     int rows = heights.length, cols = heights[0].length;
@@ -616,28 +2984,58 @@ private boolean[][] climb(int[][] heights, Deque&lt;int[]&gt; queue) {
     while (!queue.isEmpty()) {
         int[] cell = queue.removeFirst();
         int r = cell[0], c = cell[1];
-        for (int[] d : DIRECTIONS) {
-            int nr = r + d[0], nc = c + d[1];
-            if (0 &lt;= nr &amp;&amp; nr &lt; rows &amp;&amp; 0 &lt;= nc &amp;&amp; nc &lt; cols
-                    &amp;&amp; !seen[nr][nc] &amp;&amp; heights[nr][nc] &gt;= heights[r][c]) {
+        for (int[] neighbor : children(r, c, rows, cols)) {
+            int nr = neighbor[0], nc = neighbor[1];
+            if (!seen[nr][nc] &amp;&amp; heights[nr][nc] &gt;= heights[r][c]) {
                 seen[nr][nc] = true;
-                queue.addLast(new int[] {nr, nc});
+                queue.addLast(neighbor);
             }
         }
     }
     return seen;
 }</code></pre>
         </details>
-        <p><a href="ts.html#bfs-417">查看完整题卡</a></p>
-      </details>
-      <details class="problem-card" id="find-many-indices-problem-368">
-        <summary>368 · 整除子集 <span lang="en">Largest Divisible Subset</span></summary>
+
+</section>
+<section id="find-many-indices-problem-368" class="problem-card" aria-labelledby="find-many-indices-problem-368-title" data-problem-key="368">
+  <header class="problem-card-header">
+    <h3 id="find-many-indices-problem-368-title"><span lang="en">Largest Divisible Subset</span> · 整除子集</h3>
+    <a href="https://leetcode.com/problems/largest-divisible-subset/">LeetCode 368</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定一组互不相同的正整数 nums，找出满足整除关系的最大子集。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回任一元素数目最多的合法子集。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>子集内任意两项中，较大者必须能被较小者整除。</p>
+        <ul>
+          <li><code>1 ≤ nums.length ≤ 1000</code></li>
+          <li><code>1 ≤ nums[i] ≤ 2 * 10⁹</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums = [2,3,6,12]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>[2,6,12]（[3,6,12] 也可）</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>排序后记录能接到每个元素的最优整除链，再回溯实际子集。</p>
         <p class="problem-example">示例输入 nums = [9, 2, 1, 4, 8]，输出 [1, 2, 4, 8]。</p>
         <p class="problem-callout">排序后，dp[i] 是以 nums[i] 结尾的最长整除链长度，prev[i] 保存前驱。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="problem-visual" data-problem-part="demo" data-standard-demo="divisibleSubset">
+<figcaption>状态依赖图</figcaption>
+<ol class="dp-example-steps">
+<li><small>排序</small><strong>1、2、4、8、9</strong></li>
+<li><small>最长链尾</small><strong>8，长度 4</strong></li>
+<li><small>回溯</small><strong>8 → 4 → 2 → 1</strong></li>
+</ol>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">def largest_divisible_subset(nums):
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">def largest_divisible_subset(nums):
     if not nums:
         return []
     nums = sorted(nums)
@@ -679,11 +3077,24 @@ private boolean[][] climb(int[][] heights, Deque&lt;int[]&gt; queue) {
     return subset;
 }</code></pre>
         </details>
-        <p><a href="recursive.html#method-problem-368">查看完整题卡</a></p>
-      </details>
+
+</section>
 </section>
 <footer class="source"><a href="../markdown/problem_type/find.md">题型原笔记</a></footer>
 
+        <section id="find-many-indices-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="find-many-indices-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="find-many-indices-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/3sum-closest/" data-challenge-url>16. <span lang="en">3Sum Closest</span> · 最接近的三数之和</a></li>
+            <li><a href="https://leetcode.com/problems/4sum/" data-challenge-url>18. <span lang="en">4Sum</span> · 四数之和</a></li>
+            <li><a href="https://leetcode.com/problems/pacific-atlantic-water-flow/" data-challenge-url>417. <span lang="en">Pacific Atlantic</span> · 双洋水流</a></li>
+            <li><a href="https://leetcode.com/problems/largest-divisible-subset/" data-challenge-url>368. <span lang="en">Largest Divisible Subset</span> · 整除子集</a></li>
+          </ul>
+        </section>
       </article>
       <article id="find-range" data-lesson>
         <header class="chapter">
@@ -692,8 +3103,9 @@ private boolean[][] climb(int[][] heights, Deque&lt;int[]&gt; queue) {
           <p>把子串或子数组表示为一对边界。窗口条件可增量维护时用滑动窗口，只依赖区间差值时用前缀状态。</p>
         </header>
         <section class="lesson-section" id="find-range-1" data-toc>
-  <h2>先确定边界如何推进</h2>
-<p>当右端右移时，检查左端是否也能单向推进。若元素有正有负，区间和通常缺乏这种单调性，可以改用前缀和映射定位候选边界。</p></section>
+  <h2><span class="heading-number">1</span> 先确定边界如何推进</h2>
+  <p>当右端右移时，检查左端是否也能单向推进。若元素有正有负，区间和通常缺乏这种单调性，可以改用前缀和映射定位候选边界。</p>
+</section>
 <footer class="source"><a href="../markdown/problem_type/find.md">题型原笔记</a></footer>
 
       </article>
@@ -704,15 +3116,140 @@ private boolean[][] climb(int[][] heights, Deque&lt;int[]&gt; queue) {
           <p>最长、最短与最大和需要维护不同的候选量。原题有时只要求长度或最优值，求区间时还需记住端点。</p>
         </header>
         <section class="lesson-section" id="find-one-range-1" data-toc>
-  <h2>例题</h2>
-      <details class="problem-card" id="find-one-range-problem-14">
-        <summary>14 · 公共前缀 <span lang="en">Longest Common Prefix</span></summary>
+  <h2><span class="heading-number">1</span> 例题</h2>
+<section id="find-one-range-problem-14" class="problem-card" aria-labelledby="find-one-range-problem-14-title" data-problem-key="14">
+  <header class="problem-card-header">
+    <h3 id="find-one-range-problem-14-title"><span lang="en">Longest Common Prefix</span> · 公共前缀</h3>
+    <a href="https://leetcode.com/problems/longest-common-prefix/">LeetCode 14</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定一组字符串 strs，找出从每个字符串开头都能读到的最长公共片段。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回公共前缀。首字符已不同或某个字符串为空时返回空串。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>数组至少含一个字符串，单个字符串允许为空，非空部分由小写英文字母组成。</p>
+        <ul>
+          <li><code>1 ≤ strs.length ≤ 200</code></li>
+          <li><code>0 ≤ strs[i].length ≤ 200</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>strs = [&#34;plane&#34;, &#34;plant&#34;, &#34;plain&#34;]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>&#34;pla&#34;</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>逐步收缩公共前缀，一旦失配就截断。</p>
         <p class="problem-example">示例 [&#34;flower&#34;, &#34;flow&#34;, &#34;flower&#34;, &#34;flute&#34;] 返回 &#34;fl&#34;。</p>
         <p class="problem-callout">solve(lo, hi) 返回该组字符串的最长公共前缀。一个前缀要被两组共享，它必须同时是左右两组结果的前缀。比较两个结果直到首次不同的位置。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>先求子组前缀，再合并两个子组的结果</figcaption>
+  <svg viewBox="0 0 360 186" role="img" aria-labelledby="find-one-range-problem-14-diagram-title find-one-range-problem-14-diagram-desc">
+    <title id="find-one-range-problem-14-diagram-title">先求子组前缀，再合并两个子组的结果</title>
+    <desc id="find-one-range-problem-14-diagram-desc">分治合并比较两个子组的公共前缀。flow 和 flight 在第三列失配，右组得到 fl，再与 flower 合并。</desc>
+    <defs>
+      <marker id="find-one-range-problem-14-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge keep" x1="104.9" y1="85" x2="104.9" y2="103" marker-end="url(#find-one-range-problem-14-arrow)" />
+    <line class="algorithm-edge keep" x1="148.8" y1="85" x2="148.8" y2="103" marker-end="url(#find-one-range-problem-14-arrow)" />
+    <line class="algorithm-edge keep" x1="104.9" y1="133" x2="104.9" y2="151" marker-end="url(#find-one-range-problem-14-arrow)" />
+    <line class="algorithm-edge keep" x1="148.8" y1="133" x2="148.8" y2="151" marker-end="url(#find-one-range-problem-14-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">右组一</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="85.5" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="104.9" y="22">f</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="129.4" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="148.8" y="22">l</text>
+    </g>
+    <g class="algorithm-node reject">
+      <rect x="173.2" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="192.6" y="22">o</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="217.0" y="8.0" width="38.8" height="28" rx="5" />
+      <text x="236.4" y="22">w</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">右组二</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="85.5" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="104.9" y="70">f</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="129.4" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="148.8" y="70">l</text>
+    </g>
+    <g class="algorithm-node reject">
+      <rect x="173.2" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="192.6" y="70">i</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="217.0" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="236.4" y="70">g</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="260.8" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="280.2" y="70">h</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="304.70000000000005" y="56.0" width="38.8" height="28" rx="5" />
+      <text x="324.1" y="70">t</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="118">右组前缀</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="85.5" y="104.0" width="38.8" height="28" rx="5" />
+      <text x="104.9" y="118">f</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="129.4" y="104.0" width="38.8" height="28" rx="5" />
+      <text x="148.8" y="118">l</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="166">左组</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="85.5" y="152.0" width="38.8" height="28" rx="5" />
+      <text x="104.9" y="166">f</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="129.4" y="152.0" width="38.8" height="28" rx="5" />
+      <text x="148.8" y="166">l</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="173.2" y="152.0" width="38.8" height="28" rx="5" />
+      <text x="192.6" y="166">o</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="217.0" y="152.0" width="38.8" height="28" rx="5" />
+      <text x="236.4" y="166">w</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="260.8" y="152.0" width="38.8" height="28" rx="5" />
+      <text x="280.2" y="166">e</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="304.70000000000005" y="152.0" width="38.8" height="28" rx="5" />
+      <text x="324.1" y="166">r</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">分治合并比较两个子组的公共前缀。flow 和 flight 在第三列失配，右组得到 fl，再与 flower 合并。</p>
+</figure>
+
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">def longest_common_prefix(strings):
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">def longest_common_prefix(strings):
     def solve(lo, hi):
         if hi - lo == 1:
             return strings[lo]
@@ -726,8 +3263,8 @@ private boolean[][] climb(int[][] heights, Deque&lt;int[]&gt; queue) {
             i += 1
         return left[:i]
 
-    return solve(0, len(strings)) if strings else &#34;&#34;</code><code class="language-java" data-code-language="java">String longestCommonPrefix(String[] strings) {
-    return strings.length == 0 ? &#34;&#34; : solve(strings, 0, strings.length);
+    return solve(0, len(strings)) if strings else ""</code><code class="language-java" data-code-language="java">String longestCommonPrefix(String[] strings) {
+    return strings.length == 0 ? "" : solve(strings, 0, strings.length);
 }
 
 private String solve(String[] strings, int lo, int hi) {
@@ -741,16 +3278,43 @@ private String solve(String[] strings, int lo, int hi) {
     return left.substring(0, i);
 }</code></pre>
         </details>
-        <p><a href="recursive.html#dc-problem-14">查看完整题卡</a></p>
-      </details>
-      <details class="problem-card" id="find-one-range-problem-3">
-        <summary>3 · 无重子串 <span lang="en">Longest Substring</span></summary>
+
+</section>
+<section id="find-one-range-problem-3" class="problem-card" aria-labelledby="find-one-range-problem-3-title" data-problem-key="3">
+  <header class="problem-card-header">
+    <h3 id="find-one-range-problem-3-title"><span lang="en">Longest Substring</span> · 无重子串</h3>
+    <a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/">LeetCode 3</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定字符串 s，寻找其中字符两两不同的最长连续片段。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回最长片段的长度，空串返回 0。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>片段要求连续。字符允许包含字母、数字、符号和空格。</p>
+        <ul>
+          <li><code>0 ≤ s.length ≤ 5 * 10⁴</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>s = &#34;abcbde&#34;</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>4（&#34;cbde&#34;）</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>右端遇到重复字符时，把左端移到上一次出现位置之后。</p>
         <p class="problem-example">s = &#34;abcb&#34;。最长的无重复子串长度为 3。</p>
         <p class="problem-callout">l 和 r 是连续窗口的左右边界。处理完当前字符后，subs 保存窗口里的所有字符，每个字符各出现一次。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="problem-visual" data-pointer-demo="pointer-3" data-problem-part="demo">
+<figcaption>左针连续右移与 <code>subs</code> 的变化</figcaption>
+<p class="problem-visual-note" data-pointer-fallback="">读到第二个 b 时，右针停住。左针先移出 a，再移出旧的 b，最后收进新的 b。<code>subs</code> 依次为 <code>{"a", "b", "c"}</code>、<code>{"b", "c"}</code>、<code>{"c"}</code>、<code>{"c", "b"}</code>。</p>
+<p data-pointer-subs="" hidden=""><code></code></p>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">class Solution:
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">class Solution:
     def lengthOfLongestSubstring2(self, s: str) -&gt; int:
         l = 0
         subs = set()
@@ -775,20 +3339,48 @@ private String solve(String[] strings, int lo, int hi) {
     return best;
 }</code></pre>
         </details>
-        <p><a href="2-pointers.html#pointer-3-card">查看完整题卡</a></p>
-      </details>
-      <details class="problem-card" id="find-one-range-problem-76">
-        <summary>76 · 最小覆盖 <span lang="en">Minimum Window Substring</span></summary>
+
+</section>
+<section id="find-one-range-problem-76" class="problem-card" aria-labelledby="find-one-range-problem-76-title" data-problem-key="76">
+  <header class="problem-card-header">
+    <h3 id="find-one-range-problem-76-title"><span lang="en">Minimum Window Substring</span> · 最小覆盖</h3>
+    <a href="https://leetcode.com/problems/minimum-window-substring/">LeetCode 76</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定字符串 s 和 t，在 s 中找出覆盖 t 中所有字符的最短连续窗口。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回实际的最短子串。找不到时返回空串。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>t 中重复的字母需要在窗口中达到相同次数。区分大小写，有解时最短答案唯一。</p>
+        <ul>
+          <li><code>m == s.length</code></li>
+          <li><code>n == t.length</code></li>
+          <li><code>1 ≤ m, n ≤ 10⁵</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>s = &#34;XABA&#34;, t = &#34;AA&#34;</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>&#34;ABA&#34;</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>窗口覆盖所有需要的频次后，持续尝试缩小左端。</p>
         <p class="problem-example">在 &#34;ADOBECODEBANC&#34; 中覆盖 &#34;ABC&#34; 的最短子串是 &#34;BANC&#34;。</p>
         <p class="problem-callout">右端吸入字符直到达标，左端持续释放字符，找到仍合法的最短窗口。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="hash-demo" data-hash-demo="minimum" data-problem-part="demo">
+<figcaption>可伸缩的取景框 · 集齐才收缩，缺一项就停</figcaption>
+<noscript>开启 JavaScript 后可操作演示。</noscript>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">from collections import Counter
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">from collections import Counter
 
 def min_window(s, t):
     if not t:
-        return &#34;&#34;
+        return ""
     need = Counter(t)
     left = matched = 0
     best_start, best_len = 0, len(s) + 1
@@ -810,9 +3402,9 @@ def min_window(s, t):
             left += 1
 
     if best_len &gt; len(s):
-        return &#34;&#34;
+        return ""
     return s[best_start:best_start + best_len]</code><code class="language-java" data-code-language="java">String minWindow(String s, String t) {
-    if (t.isEmpty()) return &#34;&#34;;
+    if (t.isEmpty()) return "";
     Map&lt;Character, Integer&gt; need = new HashMap&lt;&gt;();
     for (char c : t.toCharArray()) need.merge(c, 1, Integer::sum);
     int left = 0, matched = 0, bestStart = 0, bestLength = s.length() + 1;
@@ -828,19 +3420,46 @@ def min_window(s, t):
             if (need.containsKey(old) &amp;&amp; need.merge(old, 1, Integer::sum) == 1) matched--;
         }
     }
-    return bestLength &gt; s.length() ? &#34;&#34; : s.substring(bestStart, bestStart + bestLength);
+    return bestLength &gt; s.length() ? "" : s.substring(bestStart, bestStart + bestLength);
 }</code></pre>
         </details>
-        <p><a href="ds.html#hash-classic-76">查看完整题卡</a></p>
-      </details>
-      <details class="problem-card" id="find-one-range-problem-697">
-        <summary>697 · 数组的度 <span lang="en">Degree Of An Array</span></summary>
+
+</section>
+<section id="find-one-range-problem-697" class="problem-card" aria-labelledby="find-one-range-problem-697-title" data-problem-key="697">
+  <header class="problem-card-header">
+    <h3 id="find-one-range-problem-697-title"><span lang="en">Degree Of An Array</span> · 数组的度</h3>
+    <a href="https://leetcode.com/problems/degree-of-an-array/">LeetCode 697</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定整数数组 nums。数组的度定义为其中任一值的最高出现次数。寻找仍拥有同样度的最短连续片段。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回该片段的长度。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>nums 非空，允许多个不同值同时达到最高频次。</p>
+        <ul>
+          <li><code>1 ≤ nums.length ≤ 50000</code></li>
+          <li><code>0 ≤ nums[i] ≤ 49999</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums = [1,2,1,2,2]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>4</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>出现次数达到数组的度时，比较该值首尾位置的距离。</p>
         <p class="problem-example">[1, 2, 2, 3, 1] 的度为 2，最短保留该度的区间是 [2, 2]。</p>
         <p class="problem-callout">要带齐某个值的全部出现，最短区间就是它的首次与末次位置之间。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="hash-demo" data-hash-demo="degree" data-problem-part="demo">
+<figcaption>把相同元素钉在尺上 · 读取首尾之间的最短跨度</figcaption>
+<noscript>开启 JavaScript 后可操作演示。</noscript>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">def shortest_same_degree(nums):
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">def shortest_same_degree(nums):
     info = {}
     for i, value in enumerate(nums):
         record = info.setdefault(value, [0, i, i])
@@ -870,16 +3489,42 @@ def min_window(s, t):
     return best;
 }</code></pre>
         </details>
-        <p><a href="ds.html#hash-classic-697">查看完整题卡</a></p>
-      </details>
-      <details class="problem-card" id="find-one-range-problem-525">
-        <summary>525 · 连续数组 <span lang="en">Contiguous Array</span></summary>
+
+</section>
+<section id="find-one-range-problem-525" class="problem-card" aria-labelledby="find-one-range-problem-525-title" data-problem-key="525">
+  <header class="problem-card-header">
+    <h3 id="find-one-range-problem-525-title"><span lang="en">Contiguous Array</span> · 连续数组</h3>
+    <a href="https://leetcode.com/problems/contiguous-array/">LeetCode 525</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定由 0 和 1 组成的数组 nums，寻找 0 与 1 个数相同的最长连续子数组。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回其长度。不存在非空合法区间时返回 0。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>区间连续，只比较 0 和 1 的个数。</p>
+        <ul>
+          <li><code>1 ≤ nums.length ≤ 10⁵</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums = [0,1,0,1,1]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>4</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>把 0 视为 −1，保存前缀平衡值的最早位置。</p>
         <p class="problem-example">[0, 1, 0] 中，0 和 1 等量的最长子数组长度为 2。</p>
         <p class="problem-callout">把 0 记为 −1。两条边界的前缀和相同时，中间的 0 和 1 一样多。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="hash-demo" data-hash-demo="prefix-first" data-problem-part="demo">
+<figcaption>同一高度对齐 · 将左端钉在首次出现的位置</figcaption>
+<noscript>开启 JavaScript 后可操作演示。</noscript>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">def longest_balanced(nums):
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">def longest_balanced(nums):
     first = {0: 0}
     total = best = 0
     for right, bit in enumerate(nums, start=1):
@@ -901,16 +3546,44 @@ def min_window(s, t):
     return best;
 }</code></pre>
         </details>
-        <p><a href="ds.html#hash-classic-525">查看完整题卡</a></p>
-      </details>
-      <details class="problem-card" id="find-one-range-problem-560">
-        <summary>560 · K和子段 <span lang="en">Subarray Sum Equals K</span></summary>
+
+</section>
+<section id="find-one-range-problem-560" class="problem-card" aria-labelledby="find-one-range-problem-560-title" data-problem-key="560">
+  <header class="problem-card-header">
+    <h3 id="find-one-range-problem-560-title"><span lang="en">Subarray Sum Equals K</span> · K和子段</h3>
+    <a href="https://leetcode.com/problems/subarray-sum-equals-k/">LeetCode 560</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定整数数组 nums 和整数 k，统计和恰好为 k 的连续子数组。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回非空区间的个数。边界不同的区间分别计数。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>数组中可以含正数、负数和 0，子数组必须连续。</p>
+        <ul>
+          <li><code>1 ≤ nums.length ≤ 2 * 10⁴</code></li>
+          <li><code>-1000 ≤ nums[i] ≤ 1000</code></li>
+          <li><code>-10⁷ ≤ k ≤ 10⁷</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums = [2,-2,2], k = 2</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>3</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>两个前缀和之差等于目标时得到一个区间，原题返回区间总数。</p>
         <p class="problem-example">nums = [2, 1, -1, 3]，k = 3。答案是 3。除了开头的 [2, 1]，还有哪两段？</p>
         <p class="problem-callout">counter 是一张频次表，键是以前出现过的前缀和，值是它出现的次数。每次出现都对应一种去掉开头、留下连续子数组的方法。因此只要查出 pre_sum - k 出现过几次，就知道本轮新增几段。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="hash-demo" data-hash-demo="prefix-count" data-problem-part="demo">
+<figcaption>累加时沿箭头相加，查表时每条匹配箭头对应一个和为 k 的子数组</figcaption>
+<p class="hash-map-guide">第二排前缀和仅用于示意，展示相同的和出现在哪些位置。实际计算只用 Counter 查询次数，无需保存整排前缀和或逐个查找位置。</p>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">def subarray_sum(nums, k):
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">def subarray_sum(nums, k):
     counter = {0: 1}  # pre_sum: count
     count = 0
     pre_sum = 0
@@ -931,16 +3604,46 @@ def min_window(s, t):
     return count;
 }</code></pre>
         </details>
-        <p><a href="ds.html#hash-counter-560">查看完整题卡</a></p>
-      </details>
-      <details class="problem-card" id="find-one-range-problem-5">
-        <summary>5 · 最长回文 <span lang="en">Longest Palindromic Substring</span></summary>
-        <p>由回文中心扩展，记录最长合法边界。</p>
+
+</section>
+<section id="find-one-range-problem-5" class="problem-card" aria-labelledby="find-one-range-problem-5-title" data-problem-key="5">
+  <header class="problem-card-header">
+    <h3 id="find-one-range-problem-5-title"><span lang="en">Longest Palindromic Substring</span> · 最长回文</h3>
+    <a href="https://leetcode.com/problems/longest-palindromic-substring/">LeetCode 5</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定字符串 s，在所有正读和反读相同的连续片段中选一个最长的。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回该回文子串。有多个同长度的答案时任选其一。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>s 非空，包含英文字母和数字。大小写字符分别处理。</p>
+        <ul>
+          <li><code>1 ≤ s.length ≤ 1000</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>s = &#34;xaabaaq&#34;</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>&#34;aabaa&#34;</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>先确认内层区间是回文，再看外层两端是否相同。</p>
         <p class="problem-example">示例输入 s = &#39;forgeeksskeegfor&#39;，输出 &#39;geeksskeeg&#39;。</p>
         <p class="problem-callout">dp[left][right] 表示该闭区间内的字符串是否为回文。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="problem-visual" data-grid-demo="5" data-problem-part="demo">
+<figcaption>状态依赖图</figcaption>
+<ol class="dp-example-steps">
+<li><small>最内层</small><strong>ss 是回文</strong></li>
+<li><small>向两侧扩展</small><strong>kssk → eksske</strong></li>
+<li><small>继续扩展</small><strong>得到 geeksskeeg</strong></li>
+</ol>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">def longest_palindrome(s):
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">def longest_palindrome(s):
     n = len(s)
     dp = [[False] * n for _ in range(n)]
     start = best = 0
@@ -969,13 +3672,292 @@ def min_window(s, t):
     return s.substring(start, start + best);
 }</code></pre>
         </details>
-        <p><a href="recursive.html#method-problem-5">查看完整题卡</a></p>
-      </details>
-      <p><a href="https://leetcode.com/problems/maximum-subarray/">53 · 最大子数组和</a>。维护以当前位置结尾的最大和，并比较全局最优。</p>
-      <p><a href="https://leetcode.com/problems/maximum-product-subarray/">152 · 乘积最大子数组</a>。负数会交换最大与最小乘积的角色，需要同时保存两者。</p>
+
+</section>
+<section id="find-one-range-problem-53" class="problem-card" aria-labelledby="find-one-range-problem-53-title" data-problem-key="53">
+  <header class="problem-card-header">
+    <h3 id="find-one-range-problem-53-title"><span lang="en">Maximum Subarray</span> · 最大子数组和</h3>
+    <a href="https://leetcode.com/problems/maximum-subarray/">LeetCode 53</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定非空整数数组 nums，从中截取一个非空连续区间，使区间元素和最大。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回最大区间和。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>区间可以只含一个元素。即使所有值都为负，也必须选择非空区间。</p>
+        <ul>
+          <li><code>1 ≤ nums.length ≤ 10⁵</code></li>
+          <li><code>-10⁴ ≤ nums[i] ≤ 10⁴</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums = [-3,4,-1,2,-7]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>5</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>返回非空连续子数组的最大元素和。</p>
+        <p class="problem-example">nums = [−2, 1, −3, 4, −1, 2, 1, −5, 4] → 6，区间为 [4, −1, 2, 1]。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">维护以当前位置结尾的最大和，并比较全局最优。</p>
+        <p>前一个结尾最优和如果为负，延续它只会拖累当前位置。逐项比较重新开始与延续，并记录其中最大的结尾和。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>在当前元素重新开始，或延续前一段</figcaption>
+  <svg viewBox="0 0 360 90" role="img" aria-labelledby="find-one-range-problem-53-diagram-title find-one-range-problem-53-diagram-desc">
+    <title id="find-one-range-problem-53-diagram-title">在当前元素重新开始，或延续前一段</title>
+    <desc id="find-one-range-problem-53-diagram-desc">到 4 时，前一个结尾和为负，于是重新开始；绿色格是和为 6 的最佳连续区间。</desc>
+    <defs>
+      <marker id="find-one-range-problem-53-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge focus" x1="214.5" y1="37" x2="214.5" y2="55" marker-end="url(#find-one-range-problem-53-arrow)" />
+    <line class="algorithm-edge keep" x1="327.2" y1="37" x2="327.2" y2="55" marker-end="url(#find-one-range-problem-53-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">原数组</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="85.5" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="101.8" y="22">-2</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="123.10000000000001" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="139.4" y="22">1</text>
+    </g>
+    <g class="algorithm-node dim">
+      <rect x="160.6" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="176.9" y="22">-3</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="198.2" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="214.5" y="22">4</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="235.79999999999998" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="252.1" y="22">-1</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="273.3" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="289.6" y="22">2</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="310.9" y="8.0" width="32.6" height="28" rx="5" />
+      <text x="327.2" y="22">1</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">结尾最大和</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="85.5" y="56.0" width="32.6" height="28" rx="5" />
+      <text x="101.8" y="70">-2</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="123.10000000000001" y="56.0" width="32.6" height="28" rx="5" />
+      <text x="139.4" y="70">1</text>
+    </g>
+    <g class="algorithm-node reject">
+      <rect x="160.6" y="56.0" width="32.6" height="28" rx="5" />
+      <text x="176.9" y="70">-2</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="198.2" y="56.0" width="32.6" height="28" rx="5" />
+      <text x="214.5" y="70">4</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="235.79999999999998" y="56.0" width="32.6" height="28" rx="5" />
+      <text x="252.1" y="70">3</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="273.3" y="56.0" width="32.6" height="28" rx="5" />
+      <text x="289.6" y="70">5</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="310.9" y="56.0" width="32.6" height="28" rx="5" />
+      <text x="327.2" y="70">6</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">到 4 时，前一个结尾和为负，于是重新开始；绿色格是和为 6 的最佳连续区间。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def max_sub_array(nums):
+    ending = best = nums[0]
+    for i in range(1, len(nums)):
+        value = nums[i]
+        ending = max(value, ending + value)
+        best = max(best, ending)
+    return best</code><code class="language-java" data-code-language="java">int maxSubArray(int[] nums) {
+    int ending = nums[0], best = ending;
+    for (int i = 1; i &lt; nums.length; i++) {
+        ending = Math.max(nums[i], ending + nums[i]);
+        best = Math.max(best, ending);
+    }
+    return best;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>时间 O(n)，额外空间 O(1)。用第一个元素初始化，确保全负数组仍返回一个非空区间的和。</p>
+</aside>
+
+</section>
+<section id="find-one-range-problem-152" class="problem-card" aria-labelledby="find-one-range-problem-152-title" data-problem-key="152">
+  <header class="problem-card-header">
+    <h3 id="find-one-range-problem-152-title"><span lang="en">Maximum Product Subarray</span> · 乘积最大子数组</h3>
+    <a href="https://leetcode.com/problems/maximum-product-subarray/">LeetCode 152</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定非空整数数组 nums，从中取一个非空连续片段，使全部元素的积最大。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回最大的乘积。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>元素可能是负数或 0。区间可以只有一个元素，题目保证数据与结果的乘积范围可表示。</p>
+        <ul>
+          <li><code>1 ≤ nums.length ≤ 2 * 10⁴</code></li>
+          <li><code>-10 ≤ nums[i] ≤ 10</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums = [-3,2,-4,0]</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>24</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>返回非空连续子数组的最大乘积。</p>
+        <p class="problem-example">nums = [2, 3, −2, 4] → 6，区间为 [2, 3]。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">负数会交换最大与最小乘积的角色，需要同时保存两者。</p>
+        <p>每步候选为单独取当前值，或将它分别乘以前一步的最大、最小结尾乘积。负数能把最小值变成最大值。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>遇到负数时同时保留最大和最小乘积</figcaption>
+  <svg viewBox="0 0 360 138" role="img" aria-labelledby="find-one-range-problem-152-diagram-title find-one-range-problem-152-diagram-desc">
+    <title id="find-one-range-problem-152-diagram-title">遇到负数时同时保留最大和最小乘积</title>
+    <desc id="find-one-range-problem-152-diagram-desc">乘到 −2 时，旧最大乘积 6 变成最小值 −12。两个状态都要留下，供之后的负数翻转大小。</desc>
+    <defs>
+      <marker id="find-one-range-problem-152-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge reject" x1="181.6" y1="85" x2="247.4" y2="103" marker-end="url(#find-one-range-problem-152-arrow)" />
+    <line class="algorithm-edge focus" x1="247.4" y1="37" x2="247.4" y2="55" marker-end="url(#find-one-range-problem-152-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">原数组</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="85.5" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="115.9" y="22">2</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="151.2" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="181.6" y="22">3</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="217.0" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="247.4" y="22">-2</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="282.70000000000005" y="8.0" width="60.8" height="28" rx="5" />
+      <text x="313.1" y="22">4</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">最大结尾</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="85.5" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="115.9" y="70">2</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="151.2" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="181.6" y="70">6</text>
+    </g>
+    <g class="algorithm-node reject">
+      <rect x="217.0" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="247.4" y="70">-2</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="282.70000000000005" y="56.0" width="60.8" height="28" rx="5" />
+      <text x="313.1" y="70">4</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="118">最小结尾</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="85.5" y="104.0" width="60.8" height="28" rx="5" />
+      <text x="115.9" y="118">2</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="151.2" y="104.0" width="60.8" height="28" rx="5" />
+      <text x="181.6" y="118">3</text>
+    </g>
+    <g class="algorithm-node reject">
+      <rect x="217.0" y="104.0" width="60.8" height="28" rx="5" />
+      <text x="247.4" y="118">-12</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="282.70000000000005" y="104.0" width="60.8" height="28" rx="5" />
+      <text x="313.1" y="118">-48</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">乘到 −2 时，旧最大乘积 6 变成最小值 −12。两个状态都要留下，供之后的负数翻转大小。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def max_product(nums):
+    high = low = best = nums[0]
+    for i in range(1, len(nums)):
+        value = nums[i]
+        high, low = max(value, high * value, low * value), min(value, high * value, low * value)
+        best = max(best, high)
+    return best</code><code class="language-java" data-code-language="java">int maxProduct(int[] nums) {
+    long high = nums[0], low = high, best = high;
+    for (int i = 1; i &lt; nums.length; i++) {
+        int value = nums[i];
+        long fromHigh = high * value, fromLow = low * value;
+        high = Math.max(value, Math.max(fromHigh, fromLow));
+        // A smaller negative product cannot become a valid int maximum.
+        low = Math.max(Integer.MIN_VALUE, Math.min(value, Math.min(fromHigh, fromLow)));
+        best = Math.max(best, high);
+    }
+    return (int) best;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>时间 O(n)，额外空间 O(1)。最大值与最小值要用上一轮状态同时更新，零可以自然切断延续。</p>
+</aside>
+
+</section>
 </section>
 <footer class="source"><a href="../markdown/problem_type/find.md">题型原笔记</a></footer>
 
+        <section id="find-one-range-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="find-one-range-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="find-one-range-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/longest-common-prefix/" data-challenge-url>14. <span lang="en">Longest Common Prefix</span> · 公共前缀</a></li>
+            <li><a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/" data-challenge-url>3. <span lang="en">Longest Substring</span> · 无重子串</a></li>
+            <li><a href="https://leetcode.com/problems/minimum-window-substring/" data-challenge-url>76. <span lang="en">Minimum Window Substring</span> · 最小覆盖</a></li>
+            <li><a href="https://leetcode.com/problems/degree-of-an-array/" data-challenge-url>697. <span lang="en">Degree Of An Array</span> · 数组的度</a></li>
+            <li><a href="https://leetcode.com/problems/contiguous-array/" data-challenge-url>525. <span lang="en">Contiguous Array</span> · 连续数组</a></li>
+            <li><a href="https://leetcode.com/problems/subarray-sum-equals-k/" data-challenge-url>560. <span lang="en">Subarray Sum Equals K</span> · K和子段</a></li>
+            <li><a href="https://leetcode.com/problems/longest-palindromic-substring/" data-challenge-url>5. <span lang="en">Longest Palindromic Substring</span> · 最长回文</a></li>
+            <li><a href="https://leetcode.com/problems/maximum-subarray/" data-challenge-url>53. <span lang="en">Maximum Subarray</span> · 最大子数组和</a></li>
+            <li><a href="https://leetcode.com/problems/maximum-product-subarray/" data-challenge-url>152. <span lang="en">Maximum Product Subarray</span> · 乘积最大子数组</a></li>
+          </ul>
+        </section>
       </article>
       <article id="find-many-ranges" data-lesson>
         <header class="chapter">
@@ -984,16 +3966,178 @@ def min_window(s, t):
           <p>固定窗口适合找所有匹配起点，最远出现位置适合找必需保留的区间右端。</p>
         </header>
         <section class="lesson-section" id="find-many-ranges-1" data-toc>
-  <h2>例题</h2>
-      <p><a href="https://leetcode.com/problems/partition-labels/">763 · 划分字母区间</a>。扫描时延伸到段内字符的最远出现位置，到达右端即可切段。</p>
-      <details class="problem-card" id="find-many-ranges-problem-438">
-        <summary>438 · 异位查找 <span lang="en">Find Anagrams</span></summary>
+  <h2><span class="heading-number">1</span> 例题</h2>
+<section id="find-many-ranges-problem-763" class="problem-card" aria-labelledby="find-many-ranges-problem-763-title" data-problem-key="763">
+  <header class="problem-card-header">
+    <h3 id="find-many-ranges-problem-763-title"><span lang="en">Partition Labels</span> · 划分字母区间</h3>
+    <a href="https://leetcode.com/problems/partition-labels/">LeetCode 763</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定小写字母串 s，切成尽可能多的非空连续段，且任一字符在全串的所有出现必须留在同一段。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>从左至右返回每段的长度。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>各段连接后正好得到原串，每个位置恰好进入一段。</p>
+        <ul>
+          <li><code>1 ≤ s.length ≤ 500</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>s = &#34;abacdd&#34;</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>[3,1,2]</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+        <p>把字符串尽可能多地分段，使每种字母只出现在一个段中，返回每段长度。</p>
+        <p class="problem-example">s = &#34;ababcbacadefegdehijhklij&#34; → [9, 7, 8]。</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">扫描时延伸到段内字符的最远出现位置，到达右端即可切段。</p>
+        <p>记录每个字母的末次位置。从段起点扫描并不断更新必须覆盖的最右位置，到达它便可取最早的合法切点。</p>
+        <h4>算法演示</h4>
+        <figure class="problem-visual algorithm-diagram">
+  <figcaption>扫到段内所有字符的最远位置才能切开</figcaption>
+  <svg viewBox="0 0 360 138" role="img" aria-labelledby="find-many-ranges-problem-763-diagram-title find-many-ranges-problem-763-diagram-desc">
+    <title id="find-many-ranges-problem-763-diagram-title">扫到段内所有字符的最远位置才能切开</title>
+    <desc id="find-many-ranges-problem-763-diagram-desc">a 的最后出现位置是下标 2，所以第一段必须覆盖 aba；两次 c 构成第二段。</desc>
+    <defs>
+      <marker id="find-many-ranges-problem-763-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1 1l5 3-5 3" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+    </defs>
+    <line class="algorithm-edge focus" x1="109.3" y1="37" x2="214.5" y2="55" marker-end="url(#find-many-ranges-problem-763-arrow)" />
+    <line class="algorithm-edge keep" x1="267.1" y1="37" x2="319.7" y2="55" marker-end="url(#find-many-ranges-problem-763-arrow)" />
+    <line class="algorithm-edge keep" x1="161.9" y1="85" x2="161.9" y2="103" marker-end="url(#find-many-ranges-problem-763-arrow)" />
+    <line class="algorithm-edge focus" x1="267.1" y1="85" x2="267.1" y2="103" marker-end="url(#find-many-ranges-problem-763-arrow)" />
+    <g class="algorithm-node legend">
+      <text x="45" y="22">字符</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="85.5" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="109.3" y="22">a</text>
+    </g>
+    <g class="algorithm-node plain">
+      <rect x="138.1" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="161.9" y="22">b</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="190.7" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="214.5" y="22">a</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="243.3" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="267.1" y="22">c</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="295.9" y="8.0" width="47.6" height="28" rx="5" />
+      <text x="319.7" y="22">c</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="70">同组范围</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="85.5" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="109.3" y="70">a</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="138.1" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="161.9" y="70">b</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="190.7" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="214.5" y="70">a</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="243.3" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="267.1" y="70">c</text>
+    </g>
+    <g class="algorithm-node focus">
+      <rect x="295.9" y="56.0" width="47.6" height="28" rx="5" />
+      <text x="319.7" y="70">c</text>
+    </g>
+    <g class="algorithm-node legend">
+      <text x="45" y="118">段长度</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="138.1" y="104.0" width="47.6" height="28" rx="5" />
+      <text x="161.9" y="118">3</text>
+    </g>
+    <g class="algorithm-node keep">
+      <rect x="243.3" y="104.0" width="47.6" height="28" rx="5" />
+      <text x="267.1" y="118">2</text>
+    </g>
+  </svg>
+  <p class="problem-visual-note">a 的最后出现位置是下标 2，所以第一段必须覆盖 aba；两次 c 构成第二段。</p>
+</figure>
+
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+          <pre data-code-pair><code class="language-python" data-code-language="python">def partition_labels(s):
+    last = {char: i for i, char in enumerate(s)}
+    result = []
+    start = end = 0
+    for i, char in enumerate(s):
+        end = max(end, last[char])
+        if i == end:
+            result.append(i - start + 1)
+            start = i + 1
+    return result</code><code class="language-java" data-code-language="java">java.util.List&lt;Integer&gt; partitionLabels(String s) {
+    int[] last = new int[26];
+    for (int i = 0; i &lt; s.length(); i++) last[s.charAt(i) - &#39;a&#39;] = i;
+    java.util.List&lt;Integer&gt; result = new java.util.ArrayList&lt;&gt;();
+    int start = 0, end = 0;
+    for (int i = 0; i &lt; s.length(); i++) {
+        end = Math.max(end, last[s.charAt(i) - &#39;a&#39;]);
+        if (i == end) {
+            result.add(i - start + 1);
+            start = i + 1;
+        }
+    }
+    return result;
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+<p>时间 O(n)，固定小写字母表下额外空间 O(1)。返回长度时需同时计入区间两端。</p>
+</aside>
+
+</section>
+<section id="find-many-ranges-problem-438" class="problem-card" aria-labelledby="find-many-ranges-problem-438-title" data-problem-key="438">
+  <header class="problem-card-header">
+    <h3 id="find-many-ranges-problem-438-title"><span lang="en">Find Anagrams</span> · 异位查找</h3>
+    <a href="https://leetcode.com/problems/find-all-anagrams-in-a-string/">LeetCode 438</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定字符串 s 和 p，寻找 s 中可以重排成 p 的所有连续片段。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回所有匹配片段从 0 开始的起点下标，顺序任意。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>长度必须等于 p，且每种字母的次数必须相同。输入是非空小写字母串。</p>
+        <ul>
+          <li><code>1 ≤ s.length, p.length ≤ 3 * 10⁴</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>s = &#34;abba&#34;, p = &#34;ab&#34;</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>[0,2]</code></dd></div>
+    </dl>
+  </div>
+</details>
+
         <p>用与模式串等长的窗口比较字符频次，收集所有匹配起点。</p>
         <p class="problem-example">在 &#34;abab&#34; 中找 &#34;ab&#34; 的异位词，起点为 [0, 1, 2]。</p>
         <p class="problem-callout">窗口固定为 len(p)。移入字符消耗一份需求，移出字符恢复一份需求。</p>
+        <h4>算法演示</h4>
+        <div class="problem-method-figure"><figure class="hash-demo" data-hash-demo="fixed" data-problem-part="demo">
+<figcaption>固定长度的取景框 · 每次移出一格、移入一格</figcaption>
+<noscript>开启 JavaScript 后可操作演示。</noscript>
+</figure></div>
         <details class="problem-card-details">
           <summary>完整代码</summary>
-          <pre><code class="language-python" data-code-language="python">from collections import Counter
+          <pre data-code-pair="" data-problem-part="complete-code"><code class="language-python" data-code-language="python">from collections import Counter
 
 def find_anagrams(s, p):
     need = Counter(p)
@@ -1037,11 +4181,22 @@ def find_anagrams(s, p):
     return result;
 }</code></pre>
         </details>
-        <p><a href="ds.html#hash-classic-438">查看完整题卡</a></p>
-      </details>
+
+</section>
 </section>
 <footer class="source"><a href="../markdown/problem_type/find.md">题型原笔记</a></footer>
 
+        <section id="find-many-ranges-leetcode-challenges" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="find-many-ranges-leetcode-challenges-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="find-many-ranges-leetcode-challenges-title">LeetCode 题单</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+            <li><a href="https://leetcode.com/problems/partition-labels/" data-challenge-url>763. <span lang="en">Partition Labels</span> · 划分字母区间</a></li>
+            <li><a href="https://leetcode.com/problems/find-all-anagrams-in-a-string/" data-challenge-url>438. <span lang="en">Find Anagrams</span> · 异位查找</a></li>
+          </ul>
+        </section>
       </article>
     </main>
   </div>

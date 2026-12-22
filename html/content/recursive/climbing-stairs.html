@@ -1,3 +1,4 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, review, solution, example %}
 {% set summary %}<p>每次走一级或两级，可以数走法，也可以求到楼顶的最低花费。打家劫舍也依赖前两个状态，但它按选不选当前房屋来转移。</p>{% endset %}
 <section id="stairs-count" class="lesson-section" data-toc>
@@ -19,6 +20,7 @@
             <p class="problem-callout"><strong><code>dp[i]</code> 记录从地面走到第 <code>i</code> 级的走法数。</strong></p>
             <p>最后走一级，就从 <code>i - 1</code> 来。最后走两级，就从 <code>i - 2</code> 来。两组加起来就是 <code>dp[i]</code>。</p>
 
+            <h4>算法演示</h4>
             <figure class="problem-visual">
               <figcaption>图像演示</figcaption>
               <div class="stair-visual">
@@ -36,23 +38,23 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for i in range(2, n + 1):
-    dp[i] = dp[i - 1] + dp[i - 2]</code><code class="language-java" data-code-language="java">for (int i = 2; i &lt;= n; i++) dp[i] = dp[i - 1] + dp[i - 2];</code></pre>
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}for i in range(2, n + 1):
+    dp[i] = dp[i - 1] + dp[i - 2]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int i = 2; i <= n; i++) dp[i] = dp[i - 1] + dp[i - 2];{% endraw %}{% endcall %}</pre>
 
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def climb_stairs(n: int) -&gt; int:
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def climb_stairs(n: int) -> int:
     dp = [1] * (n + 1)
 
     for i in range(2, n + 1):
         dp[i] = dp[i - 1] + dp[i - 2]
 
-    return dp[n]</code><code class="language-java" data-code-language="java">int climbStairs(int n) {
-    if (n &lt; 2) return 1;
+    return dp[n]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int climbStairs(int n) {
+    if (n < 2) return 1;
     int[] dp = new int[n + 1];
     dp[0] = dp[1] = 1;
-    for (int i = 2; i &lt;= n; i++) dp[i] = dp[i - 1] + dp[i - 2];
+    for (int i = 2; i <= n; i++) dp[i] = dp[i - 1] + dp[i - 2];
     return dp[n];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('climbing-stairs-card-review') %}
@@ -81,6 +83,7 @@
             <p class="problem-callout"><strong><code>dp[i]</code> 记录到达下标 <code>i</code> 时已经支付的最低总花费。</strong></p>
             <p>起点可以任选，所以 <code>dp[0] = dp[1] = 0</code>。最后从 <code>i - 1</code> 或 <code>i - 2</code> 跳来，给对应的状态加上出发台阶的费用，再取较小值。</p>
 
+            <h4>算法演示</h4>
             <figure class="problem-visual">
               <figcaption>图像演示 · 到达楼顶的两条来路</figcaption>
               <div class="dp-flow" style="--columns: 5; --destination: 90%; --output-cell: 5">
@@ -105,26 +108,26 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for i in range(2, n + 1):
-    dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2])</code><code class="language-java" data-code-language="java">for (int i = 2; i &lt;= n; i++) {
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}for i in range(2, n + 1):
+    dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2]){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int i = 2; i <= n; i++) {
     dp[i] = Math.min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2]);
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def min_cost_climbing_stairs(cost: list[int]) -&gt; int:
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def min_cost_climbing_stairs(cost: list[int]) -> int:
     n = len(cost)
     dp = [0] * (n + 1)
 
     for i in range(2, n + 1):
         dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2])
 
-    return dp[n]</code><code class="language-java" data-code-language="java">int minCostClimbingStairs(int[] cost) {
+    return dp[n]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int minCostClimbingStairs(int[] cost) {
     int n = cost.length;
     int[] dp = new int[n + 1];
-    for (int i = 2; i &lt;= n; i++) {
+    for (int i = 2; i <= n; i++) {
         dp[i] = Math.min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2]);
     }
     return dp[n];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             {% call review('stairs-cost-review') %}
               <p>楼顶在最后一个台阶之后，答案取 <code>dp[len(cost)]</code>。费用发生在出发的位置，因此转移读取 <code>cost[i - 1]</code> 或 <code>cost[i - 2]</code>。</p>
@@ -145,6 +148,7 @@
             <p class="problem-callout"><strong><code>dp[i]</code> 记录只考虑前 <code>i</code> 间房屋时能拿到的最大金额。</strong></p>
             <p>跳过第 <code>i</code> 间，沿用 <code>dp[i - 1]</code>。选第 <code>i</code> 间，就跳过它左边相邻的一间，把当前金额加到 <code>dp[i - 2]</code> 上。</p>
 
+            <h4>算法演示</h4>
             <figure class="problem-visual">
               <figcaption>图像演示 · 选或跳过第 4 间</figcaption>
               <div class="dp-flow" style="--columns: 5; --destination: 90%; --output-cell: 5">
@@ -169,12 +173,12 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for i in range(2, n + 1):
-    dp[i] = max(dp[i - 2] + nums[i - 1], dp[i - 1])</code><code class="language-java" data-code-language="java">for (int i = 2; i &lt;= n; i++) {
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}for i in range(2, n + 1):
+    dp[i] = max(dp[i - 2] + nums[i - 1], dp[i - 1]){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int i = 2; i <= n; i++) {
     dp[i] = Math.max(dp[i - 1], dp[i - 2] + nums[i - 1]);
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def rob(nums: list[int]) -&gt; int:
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def rob(nums: list[int]) -> int:
     n = len(nums)
     if n == 0:
         return 0
@@ -185,16 +189,16 @@
     for i in range(2, n + 1):
         dp[i] = max(dp[i - 2] + nums[i - 1], dp[i - 1])
 
-    return dp[n]</code><code class="language-java" data-code-language="java">int rob(int[] nums) {
+    return dp[n]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int rob(int[] nums) {
     int n = nums.length;
     if (n == 0) return 0;
     int[] dp = new int[n + 1];
     dp[1] = nums[0];
-    for (int i = 2; i &lt;= n; i++) {
+    for (int i = 2; i <= n; i++) {
         dp[i] = Math.max(dp[i - 1], dp[i - 2] + nums[i - 1]);
     }
     return dp[n];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             {% call review('stairs-robber-review') %}
               <p>第 <code>i</code> 间房屋对应数组下标 <code>i - 1</code>。每轮只依赖前两个状态，也可以用两个滚动变量保存。</p>
@@ -210,10 +214,10 @@
             <li><strong>求房屋最大金额取最大值。</strong> 比较选当前房屋与跳过当前房屋的收益。</li>
           </ul>
         </section>
-        <section id="stairs-practice" class="lesson-section" data-toc>
+        <section id="stairs-practice" class="lesson-section" data-toc data-no-heading-number>
           <h2>练习</h2>
           <section class="lesson-panel">
-            <h3>LeetCode 题单</h3>
+            <h3>延伸练习</h3>
             <ul>
               <li><a href="https://leetcode.com/problems/climbing-stairs/">70 · 爬楼梯</a></li>
               <li><a href="https://leetcode.com/problems/min-cost-climbing-stairs/">746 · 使用最小花费爬楼梯</a></li>
@@ -245,4 +249,3 @@
             <p>选第 4 间，就跳过第 3 间，用前两间的最优收益加上第 4 间的金额，得 <code>dp[2] + 2 = 4</code>。跳过第 4 间，就沿用前三间的最优收益，选第 1 和第 3 间得 <code>dp[3] = 3</code>。</p>
           </details>
         </section>
-        <footer class="source"><a href="../markdown/recursive_DP.md#climbing-stairs">查看 Markdown 原笔记</a></footer>

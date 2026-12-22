@@ -1,13 +1,15 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, review %}
 {% set summary %}<p>把当前节点的邻接表当作候选列表。不同路径可以经过同一个节点，因此每条路径都要单独保存。</p>{% endset %}
 <section id="bt-graph-search" class="lesson-section" data-toc>
           <h2>图上的路径</h2>
         {% call problem('797', 'problem-797', style='bt-case', toc=True) %}
-          <p class="problem-example">图 0 → 1 → 3 和 0 → 2 → 3 共有两条从 0 到 3 的路径。</p>
+          <p data-problem-part="example" class="problem-example">图 0 → 1 → 3 和 0 → 2 → 3 共有两条从 0 到 3 的路径。</p>
           <h4>核心思路</h4>
-          <p class="problem-callout"><strong>枚举 DAG 中的路径</strong></p>
+          <p data-problem-part="idea" class="problem-callout"><strong>枚举 DAG 中的路径</strong></p>
           <p>同一个图顶点 3 在决策树里出现两次，分别代表两条不同路径。DAG 没有环；若换成含环图并要求简单路径，应在当前路径上占用和释放顶点。</p>
-          <figure class="bt-player" data-demo="797">
+          <h4>算法演示</h4>
+          <figure data-problem-part="demo" class="bt-player" data-demo="797">
           <figcaption>graph = [[1, 2], [3], [3], []] · 终点是 n − 1</figcaption>
           <div class="bt-controls">
             <button type="button" data-play aria-pressed="false">播放</button>
@@ -27,9 +29,9 @@
             <div><dt data-resource-label>可用资源</dt><dd data-resource></dd></div>
             <div><dt data-result-label>已收集</dt><dd data-results></dd></div>
           </dl>
-          <details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code"><code class="language-python" data-code-language="python"><span data-line="scan">dfs(0)</span><span data-line="use">for next_node in graph[node]: 加入节点并递归</span><span data-line="complete">if node == len(graph) - 1: 收集路径副本</span><span data-line="free">path.pop()</span></code><code class="language-java" data-code-language="java"><span data-line="scan">// 从 dfs(0) 开始</span><span data-line="complete">if (node == graph.length - 1) {</span><span data-line="complete">    result.add(new ArrayList&lt;&gt;(path));</span><span data-line="complete">    return;</span><span data-line="complete">}</span><span data-line="use">for (int next : graph[node]) {</span><span data-line="use">    path.add(next);</span><span data-line="use">    dfs(next);</span><span data-line="free">    path.remove(path.size() - 1);</span><span data-line="scan">}</span></code></pre></details>
+          <details class="bt-live-code"><summary>查看同步代码</summary><pre data-code-pair data-problem-part="core-code" class="bt-code">{% call code_variant("python") %}<span data-line="scan">dfs(0)</span><span data-line="use">for next_node in graph[node]: 加入节点并递归</span><span data-line="complete">if node == len(graph) - 1: 收集路径副本</span><span data-line="free">path.pop()</span>{% endcall %}{% call code_variant("java") %}<span data-line="scan">// 从 dfs(0) 开始</span><span data-line="complete">if (node == graph.length - 1) {</span><span data-line="complete">    result.add(new ArrayList&lt;&gt;(path));</span><span data-line="complete">    return;</span><span data-line="complete">}</span><span data-line="use">for (int next : graph[node]) {</span><span data-line="use">    path.add(next);</span><span data-line="use">    dfs(next);</span><span data-line="free">    path.remove(path.size() - 1);</span><span data-line="scan">}</span>{% endcall %}</pre></details>
         </figure>
-          <details class="bt-solution problem-card-details"><summary>完整代码 · 沿邻接表枚举</summary><pre><code class="language-python" data-code-language="python">def all_paths_source_target(graph):
+          <details class="bt-solution problem-card-details"><summary>完整代码 · 沿邻接表枚举</summary><pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def all_paths_source_target(graph):
     result = []
     path = [0]
     target = len(graph) - 1
@@ -47,16 +49,16 @@
             path.pop()  # free resource
 
     dfs(0)
-    return result</code><code class="language-java" data-code-language="java">List&lt;List&lt;Integer&gt;&gt; allPathsSourceTarget(int[][] graph) {
-    List&lt;List&lt;Integer&gt;&gt; result = new ArrayList&lt;&gt;();
-    List&lt;Integer&gt; path = new ArrayList&lt;&gt;(List.of(0));
+    return result{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}List<List<Integer>> allPathsSourceTarget(int[][] graph) {
+    List<List<Integer>> result = new ArrayList<>();
+    List<Integer> path = new ArrayList<>(List.of(0));
     dfs(graph, 0, path, result);
     return result;
 }
 
-private void dfs(int[][] graph, int node, List&lt;Integer&gt; path, List&lt;List&lt;Integer&gt;&gt; result) {
+private void dfs(int[][] graph, int node, List<Integer> path, List<List<Integer>> result) {
     if (node == graph.length - 1) {
-        result.add(new ArrayList&lt;&gt;(path));
+        result.add(new ArrayList<>(path));
         return;
     }
     for (int next : graph[node]) {
@@ -64,8 +66,20 @@ private void dfs(int[][] graph, int node, List&lt;Integer&gt; path, List&lt;List
         dfs(graph, next, path, result);
         path.remove(path.size() - 1);
     }
-}</code></pre></details>
+}{% endraw %}{% endcall %}</pre></details>
           {% call review() %}<p>题设保证有向无环，因此可以沿边直接枚举。不同路径可以经过同一节点，全局去重会漏解。</p>{% endcall %}
         {% endcall %}
           <p class="note bt-sources">参考 <a href="../markdown/TS_dfs_backtracking.md">DFS Backtracking 原笔记</a></p>
+        </section>
+
+        <section id="bt-graph-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 枚举有向无环图中从 0 到终点的所有路径时，递归的候选来自<span class="exercise-fill"><strong>当前节点的出边</strong></span>。到终点后保存<span class="exercise-fill"><strong>路径副本</strong></span>。</summary>
+            <p>每条有向边提供一个下一步。路径的后续回退不会改变已经记录的结果。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 不同路径可以经过同一个节点，因此用全局 visited 把它永久标记会<span class="exercise-fill"><strong>漏掉路径</strong></span>。</summary>
+            <p>在有向无环图中沿有向边前进不会回到祖先。不同前缀汇入同一点后，都可以继续生成各自的答案。</p>
+          </details>
         </section>

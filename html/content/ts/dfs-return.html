@@ -11,6 +11,18 @@
 {{ balanced_tree('dfs-return-110') }}
 {{ valid_bst('dfs-return-98') }}
 
-        <footer class="source">
-          <a href="../markdown/TS_dfs.md">查看 Markdown 原笔记</a>
-        </footer>
+        <section id="dfs-return-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 二叉树直径的子调用返回子树高度和<span class="exercise-fill"><strong>子树直径</strong></span>。穿过当前节点的路径长度等于<span class="exercise-fill"><strong>左、右子树高度之和</strong></span>。</summary>
+            <p>若空树高度为 0、叶子高度为 1，两侧高度相加恰好是穿过当前节点的边数。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 判断平衡时，除了两个子树各自平衡，还要求它们的高度差绝对值<span class="exercise-fill"><strong>不超过 1</strong></span>。</summary>
+            <p>根节点左右高度相近时，某个子树的内部仍可能早已失衡。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 验证二叉搜索树时，要检查左子树的<span class="exercise-fill"><strong>最大值</strong></span>小于当前值，右子树的<span class="exercise-fill"><strong>最小值</strong></span>大于当前值。</summary>
+            <p>只对比直接孩子会漏掉更深处越过边界的节点，重复值也不满足严格顺序。</p>
+          </details>
+        </section>

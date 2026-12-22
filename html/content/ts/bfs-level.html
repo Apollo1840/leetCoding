@@ -17,7 +17,14 @@
           </nav>
         </section>
 
-        <footer class="source bfs-sources">
-          <a href="../markdown/TS_bfs.md">查看 Markdown 原笔记</a>
-          <a href="https://chatgpt.com/share/6b196de4-406c-83ed-975f-80eee2272c85">查看共享讲解</a>
-        </footer>
+        <section id="bfs-level-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 显式分层时，在本轮开始保存<span class="exercise-fill"><strong>当时的队列长度</strong></span>。本轮新入队的孩子留给<span class="exercise-fill"><strong>下一轮</strong></span>处理。</summary>
+            <p>实时队长会随出队和入队变化，固定层宽才能只处理一层。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 如果某一层只找到两个目标节点中的一个，就可判定两个节点深度<span class="exercise-fill"><strong>不同</strong></span>。</summary>
+            <p>每轮已覆盖完整的一层。同层若找到两个目标，还要比较它们是不是同一个父节点。</p>
+          </details>
+        </section>

@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 import shutil
 from collections import Counter, defaultdict
 from functools import lru_cache
@@ -13,6 +14,8 @@ from bs4 import BeautifulSoup
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 PACKAGE = Path(__file__).resolve().parent
+BODY_HEADINGS = ("h2", "h3", "h4", "h5", "h6")
+OPEN_TAG = re.compile(r"""<(?:[^"'<>]|"[^"]*"|'[^']*')*>""")
 
 
 def prepare(node, site, depth=1, page=None, parents=()):
@@ -58,25 +61,114 @@ def leaves(node, depth=1):
             yield from leaves(child, depth + 1)
 
 
+def outline_headings(fragment):
+    return [heading for heading in fragment.find_all(BODY_HEADINGS)
+            if not heading.find_parent(class_="problem-card")
+            and not heading.find_parent(attrs={"data-no-heading-number": True})]
+
+
+def number_article_headings(fragment, source):
+    """Start each article's body outline at 1 and number its subsections."""
+    equivalents = {}
+    for java in fragment.select('[data-code-language="java"]'):
+        java_headings = outline_headings(java)
+        if not java_headings:
+            continue
+        python = java.find_previous_sibling(attrs={"data-code-language": "python"})
+        python_headings = outline_headings(python) if python else []
+        if [tag.name for tag in python_headings] != [tag.name for tag in java_headings]:
+            raise ValueError(f"{source}: language variants must have matching heading levels")
+        equivalents.update((id(java_tag), id(python_tag))
+                           for python_tag, java_tag in zip(python_headings, java_headings))
+
+    numbers = {}
+    counts = Counter()
+    outline = [(1, "", None)]
+    for heading in outline_headings(fragment):
+        key = id(heading)
+        if key in equivalents:
+            numbers[key] = numbers[equivalents[key]]
+            continue
+        level = int(heading.name[1])
+        ancestors = {id(parent) for parent in heading.parents}
+        while len(outline) > 1:
+            parent_level, _, scope = outline[-1]
+            if parent_level < level and (scope is None or scope in ancestors):
+                break
+            outline.pop()
+
+        _, parent_number, _ = outline[-1]
+        counts[parent_number] += 1
+        position = counts[parent_number]
+        number = f"{parent_number}.{position}" if parent_number else str(position)
+        scope = heading.find_parent(lambda tag: tag.name == "section" or tag.has_attr("data-code-language"))
+        outline.append((level, number, id(scope) if scope is not None else None))
+        numbers[key] = number
+    return numbers
+
+
+def heading_label(number):
+    return f'<span class="heading-number">{number}</span> ' if number else ""
+
+
+def insert_body_labels(body, fragment, numbers):
+    # Insert into the template output so code samples and original markup stay intact.
+    line_starts = [0]
+    line_starts.extend(match.end() for match in re.finditer("\n", body))
+    parts = []
+    previous = 0
+    for heading in outline_headings(fragment):
+        start = line_starts[heading.sourceline - 1] + heading.sourcepos
+        end = OPEN_TAG.match(body, start).end()
+        parts.extend((body[previous:end], heading_label(numbers[id(heading)])))
+        previous = end
+    parts.append(body[previous:])
+    return "".join(parts)
+
+
 def render_article(env, article):
     page = article["page"]
-    source = env.globals["site"]["pages"][page].get("article_template", f'{page}/{article["article"]}.html')
+    site = env.globals["site"]
+    source = site["pages"][page].get("article_template", f'{page}/{article["article"]}.html')
     module = env.get_template(source).make_module({"article": article})
     body = str(module)
     fragment = BeautifulSoup(body, "html.parser")
+    number_subsections = (
+        site.get("number_headings")
+        and site["numbering"] != "none"
+        and (site["numbering"] != "hierarchical" or page != site.get("homepage"))
+    )
+    numbers = number_article_headings(fragment, source) if number_subsections else {}
     toc = []
+    local_entries = []
     for block in fragment.select("[data-toc]"):
-        heading = block.find(["h2", "h3", "h4"])
+        heading = block.find(BODY_HEADINGS)
         if not block.get("id") or not heading:
             raise ValueError(f"Missing ID or heading for directory entry in {source}")
-        toc.append((block["id"], heading.get_text(" ", strip=True)))
+        entry = (block["id"], heading.get_text(" ", strip=True), numbers.get(id(heading), ""))
+        local_entries.append(entry)
+        if heading.find_parent(class_="problem-card") is None:
+            toc.append(entry)
+    if numbers:
+        body = insert_body_labels(body, fragment, numbers)
     marker = 0
     for nav in fragment.select("nav[data-local-links]"):
-        links = "".join(f'<a href="#{escape(key)}">{escape(title)}</a>'
-                        for key, title in toc if nav.parent.find(id=key))
+        links = "".join(f'<a href="#{escape(key)}">{heading_label(index)}{escape(title)}</a>'
+                        for key, title, index in local_entries if nav.parent.find(id=key))
         marker = body.index(">", body.index("data-local-links", marker)) + 1
         body = body[:marker] + links + body[marker:]
-    return dict(article, body=body, summary=getattr(module, "summary", ""), toc=toc)
+    challenges = {}
+    for card in fragment.select(".problem-card[data-problem-key]"):
+        key = card["data-problem-key"]
+        problem = env.globals["problems"][key]
+        related = card.has_attr("data-problem-related")
+        identity = key if related else problem.get("number", key)
+        challenges.setdefault(identity, dict(problem, anchor=card["id"], related=related))
+    challenge_heading = (f'{article["article"]}-leetcode-challenges', "LeetCode 题单")
+    if challenges:
+        toc.append((*challenge_heading, ""))
+    return dict(article, body=body, summary=getattr(module, "summary", ""), toc=toc,
+                challenges=list(challenges.values()), challenge_heading=challenge_heading)
 
 
 def number_nodes(nodes, site, prefix="", depth=1):
@@ -160,7 +252,8 @@ def build(root):
         return f"{file}?v={digest}"
 
     brand = " · ".join(filter(None, (site["brand"], site.get("subtitle"))))
-    env.globals.update(site=site, brand=brand, version=version, content_element=content_element)
+    env.globals.update(site=site, brand=brand, version=version, content_element=content_element,
+                       heading_label=heading_label)
     if site.setdefault("numbering", "local") not in ("local", "hierarchical", "none"):
         raise ValueError("Unknown numbering mode")
     homepage = site.get("homepage")

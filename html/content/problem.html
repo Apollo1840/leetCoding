@@ -1,7 +1,7 @@
 {% macro problem(key, id, title_id='', header_id='', style='', level=3, toc=false, related=false, minimum=false) %}
 {% set item = problems[key] %}
 {% set heading = title_id or id ~ '-title' %}
-<section id="{{ id }}" class="problem-card{% if style %} {{ style }}{% endif %}" aria-labelledby="{{ heading }}"{% if toc %} data-toc{% endif %}>
+<section id="{{ id }}" class="problem-card{% if style %} {{ style }}{% endif %}" aria-labelledby="{{ heading }}" data-problem-key="{{ key }}"{% if related %} data-problem-related{% endif %}{% if toc %} data-toc{% endif %}>
   <header class="problem-card-header"{% if header_id %} id="{{ header_id }}"{% endif %}>
     <h{{ level }} id="{{ heading }}"><span lang="en">{{ item.en }}</span> · {{ item.zh }}</h{{ level }}>
     {% if item.number is defined %}
@@ -10,8 +10,35 @@
     <span class="problem-variant">变体</span>
     {% endif %}
   </header>
+  {{ full_statement(key) }}
 {{ caller() }}
 </section>
+{% endmacro %}
+
+{% macro full_statement(key) %}
+{% set entry = problem_statements[key] %}
+{% set statement = problem_statements[entry.same_as] if entry.same_as is defined else entry %}
+<details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>{{ statement.prompt }}</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>{{ statement.output }}</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>{{ statement.rules }}</p>
+        {% if statement.limits is defined %}
+        <ul>
+          {% for limit in statement.limits %}
+          <li><code>{{ limit }}</code></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>{{ statement.example.input }}</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>{{ statement.example.output }}</code></dd></div>
+    </dl>
+  </div>
+</details>
 {% endmacro %}
 
 {% macro solution() %}
@@ -23,14 +50,14 @@
 
 {% macro example() %}
 <details class="problem-card-details problem-example">
-  <summary>题目详情与示例</summary>
+  <summary>讲解示例</summary>
 {{ caller() }}
 </details>
 {% endmacro %}
 
-{% macro review(id='') %}
+{% macro review(id='', level=4) %}
 <aside class="problem-card-review"{% if id %} aria-labelledby="{{ id }}"{% endif %}>
-  <h4{% if id %} id="{{ id }}"{% endif %}>评述</h4>
+  <h{{ level }}{% if id %} id="{{ id }}"{% endif %}>评述</h{{ level }}>
 {{ caller() }}
 </aside>
 {% endmacro %}

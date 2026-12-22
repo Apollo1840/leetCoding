@@ -1,14 +1,16 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, solution, review %}
 {% set summary %}<p>把格子看成节点，四邻接关系看成边。先想清楚从哪里开始搜索，再决定哪些格子要保留。</p>{% endset %}
 {% call problem('130', 'dfs-problem-130', level=2, toc=true) %}
-  <p class="problem-example">隔着一整行 X，上方两个 O 无法连到边界。底边格的 O 可以沿相邻格连到另外两个 O，因此这三个 O 都保留。</p>
+  <p data-problem-part="example" class="problem-example">隔着一整行 X，上方两个 O 无法连到边界。底边格的 O 可以沿相邻格连到另外两个 O，因此这三个 O 都保留。</p>
   <h4>核心思路</h4>
-  <p class="problem-callout">从四条边上的 O 开始深搜，把所有与边界连通的 O 标成 #。最后恢复标记，把其余 O 翻成 X。</p>
-  <figure class="dfs-demo" data-dfs-demo="130">
+  <p data-problem-part="idea" class="problem-callout">从四条边上的 O 开始深搜，把所有与边界连通的 O 标成 #。最后恢复标记，把其余 O 翻成 X。</p>
+  <h4>算法演示</h4>
+  <figure data-problem-part="demo" class="dfs-demo" data-dfs-demo="130">
     <figcaption>从边界沿着 O 走，走到的格子都能保留</figcaption>
   </figure>
   {% call solution() %}
-  <pre><code class="language-python" data-code-language="python">def solve(board):
+  <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python") %}def solve(board):
     if not board or not board[0]:
         return
     rows, cols = len(board), len(board[0])
@@ -31,7 +33,7 @@
             mark(r + dr, c + dc)</span>
 <span data-dfs-code="finish">    for row in board:
         for c, value in enumerate(row):
-            row[c] = &quot;O&quot; if value == &quot;#&quot; else &quot;X&quot;</span></code><code class="language-java" data-code-language="java">private static final int[][] DIRECTIONS = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
+            row[c] = &quot;O&quot; if value == &quot;#&quot; else &quot;X&quot;</span>{% endcall %}{% call code_variant("java") %}private static final int[][] DIRECTIONS = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
 
 void solve(char[][] board) {
     if (board.length == 0 || board[0].length == 0) return;
@@ -65,8 +67,19 @@ void solve(char[][] board) {
         board[r][c] = '#';
         stack.push(new int[] {r, c});
     }
-}</span></code></pre>
+}</span>{% endcall %}</pre>
   {% endcall %}
   {% call review() %}<p>只沿上下左右移动。入栈时立即标记，角落格子也只会入栈一次。对 m × n 的棋盘，时间和最坏栈空间均为 O(mn)。</p>{% endcall %}
 {% endcall %}
-<footer class="source"><a href="../markdown/TS_dfs.md">查看 Markdown 原笔记</a></footer>
+
+        <section id="dfs-board-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 被围绕区域应从<span class="exercise-fill"><strong>边界上的 O</strong></span>出发沿四邻接做 DFS。搜到的 O 都可以<span class="exercise-fill"><strong>保留</strong></span>。</summary>
+            <p>能走到边界的 O 没有被 X 围住，对角相邻无法形成通路。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 若把安全 O 标成 #，最后应把未标记的 O 改为<span class="exercise-fill"><strong>X</strong></span>，再把 # 恢复为<span class="exercise-fill"><strong>O</strong></span>。</summary>
+            <p>先临时标记让两类 O 可区分，最后再恢复输入棋盘使用的字符。</p>
+          </details>
+        </section>

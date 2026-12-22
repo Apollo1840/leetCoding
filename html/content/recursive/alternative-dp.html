@@ -1,3 +1,4 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, review, solution, example %}
 {% set summary %}<p>从前一位置的结果和随扫描维护的边界推导当前结果。跳跃游戏可以用 DP 的语言解释这种贪心扫描。</p>{% endset %}
 <section id="alternative-reach" class="lesson-section" data-toc>
@@ -6,14 +7,15 @@
           {% call problem('55', 'method-problem-55') %}
             <p>每一格给出最大跳跃长度，判断从起点能否跳到最后一格。</p>
             {% call example() %}
-              <p>示例输入 <code>nums = [2, 3, 0, 1, 4]</code>，输出 <code>True</code>。</p>
+              <p data-problem-part="example">示例输入 <code>nums = [2, 3, 0, 1, 4]</code>，输出 <code>True</code>。</p>
             {% endcall %}
 
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong><code>farthest</code> 是已经扫描的可达位置所能覆盖的最远下标。</strong></p>
+            <p data-problem-part="idea" class="problem-callout"><strong><code>farthest</code> 是已经扫描的可达位置所能覆盖的最远下标。</strong></p>
             <p>若扫描下标超过 farthest，说明到不了这格。否则把现有边界与 i+nums[i] 比较，保留较远的边界。</p>
 
-            <figure class="problem-visual" data-grid-demo="55">
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="problem-visual" data-grid-demo="55">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>扫过起点</small><strong>最远到 2</strong></li>
@@ -23,31 +25,31 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for i, distance in enumerate(nums):
-    if i &gt; farthest:
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}for i, distance in enumerate(nums):
+    if i > farthest:
         return False
-    farthest = max(farthest, i + distance)</code><code class="language-java" data-code-language="java">for (int i = 0; i &lt; nums.length; i++) {
-    if (i &gt; farthest) return false;
+    farthest = max(farthest, i + distance){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int i = 0; i < nums.length; i++) {
+    if (i > farthest) return false;
     farthest = Math.max(farthest, i + nums[i]);
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def can_jump(nums):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def can_jump(nums):
     if not nums:
         return False
     farthest = 0
     for i, distance in enumerate(nums):
-        if i &gt; farthest:
+        if i > farthest:
             return False
         farthest = max(farthest, i + distance)
-    return True</code><code class="language-java" data-code-language="java">boolean canJump(int[] nums) {
+    return True{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}boolean canJump(int[] nums) {
     if (nums.length == 0) return false;
     int farthest = 0;
-    for (int i = 0; i &lt; nums.length; i++) {
-        if (i &gt; farthest) return false;
+    for (int i = 0; i < nums.length; i++) {
+        if (i > farthest) return false;
         farthest = Math.max(farthest, i + nums[i]);
     }
     return true;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('method-problem-55-review') %}
@@ -62,14 +64,15 @@
           {% call problem('45', 'method-problem-45') %}
             <p>已知能跳到最后一格，求最少需要几次跳跃。</p>
             {% call example() %}
-              <p>示例输入 <code>nums = [2, 3, 0, 1, 4]</code>，输出 <code>2</code>。</p>
+              <p data-problem-part="example">示例输入 <code>nums = [2, 3, 0, 1, 4]</code>，输出 <code>2</code>。</p>
             {% endcall %}
 
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong><code>end</code> 是当前跳数覆盖的右边界，<code>farthest</code> 是再跳一次能覆盖的最远下标。</strong></p>
+            <p data-problem-part="idea" class="problem-callout"><strong><code>end</code> 是当前跳数覆盖的右边界，<code>farthest</code> 是再跳一次能覆盖的最远下标。</strong></p>
             <p>扫描当前层可达下标，不断更新 farthest。到达当前层右边界才增加跳数并进入下一层。</p>
 
-            <figure class="problem-visual" data-grid-demo="45">
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="problem-visual" data-grid-demo="45">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>跳 0 次</small><strong>覆盖下标 0</strong></li>
@@ -79,28 +82,28 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for i in range(len(nums) - 1):
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}for i in range(len(nums) - 1):
     farthest = max(farthest, i + nums[i])
     if i == end:
         jumps += 1
-        end = farthest</code><code class="language-java" data-code-language="java">for (int i = 0; i &lt; nums.length - 1; i++) {
+        end = farthest{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int i = 0; i < nums.length - 1; i++) {
     farthest = Math.max(farthest, i + nums[i]);
     if (i == end) {
         jumps++;
         end = farthest;
     }
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def min_jumps(nums):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def min_jumps(nums):
     jumps = end = farthest = 0
     for i in range(len(nums) - 1):
         farthest = max(farthest, i + nums[i])
         if i == end:
             jumps += 1
             end = farthest
-    return jumps</code><code class="language-java" data-code-language="java">int jump(int[] nums) {
+    return jumps{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int jump(int[] nums) {
     int jumps = 0, end = 0, farthest = 0;
-    for (int i = 0; i &lt; nums.length - 1; i++) {
+    for (int i = 0; i < nums.length - 1; i++) {
         farthest = Math.max(farthest, i + nums[i]);
         if (i == end) {
             jumps++;
@@ -108,7 +111,7 @@
         }
     }
     return jumps;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('method-problem-45-review') %}
@@ -117,7 +120,7 @@
             {% endcall %}
           {% endcall %}
         </section>
-        <section id="alternative-practice" class="lesson-section" data-toc>
+        <section id="alternative-practice" class="lesson-section" data-toc data-no-heading-number>
           <h2>练习</h2>
           <details class="exercise">
             <summary>1. 用滚动边界判断跳跃可达性。若扫到 <code>i</code> 时满足<span class="exercise-fill"><strong><code>i &gt; farthest</code></strong></span>，就能判定终点不可达。当前位置可达时，用<span class="exercise-fill"><strong><code>i + nums[i]</code></strong></span>尝试推远边界。</summary>
@@ -128,4 +131,3 @@
             <p>这时当前层已完整扫描，<code>farthest</code> 累计了再跳一次可以覆盖的最远下标。循环只需处理到倒数第二格。</p>
           </details>
         </section>
-        <footer class="source"><a href="../markdown/recursive_DP.md#extra-1-alternative-dp">查看 Markdown 原笔记</a></footer>

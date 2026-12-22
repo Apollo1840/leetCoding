@@ -1,3 +1,4 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, example, solution, review %}
 {% from "ds/structure-flow.html" import flow, step, tokens %}
 {% set summary %}<p>字典树按字符存储字符串。拥有共同前缀的词共享同一段从根出发的路径。</p>{% endset %}
@@ -22,6 +23,7 @@
   {% endcall %}
   <h4>核心思路</h4>
   <p class="problem-callout">按字典序插入商品，让每个前缀节点只记住最先经过的三个商品。输入每多一个字符，就从当前节点往下走一步并读取推荐。</p>
+  <h4>算法演示</h4>
   {% call flow('从根沿输入字符下行，查看当前前缀的推荐') %}
     {% for active, prefix, note, suggestions in [
       (1, 'm', '从根走 m，读取 m 节点保存的前三个商品。', ['mobile', 'moneypot', 'monitor']),
@@ -50,13 +52,13 @@
     {% endfor %}
   {% endcall %}
   {% call solution() %}
-  <pre><code class="language-python" data-code-language="python">class TrieNode:
+  <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}class TrieNode:
     def __init__(self):
         self.children = {}
         self.suggestions = []
 
 
-def suggested_products(products: list[str], search_word: str) -&gt; list[list[str]]:
+def suggested_products(products: list[str], search_word: str) -> list[list[str]]:
     root = TrieNode()
     for product in sorted(products):
         node = root
@@ -64,7 +66,7 @@ def suggested_products(products: list[str], search_word: str) -&gt; list[list[st
             if ch not in node.children:
                 node.children[ch] = TrieNode()
             node = node.children[ch]
-            if len(node.suggestions) &lt; 3:
+            if len(node.suggestions) < 3:
                 node.suggestions.append(product)
 
     result = []
@@ -72,32 +74,44 @@ def suggested_products(products: list[str], search_word: str) -&gt; list[list[st
     for ch in search_word:
         node = node.children.get(ch) if node is not None else None
         result.append(node.suggestions[:] if node is not None else [])
-    return result</code><code class="language-java" data-code-language="java">static class TrieNode {
-    final Map&lt;Character, TrieNode&gt; children = new HashMap&lt;&gt;();
-    final List&lt;String&gt; suggestions = new ArrayList&lt;&gt;();
+    return result{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}static class TrieNode {
+    final Map<Character, TrieNode> children = new HashMap<>();
+    final List<String> suggestions = new ArrayList<>();
 }
 
-List&lt;List&lt;String&gt;&gt; suggestedProducts(String[] products, String searchWord) {
+List<List<String>> suggestedProducts(String[] products, String searchWord) {
     TrieNode root = new TrieNode();
     String[] sorted = products.clone();
     Arrays.sort(sorted);
     for (String product : sorted) {
         TrieNode node = root;
         for (char c : product.toCharArray()) {
-            node = node.children.computeIfAbsent(c, ignored -&gt; new TrieNode());
-            if (node.suggestions.size() &lt; 3) node.suggestions.add(product);
+            node = node.children.computeIfAbsent(c, ignored -> new TrieNode());
+            if (node.suggestions.size() < 3) node.suggestions.add(product);
         }
     }
-    List&lt;List&lt;String&gt;&gt; result = new ArrayList&lt;&gt;();
+    List<List<String>> result = new ArrayList<>();
     TrieNode node = root;
     for (char c : searchWord.toCharArray()) {
         node = node == null ? null : node.children.get(c);
-        result.add(node == null ? new ArrayList&lt;&gt;() : new ArrayList&lt;&gt;(node.suggestions));
+        result.add(node == null ? new ArrayList<>() : new ArrayList<>(node.suggestions));
     }
     return result;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
   {% endcall %}
   {% call review() %}
     <p>查询只需访问当前前缀的节点。缺少一条边时，更长的前缀也没有匹配项。完成排序后，建树遍历所有商品字符，每次查询最多返回三个商品。</p>
   {% endcall %}
 {% endcall %}
+
+        <section id="trie-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 查找一个前缀，只需按字符走到前缀末端。查找完整单词，还要检查该节点的<span class="exercise-fill"><strong>词尾标记</strong></span>。</summary>
+            <p>插入 apple 会创建 app 的路径，是否也插入过 app 由词尾标记区分。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 搜索建议中，若建树时按字典序插入商品，每个前缀节点只保留最先经过的<span class="exercise-fill"><strong>三个商品</strong></span>即可。</summary>
+            <p>全局按字典序插入，所以最先经过同一前缀节点的三个商品就是该前缀下最小的三个。</p>
+          </details>
+        </section>

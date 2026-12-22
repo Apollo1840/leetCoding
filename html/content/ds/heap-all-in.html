@@ -1,3 +1,4 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, solution, review %}
 {% set summary %}<p>All-in。候选已经全部知道，先一次建堆，再按优先级取出全部或前 K 个。</p>{% endset %}
 <section id="heap-all-demo" class="lesson-section" data-toc>
@@ -13,16 +14,16 @@
           <h2>全取 · 排名与按频次排序</h2>
           {% call problem('506', 'heap-problem-506') %}
             <p>给不同分数的运动员发奖牌或名次，并按原输入顺序输出。</p>
-            <p class="problem-example">得分 [10, 30, 20] 对应铜牌、金牌、银牌。</p>
+            <p data-problem-part="example" class="problem-example">得分 [10, 30, 20] 对应铜牌、金牌、银牌。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>用 (-score, index) 颁奖，原下标决定奖牌放回哪里。</strong></p>
+            <p data-problem-part="idea" class="problem-callout"><strong>用 (-score, index) 颁奖，原下标决定奖牌放回哪里。</strong></p>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">score, i = heappop(heap)
-answer[i] = medals[rank - 1] if rank &lt;= 3 else str(rank)</code><code class="language-java" data-code-language="java">int i = heap.remove().index();
-answer[i] = rank &lt;= 3 ? medals[rank - 1] : Integer.toString(rank);</code></pre>
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}score, i = heappop(heap)
+answer[i] = medals[rank - 1] if rank <= 3 else str(rank){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int i = heap.remove().index();
+answer[i] = rank <= 3 ? medals[rank - 1] : Integer.toString(rank);{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from heapq import heapify, heappop
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from heapq import heapify, heappop
 
 def relative_ranks(scores):
     heap = [(-score, i) for i, score in enumerate(scores)]
@@ -31,8 +32,8 @@ def relative_ranks(scores):
     medals = ["Gold Medal", "Silver Medal", "Bronze Medal"]
     for rank in range(1, len(scores) + 1):
         _, i = heappop(heap)
-        answer[i] = medals[rank - 1] if rank &lt;= 3 else str(rank)
-    return answer</code><code class="language-java" data-code-language="java">record Athlete(int score, int index) implements Comparable&lt;Athlete&gt; {
+        answer[i] = medals[rank - 1] if rank <= 3 else str(rank)
+    return answer{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}record Athlete(int score, int index) implements Comparable<Athlete> {
     public int compareTo(Athlete other) {
         int byScore = Integer.compare(other.score, score);
         return byScore != 0 ? byScore : Integer.compare(index, other.index);
@@ -40,17 +41,17 @@ def relative_ranks(scores):
 }
 
 String[] findRelativeRanks(int[] scores) {
-    List&lt;Athlete&gt; athletes = new ArrayList&lt;&gt;();
-    for (int i = 0; i &lt; scores.length; i++) athletes.add(new Athlete(scores[i], i));
-    PriorityQueue&lt;Athlete&gt; heap = new PriorityQueue&lt;&gt;(athletes);
+    List<Athlete> athletes = new ArrayList<>();
+    for (int i = 0; i < scores.length; i++) athletes.add(new Athlete(scores[i], i));
+    PriorityQueue<Athlete> heap = new PriorityQueue<>(athletes);
     String[] answer = new String[scores.length];
     String[] medals = {"Gold Medal", "Silver Medal", "Bronze Medal"};
-    for (int rank = 1; rank &lt;= scores.length; rank++) {
+    for (int rank = 1; rank <= scores.length; rank++) {
         int i = heap.remove().index();
-        answer[i] = rank &lt;= 3 ? medals[rank - 1] : Integer.toString(rank);
+        answer[i] = rank <= 3 ? medals[rank - 1] : Integer.toString(rank);
     }
     return answer;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review() %}
@@ -59,16 +60,16 @@ String[] findRelativeRanks(int[] scores) {
           {% endcall %}
           {% call problem('451', 'heap-problem-451') %}
             <p>把相同字符放在一起，频率较高的组在前。</p>
-            <p class="problem-example">"tree" 可以重排成 "eert"，频次最高的 e 排在前面。</p>
+            <p data-problem-part="example" class="problem-example">"tree" 可以重排成 "eert"，频次最高的 e 排在前面。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>把 (-freq, char) 当成票。每弹出一张票，输出整组字符。</strong></p>
+            <p data-problem-part="idea" class="problem-callout"><strong>把 (-freq, char) 当成票。每弹出一张票，输出整组字符。</strong></p>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">freq, char = heappop(heap)
-parts.append(char * -freq)</code><code class="language-java" data-code-language="java">Frequency next = heap.remove();
-result.append(String.valueOf(next.letter()).repeat(next.count()));</code></pre>
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}freq, char = heappop(heap)
+parts.append(char * -freq){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}Frequency next = heap.remove();
+result.append(String.valueOf(next.letter()).repeat(next.count()));{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from collections import Counter
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from collections import Counter
 from heapq import heapify, heappop
 
 def frequency_sort(s):
@@ -78,7 +79,7 @@ def frequency_sort(s):
     while heap:
         freq, char = heappop(heap)
         parts.append(char * -freq)
-    return "".join(parts)</code><code class="language-java" data-code-language="java">record Frequency(char letter, int count) implements Comparable&lt;Frequency&gt; {
+    return "".join(parts){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}record Frequency(char letter, int count) implements Comparable<Frequency> {
     public int compareTo(Frequency other) {
         int byCount = Integer.compare(other.count, count);
         return byCount != 0 ? byCount : Character.compare(letter, other.letter);
@@ -86,18 +87,18 @@ def frequency_sort(s):
 }
 
 String frequencySort(String s) {
-    Map&lt;Character, Integer&gt; counts = new HashMap&lt;&gt;();
+    Map<Character, Integer> counts = new HashMap<>();
     for (char c : s.toCharArray()) counts.merge(c, 1, Integer::sum);
-    List&lt;Frequency&gt; entries = new ArrayList&lt;&gt;();
-    counts.forEach((letter, count) -&gt; entries.add(new Frequency(letter, count)));
-    PriorityQueue&lt;Frequency&gt; heap = new PriorityQueue&lt;&gt;(entries);
+    List<Frequency> entries = new ArrayList<>();
+    counts.forEach((letter, count) -> entries.add(new Frequency(letter, count)));
+    PriorityQueue<Frequency> heap = new PriorityQueue<>(entries);
     StringBuilder result = new StringBuilder();
     while (!heap.isEmpty()) {
         Frequency next = heap.remove();
         result.append(String.valueOf(next.letter()).repeat(next.count()));
     }
     return result.toString();
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review() %}
@@ -110,24 +111,24 @@ String frequencySort(String s) {
           <h2>取前 K 个 · 两种排序键</h2>
           {% call problem('347', 'heap-problem-347') %}
             <p>找出现次数最多的 K 个不同值。</p>
-            <p class="problem-example">[1, 1, 1, 2, 2, 3] 中频次最高的两项是 1 和 2。</p>
+            <p data-problem-part="example" class="problem-example">[1, 1, 1, 2, 2, 3] 中频次最高的两项是 1 和 2。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>先聚合频次，再把 (-频次, 值) 一次建堆。</strong></p>
+            <p data-problem-part="idea" class="problem-callout"><strong>先聚合频次，再把 (-频次, 值) 一次建堆。</strong></p>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">heapify(heap)
-return [heappop(heap)[1] for _ in range(k)]</code><code class="language-java" data-code-language="java">PriorityQueue&lt;Frequency&gt; heap = new PriorityQueue&lt;&gt;(entries);
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}heapify(heap)
+return [heappop(heap)[1] for _ in range(k)]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}PriorityQueue<Frequency> heap = new PriorityQueue<>(entries);
 int[] result = new int[k];
-for (int i = 0; i &lt; k; i++) result[i] = heap.remove().value();
-return result;</code></pre>
+for (int i = 0; i < k; i++) result[i] = heap.remove().value();
+return result;{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from collections import Counter
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from collections import Counter
 from heapq import heapify, heappop
 
 def top_k_all(nums, k):
     heap = [(-count, value) for value, count in Counter(nums).items()]
     heapify(heap)
-    return [heappop(heap)[1] for _ in range(k)]</code><code class="language-java" data-code-language="java">record Frequency(int value, int count) implements Comparable&lt;Frequency&gt; {
+    return [heappop(heap)[1] for _ in range(k)]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}record Frequency(int value, int count) implements Comparable<Frequency> {
     public int compareTo(Frequency other) {
         int byCount = Integer.compare(other.count, count);
         return byCount != 0 ? byCount : Integer.compare(value, other.value);
@@ -135,15 +136,15 @@ def top_k_all(nums, k):
 }
 
 int[] topKFrequent(int[] nums, int k) {
-    Map&lt;Integer, Integer&gt; counts = new HashMap&lt;&gt;();
+    Map<Integer, Integer> counts = new HashMap<>();
     for (int num : nums) counts.merge(num, 1, Integer::sum);
-    List&lt;Frequency&gt; entries = new ArrayList&lt;&gt;();
-    counts.forEach((value, count) -&gt; entries.add(new Frequency(value, count)));
-    PriorityQueue&lt;Frequency&gt; heap = new PriorityQueue&lt;&gt;(entries);
+    List<Frequency> entries = new ArrayList<>();
+    counts.forEach((value, count) -> entries.add(new Frequency(value, count)));
+    PriorityQueue<Frequency> heap = new PriorityQueue<>(entries);
     int[] result = new int[k];
-    for (int i = 0; i &lt; k; i++) result[i] = heap.remove().value();
+    for (int i = 0; i < k; i++) result[i] = heap.remove().value();
     return result;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review() %}
@@ -152,24 +153,24 @@ int[] topKFrequent(int[] nums, int k) {
           {% endcall %}
           {% call problem('1337', 'heap-problem-1337') %}
             <p>战斗力按士兵数排序，同数时行号较小者更弱。</p>
-            <p class="problem-example">三行士兵数依次为 2、0、1，最弱两行的下标为 [1, 2]。</p>
+            <p data-problem-part="example" class="problem-example">三行士兵数依次为 2、0、1，最弱两行的下标为 [1, 2]。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>直接用 (士兵数, 行号) 当最小堆的比较键。</strong></p>
+            <p data-problem-part="idea" class="problem-callout"><strong>直接用 (士兵数, 行号) 当最小堆的比较键。</strong></p>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">heap = [(sum(row), i) for i, row in enumerate(mat)]
-heapify(heap)</code><code class="language-java" data-code-language="java">List&lt;Row&gt; rows = new ArrayList&lt;&gt;();
-for (int i = 0; i &lt; mat.length; i++) {
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}heap = [(sum(row), i) for i, row in enumerate(mat)]
+heapify(heap){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}List<Row> rows = new ArrayList<>();
+for (int i = 0; i < mat.length; i++) {
     rows.add(new Row(Arrays.stream(mat[i]).sum(), i));
 }
-PriorityQueue&lt;Row&gt; heap = new PriorityQueue&lt;&gt;(rows);</code></pre>
+PriorityQueue<Row> heap = new PriorityQueue<>(rows);{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from heapq import heapify, heappop
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from heapq import heapify, heappop
 
 def weakest_rows_all(mat, k):
     heap = [(sum(row), i) for i, row in enumerate(mat)]
     heapify(heap)
-    return [heappop(heap)[1] for _ in range(k)]</code><code class="language-java" data-code-language="java">record Row(int soldiers, int index) implements Comparable&lt;Row&gt; {
+    return [heappop(heap)[1] for _ in range(k)]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}record Row(int soldiers, int index) implements Comparable<Row> {
     public int compareTo(Row other) {
         int byStrength = Integer.compare(soldiers, other.soldiers);
         return byStrength != 0 ? byStrength : Integer.compare(index, other.index);
@@ -177,15 +178,15 @@ def weakest_rows_all(mat, k):
 }
 
 int[] kWeakestRows(int[][] mat, int k) {
-    List&lt;Row&gt; rows = new ArrayList&lt;&gt;();
-    for (int i = 0; i &lt; mat.length; i++) {
+    List<Row> rows = new ArrayList<>();
+    for (int i = 0; i < mat.length; i++) {
         rows.add(new Row(Arrays.stream(mat[i]).sum(), i));
     }
-    PriorityQueue&lt;Row&gt; heap = new PriorityQueue&lt;&gt;(rows);
+    PriorityQueue<Row> heap = new PriorityQueue<>(rows);
     int[] result = new int[k];
-    for (int i = 0; i &lt; k; i++) result[i] = heap.remove().index();
+    for (int i = 0; i < k; i++) result[i] = heap.remove().index();
     return result;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review() %}
@@ -194,7 +195,18 @@ int[] kWeakestRows(int[][] mat, int k) {
           {% endcall %}
         </section>
 
-        <footer class="source hash-sources">
-          <a href="../markdown/DS_priority_queue.md">查看 Markdown 原笔记</a>
-
-        </footer>
+        <section id="heap-all-in-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 给分数排名时，用分数决定出堆顺序，并将名次写回选手的<span class="exercise-fill"><strong>原下标</strong></span>。</summary>
+            <p>堆按成绩颁奖，返回数组仍按输入顺序排列，所以候选要携带两个信息。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 按字符频率排序时，入堆单位是<span class="exercise-fill"><strong>一种字符</strong></span>及其频次。弹出它后一次输出<span class="exercise-fill"><strong>该字符的所有副本</strong></span>。</summary>
+            <p>先分组计数，堆只比较各组频率。字符重复次数越多，该组越早出堆。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 找最弱的 k 行时，先按士兵数由小到大比较。士兵数相同时，优先取<span class="exercise-fill"><strong>行号更小</strong></span>的行。</summary>
+            <p>堆键要保留题目规定的并列顺序，才能在弹出第 k 行时正确截断。</p>
+          </details>
+        </section>

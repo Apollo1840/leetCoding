@@ -7,16 +7,16 @@
 
         <section id="heap-patterns" class="lesson-section" data-toc>
           <h2>优先队列的典型用法</h2>
-          <nav class="standard-map" aria-label="优先队列学习路线">
-            <a href="#heap-all-in"><strong>全量入堆</strong><span>候选一开始就齐了。一次建堆，再按优先级取出所需的候选。</span><code>heapify → pop</code></a>
-            <a href="#heap-replace"><strong>取出并回填</strong><span>处理当前极值后产生新候选。</span><code>pop → process → push</code></a>
-            <a href="#heap-deferred"><strong>延迟回填</strong><span>取出的候选暂时不可用，等满足条件后再放回堆。</span><code>pop → wait → push</code></a>
-            <a href="#heap-top-k"><strong>固定容量 Top K</strong><span>只保留最大的 K 个值，用最小堆的堆顶当作淘汰门槛。</span><code>peek → replace</code></a>
-            <a href="#heap-frontier"><strong>有序前沿</strong><span>合并多路有序数据时，堆里只放每一路的下一位候选。</span><code>pop → advance</code></a>
+          <nav class="standard-map topic-roadmap" aria-label="优先队列学习路线">
+            <a class="topic-roadmap-blue topic-roadmap-wide" href="#heap-all-in"><strong>全量入堆</strong><span>候选一开始就齐了。一次建堆，再按优先级取出所需的候选。</span><code>heapify → pop</code></a>
+            <a class="topic-roadmap-mint" href="#heap-replace"><strong>取出并回填</strong><span>处理当前极值后产生新候选。</span><code>pop → process → push</code></a>
+            <a class="topic-roadmap-mint" href="#heap-deferred"><strong>延迟回填</strong><span>取出的候选暂时不可用，等满足条件后再放回堆。</span><code>pop → wait → push</code></a>
+            <a class="topic-roadmap-lilac" href="#heap-top-k"><strong>固定容量 Top K</strong><span>只保留最大的 K 个值，用最小堆的堆顶当作淘汰门槛。</span><code>peek → replace</code></a>
+            <a class="topic-roadmap-lilac" href="#heap-frontier"><strong>有序前沿</strong><span>合并多路有序数据时，堆里只放每一路的下一位候选。</span><code>pop → advance</code></a>
           </nav>
         </section>
 
-        <section id="heap-python" class="lesson-section" data-toc>
+        <section id="heap-python" data-code-pair class="lesson-section" data-toc>
           <h2>代码基础写法</h2>
           <div data-code-language="python">
             <h3>初始化与建堆</h3>
@@ -69,4 +69,20 @@ tasks.offer(new int[]{2, 10});        // [优先级, 任务编号]
 tasks.offer(new int[]{1, 20});
 int[] first = tasks.poll();</code></pre>
           </div>
+        </section>
+
+        <section id="heap-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 最小堆只保证堆顶是当前候选的<span class="exercise-fill"><strong>最小值</strong></span>。插入一个更小的候选后，下一次查看堆顶会得到<span class="exercise-fill"><strong>新候选</strong></span>。</summary>
+            <p>堆内其他位置不保证有序。要依次取出最小值，每次都应弹出堆顶。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. Python 的 heapq 用最小堆模拟最大堆时，将数 x 以<span class="exercise-fill"><strong><code>-x</code></strong></span>入堆，弹出后再<span class="exercise-fill"><strong>取反</strong></span>得到原值。</summary>
+            <p>原值越大，取反后越小。负数和零也遵循这一顺序。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 已有 n 个候选时，用 heapify 一次建堆的时间是<span class="exercise-fill"><strong>O(n)</strong></span>。只需要前 k 个时，建堆后弹出<span class="exercise-fill"><strong>k 次</strong></span>即可。</summary>
+            <p>每次弹出耗时 O(log n)，无需继续取出其余候选。</p>
+          </details>
         </section>

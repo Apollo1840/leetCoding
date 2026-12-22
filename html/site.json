@@ -4,7 +4,13 @@
   "language": "zh-CN",
   "overview": "综述",
   "toc": "本页目录",
-  "code_language_settings": true,
+  "head_scripts": ["assets/js/code-language.js"],
+  "masthead_actions": "code-settings.html",
+  "code_languages": [
+    {"id": "python", "label": "Python"},
+    {"id": "java", "label": "Java"}
+  ],
+  "number_headings": true,
   "sections": [
     {
       "label": "Method",
@@ -661,6 +667,7 @@
     },
     "ts": {
       "styles": [
+        "assets/css/topic-roadmap.css",
         "assets/css/ts-bfs.css",
         "assets/css/ts-dfs.css"
       ],
@@ -674,6 +681,7 @@
       "styles": [
         "assets/css/ds-hash.css",
         "assets/css/ds-heap.css",
+        "assets/css/topic-roadmap.css",
         "assets/css/ds-structure.css"
       ],
       "scripts": [
@@ -702,32 +710,52 @@
     },
     "problem-find": {
       "article_template": "problem-type/section.html",
-      "styles": [
-        "assets/css/problem-type.css"
-      ]
+      "bundle": "problem-figures"
     },
     "problem-judge": {
       "article_template": "problem-type/section.html",
-      "styles": [
-        "assets/css/problem-type.css"
-      ]
+      "bundle": "problem-figures"
     },
     "problem-count": {
       "article_template": "problem-type/section.html",
-      "styles": [
-        "assets/css/problem-type.css"
-      ]
+      "bundle": "problem-figures"
     },
     "problem-transform": {
       "article_template": "problem-type/section.html",
+      "bundle": "problem-figures"
+    }
+  },
+  "asset_bundles": {
+    "problem-figures": {
       "styles": [
-        "assets/css/problem-type.css"
+        "assets/css/ds-hash.css",
+        "assets/css/ds-heap.css",
+        "assets/css/ds-structure.css",
+        "assets/css/ts-bfs.css",
+        "assets/css/ts-dfs.css",
+        "assets/css/dfs-backtracking.css",
+        "assets/css/two-pointers.css",
+        "assets/css/recursive.css"
+      ],
+      "scripts": [
+        "assets/js/ds-hash-demos.js",
+        "assets/js/ds-heap.js",
+        "assets/js/ds-structure.js",
+        "assets/js/ts-bfs.js",
+        "assets/js/ts-dfs.js",
+        "assets/js/dfs-backtracking.js",
+        "assets/js/two-pointers.js",
+        "assets/js/standard-dp.js",
+        "assets/js/dp-grids.js"
       ]
     }
   },
   "data": {
     "problems": "problems.json",
-    "problem_types": "problem-types.json"
+    "problem_statements": "problem-statements.json",
+    "problem_types": "problem-types.json",
+    "problem_cards": "problem-cards.json",
+    "problem_flows": "problem-flows.json"
   },
   "styles": [
     "assets/css/problem-card.css",

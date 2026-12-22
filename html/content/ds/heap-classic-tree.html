@@ -1,3 +1,4 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, solution, review %}
 <section id="heap-network" class="lesson-section" data-toc>
           <h2>Dijkstra · 按累计到达时间扩展</h2>
@@ -8,29 +9,30 @@
           <p>普通 BFS 按走过的边数分层。边权不同时，边少的路线可能更慢。Dijkstra 把“已经走了多久”当优先级，因此图上的 <code>B → C</code> 边权 1 要加上到 B 的时间 2，得到候选 <code>(3, C)</code>。</p>
           {% call problem('743', 'heap-classic-743') %}
             <p>给定带非负权重的有向图，从源点 k 发信号。求所有节点收到信号的最早时刻，有节点不可达时返回 −1。</p>
-            <p class="problem-example">边 1 → 2 耗时 2，2 → 3 耗时 1，从 1 发出信号，3 个单位时间后全部收到。</p>
+            <p data-problem-part="example" class="problem-example">边 1 → 2 耗时 2，2 → 3 耗时 1，从 1 发出信号，3 个单位时间后全部收到。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>每张票是 (累计到达时间, 节点)。节点第一次出堆时锁定最短距离。最后收到信号的节点决定答案。</strong></p>
-          <figure id="heap-743-demo" class="pq-demo" data-pq-demo="network">
+            <p data-problem-part="idea" class="problem-callout"><strong>每张票是 (累计到达时间, 节点)。节点第一次出堆时锁定最短距离。最后收到信号的节点决定答案。</strong></p>
+          <h4>算法演示</h4>
+          <figure data-problem-part="demo" id="heap-743-demo" class="pq-demo" data-pq-demo="network">
             <figcaption>同步对照 · 信号如何沿边传播，两种 Dijkstra 在哪一刻筛掉候选</figcaption>
             <noscript><p>比较 dist 与 visited 的写入时机。绕道可能让同一节点更早收到信号，旧候选留在堆中直到弹出时跳过。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">time, node = heappop(heap)
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}time, node = heappop(heap)
 if node in visited:
     continue
 visited[node] = time
 for neighbor, weight in graph[node]:
     if neighbor not in visited:
-        heappush(heap, (time + weight, neighbor))</code><code class="language-java" data-code-language="java">int[] entry = heap.remove();
+        heappush(heap, (time + weight, neighbor)){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int[] entry = heap.remove();
 int time = entry[0], node = entry[1];
 if (visited.putIfAbsent(node, time) != null) continue;
 for (int[] edge : graph.getOrDefault(node, List.of())) {
     int neighbor = edge[0], weight = edge[1];
     if (!visited.containsKey(neighbor)) heap.add(new int[] {time + weight, neighbor});
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from collections import defaultdict
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from collections import defaultdict
 from heapq import heappop, heappush
 
 def network_delay(times, n, source):
@@ -49,15 +51,15 @@ def network_delay(times, n, source):
             if neighbor not in visited:
                 heappush(heap, (time + weight, neighbor))
 
-    return max(visited.values()) if len(visited) == n else -1</code><code class="language-java" data-code-language="java">int networkDelayTime(int[][] times, int n, int source) {
-    Map&lt;Integer, List&lt;int[]&gt;&gt; graph = new HashMap&lt;&gt;();
+    return max(visited.values()) if len(visited) == n else -1{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int networkDelayTime(int[][] times, int n, int source) {
+    Map<Integer, List<int[]>> graph = new HashMap<>();
     for (int[] edge : times) {
-        graph.computeIfAbsent(edge[0], ignored -&gt; new ArrayList&lt;&gt;())
+        graph.computeIfAbsent(edge[0], ignored -> new ArrayList<>())
                 .add(new int[] {edge[1], edge[2]});
     }
-    PriorityQueue&lt;int[]&gt; heap = new PriorityQueue&lt;&gt;(Comparator.comparingInt(entry -&gt; entry[0]));
+    PriorityQueue<int[]> heap = new PriorityQueue<>(Comparator.comparingInt(entry -> entry[0]));
     heap.add(new int[] {0, source});
-    Map&lt;Integer, Integer&gt; visited = new HashMap&lt;&gt;();
+    Map<Integer, Integer> visited = new HashMap<>();
     while (!heap.isEmpty()) {
         int[] entry = heap.remove();
         int time = entry[0], node = entry[1];
@@ -68,11 +70,11 @@ def network_delay(times, n, source):
         }
     }
     return visited.size() == n ? Collections.max(visited.values()) : -1;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
           <details class="problem-card-details">
              <summary>对照代码 · 标准 dist 松弛版</summary>
-             <pre><code class="language-python" data-code-language="python">from collections import defaultdict
+             <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}from collections import defaultdict
 from heapq import heappop, heappush
 
 def network_delay_relaxation(times, n, source):
@@ -84,38 +86,38 @@ def network_delay_relaxation(times, n, source):
 
     while heap:
         time, node = heappop(heap)
-        if time &gt; dist[node]:
+        if time > dist[node]:
             continue
         for neighbor, weight in graph[node]:
             arrive = time + weight
-            if arrive &lt; dist.get(neighbor, float("inf")):
+            if arrive < dist.get(neighbor, float("inf")):
                 dist[neighbor] = arrive
                 heappush(heap, (arrive, neighbor))
 
-    return max(dist.values()) if len(dist) == n else -1</code><code class="language-java" data-code-language="java">int networkDelayTime(int[][] times, int n, int source) {
-    Map&lt;Integer, List&lt;int[]&gt;&gt; graph = new HashMap&lt;&gt;();
+    return max(dist.values()) if len(dist) == n else -1{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int networkDelayTime(int[][] times, int n, int source) {
+    Map<Integer, List<int[]>> graph = new HashMap<>();
     for (int[] edge : times) {
-        graph.computeIfAbsent(edge[0], ignored -&gt; new ArrayList&lt;&gt;())
+        graph.computeIfAbsent(edge[0], ignored -> new ArrayList<>())
                 .add(new int[] {edge[1], edge[2]});
     }
-    PriorityQueue&lt;int[]&gt; heap = new PriorityQueue&lt;&gt;(Comparator.comparingInt(entry -&gt; entry[0]));
+    PriorityQueue<int[]> heap = new PriorityQueue<>(Comparator.comparingInt(entry -> entry[0]));
     heap.add(new int[] {0, source});
-    Map&lt;Integer, Integer&gt; dist = new HashMap&lt;&gt;();
+    Map<Integer, Integer> dist = new HashMap<>();
     dist.put(source, 0);
     while (!heap.isEmpty()) {
         int[] entry = heap.remove();
         int time = entry[0], node = entry[1];
-        if (time &gt; dist.get(node)) continue;
+        if (time > dist.get(node)) continue;
         for (int[] edge : graph.getOrDefault(node, List.of())) {
             int neighbor = edge[0], arrival = time + edge[1];
-            if (arrival &lt; dist.getOrDefault(neighbor, Integer.MAX_VALUE)) {
+            if (arrival < dist.getOrDefault(neighbor, Integer.MAX_VALUE)) {
                 dist.put(neighbor, arrival);
                 heap.add(new int[] {arrival, neighbor});
             }
         }
     }
     return dist.size() == n ? Collections.max(dist.values()) : -1;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
            </details>
             {% call review() %}
               <p>边权非负，所以仍在路上的候选继续前进时，累计代价只会持平或增加。若有更短路径，它跨出已确定集合的第一个候选会更早出堆。每条边最多提供一次新候选，时间 O(V + E log(E+1))，空间 O(V + E)。</p>
@@ -139,31 +141,32 @@ def network_delay_relaxation(times, n, source):
           <h2>图搜索变式 · 状态与代价一起改</h2>
           {% call problem('787', 'heap-problem-787') %}
             <p>至多中转 K 次，从 src 飞到 dst，求最低费用。</p>
-            <p class="problem-example">直飞费用 9，经一次中转费用 3 + 4。允许一次中转时最低费用为 7。</p>
+            <p data-problem-part="example" class="problem-example">直飞费用 9，经一次中转费用 3 + 4。允许一次中转时最低费用为 7。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>同城而已用航班数不同，是不同状态。堆票为 (费用, 城市, 已用航班数)，预算上限是 k + 1 条边。</strong></p>
-          <figure class="pq-demo" data-pq-demo="flights">
+            <p data-problem-part="idea" class="problem-callout"><strong>同城而已用航班数不同，是不同状态。堆票为 (费用, 城市, 已用航班数)，预算上限是 k + 1 条边。</strong></p>
+          <h4>算法演示</h4>
+          <figure data-problem-part="demo" class="pq-demo" data-pq-demo="flights">
             <figcaption>分层航线 · 同一个城市出现于不同航班预算层</figcaption>
             <noscript><p>廉价路线可能已经用完航班预算；保留不同的 (城市, 已用航班数) 才能到达终点。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">if (node, used) in visited:
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}if (node, used) in visited:
     continue
 if node == dst:
     return cost
 visited.add((node, used))
-if used &lt; k + 1:
+if used < k + 1:
     for neighbor, price in graph[node]:
-        heappush(heap, (cost + price, neighbor, used + 1))</code><code class="language-java" data-code-language="java">if (visited[node][used]) continue;
+        heappush(heap, (cost + price, neighbor, used + 1)){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}if (visited[node][used]) continue;
 if (node == dst) return cost;
 visited[node][used] = true;
-if (used &lt; k + 1) {
+if (used < k + 1) {
     for (int[] edge : graph.getOrDefault(node, List.of())) {
         heap.add(new int[] {cost + edge[1], edge[0], used + 1});
     }
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from collections import defaultdict
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from collections import defaultdict
 from heapq import heappop, heappush
 
 def cheapest_flight(n, flights, src, dst, k):
@@ -179,16 +182,16 @@ def cheapest_flight(n, flights, src, dst, k):
         if node == dst:
             return cost
         visited.add((node, used))
-        if used &lt; k + 1:
+        if used < k + 1:
             for neighbor, price in graph[node]:
                 heappush(heap, (cost + price, neighbor, used + 1))
-    return -1</code><code class="language-java" data-code-language="java">int findCheapestPrice(int n, int[][] flights, int src, int dst, int k) {
-    Map&lt;Integer, List&lt;int[]&gt;&gt; graph = new HashMap&lt;&gt;();
+    return -1{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int findCheapestPrice(int n, int[][] flights, int src, int dst, int k) {
+    Map<Integer, List<int[]>> graph = new HashMap<>();
     for (int[] flight : flights) {
-        graph.computeIfAbsent(flight[0], ignored -&gt; new ArrayList&lt;&gt;())
+        graph.computeIfAbsent(flight[0], ignored -> new ArrayList<>())
                 .add(new int[] {flight[1], flight[2]});
     }
-    PriorityQueue&lt;int[]&gt; heap = new PriorityQueue&lt;&gt;(Comparator.comparingInt(entry -&gt; entry[0]));
+    PriorityQueue<int[]> heap = new PriorityQueue<>(Comparator.comparingInt(entry -> entry[0]));
     heap.add(new int[] {0, src, 0});
     boolean[][] visited = new boolean[n][k + 2];
     while (!heap.isEmpty()) {
@@ -197,14 +200,14 @@ def cheapest_flight(n, flights, src, dst, k):
         if (visited[node][used]) continue;
         if (node == dst) return cost;
         visited[node][used] = true;
-        if (used &lt; k + 1) {
+        if (used < k + 1) {
             for (int[] edge : graph.getOrDefault(node, List.of())) {
                 heap.add(new int[] {cost + edge[1], edge[0], used + 1});
             }
         }
     }
     return -1;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review() %}
@@ -216,49 +219,50 @@ def cheapest_flight(n, flights, src, dst, k):
             <p class="problem-example">链 0 — 1 — 2 从一端走到另一端，最少走 2 条边。</p>
             <h4>核心思路</h4>
             <p class="problem-callout"><strong>搜索状态是 (当前节点, 已访问集合)，用 bitmask 表示集合。边每条耗时一，多个起点同时进入 BFS。</strong></p>
+            <h4>算法演示</h4>
             <figure class="pq-demo" data-pq-demo="visit-all">
               <figcaption>点亮整张地图 · 同一个位置可以带着不同的访问记录</figcaption>
               <noscript><p>从星形图不同叶子回到中心时，位置相同，已经访问的叶子不同。</p></noscript>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">next_mask = mask | (1 &lt;&lt; neighbor)
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}next_mask = mask | (1 << neighbor)
 state = (neighbor, next_mask)
 if state not in seen:
     seen.add(state)
-    queue.append((neighbor, next_mask, steps + 1))</code><code class="language-java" data-code-language="java">int nextMask = mask | (1 &lt;&lt; neighbor);
+    queue.append((neighbor, next_mask, steps + 1)){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int nextMask = mask | (1 << neighbor);
 if (!seen[neighbor][nextMask]) {
     seen[neighbor][nextMask] = true;
     queue.addLast(new int[] {neighbor, nextMask, steps + 1});
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from collections import deque
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}from collections import deque
 
 def shortest_visit_all(graph):
     n = len(graph)
-    if n &lt;= 1:
+    if n <= 1:
         return 0
-    target = (1 &lt;&lt; n) - 1
-    queue = deque((node, 1 &lt;&lt; node, 0) for node in range(n))
+    target = (1 << n) - 1
+    queue = deque((node, 1 << node, 0) for node in range(n))
     seen = {(node, mask) for node, mask, _ in queue}
     while queue:
         node, mask, steps = queue.popleft()
         if mask == target:
             return steps
         for neighbor in graph[node]:
-            next_mask = mask | (1 &lt;&lt; neighbor)
+            next_mask = mask | (1 << neighbor)
             state = (neighbor, next_mask)
             if state not in seen:
                 seen.add(state)
                 queue.append((neighbor, next_mask, steps + 1))
-    return -1</code><code class="language-java" data-code-language="java">int shortestPathLength(int[][] graph) {
+    return -1{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int shortestPathLength(int[][] graph) {
     int n = graph.length;
-    if (n &lt;= 1) return 0;
-    int target = (1 &lt;&lt; n) - 1;
-    Deque&lt;int[]&gt; queue = new ArrayDeque&lt;&gt;();
+    if (n <= 1) return 0;
+    int target = (1 << n) - 1;
+    Deque<int[]> queue = new ArrayDeque<>();
     boolean[][] seen = new boolean[n][target + 1];
-    for (int node = 0; node &lt; n; node++) {
-        int mask = 1 &lt;&lt; node;
+    for (int node = 0; node < n; node++) {
+        int mask = 1 << node;
         queue.addLast(new int[] {node, mask, 0});
         seen[node][mask] = true;
     }
@@ -267,7 +271,7 @@ def shortest_visit_all(graph):
         int node = state[0], mask = state[1], steps = state[2];
         if (mask == target) return steps;
         for (int neighbor : graph[node]) {
-            int nextMask = mask | (1 &lt;&lt; neighbor);
+            int nextMask = mask | (1 << neighbor);
             if (!seen[neighbor][nextMask]) {
                 seen[neighbor][nextMask] = true;
                 queue.addLast(new int[] {neighbor, nextMask, steps + 1});
@@ -275,7 +279,7 @@ def shortest_visit_all(graph):
         }
     }
     return -1;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review() %}
@@ -284,24 +288,25 @@ def shortest_visit_all(graph):
           {% endcall %}
           {% call problem('778', 'heap-problem-778') %}
             <p>从左上游到右下，水位至少覆盖路径上的所有格子。求最早可以到达的水位。</p>
-            <p class="problem-example">高度网格 [[0, 2], [1, 3]] 在水位 3 时首次连通两个对角端点。</p>
+            <p data-problem-part="example" class="problem-example">高度网格 [[0, 2], [1, 3]] 在水位 3 时首次连通两个对角端点。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>路径优先级是沿途最高海拔。到邻格时用 max(水位, 邻格海拔) 更新代价。</strong></p>
-          <figure class="pq-demo" data-pq-demo="swim">
+            <p data-problem-part="idea" class="problem-callout"><strong>路径优先级是沿途最高海拔。到邻格时用 max(水位, 邻格海拔) 更新代价。</strong></p>
+          <h4>算法演示</h4>
+          <figure data-problem-part="demo" class="pq-demo" data-pq-demo="swim">
             <figcaption>涨水地形 · 低地先连通，绕过代价高的山脊</figcaption>
             <noscript><p>当前水位允许通过已淹没地势。堆把所需水位最低的候选格放在前面。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">candidate = max(level, grid[nr][nc])
-if candidate &lt; dist.get((nr, nc), float("inf")):
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}candidate = max(level, grid[nr][nc])
+if candidate < dist.get((nr, nc), float("inf")):
     dist[nr, nc] = candidate
-    heappush(heap, (candidate, nr, nc))</code><code class="language-java" data-code-language="java">int candidate = Math.max(level, grid[nr][nc]);
-if (candidate &lt; dist[nr][nc]) {
+    heappush(heap, (candidate, nr, nc)){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int candidate = Math.max(level, grid[nr][nc]);
+if (candidate < dist[nr][nc]) {
     dist[nr][nc] = candidate;
     heap.add(new int[] {candidate, nr, nc});
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from heapq import heappop, heappush
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from heapq import heappop, heappush
 
 def swim_in_water(grid):
     n = len(grid)
@@ -309,41 +314,41 @@ def swim_in_water(grid):
     dist = {(0, 0): grid[0][0]}
     while heap:
         level, r, c = heappop(heap)
-        if level &gt; dist[r, c]:
+        if level > dist[r, c]:
             continue
         if (r, c) == (n - 1, n - 1):
             return level
         for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             nr, nc = r + dr, c + dc
-            if 0 &lt;= nr &lt; n and 0 &lt;= nc &lt; n:
+            if 0 <= nr < n and 0 <= nc < n:
                 candidate = max(level, grid[nr][nc])
-                if candidate &lt; dist.get((nr, nc), float("inf")):
+                if candidate < dist.get((nr, nc), float("inf")):
                     dist[nr, nc] = candidate
-                    heappush(heap, (candidate, nr, nc))</code><code class="language-java" data-code-language="java">int swimInWater(int[][] grid) {
+                    heappush(heap, (candidate, nr, nc)){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int swimInWater(int[][] grid) {
     int n = grid.length;
     int[][] dist = new int[n][n];
     for (int[] row : dist) Arrays.fill(row, Integer.MAX_VALUE);
-    PriorityQueue&lt;int[]&gt; heap = new PriorityQueue&lt;&gt;(Comparator.comparingInt(entry -&gt; entry[0]));
+    PriorityQueue<int[]> heap = new PriorityQueue<>(Comparator.comparingInt(entry -> entry[0]));
     dist[0][0] = grid[0][0];
     heap.add(new int[] {dist[0][0], 0, 0});
     int[][] directions = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
     while (!heap.isEmpty()) {
         int[] entry = heap.remove();
         int level = entry[0], r = entry[1], c = entry[2];
-        if (level &gt; dist[r][c]) continue;
-        if (r == n - 1 &amp;&amp; c == n - 1) return level;
+        if (level > dist[r][c]) continue;
+        if (r == n - 1 && c == n - 1) return level;
         for (int[] direction : directions) {
             int nr = r + direction[0], nc = c + direction[1];
-            if (nr &lt; 0 || nr &gt;= n || nc &lt; 0 || nc &gt;= n) continue;
+            if (nr < 0 || nr >= n || nc < 0 || nc >= n) continue;
             int candidate = Math.max(level, grid[nr][nc]);
-            if (candidate &lt; dist[nr][nc]) {
+            if (candidate < dist[nr][nc]) {
                 dist[nr][nc] = candidate;
                 heap.add(new int[] {candidate, nr, nc});
             }
         }
     }
     return -1;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review() %}
@@ -352,6 +357,22 @@ def swim_in_water(grid):
           {% endcall %}
         </section>
 
-        <footer class="source hash-sources">
-          <a href="../markdown/DS_priority_queue.md">查看 Markdown 原笔记</a>
-        </footer>
+        <section id="heap-classic-tree-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. Dijkstra 对非负边权按<span class="exercise-fill"><strong>累计距离</strong></span>出堆。使用距离表时，候选距离若大于该点记录的最短距离，就<span class="exercise-fill"><strong>跳过该候选</strong></span>。</summary>
+            <p>发现一条路线时可以先更新暂定距离。旧票据可能仍在堆中，弹出时再剔除。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 最多经停 k 站的航班问题中，同一城市要按<span class="exercise-fill"><strong>已用航班数</strong></span>区分状态，最多允许<span class="exercise-fill"><strong><code>k + 1</code></strong></span>条边。</summary>
+            <p>便宜到达某城可能已耗尽预算，仍有预算的较贵路线也可能通向终点。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 访问所有节点时，去重状态包含当前节点和<span class="exercise-fill"><strong>已访问集合</strong></span>。目标是集合覆盖全部节点，多个起点的初始步数都为<span class="exercise-fill"><strong>0</strong></span>。</summary>
+            <p>到达同一个点时，已访问集合不同，剩余任务也不同。用位掩码表示集合。</p>
+          </details>
+          <details class="exercise">
+            <summary>4. 游泳到邻格时，路径代价更新为<span class="exercise-fill"><strong><code>max(当前水位, 邻格海拔)</code></strong></span>。</summary>
+            <p>所需水位由路径中最高的海拔决定。堆优先尝试所需水位更低的路径。</p>
+          </details>
+        </section>

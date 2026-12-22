@@ -1,3 +1,4 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, solution, review %}
 {% set summary %}<p>字母异位词的字符顺序可以不同，但每个字符的出现次数必须相同。用同一份频次签名判断两个词、给一组词分类，再沿字符串滑动窗口找出所有匹配。</p>{% endset %}
 <figure class="ds-topic-illustration">
@@ -8,24 +9,25 @@
           <h2>字母异位词 · 频次签名</h2>
           {% call problem('242', 'hash-classic-242') %}
             <p>判断两个字符串是否由相同的字符按不同或相同的顺序组成。</p>
-            <p class="problem-example">"listen" 和 "silent" 各字符频次相同，返回 True。</p>
+            <p data-problem-part="example" class="problem-example">"listen" 和 "silent" 各字符频次相同，返回 True。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>第一串加一，第二串减一。全部余额归零时，字符的种类和次数都相同。</strong></p>
-            <figure class="hash-demo" data-hash-demo="anagram">
+            <p data-problem-part="idea" class="problem-callout"><strong>第一串加一，第二串减一。全部余额归零时，字符的种类和次数都相同。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="hash-demo" data-hash-demo="anagram">
               <figcaption>正负筹码 · 两边的同类字符相互抵消</figcaption>
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for a, b in zip(s, t):
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}for a, b in zip(s, t):
     balance[a] += 1
     balance[b] -= 1
-return all(value == 0 for value in balance.values())</code><code class="language-java" data-code-language="java">for (int i = 0; i &lt; s.length(); i++) {
+return all(value == 0 for value in balance.values()){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int i = 0; i < s.length(); i++) {
     balance.merge(s.charAt(i), 1, Integer::sum);
     balance.merge(t.charAt(i), -1, Integer::sum);
 }
-return balance.values().stream().allMatch(value -&gt; value == 0);</code></pre>
+return balance.values().stream().allMatch(value -> value == 0);{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from collections import Counter
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from collections import Counter
 
 def is_anagram(s, t):
     if len(s) != len(t):
@@ -34,15 +36,15 @@ def is_anagram(s, t):
     for a, b in zip(s, t):
         balance[a] += 1
         balance[b] -= 1
-    return all(value == 0 for value in balance.values())</code><code class="language-java" data-code-language="java">boolean isAnagram(String s, String t) {
+    return all(value == 0 for value in balance.values()){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}boolean isAnagram(String s, String t) {
     if (s.length() != t.length()) return false;
-    Map&lt;Character, Integer&gt; balance = new HashMap&lt;&gt;();
-    for (int i = 0; i &lt; s.length(); i++) {
+    Map<Character, Integer> balance = new HashMap<>();
+    for (int i = 0; i < s.length(); i++) {
         balance.merge(s.charAt(i), 1, Integer::sum);
         balance.merge(t.charAt(i), -1, Integer::sum);
     }
-    return balance.values().stream().allMatch(value -&gt; value == 0);
-}</code></pre>
+    return balance.values().stream().allMatch(value -> value == 0);
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             {% call review() %}
               <p>平均时间 O(n)，额外空间 O(字符种类数)。</p>
@@ -50,41 +52,42 @@ def is_anagram(s, t):
           {% endcall %}
           {% call problem('49', 'hash-classic-49') %}
             <p>给一批单词，将字母组成完全相同的单词放进同一组。</p>
-            <p class="problem-example">["eat", "tea", "bat"] 分成 ["eat", "tea"] 和 ["bat"]。</p>
+            <p data-problem-part="example" class="problem-example">["eat", "tea", "bat"] 分成 ["eat", "tea"] 和 ["bat"]。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>把字母的多重集合变成可哈希的签名，签名相同就进同一组。</strong></p>
-            <figure class="hash-demo" data-hash-demo="group">
+            <p data-problem-part="idea" class="problem-callout"><strong>把字母的多重集合变成可哈希的签名，签名相同就进同一组。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="hash-demo" data-hash-demo="group">
               <figcaption>签名分拣 · 三种拼写流入同一个槽</figcaption>
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">count = [0] * 26
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}count = [0] * 26
 for char in word:
-    count[ord(char) - ord(&quot;a&quot;)] += 1
-groups[tuple(count)].append(word)</code><code class="language-java" data-code-language="java">int[] count = new int[26];
+    count[ord(char) - ord("a")] += 1
+groups[tuple(count)].append(word){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int[] count = new int[26];
 for (char c : word.toCharArray()) count[c - 'a']++;
 String key = Arrays.toString(count);
-groups.computeIfAbsent(key, ignored -&gt; new ArrayList&lt;&gt;()).add(word);</code></pre>
+groups.computeIfAbsent(key, ignored -> new ArrayList<>()).add(word);{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from collections import defaultdict
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from collections import defaultdict
 
 def group_anagrams(words):
     groups = defaultdict(list)
     for word in words:
         count = [0] * 26
         for char in word:
-            count[ord(char) - ord(&quot;a&quot;)] += 1
+            count[ord(char) - ord("a")] += 1
         groups[tuple(count)].append(word)
-    return list(groups.values())</code><code class="language-java" data-code-language="java">List&lt;List&lt;String&gt;&gt; groupAnagrams(String[] words) {
-    Map&lt;String, List&lt;String&gt;&gt; groups = new LinkedHashMap&lt;&gt;();
+    return list(groups.values()){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}List<List<String>> groupAnagrams(String[] words) {
+    Map<String, List<String>> groups = new LinkedHashMap<>();
     for (String word : words) {
         int[] count = new int[26];
         for (char c : word.toCharArray()) count[c - 'a']++;
         String key = Arrays.toString(count);
-        groups.computeIfAbsent(key, ignored -&gt; new ArrayList&lt;&gt;()).add(word);
+        groups.computeIfAbsent(key, ignored -> new ArrayList<>()).add(word);
     }
-    return new ArrayList&lt;&gt;(groups.values());
-}</code></pre>
+    return new ArrayList<>(groups.values());
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             {% call review() %}
               <p>小写字母适合 26 格频次元组。任意字符可用 tuple(sorted(Counter(word).items()))，同时保留字符和频次。也可用排序后的字符作为键，此时每个长度为 m 的词需要 O(m log m) 时间。</p>
@@ -97,38 +100,39 @@ def group_anagrams(words):
           <h2>固定窗口 · 找出所有异位词</h2>
           {% call problem('438', 'hash-classic-438') %}
             <p>给定字符串 s 和非空模式 p，返回所有与 p 互为异位词的子串起点。</p>
-            <p class="problem-example">在 "abab" 中找 "ab" 的异位词，起点为 [0, 1, 2]。</p>
+            <p data-problem-part="example" class="problem-example">在 "abab" 中找 "ab" 的异位词，起点为 [0, 1, 2]。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>窗口固定为 len(p)。移入字符消耗一份需求，移出字符恢复一份需求。</strong></p>
-            <figure class="hash-demo" data-hash-demo="fixed">
+            <p data-problem-part="idea" class="problem-callout"><strong>窗口固定为 len(p)。移入字符消耗一份需求，移出字符恢复一份需求。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="hash-demo" data-hash-demo="fixed">
               <figcaption>固定长度的取景框 · 每次移出一格、移入一格</figcaption>
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">if char in need:
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}if char in need:
     need[char] -= 1
     if need[char] == 0:
         matched += 1
-if right &gt;= size and s[right - size] in need:
+if right >= size and s[right - size] in need:
     old = s[right - size]
     need[old] += 1
     if need[old] == 1:
         matched -= 1
-if right &gt;= size - 1 and matched == len(need):
-    result.append(right - size + 1)</code><code class="language-java" data-code-language="java">if (need.containsKey(c) &amp;&amp; need.merge(c, -1, Integer::sum) == 0) {
+if right >= size - 1 and matched == len(need):
+    result.append(right - size + 1){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}if (need.containsKey(c) && need.merge(c, -1, Integer::sum) == 0) {
     matched++;
 }
-if (right &gt;= size) {
+if (right >= size) {
     char old = s.charAt(right - size);
-    if (need.containsKey(old) &amp;&amp; need.merge(old, 1, Integer::sum) == 1) {
+    if (need.containsKey(old) && need.merge(old, 1, Integer::sum) == 1) {
         matched--;
     }
 }
-if (right &gt;= size - 1 &amp;&amp; matched == need.size()) {
+if (right >= size - 1 && matched == need.size()) {
     result.add(right - size + 1);
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from collections import Counter
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from collections import Counter
 
 def find_anagrams(s, p):
     need = Counter(p)
@@ -141,36 +145,36 @@ def find_anagrams(s, p):
             if need[char] == 0:
                 matched += 1
 
-        if right &gt;= size and s[right - size] in need:
+        if right >= size and s[right - size] in need:
             old = s[right - size]
             need[old] += 1
             if need[old] == 1:
                 matched -= 1
 
-        if right &gt;= size - 1 and matched == len(need):
+        if right >= size - 1 and matched == len(need):
             result.append(right - size + 1)
-    return result</code><code class="language-java" data-code-language="java">List&lt;Integer&gt; findAnagrams(String s, String p) {
-    Map&lt;Character, Integer&gt; need = new HashMap&lt;&gt;();
+    return result{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}List<Integer> findAnagrams(String s, String p) {
+    Map<Character, Integer> need = new HashMap<>();
     for (char c : p.toCharArray()) need.merge(c, 1, Integer::sum);
     int size = p.length(), matched = 0;
-    List&lt;Integer&gt; result = new ArrayList&lt;&gt;();
-    for (int right = 0; right &lt; s.length(); right++) {
+    List<Integer> result = new ArrayList<>();
+    for (int right = 0; right < s.length(); right++) {
         char c = s.charAt(right);
-        if (need.containsKey(c) &amp;&amp; need.merge(c, -1, Integer::sum) == 0) {
+        if (need.containsKey(c) && need.merge(c, -1, Integer::sum) == 0) {
             matched++;
         }
-        if (right &gt;= size) {
+        if (right >= size) {
             char old = s.charAt(right - size);
-            if (need.containsKey(old) &amp;&amp; need.merge(old, 1, Integer::sum) == 1) {
+            if (need.containsKey(old) && need.merge(old, 1, Integer::sum) == 1) {
                 matched--;
             }
         }
-        if (right &gt;= size - 1 &amp;&amp; matched == need.size()) {
+        if (right >= size - 1 && matched == need.size()) {
             result.add(right - size + 1);
         }
     }
     return result;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             {% call review() %}
               <p>matched 数满足需求的字符种类。窗口恰好有 len(p) 个字符时，全部种类达标就意味着频次完全相同。平均时间 O(n + m)。</p>
@@ -178,12 +182,7 @@ def find_anagrams(s, p):
           {% endcall %}
         </section>
 
-        <section id="hash-anagram-practice" class="lesson-section" data-toc>
+        <section id="hash-anagram-practice" class="lesson-section" data-toc data-no-heading-number>
           <h2>练习</h2>
           <details class="exercise"><summary>查找模式 AAB 时，窗口 ABX 有几种字符已满足？</summary><p>只有 B 一种。A 需要两份，窗口只有一份。</p></details>
         </section>
-
-        <footer class="source hash-sources">
-          <a href="../markdown/DS_hash.md">查看 Markdown 原笔记</a>
-          <a href="https://chatgpt.com/share/6b182947-cb8c-83eb-9bb5-efdcc47bd327">查看共享讲解</a>
-        </footer>

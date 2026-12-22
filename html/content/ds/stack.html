@@ -1,3 +1,4 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, example, solution, review %}
 {% from "ds/structure-flow.html" import flow, step, tokens %}
 {% set summary %}<p>栈按后进先出（LIFO）的顺序取元素。读写都发生在同一端，也就是栈顶。</p>{% endset %}
@@ -17,10 +18,11 @@
 {% call problem('20', 'stack-example', level=2, toc=True) %}
   <p>判断括号串是否配对，且每组括号都按正确的嵌套顺序闭合。</p>
   {% call example() %}
-    <p><code>([])</code> 返回 <code>True</code>。<code>([)]</code> 返回 <code>False</code>。</p>
+    <p data-problem-part="example"><code>([])</code> 返回 <code>True</code>。<code>([)]</code> 返回 <code>False</code>。</p>
   {% endcall %}
   <h4>核心思路</h4>
-  <p class="problem-callout">左括号入栈。右括号只匹配栈顶，匹配后弹出。输入读完时，栈应为空。</p>
+  <p data-problem-part="idea" class="problem-callout">左括号入栈。右括号只匹配栈顶，匹配后弹出。输入读完时，栈应为空。</p>
+  <h4>算法演示</h4>
   {% call flow('逐字符匹配，观察最近入栈的括号何时弹出') %}
     {% for active, title, note, stack in [
       (0, '读到 ( · 入栈', '左括号暂时保存，等待对应的右括号。', ['(']),
@@ -42,7 +44,7 @@
     {% endfor %}
   {% endcall %}
   {% call solution() %}
-  <pre><code class="language-python" data-code-language="python">def is_valid(s: str) -&gt; bool:
+  <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def is_valid(s: str) -> bool:
     opening = {"(": ")", "[": "]", "{": "}"}
     stack = []
     for ch in s:
@@ -50,9 +52,9 @@
             stack.append(ch)
         elif not stack or opening[stack.pop()] != ch:
             return False
-    return not stack</code><code class="language-java" data-code-language="java">boolean isValid(String s) {
-    Map&lt;Character, Character&gt; opening = Map.of('(', ')', '[', ']', '{', '}');
-    Deque&lt;Character&gt; stack = new ArrayDeque&lt;&gt;();
+    return not stack{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}boolean isValid(String s) {
+    Map<Character, Character> opening = Map.of('(', ')', '[', ']', '{', '}');
+    Deque<Character> stack = new ArrayDeque<>();
     for (char c : s.toCharArray()) {
         if (opening.containsKey(c)) {
             stack.push(c);
@@ -61,9 +63,21 @@
         }
     }
     return stack.isEmpty();
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
   {% endcall %}
   {% call review() %}
     <p>栈保存尚未匹配的左括号。遇到右括号时要先判空，匹配完还要检查是否遗留左括号。时间 O(n)，最坏辅助空间 O(n)。</p>
   {% endcall %}
 {% endcall %}
+
+        <section id="stack-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 遇到右括号时，如果栈为空或栈顶左括号<span class="exercise-fill"><strong>类型不匹配</strong></span>，应立即判为无效。</summary>
+            <p>栈顶是最近尚未闭合的左括号，当前右括号只能与它配对。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 扫完整个字符串后，只有栈<span class="exercise-fill"><strong>为空</strong></span>时才能返回有效。</summary>
+            <p>剩下的左括号都未找到右括号，即使扫描中从未发生类型冲突也不合法。</p>
+          </details>
+        </section>

@@ -8,15 +8,19 @@
   {% if assets.description is defined %}
   <meta name="description" content="{{ assets.description }}">
   {% endif %}
-  {% for file in ['lantai/static/lantai.css'] + site.get('styles', []) + assets.get('styles', []) %}
+  {% set shared_assets = site.get('asset_bundles', {}).get(assets.get('bundle'), {}) %}
+  {% for file in (['lantai/static/lantai.css'] + site.get('styles', []) + shared_assets.get('styles', []) + assets.get('styles', [])) | unique %}
   <link rel="stylesheet" href="{{ version(file) }}">
   {% endfor %}
-  {% for file in ['lantai/static/lantai.js'] + assets.get('scripts', []) %}
+  {% for file in (['lantai/static/lantai.js'] + shared_assets.get('scripts', []) + assets.get('scripts', [])) | unique %}
   <script src="{{ version(file) }}" defer></script>
   {% endfor %}
-  {% if site.get('code_language_settings') %}
-  <script src="{{ version('assets/js/code-language.js') }}"></script>
+  {% if articles | selectattr('challenges') | list %}
+  <script src="{{ version('assets/js/leetcode-challenges.js') }}" defer></script>
   {% endif %}
+  {% for file in site.get('head_scripts', []) | unique %}
+  <script src="{{ version(file) }}"></script>
+  {% endfor %}
 </head>
 <body>
   <header class="masthead">
@@ -27,15 +31,8 @@
         <a class="top-link" href="{{ top.href }}"{% if top == section %} aria-current="true"{% endif %}>{{ top.label }}</a>
         {% endfor %}
       </nav>
-      {% if site.get('code_language_settings') %}
-      <details class="masthead-actions code-settings" data-code-settings>
-        <summary>设置</summary>
-        <fieldset>
-          <legend>编程语言</legend>
-          <label><input type="radio" name="code-language" value="python" checked>Python</label>
-          <label><input type="radio" name="code-language" value="java">Java</label>
-        </fieldset>
-      </details>
+      {% if site.get('masthead_actions') %}
+      {% include site.masthead_actions %}
       {% endif %}
     </div>
     {% if section.children %}
@@ -83,8 +80,8 @@
       {% for article in articles if article.toc %}
       <nav data-lesson-toc="{{ article.article }}" aria-label="{{ article.title }} 目录">
         <p>{{ site.toc }}</p>
-        {% for id, title in article.toc %}
-        <a href="#{{ id }}">{{ title }}</a>
+        {% for id, title, number in article.toc %}
+        <a href="#{{ id }}">{{ heading_label(number) | safe }}{{ title }}</a>
         {% endfor %}
       </nav>
       {% endfor %}
@@ -101,7 +98,7 @@
       <article id="{{ article.article }}" data-lesson{% if article.style is defined %} class="{{ article.style }}"{% endif %}{% if article.group %} data-lesson-group="{{ article.group.id }}"{% endif %}>
         <header class="chapter">
           {% if article.path %}
-          <p class="chapter-path">{% if site.numbering == "hierarchical" and article.number %}{{ article.number }} {% endif %}{{ article.path }}</p>
+          <p class="chapter-path">{% if site.numbering == "hierarchical" and article.number and not site.get("number_headings") %}{{ article.number }} {% endif %}{{ article.path }}</p>
           {% endif %}
           <h1>{{ article.title }}</h1>
           {% if article.summary %}
@@ -109,6 +106,25 @@
           {% endif %}
         </header>
         {{ article.body | safe }}
+        {% if article.challenges %}
+        {% set id, title = article.challenge_heading %}
+        <section id="{{ id }}" class="lesson-section lesson-panel leetcode-challenges" aria-labelledby="{{ id }}-title" data-leetcode-challenges>
+          <div class="leetcode-challenges-header">
+            <h2 id="{{ id }}-title">{{ title }}</h2>
+            <button type="button" data-copy-challenges hidden>复制全部题目</button>
+          </div>
+          <p class="leetcode-challenges-status" role="status"></p>
+          <ul>
+          {% for problem in article.challenges %}
+            {% if problem.number is defined %}
+            <li><a href="https://leetcode.com/problems/{{ problem.slug }}/" data-challenge-url>{% if not problem.related %}{{ problem.number }}. {% endif %}<span lang="en">{{ problem.en }}</span> · {{ problem.zh }}{% if problem.related %}（参考 LeetCode {{ problem.number }}）{% endif %}</a></li>
+            {% else %}
+            <li><a href="#{{ problem.anchor }}"><span lang="en">{{ problem.en }}</span> · {{ problem.zh }}</a>（变体）</li>
+            {% endif %}
+          {% endfor %}
+          </ul>
+        </section>
+        {% endif %}
       </article>
       {% endfor %}
     </main>

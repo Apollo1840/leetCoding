@@ -17,7 +17,14 @@
           </nav>
         </section>
 
-        <footer class="source bfs-sources">
-          <a href="../markdown/TS_bfs.md">查看 Markdown 原笔记</a>
-          <a href="https://chatgpt.com/share/6b196de4-406c-83ed-975f-80eee2272c85">查看共享讲解</a>
-        </footer>
+        <section id="bfs-reverse-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 若原图有边 u → v，求所有能到出口的点时，反向邻接表在<span class="exercise-fill"><strong>v</strong></span>的邻居里放入<span class="exercise-fill"><strong>u</strong></span>。</summary>
+            <p>从出口逆着边走到某节点，反转整条搜索路径就是它通往出口的原图路径。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 从海岸反向搜索水流，只能走向高度<span class="exercise-fill"><strong>大于或等于</strong></span>当前格的邻格。能到两片海的位置是两份结果的<span class="exercise-fill"><strong>交集</strong></span>。</summary>
+            <p>反向走高处对应原方向向低处流。两次搜索各自记录可达位置。</p>
+          </details>
+        </section>

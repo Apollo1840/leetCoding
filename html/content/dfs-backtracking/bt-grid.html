@@ -1,13 +1,15 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, review %}
 {% set summary %}<p>沿上下左右四个方向匹配单词。当前路径占用的格子在返回后可以再次使用。</p>{% endset %}
 <section id="bt-grid-search" class="lesson-section" data-toc>
           <h2>网格搜索</h2>
         {% call problem('79', 'problem-79', style='bt-case', toc=True) %}
-          <p class="problem-example">网格的两行分别为 AB 和 CD，可以沿右、下找到 ABD。</p>
+          <p data-problem-part="example" class="problem-example">网格的两行分别为 AB 和 CD，可以沿右、下找到 ABD。</p>
           <h4>核心思路</h4>
-          <p class="problem-callout"><strong>网格资源与布尔短路</strong></p>
+          <p data-problem-part="idea" class="problem-callout"><strong>网格资源与布尔短路</strong></p>
           <p>格子只在当前路径上被禁用。<code>ABCCED</code> 能匹配，<code>ABCB</code> 需要重复使用格子才可能完成。观察 <code>True</code> 如何逐层传回，以及棋盘如何恢复。越界方向直接排除，演示会停在棋盘内的失败候选。</p>
-          <figure class="bt-player" data-demo="79">
+          <h4>算法演示</h4>
+          <figure data-problem-part="demo" class="bt-player" data-demo="79">
           <figcaption>右 → 下 → 左 → 上 · # 表示当前路径已占用</figcaption>
           <div class="bt-controls">
             <button type="button" data-play aria-pressed="false">播放</button>
@@ -27,9 +29,9 @@
             <div><dt data-resource-label>可用资源</dt><dd data-resource></dd></div>
             <div><dt data-result-label>已收集</dt><dd data-results></dd></div>
           </dl>
-          <details class="bt-live-code"><summary>查看同步代码</summary><pre class="bt-code"><code class="language-python" data-code-language="python"><span data-line="scan skip">检查坐标、占用状态和字符是否匹配</span><span data-line="use">board[r][c] = &#x27;#&#x27;  # use resource</span><span data-line="complete">到达最后一个字符，或某个邻居成功</span><span data-line="free">board[r][c] = saved  # free resource</span><span data-line="free done">return found</span></code><code class="language-java" data-code-language="java"><span data-line="scan skip">// 检查坐标、占用状态和字符是否匹配</span><span data-line="use">board[r][c] = '#';</span><span data-line="complete">boolean found = i + 1 == word.length(); // 也可由邻居返回 true</span><span data-line="free">board[r][c] = saved;</span><span data-line="free done">return found;</span></code></pre></details>
+          <details class="bt-live-code"><summary>查看同步代码</summary><pre data-code-pair data-problem-part="core-code" class="bt-code">{% call code_variant("python") %}<span data-line="scan skip">检查坐标、占用状态和字符是否匹配</span><span data-line="use">board[r][c] = &#x27;#&#x27;  # use resource</span><span data-line="complete">到达最后一个字符，或某个邻居成功</span><span data-line="free">board[r][c] = saved  # free resource</span><span data-line="free done">return found</span>{% endcall %}{% call code_variant("java") %}<span data-line="scan skip">// 检查坐标、占用状态和字符是否匹配</span><span data-line="use">board[r][c] = '#';</span><span data-line="complete">boolean found = i + 1 == word.length(); // 也可由邻居返回 true</span><span data-line="free">board[r][c] = saved;</span><span data-line="free done">return found;</span>{% endcall %}</pre></details>
         </figure>
-          <details class="bt-solution problem-card-details"><summary>完整代码 · 原地标记，返回前恢复</summary><p>也可以像原笔记一样传 <code>word[1:]</code>，并在确认最后一个字符匹配时直接返回；那一层还没有修改棋盘。其他层仍须先恢复再返回。<code>#</code> 要选在输入字母表之外。</p><pre><code class="language-python" data-code-language="python">def exist(board, word):
+          <details class="bt-solution problem-card-details"><summary>完整代码 · 原地标记，返回前恢复</summary><p>也可以像原笔记一样传 <code>word[1:]</code>，并在确认最后一个字符匹配时直接返回；那一层还没有修改棋盘。其他层仍须先恢复再返回。<code>#</code> 要选在输入字母表之外。</p><pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def exist(board, word):
     if not word:
         return True
     if not board or not board[0]:
@@ -41,13 +43,13 @@
         return i + 1 == len(word)
 
     def dfs(r, c, i):
-        if not (0 &lt;= r &lt; rows and 0 &lt;= c &lt; cols):
+        if not (0 <= r < rows and 0 <= c < cols):
             return False
-        if board[r][c] == &quot;#&quot; or board[r][c] != word[i]:
+        if board[r][c] == "#" or board[r][c] != word[i]:
             return False
 
         saved = board[r][c]
-        board[r][c] = &quot;#&quot;  # use resource
+        board[r][c] = "#"  # use resource
         found = isComplete(i) or any(
             dfs(r + dr, c + dc, i + 1) for dr, dc in directions
         )
@@ -57,13 +59,13 @@
     return any(
         dfs(r, c, 0) for r in range(rows) for c in range(cols)
         if board[r][c] == word[0]
-    )</code><code class="language-java" data-code-language="java">private static final int[][] DIRECTIONS = { {0, 1}, {1, 0}, {0, -1}, {-1, 0}};
+    ){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}private static final int[][] DIRECTIONS = { {0, 1}, {1, 0}, {0, -1}, {-1, 0}};
 
 boolean exist(char[][] board, String word) {
     if (word.isEmpty()) return true;
     if (board.length == 0 || board[0].length == 0) return false;
-    for (int r = 0; r &lt; board.length; r++) {
-        for (int c = 0; c &lt; board[0].length; c++) {
+    for (int r = 0; r < board.length; r++) {
+        for (int c = 0; c < board[0].length; c++) {
             if (dfs(board, word, r, c, 0)) return true;
         }
     }
@@ -71,7 +73,7 @@ boolean exist(char[][] board, String word) {
 }
 
 private boolean dfs(char[][] board, String word, int r, int c, int i) {
-    if (r &lt; 0 || r &gt;= board.length || c &lt; 0 || c &gt;= board[0].length) return false;
+    if (r < 0 || r >= board.length || c < 0 || c >= board[0].length) return false;
     if (board[r][c] == '#' || board[r][c] != word.charAt(i)) return false;
 
     char saved = board[r][c];
@@ -83,8 +85,20 @@ private boolean dfs(char[][] board, String word, int r, int c, int i) {
     }
     board[r][c] = saved;
     return found;
-}</code></pre></details>
+}{% endraw %}{% endcall %}</pre></details>
           {% call review() %}<p>当前路径用过的格子在回退时要恢复，其他起点才能再次使用该格。</p>{% endcall %}
         {% endcall %}
           <p class="note bt-sources">参考 <a href="../markdown/TS_dfs_backtracking.md">DFS Backtracking 原笔记</a></p>
+        </section>
+
+        <section id="bt-grid-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 单词搜索从匹配首字符的格子开始，沿<span class="exercise-fill"><strong>上下左右</strong></span>移动。坐标合法且格子未被当前路径占用时，仍需核对<span class="exercise-fill"><strong>当前字符</strong></span>才能继续。</summary>
+            <p>对角格不相邻，已经在当前路径中的格子也不能重复使用。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 尝试某格时先标记占用，离开该分支要<span class="exercise-fill"><strong>恢复格子</strong></span>。</summary>
+            <p>当前路径中的占用是临时的。同一格子在另一个起点或分支中可能组成合法单词。</p>
+          </details>
         </section>

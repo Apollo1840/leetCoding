@@ -259,7 +259,7 @@
 }
 .visual-lane + .visual-lane { border-color: #e6deef; background: #f7f2fb; }
 .visual-lane.visual-lane-wrong { border-color: #f0dcca; background: #fff6ed; }
-.visual-lane h6 { margin: 0 0 .35rem; font-size: .85rem; }
+.visual-lane-title { margin: 0 0 .35rem; font-size: .85rem; font-weight: 700; }
 .visual-lane p { font-size: .8rem; }
 .visual-sequence { display: grid; gap: .25rem; margin: 0; padding-inline-start: 1.35rem; }
 .visual-sequence li { padding-inline-start: .1rem; font-size: .8rem; }
@@ -430,7 +430,7 @@
   gap: .35rem .5rem;
   margin-block-end: .55rem;
 }
-.reachability-header h5 { margin: 0; font-size: .95rem; }
+.reachability-header .visual-title { margin: 0; font-size: .95rem; font-weight: 700; }
 .reachability-slide-title { font-size: .88rem; font-weight: 650; }
 #coins-change .reachability-step .reachability-slide-title + .reachability-label { margin-block-start: .15rem; }
 .reachability-controls {

@@ -1,55 +1,57 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, solution, review %}
 <section id="heap-other-classics" class="lesson-section" data-toc>
           <h2>其他经典 · 解锁、归并与扫线</h2>
           {% call problem('502', 'heap-problem-502') %}
             <p>初始资本为 w，最多选 k 个项目，每个项目有最低启动资本和利润。求最大最终资本。</p>
-            <p class="problem-example">初始资金 0，两个项目门槛 0、1，利润 1、2。依次完成后资金为 3。</p>
+            <p data-problem-part="example" class="problem-example">初始资金 0，两个项目门槛 0、1，利润 1、2。依次完成后资金为 3。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>先按门槛排序，把当前负担得起的项目全部送入利润大顶堆，每轮只做利润最高的。</strong></p>
-          <figure class="pq-demo" data-pq-demo="ipo">
+            <p data-problem-part="idea" class="problem-callout"><strong>先按门槛排序，把当前负担得起的项目全部送入利润大顶堆，每轮只做利润最高的。</strong></p>
+          <h4>算法演示</h4>
+          <figure data-problem-part="demo" class="pq-demo" data-pq-demo="ipo">
             <figcaption>资本门槛 · 拉高资本线，解锁利润堆中的新选项</figcaption>
             <noscript><p>资本够用后项目才进入利润堆，每轮取利润最高者。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">while i &lt; len(projects) and projects[i][0] &lt;= capital:
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}while i < len(projects) and projects[i][0] <= capital:
     heappush(ready, -projects[i][1])
     i += 1
 if not ready:
     break
-capital -= heappop(ready)</code><code class="language-java" data-code-language="java">while (i &lt; projects.length &amp;&amp; projects[i][0] &lt;= capital) {
+capital -= heappop(ready){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}while (i < projects.length && projects[i][0] <= capital) {
     ready.add(projects[i++][1]);
 }
 if (ready.isEmpty()) break;
-capital += ready.remove();</code></pre>
+capital += ready.remove();{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from heapq import heappop, heappush
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from heapq import heappop, heappush
 
 def maximize_capital(k, capital, profits, costs):
     projects = sorted(zip(costs, profits))
     ready = []
     i = 0
     for _ in range(k):
-        while i &lt; len(projects) and projects[i][0] &lt;= capital:
+        while i < len(projects) and projects[i][0] <= capital:
             heappush(ready, -projects[i][1])
             i += 1
         if not ready:
             break
         capital -= heappop(ready)
-    return capital</code><code class="language-java" data-code-language="java">int findMaximizedCapital(int k, int capital, int[] profits, int[] costs) {
+    return capital{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int findMaximizedCapital(int k, int capital, int[] profits, int[] costs) {
     int[][] projects = new int[costs.length][2];
-    for (int i = 0; i &lt; costs.length; i++) projects[i] = new int[] {costs[i], profits[i]};
-    Arrays.sort(projects, Comparator.comparingInt(p -&gt; p[0]));
-    PriorityQueue&lt;Integer&gt; ready = new PriorityQueue&lt;&gt;(Comparator.reverseOrder());
+    for (int i = 0; i < costs.length; i++) projects[i] = new int[] {costs[i], profits[i]};
+    Arrays.sort(projects, Comparator.comparingInt(p -> p[0]));
+    PriorityQueue<Integer> ready = new PriorityQueue<>(Comparator.reverseOrder());
     int i = 0;
-    for (int run = 0; run &lt; k; run++) {
-        while (i &lt; projects.length &amp;&amp; projects[i][0] &lt;= capital) {
+    for (int run = 0; run < k; run++) {
+        while (i < projects.length && projects[i][0] <= capital) {
             ready.add(projects[i++][1]);
         }
         if (ready.isEmpty()) break;
         capital += ready.remove();
     }
     return capital;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review() %}
@@ -58,41 +60,41 @@ def maximize_capital(k, capital, profits, costs):
           {% endcall %}
           {% call problem('378', 'heap-problem-378') %}
             <p>行和列都已排序，找矩阵第 K 小的元素，重复值也占名次。</p>
-            <p class="problem-example">有序矩阵 [[1, 3], [2, 4]] 的第 3 小元素是 3。</p>
+            <p data-problem-part="example" class="problem-example">有序矩阵 [[1, 3], [2, 4]] 的第 3 小元素是 3。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>复用 373 的有序前沿。堆保存每行还未取出的最小格，弹出后推进该行。</strong></p>
+            <p data-problem-part="idea" class="problem-callout"><strong>复用 373 的有序前沿。堆保存每行还未取出的最小格，弹出后推进该行。</strong></p>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">value, r, c = heappop(heap)
-if c + 1 &lt; len(matrix[r]):
-    heappush(heap, (matrix[r][c + 1], r, c + 1))</code><code class="language-java" data-code-language="java">int[] cell = heap.remove();
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}value, r, c = heappop(heap)
+if c + 1 < len(matrix[r]):
+    heappush(heap, (matrix[r][c + 1], r, c + 1)){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int[] cell = heap.remove();
 value = cell[0];
 int r = cell[1], c = cell[2];
-if (c + 1 &lt; matrix[r].length) heap.add(new int[] {matrix[r][c + 1], r, c + 1});</code></pre>
+if (c + 1 < matrix[r].length) heap.add(new int[] {matrix[r][c + 1], r, c + 1});{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from heapq import heapify, heappop, heappush
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from heapq import heapify, heappop, heappush
 
 def kth_smallest(matrix, k):
     heap = [(row[0], r, 0) for r, row in enumerate(matrix[:k])]
     heapify(heap)
     for _ in range(k):
         value, r, c = heappop(heap)
-        if c + 1 &lt; len(matrix[r]):
+        if c + 1 < len(matrix[r]):
             heappush(heap, (matrix[r][c + 1], r, c + 1))
-    return value</code><code class="language-java" data-code-language="java">int kthSmallest(int[][] matrix, int k) {
-    PriorityQueue&lt;int[]&gt; heap = new PriorityQueue&lt;&gt;(Comparator.comparingInt(cell -&gt; cell[0]));
-    for (int r = 0; r &lt; Math.min(k, matrix.length); r++) {
+    return value{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int kthSmallest(int[][] matrix, int k) {
+    PriorityQueue<int[]> heap = new PriorityQueue<>(Comparator.comparingInt(cell -> cell[0]));
+    for (int r = 0; r < Math.min(k, matrix.length); r++) {
         heap.add(new int[] {matrix[r][0], r, 0});
     }
     int value = 0;
-    for (int count = 0; count &lt; k; count++) {
+    for (int count = 0; count < k; count++) {
         int[] cell = heap.remove();
         value = cell[0];
         int r = cell[1], c = cell[2];
-        if (c + 1 &lt; matrix[r].length) heap.add(new int[] {matrix[r][c + 1], r, c + 1});
+        if (c + 1 < matrix[r].length) heap.add(new int[] {matrix[r][c + 1], r, c + 1});
     }
     return value;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review() %}
@@ -101,25 +103,26 @@ def kth_smallest(matrix, k):
           {% endcall %}
           {% call problem('218', 'heap-problem-218') %}
             <p>给定建筑的左右边界和高度，输出从左到右的天际线转折点。</p>
-            <p class="problem-example">一栋楼从 2 到 5，高度为 3，天际线关键点为 [[2, 3], [5, 0]]。</p>
+            <p data-problem-part="example" class="problem-example">一栋楼从 2 到 5，高度为 3，天际线关键点为 [[2, 3], [5, 0]]。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>扫描所有建筑端点。堆存 (-高度, 右端点)，弹掉堆顶已到期的建筑，只在最高高度变化时记录。</strong></p>
-          <figure class="pq-demo" data-pq-demo="skyline">
+            <p data-problem-part="idea" class="problem-callout"><strong>扫描所有建筑端点。堆存 (-高度, 右端点)，弹掉堆顶已到期的建筑，只在最高高度变化时记录。</strong></p>
+          <h4>算法演示</h4>
+          <figure data-problem-part="demo" class="pq-demo" data-pq-demo="skyline">
             <figcaption>一束光扫过建筑群 · 从屋顶轮廓读转折点</figcaption>
             <noscript><p>扫描线处只读取仍覆盖当前位置的最高楼，最高楼变化才画一个轮廓转折。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">while heap[0][1] &lt;= x:
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}while heap[0][1] <= x:
     heappop(heap)
 height = -heap[0][0]
 if not answer or height != answer[-1][1]:
-    answer.append([x, height])</code><code class="language-java" data-code-language="java">while (!heap.isEmpty() &amp;&amp; heap.peek()[1] &lt;= x) heap.remove();
+    answer.append([x, height]){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}while (!heap.isEmpty() && heap.peek()[1] <= x) heap.remove();
 int height = heap.isEmpty() ? 0 : heap.peek()[0];
 if (answer.isEmpty() || height != answer.get(answer.size() - 1).get(1)) {
     answer.add(List.of(x, height));
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from heapq import heappop, heappush
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from heapq import heappop, heappush
 
 def skyline(buildings):
     events = [(left, -height, right) for left, right, height in buildings]
@@ -128,42 +131,42 @@ def skyline(buildings):
     heap = [(0, float("inf"))]
     answer = []
     i = 0
-    while i &lt; len(events):
+    while i < len(events):
         x = events[i][0]
-        while i &lt; len(events) and events[i][0] == x:
+        while i < len(events) and events[i][0] == x:
             _, neg_height, right = events[i]
             if neg_height:
                 heappush(heap, (neg_height, right))
             i += 1
-        while heap[0][1] &lt;= x:
+        while heap[0][1] <= x:
             heappop(heap)
         height = -heap[0][0]
         if not answer or height != answer[-1][1]:
             answer.append([x, height])
-    return answer</code><code class="language-java" data-code-language="java">List&lt;List&lt;Integer&gt;&gt; getSkyline(int[][] buildings) {
-    List&lt;int[]&gt; events = new ArrayList&lt;&gt;();
+    return answer{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}List<List<Integer>> getSkyline(int[][] buildings) {
+    List<int[]> events = new ArrayList<>();
     for (int[] b : buildings) {
         events.add(new int[] {b[0], b[2], b[1]});
         events.add(new int[] {b[1], 0, 0});
     }
-    events.sort(Comparator.comparingInt(event -&gt; event[0]));
-    PriorityQueue&lt;int[]&gt; heap = new PriorityQueue&lt;&gt;((a, b) -&gt; Integer.compare(b[0], a[0]));
-    List&lt;List&lt;Integer&gt;&gt; answer = new ArrayList&lt;&gt;();
+    events.sort(Comparator.comparingInt(event -> event[0]));
+    PriorityQueue<int[]> heap = new PriorityQueue<>((a, b) -> Integer.compare(b[0], a[0]));
+    List<List<Integer>> answer = new ArrayList<>();
     int i = 0;
-    while (i &lt; events.size()) {
+    while (i < events.size()) {
         int x = events.get(i)[0];
-        while (i &lt; events.size() &amp;&amp; events.get(i)[0] == x) {
+        while (i < events.size() && events.get(i)[0] == x) {
             int[] event = events.get(i++);
-            if (event[1] &gt; 0) heap.add(new int[] {event[1], event[2]});
+            if (event[1] > 0) heap.add(new int[] {event[1], event[2]});
         }
-        while (!heap.isEmpty() &amp;&amp; heap.peek()[1] &lt;= x) heap.remove();
+        while (!heap.isEmpty() && heap.peek()[1] <= x) heap.remove();
         int height = heap.isEmpty() ? 0 : heap.peek()[0];
         if (answer.isEmpty() || height != answer.get(answer.size() - 1).get(1)) {
             answer.add(List.of(x, height));
         }
     }
     return answer;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review() %}
@@ -172,14 +175,10 @@ def skyline(buildings):
           {% endcall %}
         </section>
 
-        <section id="heap-practice" class="lesson-section" data-toc>
+        <section id="heap-practice" class="lesson-section" data-toc data-no-heading-number>
           <h2>练习</h2>
           <details class="exercise"><summary>要保留最大的 3 个元素，为什么用最小堆？</summary><p>堆顶正好是三个入围者里最小的一个。新值超过它才替换，其他两个入围者无须重查。</p></details>
           <details class="exercise"><summary>最小堆中有 (3,B)、(5,C)、(8,B)。B → C 的边权是 1。弹出 (3,B) 后会发生什么？</summary><p>新路线的累计距离是 4。若 C 尚未确定，简化版加入 (4,C)。标准版也会用 4 松弛 C 的暂定距离 5。旧票随后出堆时被跳过。</p></details>
           <details class="exercise"><summary>一组乘客在第 5 站下车，另一组也在第 5 站上车。应该先做什么？</summary><p>先下车再上车，因为区间右端不包含在占用时段内。代码里用 &lt;= 回收。</p></details>
           <details class="exercise"><summary>到 C 花费 2 用了两班航班，花费 5 只用了一班。总预算两班，能否只记 2？</summary><p>不能。如果还需飞一班到终点，只有花费 5 的状态能继续。</p></details>
         </section>
-
-        <footer class="source hash-sources">
-          <a href="../markdown/DS_priority_queue.md">查看 Markdown 原笔记</a>
-        </footer>

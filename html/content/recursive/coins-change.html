@@ -1,3 +1,4 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, review, solution, example %}
 {% set summary %}<p>给定一个目标金额，研究如何用手里的硬币恰好凑出这个金额。</p>{% endset %}
 <section id="infinite" class="lesson-section" data-toc>
@@ -115,6 +116,7 @@
             <p data-extrema="minimum">试着把面额 <code>c</code> 放在最后。读金额 <code>i - c</code> 的结果，加一枚，留下最小的候选。</p>
             <p data-extrema="maximum">试着把面额 <code>c</code> 放在最后。读金额 <code>i - c</code> 的结果，加一枚，留下最大的候选。</p>
 
+            <h4>算法演示</h4>
             <figure class="problem-visual">
               <figcaption>图像演示</figcaption>
               <div class="dp-flow" style="--columns: 5; --destination: 90.000%; --output-cell: 5">
@@ -140,69 +142,69 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre data-extrema="minimum"><code class="language-python" data-code-language="python">for i in range(1, amount + 1):
+            <pre data-code-pair data-extrema="minimum">{% call code_variant("python", literal=true) %}{% raw %}for i in range(1, amount + 1):
     for c in coins:
-        if c &lt;= i:
-            dp[i] = min(dp[i], dp[i - c] + 1)</code><code class="language-java" data-code-language="java">for (int i = 1; i &lt;= amount; i++) {
+        if c <= i:
+            dp[i] = min(dp[i], dp[i - c] + 1){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int i = 1; i <= amount; i++) {
     for (int c : coins) {
-        if (c &lt;= i) dp[i] = Math.min(dp[i], dp[i - c] + 1);
+        if (c <= i) dp[i] = Math.min(dp[i], dp[i - c] + 1);
     }
-}</code></pre>
-            <pre data-extrema="maximum"><code class="language-python" data-code-language="python">for i in range(1, amount + 1):
+}{% endraw %}{% endcall %}</pre>
+            <pre data-code-pair data-extrema="maximum">{% call code_variant("python", literal=true) %}{% raw %}for i in range(1, amount + 1):
     for c in coins:
-        if c &lt;= i:
-            dp[i] = max(dp[i], dp[i - c] + 1)</code><code class="language-java" data-code-language="java">for (int i = 1; i &lt;= amount; i++) {
+        if c <= i:
+            dp[i] = max(dp[i], dp[i - c] + 1){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int i = 1; i <= amount; i++) {
     for (int c : coins) {
-        if (c &lt;= i &amp;&amp; dp[i - c] &gt;= 0) {
+        if (c <= i && dp[i - c] >= 0) {
             dp[i] = Math.max(dp[i], dp[i - c] + 1);
         }
     }
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
 
             {% call solution() %}
-              <pre data-extrema="minimum"><code class="language-python" data-code-language="python">def minimum_coins(coins: list[int], amount: int) -&gt; int:
+              <pre data-code-pair data-extrema="minimum">{% call code_variant("python", literal=true) %}{% raw %}def minimum_coins(coins: list[int], amount: int) -> int:
     unreachable = float("inf")
     dp = [0] + [unreachable] * amount
 
     for i in range(1, amount + 1):
         for c in coins:
-            if c &lt;= i:
+            if c <= i:
                 dp[i] = min(dp[i], dp[i - c] + 1)
 
-    return -1 if dp[amount] == unreachable else dp[amount]</code><code class="language-java" data-code-language="java">int minimumCoins(int[] coins, int amount) {
+    return -1 if dp[amount] == unreachable else dp[amount]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int minimumCoins(int[] coins, int amount) {
     int[] dp = new int[amount + 1];
     int unreachable = amount + 1;
     Arrays.fill(dp, unreachable);
     dp[0] = 0;
-    for (int i = 1; i &lt;= amount; i++) {
+    for (int i = 1; i <= amount; i++) {
         for (int c : coins) {
-            if (c &lt;= i) dp[i] = Math.min(dp[i], dp[i - c] + 1);
+            if (c <= i) dp[i] = Math.min(dp[i], dp[i - c] + 1);
         }
     }
     return dp[amount] == unreachable ? -1 : dp[amount];
-}</code></pre>
-              <pre data-extrema="maximum"><code class="language-python" data-code-language="python">def maximum_coins(coins: list[int], amount: int) -&gt; int:
+}{% endraw %}{% endcall %}</pre>
+              <pre data-code-pair data-extrema="maximum">{% call code_variant("python", literal=true) %}{% raw %}def maximum_coins(coins: list[int], amount: int) -> int:
     unreachable = float("-inf")
     dp = [0] + [unreachable] * amount
 
     for i in range(1, amount + 1):
         for c in coins:
-            if c &lt;= i:
+            if c <= i:
                 dp[i] = max(dp[i], dp[i - c] + 1)
 
-    return -1 if dp[amount] == unreachable else dp[amount]</code><code class="language-java" data-code-language="java">int maximumCoins(int[] coins, int amount) {
+    return -1 if dp[amount] == unreachable else dp[amount]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int maximumCoins(int[] coins, int amount) {
     int[] dp = new int[amount + 1];
     Arrays.fill(dp, -1);
     dp[0] = 0;
-    for (int i = 1; i &lt;= amount; i++) {
+    for (int i = 1; i <= amount; i++) {
         for (int c : coins) {
-            if (c &lt;= i &amp;&amp; dp[i - c] &gt;= 0) {
+            if (c <= i && dp[i - c] >= 0) {
                 dp[i] = Math.max(dp[i], dp[i - c] + 1);
             }
         }
     }
     return dp[amount];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('minimum-review') %}
@@ -224,6 +226,7 @@
             <p class="problem-callout"><strong><code>dp[i]</code> 记录金额 <code>i</code> 能不能凑出。</strong></p>
             <p>最后放一枚 <code>c</code> 时，去看金额 <code>i - c</code>。有一条分支可达，当前金额就可达。</p>
 
+            <h4>算法演示</h4>
             <figure class="problem-visual">
               <figcaption>图像演示</figcaption>
               <div class="dp-flow" style="--columns: 7; --destination: 92.857%; --output-cell: 7">
@@ -250,34 +253,34 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for i in range(1, amount + 1):
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}for i in range(1, amount + 1):
     for c in coins:
-        if c &lt;= i:
-            dp[i] = dp[i] or dp[i - c]</code><code class="language-java" data-code-language="java">for (int i = 1; i &lt;= amount; i++) {
+        if c <= i:
+            dp[i] = dp[i] or dp[i - c]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int i = 1; i <= amount; i++) {
     for (int c : coins) {
-        if (c &lt;= i) dp[i] |= dp[i - c];
+        if (c <= i) dp[i] |= dp[i - c];
     }
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
 
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def can_make_unlimited(coins: list[int], amount: int) -&gt; bool:
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def can_make_unlimited(coins: list[int], amount: int) -> bool:
     dp = [True] + [False] * amount
 
     for i in range(1, amount + 1):
         for c in coins:
-            if c &lt;= i:
+            if c <= i:
                 dp[i] = dp[i] or dp[i - c]
 
-    return dp[amount]</code><code class="language-java" data-code-language="java">boolean canMakeUnlimited(int[] coins, int amount) {
+    return dp[amount]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}boolean canMakeUnlimited(int[] coins, int amount) {
     boolean[] dp = new boolean[amount + 1];
     dp[0] = true;
-    for (int i = 1; i &lt;= amount; i++) {
+    for (int i = 1; i <= amount; i++) {
         for (int c : coins) {
-            if (c &lt;= i) dp[i] |= dp[i - c];
+            if (c <= i) dp[i] |= dp[i - c];
         }
     }
     return dp[amount];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('infinite-reachable-review') %}
@@ -298,6 +301,7 @@
             <p class="problem-callout"><strong><code>dp[i]</code> 记录总和为 <code>i</code> 的有序序列数。</strong></p>
             <p>每条非空序列都有唯一的最后一个数。按末尾的 <code>c</code> 分组，把每组的 <code>dp[i - c]</code> 加起来。</p>
 
+            <h4>算法演示</h4>
             <figure class="problem-visual">
               <figcaption>图像演示</figcaption>
               <div class="dp-flow" style="--columns: 4; --destination: 87.500%; --output-cell: 4">
@@ -325,34 +329,34 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for i in range(1, amount + 1):
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}for i in range(1, amount + 1):
     for c in coins:
-        if c &lt;= i:
-            dp[i] += dp[i - c]</code><code class="language-java" data-code-language="java">for (int i = 1; i &lt;= target; i++) {
+        if c <= i:
+            dp[i] += dp[i - c]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int i = 1; i <= target; i++) {
     for (int c : nums) {
-        if (c &lt;= i) dp[i] += dp[i - c];
+        if (c <= i) dp[i] += dp[i - c];
     }
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
 
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def count_sequences(nums: list[int], target: int) -&gt; int:
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def count_sequences(nums: list[int], target: int) -> int:
     dp = [1] + [0] * target
 
     for i in range(1, target + 1):
         for c in nums:
-            if c &lt;= i:
+            if c <= i:
                 dp[i] += dp[i - c]
 
-    return dp[target]</code><code class="language-java" data-code-language="java">int countSequences(int[] nums, int target) {
+    return dp[target]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int countSequences(int[] nums, int target) {
     int[] dp = new int[target + 1];
     dp[0] = 1;
-    for (int i = 1; i &lt;= target; i++) {
+    for (int i = 1; i <= target; i++) {
         for (int c : nums) {
-            if (c &lt;= i) dp[i] += dp[i - c];
+            if (c <= i) dp[i] += dp[i - c];
         }
     }
     return dp[target];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('sequences-review') %}
@@ -373,6 +377,7 @@
             <p class="problem-callout"><strong><code>dp[i]</code> 记录用目前已开放的面额凑出 <code>i</code> 的组合数。</strong></p>
             <p>外层一轮开放一种面额 <code>c</code>。旧的 <code>dp[i]</code> 对应一枚 <code>c</code> 都不用，本轮的 <code>dp[i - c]</code> 再补一枚 <code>c</code>，覆盖其余组合。</p>
 
+            <h4>算法演示</h4>
             <figure class="problem-visual">
               <figcaption>图像演示</figcaption>
               <div class="dp-flow" style="--columns: 4; --destination: 87.500%; --output-cell: 4">
@@ -396,32 +401,32 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for c in coins:
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}for c in coins:
     for i in range(c, amount + 1):
-        dp[i] += dp[i - c]</code><code class="language-java" data-code-language="java">for (int c : coins) {
-    for (int i = c; i &lt;= amount; i++) {
+        dp[i] += dp[i - c]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int c : coins) {
+    for (int i = c; i <= amount; i++) {
         dp[i] += dp[i - c];
     }
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
 
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def count_combinations(coins: list[int], amount: int) -&gt; int:
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def count_combinations(coins: list[int], amount: int) -> int:
     dp = [1] + [0] * amount
 
     for c in coins:
         for i in range(c, amount + 1):
             dp[i] += dp[i - c]
 
-    return dp[amount]</code><code class="language-java" data-code-language="java">int countCombinations(int[] coins, int amount) {
+    return dp[amount]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int countCombinations(int[] coins, int amount) {
     int[] dp = new int[amount + 1];
     dp[0] = 1;
     for (int c : coins) {
-        for (int i = c; i &lt;= amount; i++) {
+        for (int i = c; i <= amount; i++) {
             dp[i] += dp[i - c];
         }
     }
     return dp[amount];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('counting-review') %}
@@ -439,6 +444,7 @@
             <p class="problem-callout"><strong>一轮结束后，每个状态只考虑已开放的面额。</strong></p>
             <p>本轮金额正序读写。更新 <code>i</code> 时，较小的 <code>i - c</code> 可能刚用过 <code>c</code>，还能再补一枚。</p>
 
+            <h4>算法演示</h4>
             <figure class="problem-visual">
               <figcaption>图像演示</figcaption>
               <div class="visual-relay" aria-label="从金额 0 传到金额 2，再传到金额 4">
@@ -452,22 +458,22 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for c in coins:
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}for c in coins:
     for i in range(c, amount + 1):
         fewest[i] = min(fewest[i], fewest[i - c] + 1)
         most[i] = max(most[i], most[i - c] + 1)
-        reachable[i] = reachable[i] or reachable[i - c]</code><code class="language-java" data-code-language="java">for (int c : coins) {
-    for (int i = c; i &lt;= amount; i++) {
+        reachable[i] = reachable[i] or reachable[i - c]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int c : coins) {
+    for (int i = c; i <= amount; i++) {
         if (reachable[i - c]) {
             fewest[i] = Math.min(fewest[i], fewest[i - c] + 1);
             most[i] = Math.max(most[i], most[i - c] + 1);
             reachable[i] = true;
         }
     }
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
 
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def coin_first_states(coins: list[int], amount: int) -&gt; tuple[int, int, bool]:
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def coin_first_states(coins: list[int], amount: int) -> tuple[int, int, bool]:
     fewest = [0] + [float("inf")] * amount
     most = [0] + [float("-inf")] * amount
     reachable = [True] + [False] * amount
@@ -478,7 +484,7 @@
             most[i] = max(most[i], most[i - c] + 1)
             reachable[i] = reachable[i] or reachable[i - c]
 
-    return (-1, -1, False) if not reachable[amount] else (fewest[amount], most[amount], True)</code><code class="language-java" data-code-language="java">record CoinStates(int fewest, int most, boolean reachable) {}
+    return (-1, -1, False) if not reachable[amount] else (fewest[amount], most[amount], True){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}record CoinStates(int fewest, int most, boolean reachable) {}
 
 CoinStates coinFirstStates(int[] coins, int amount) {
     int[] fewest = new int[amount + 1], most = new int[amount + 1];
@@ -488,7 +494,7 @@ CoinStates coinFirstStates(int[] coins, int amount) {
     fewest[0] = most[0] = 0;
     reachable[0] = true;
     for (int c : coins) {
-        for (int i = c; i &lt;= amount; i++) {
+        for (int i = c; i <= amount; i++) {
             if (reachable[i - c]) {
                 fewest[i] = Math.min(fewest[i], fewest[i - c] + 1);
                 most[i] = Math.max(most[i], most[i - c] + 1);
@@ -499,7 +505,7 @@ CoinStates coinFirstStates(int[] coins, int amount) {
     return reachable[amount]
             ? new CoinStates(fewest[amount], most[amount], true)
             : new CoinStates(-1, -1, false);
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('infinite-coin-first-review') %}
@@ -553,19 +559,20 @@ CoinStates coinFirstStates(int[] coins, int amount) {
             <p class="problem-callout"><strong>处理面额 <code>c</code> 时，<code>dp[i]</code> 和 <code>dp[i - c]</code> 都要读更新前的值。</strong></p>
             <p>先写大金额，再写小金额。这样写 <code>i</code> 时，左边的 <code>i - c</code> 还没被当前硬币更新。</p>
 
+            <h4>算法演示</h4>
             <figure class="problem-visual">
               <figcaption>图像演示</figcaption>
               <p class="visual-label">手上只有一枚 2，目标金额是 4。</p>
               <div class="visual-lanes">
                 <div class="visual-lane">
-                  <h6>倒序 · 先看 4</h6>
+                  <p class="visual-lane-title">倒序 · 先看 4</p>
                   <ol class="visual-sequence">
                     <li><code>dp[4] |= dp[2]</code><span>2 还是旧状态，不可达。</span></li>
                     <li><code>dp[2] |= dp[0]</code><span>把 2 更新成可达，4 仍不可达。</span></li>
                   </ol>
                 </div>
                 <div class="visual-lane visual-lane-wrong">
-                  <h6>正序 · 先看 2</h6>
+                  <p class="visual-lane-title">正序 · 先看 2</p>
                   <ol class="visual-sequence">
                     <li><code>dp[2] |= dp[0]</code><span>先把 2 更新成可达。</span></li>
                     <li><code>dp[4] |= dp[2]</code><span>读到刚写的 2，误判 4 可达。</span></li>
@@ -576,10 +583,10 @@ CoinStates coinFirstStates(int[] coins, int amount) {
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for i in range(amount, c - 1, -1):
-    dp[i] = dp[i] or dp[i - c]</code><code class="language-java" data-code-language="java">for (int i = amount; i &gt;= c; i--) {
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}for i in range(amount, c - 1, -1):
+    dp[i] = dp[i] or dp[i - c]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int i = amount; i >= c; i--) {
     dp[i] |= dp[i - c];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
 
             {% call review('finite-descending-review') %}
               <p>每枚只能拿一次，就从右往左填。完整的可达性写法见<a href="#finite-reachable-card">{{ problems["finite-reachable-card"].zh }}</a>。</p>
@@ -606,6 +613,7 @@ CoinStates coinFirstStates(int[] coins, int amount) {
             <p data-extrema="minimum">跳过当前硬币就读原格，取一次就读左边的旧格再加 1。倒序更新，留下最小的候选。</p>
             <p data-extrema="maximum">跳过当前硬币就读原格，取一次就读左边的旧格再加 1。倒序更新，留下最大的候选。</p>
 
+            <h4>算法演示</h4>
             <figure class="problem-visual">
               <figcaption>图像演示</figcaption>
               <div class="dp-flow" style="--columns: 5; --destination: 90.000%; --output-cell: 5">
@@ -631,23 +639,23 @@ CoinStates coinFirstStates(int[] coins, int amount) {
             </figure>
 
             <h4>核心代码</h4>
-            <pre data-extrema="minimum"><code class="language-python" data-code-language="python">for c in coins:
+            <pre data-code-pair data-extrema="minimum">{% call code_variant("python", literal=true) %}{% raw %}for c in coins:
     for i in range(amount, c - 1, -1):
-        dp[i] = min(dp[i], dp[i - c] + 1)</code><code class="language-java" data-code-language="java">for (int c : coins) {
-    for (int i = amount; i &gt;= c; i--) {
+        dp[i] = min(dp[i], dp[i - c] + 1){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int c : coins) {
+    for (int i = amount; i >= c; i--) {
         dp[i] = Math.min(dp[i], dp[i - c] + 1);
     }
-}</code></pre>
-            <pre data-extrema="maximum"><code class="language-python" data-code-language="python">for c in coins:
+}{% endraw %}{% endcall %}</pre>
+            <pre data-code-pair data-extrema="maximum">{% call code_variant("python", literal=true) %}{% raw %}for c in coins:
     for i in range(amount, c - 1, -1):
-        dp[i] = max(dp[i], dp[i - c] + 1)</code><code class="language-java" data-code-language="java">for (int c : coins) {
-    for (int i = amount; i &gt;= c; i--) {
-        if (dp[i - c] &gt;= 0) dp[i] = Math.max(dp[i], dp[i - c] + 1);
+        dp[i] = max(dp[i], dp[i - c] + 1){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int c : coins) {
+    for (int i = amount; i >= c; i--) {
+        if (dp[i - c] >= 0) dp[i] = Math.max(dp[i], dp[i - c] + 1);
     }
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
 
             {% call solution() %}
-              <pre data-extrema="minimum"><code class="language-python" data-code-language="python">def finite_minimum_coins(coins: list[int], amount: int) -&gt; int:
+              <pre data-code-pair data-extrema="minimum">{% call code_variant("python", literal=true) %}{% raw %}def finite_minimum_coins(coins: list[int], amount: int) -> int:
     unreachable = float("inf")
     dp = [0] + [unreachable] * amount
 
@@ -655,19 +663,19 @@ CoinStates coinFirstStates(int[] coins, int amount) {
         for i in range(amount, c - 1, -1):
             dp[i] = min(dp[i], dp[i - c] + 1)
 
-    return -1 if dp[amount] == unreachable else dp[amount]</code><code class="language-java" data-code-language="java">int finiteMinimumCoins(int[] coins, int amount) {
+    return -1 if dp[amount] == unreachable else dp[amount]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int finiteMinimumCoins(int[] coins, int amount) {
     int[] dp = new int[amount + 1];
     int unreachable = amount + 1;
     Arrays.fill(dp, unreachable);
     dp[0] = 0;
     for (int c : coins) {
-        for (int i = amount; i &gt;= c; i--) {
+        for (int i = amount; i >= c; i--) {
             dp[i] = Math.min(dp[i], dp[i - c] + 1);
         }
     }
     return dp[amount] == unreachable ? -1 : dp[amount];
-}</code></pre>
-              <pre data-extrema="maximum"><code class="language-python" data-code-language="python">def finite_maximum_coins(coins: list[int], amount: int) -&gt; int:
+}{% endraw %}{% endcall %}</pre>
+              <pre data-code-pair data-extrema="maximum">{% call code_variant("python", literal=true) %}{% raw %}def finite_maximum_coins(coins: list[int], amount: int) -> int:
     unreachable = float("-inf")
     dp = [0] + [unreachable] * amount
 
@@ -675,17 +683,17 @@ CoinStates coinFirstStates(int[] coins, int amount) {
         for i in range(amount, c - 1, -1):
             dp[i] = max(dp[i], dp[i - c] + 1)
 
-    return -1 if dp[amount] == unreachable else dp[amount]</code><code class="language-java" data-code-language="java">int finiteMaximumCoins(int[] coins, int amount) {
+    return -1 if dp[amount] == unreachable else dp[amount]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int finiteMaximumCoins(int[] coins, int amount) {
     int[] dp = new int[amount + 1];
     Arrays.fill(dp, -1);
     dp[0] = 0;
     for (int c : coins) {
-        for (int i = amount; i &gt;= c; i--) {
-            if (dp[i - c] &gt;= 0) dp[i] = Math.max(dp[i], dp[i - c] + 1);
+        for (int i = amount; i >= c; i--) {
+            if (dp[i - c] >= 0) dp[i] = Math.max(dp[i], dp[i - c] + 1);
         }
     }
     return dp[amount];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('finite-extrema-review') %}
@@ -704,9 +712,10 @@ CoinStates coinFirstStates(int[] coins, int amount) {
             <p class="problem-callout"><strong><code>dp[i]</code> 记录已处理的硬币能否凑出 <code>i</code>。</strong></p>
             <p>对当前硬币 <code>c</code>，跳过它就保留旧的 <code>dp[i]</code>，取它就查看旧的 <code>dp[i - c]</code>。两种方式有一种可行，<code>i</code> 就可达。</p>
             <p><code>amount = 4</code>，<code>coins = [1, 1, 2, 4]</code></p>
+            <h4>算法演示</h4>
             <figure class="reachability-step" id="reachability-slides" aria-labelledby="reachability-demo-title">
               <div class="reachability-header">
-                <h5 id="reachability-demo-title">图像演示</h5>
+                <p class="visual-title" id="reachability-demo-title">图像演示</p>
                 <div class="reachability-controls" role="group" aria-label="动画控件" hidden>
                   <button type="button" data-slide-previous aria-label="上一步" title="上一步"><span aria-hidden="true">‹</span></button>
                   <button type="button" data-slide-play>播放</button>
@@ -741,16 +750,16 @@ CoinStates coinFirstStates(int[] coins, int amount) {
 
             <h4>核心代码</h4>
             <p>金额从大到小更新。<code>i - c</code> 比 <code>i</code> 小，读到的仍是上一轮的状态，因此每轮只用一次当前硬币。</p>
-            <pre><code class="language-python" data-code-language="python">for c in coins:
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}for c in coins:
     for i in range(amount, c - 1, -1):
-        dp[i] = dp[i] or dp[i - c]</code><code class="language-java" data-code-language="java">for (int c : coins) {
-    for (int i = amount; i &gt;= c; i--) {
+        dp[i] = dp[i] or dp[i - c]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int c : coins) {
+    for (int i = amount; i >= c; i--) {
         dp[i] |= dp[i - c];
     }
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
 
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def can_make_amount(coins: list[int], amount: int) -&gt; bool:
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def can_make_amount(coins: list[int], amount: int) -> bool:
     dp = [False] * (amount + 1)
     dp[0] = True  # 空选就能凑出 0
 
@@ -758,16 +767,16 @@ CoinStates coinFirstStates(int[] coins, int amount) {
         for i in range(amount, c - 1, -1):
             dp[i] = dp[i] or dp[i - c]
 
-    return dp[amount]</code><code class="language-java" data-code-language="java">boolean canMakeAmount(int[] coins, int amount) {
+    return dp[amount]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}boolean canMakeAmount(int[] coins, int amount) {
     boolean[] dp = new boolean[amount + 1];
     dp[0] = true; // 空选就能凑出 0
     for (int c : coins) {
-        for (int i = amount; i &gt;= c; i--) {
+        for (int i = amount; i >= c; i--) {
             dp[i] |= dp[i - c];
         }
     }
     return dp[amount];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('finite-reachable-review') %}
@@ -789,19 +798,20 @@ CoinStates coinFirstStates(int[] coins, int amount) {
             <p class="problem-callout"><strong><code>dp[i]</code> 记录已处理的硬币能凑出 <code>i</code> 的方案数。</strong></p>
             <p>按下标计数就逐枚倒序做取或不取。按面额计数就先分组，每轮枚举当前面额取几枚。</p>
 
+            <h4>算法演示</h4>
             <figure class="problem-visual">
               <figcaption>图像演示</figcaption>
               <p class="visual-label">用 1、1、2、4 凑 3。把相同面额的两枚 1 叫作 A 和 B。</p>
               <div class="visual-lanes">
                 <div class="visual-lane">
-                  <h6>按下标算 · 2 种</h6>
+                  <p class="visual-lane-title">按下标算 · 2 种</p>
                   <ul class="coin-choices" role="list">
                     <li><span class="coin-token coin-token-a">1<small>A</small></span><span aria-hidden="true">+</span><span class="coin-token">2</span></li>
                     <li><span class="coin-token coin-token-b">1<small>B</small></span><span aria-hidden="true">+</span><span class="coin-token">2</span></li>
                   </ul>
                 </div>
                 <div class="visual-lane">
-                  <h6>按面额算 · 1 种</h6>
+                  <p class="visual-lane-title">按面额算 · 1 种</p>
                   <ul class="coin-choices" role="list">
                     <li><span class="coin-token">1</span><span aria-hidden="true">+</span><span class="coin-token">2</span></li>
                   </ul>
@@ -813,31 +823,31 @@ CoinStates coinFirstStates(int[] coins, int amount) {
 
             <h4>核心代码</h4>
             <h5>按下标计数</h5>
-            <pre><code class="language-python" data-code-language="python">for c in coins:
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}for c in coins:
     for i in range(amount, c - 1, -1):
-        dp[i] += dp[i - c]</code><code class="language-java" data-code-language="java">for (int c : coins) {
-    for (int i = amount; i &gt;= c; i--) {
+        dp[i] += dp[i - c]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int c : coins) {
+    for (int i = amount; i >= c; i--) {
         dp[i] += dp[i - c];
     }
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             <h5>按面额计数</h5>
-            <pre><code class="language-python" data-code-language="python">for c, stock in Counter(coins).items():
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}for c, stock in Counter(coins).items():
     for i in range(amount, c - 1, -1):
         for q in range(1, min(stock, i // c) + 1):
-            dp[i] += dp[i - q * c]</code><code class="language-java" data-code-language="java">for (var entry : counts.entrySet()) {
+            dp[i] += dp[i - q * c]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (var entry : counts.entrySet()) {
     int c = entry.getKey(), stock = entry.getValue();
-    for (int i = amount; i &gt;= c; i--) {
-        for (int q = 1; q &lt;= Math.min(stock, i / c); q++) {
+    for (int i = amount; i >= c; i--) {
+        for (int q = 1; q <= Math.min(stock, i / c); q++) {
             dp[i] += dp[i - q * c];
         }
     }
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
 
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from collections import Counter
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}from collections import Counter
 
 
-def count_by_index(coins: list[int], amount: int) -&gt; int:
+def count_by_index(coins: list[int], amount: int) -> int:
     dp = [1] + [0] * amount
 
     for c in coins:
@@ -847,7 +857,7 @@ def count_by_index(coins: list[int], amount: int) -&gt; int:
     return dp[amount]
 
 
-def count_by_value(coins: list[int], amount: int) -&gt; int:
+def count_by_value(coins: list[int], amount: int) -> int:
     dp = [1] + [0] * amount
 
     for c, stock in Counter(coins).items():
@@ -855,11 +865,11 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
             for q in range(1, min(stock, i // c) + 1):
                 dp[i] += dp[i - q * c]
 
-    return dp[amount]</code><code class="language-java" data-code-language="java">long countByIndex(int[] coins, int amount) {
+    return dp[amount]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}long countByIndex(int[] coins, int amount) {
     long[] dp = new long[amount + 1];
     dp[0] = 1;
     for (int c : coins) {
-        for (int i = amount; i &gt;= c; i--) {
+        for (int i = amount; i >= c; i--) {
             dp[i] += dp[i - c];
         }
     }
@@ -869,18 +879,18 @@ def count_by_value(coins: list[int], amount: int) -&gt; int:
 long countByValue(int[] coins, int amount) {
     long[] dp = new long[amount + 1];
     dp[0] = 1;
-    Map&lt;Integer, Integer&gt; counts = new HashMap&lt;&gt;();
+    Map<Integer, Integer> counts = new HashMap<>();
     for (int c : coins) counts.merge(c, 1, Integer::sum);
     for (var entry : counts.entrySet()) {
         int c = entry.getKey(), stock = entry.getValue();
-        for (int i = amount; i &gt;= c; i--) {
-            for (int q = 1; q &lt;= Math.min(stock, i / c); q++) {
+        for (int i = amount; i >= c; i--) {
+            for (int q = 1; q <= Math.min(stock, i / c); q++) {
                 dp[i] += dp[i - q * c];
             }
         }
     }
     return dp[amount];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('finite-counting-review') %}
@@ -897,10 +907,10 @@ long countByValue(int[] coins, int amount) {
             <li>写循环前，先定义 <code>dp[i]</code> 的含义，再确定 <code>dp[0]</code> 和不可达状态怎么初始化。</li>
           </ul>
         </section>
-        <section id="practice" class="lesson-section" data-toc>
+        <section id="practice" class="lesson-section" data-toc data-no-heading-number>
           <h2>练习</h2>
           <section class="lesson-panel">
-            <h3>LeetCode 题单</h3>
+            <h3>延伸练习</h3>
             <ul>
               <li><a href="https://leetcode.com/problems/coin-change/">322 · 零钱兑换</a></li>
               <li><a href="https://leetcode.com/problems/combination-sum-iv/">377 · 组合总和 Ⅳ</a></li>
@@ -935,4 +945,3 @@ long countByValue(int[] coins, int amount) {
             <p>处理面额为 <code>c</code> 的硬币时，正序会先更新较小的 <code>dp[i - c]</code>。这个状态可能已经用了当前硬币，再用它更新 <code>dp[i]</code> 就会重复使用。</p>
           </details>
         </section>
-        <footer class="source"><a href="../markdown/recursive_DP.md#coin-change">查看 Markdown 原笔记</a></footer>

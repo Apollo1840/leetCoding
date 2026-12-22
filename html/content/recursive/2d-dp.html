@@ -1,3 +1,4 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, review, solution, example %}
 {% set summary %}<p>原笔记在这个主题下讨论两种情况。可以在同一位置维护多个状态或统计量，也可以用两个下标定位一个子问题。</p>{% endset %}
 <section id="dp-channels" class="lesson-section" data-toc>
@@ -14,6 +15,7 @@
             <p class="problem-callout"><strong>用三个通道分别记录末间刷红、绿、蓝时的最小前缀总费用。</strong></p>
             <p>首间房直接用各颜色原价。之后每种颜色从上一间的另两种颜色中取费用较小的，再加当前费用。</p>
 
+            <h4>算法演示</h4>
             <figure class="problem-visual" data-grid-demo="256">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
@@ -24,21 +26,21 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for red_cost, green_cost, blue_cost in costs:
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}for red_cost, green_cost, blue_cost in costs:
     red, green, blue = (
         red_cost + min(green, blue),
         green_cost + min(red, blue),
         blue_cost + min(red, green),
-    )</code><code class="language-java" data-code-language="java">for (int[] cost : costs) {
+    ){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int[] cost : costs) {
     int nextRed = cost[0] + Math.min(green, blue);
     int nextGreen = cost[1] + Math.min(red, blue);
     int nextBlue = cost[2] + Math.min(red, green);
     red = nextRed;
     green = nextGreen;
     blue = nextBlue;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def min_paint_cost(costs):
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def min_paint_cost(costs):
     red = green = blue = 0
     for red_cost, green_cost, blue_cost in costs:
         red, green, blue = (
@@ -46,7 +48,7 @@
             green_cost + min(red, blue),
             blue_cost + min(red, green),
         )
-    return min(red, green, blue)</code><code class="language-java" data-code-language="java">int minCost(int[][] costs) {
+    return min(red, green, blue){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int minCost(int[][] costs) {
     int red = 0, green = 0, blue = 0;
     for (int[] cost : costs) {
         int nextRed = cost[0] + Math.min(green, blue);
@@ -57,7 +59,7 @@
         blue = nextBlue;
     }
     return Math.min(red, Math.min(green, blue));
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('method-problem-256-review') %}
@@ -75,6 +77,7 @@
             <p class="problem-callout"><strong><code>length[i]</code> 记录以 i 结尾的最长长度，<code>count[i]</code> 记录达到该长度的方案数。</strong></p>
             <p>每项从长度 1、个数 1 起步。合法前驱带来更长序列时更新两个通道，长度相同时只累加计数。</p>
 
+            <h4>算法演示</h4>
             <figure class="problem-visual" data-standard-demo="lisCount">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
@@ -85,47 +88,47 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for j in range(i):
-    if nums[j] &gt;= end:
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}for j in range(i):
+    if nums[j] >= end:
         continue
     candidate = length[j] + 1
-    if candidate &gt; length[i]:
+    if candidate > length[i]:
         length[i], count[i] = candidate, count[j]
     elif candidate == length[i]:
-        count[i] += count[j]</code><code class="language-java" data-code-language="java">for (int j = 0; j &lt; i; j++) {
-    if (nums[j] &gt;= nums[i]) continue;
+        count[i] += count[j]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int j = 0; j < i; j++) {
+    if (nums[j] >= nums[i]) continue;
     int candidate = length[j] + 1;
-    if (candidate &gt; length[i]) {
+    if (candidate > length[i]) {
         length[i] = candidate;
         count[i] = count[j];
     } else if (candidate == length[i]) {
         count[i] += count[j];
     }
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def number_of_lis(nums):
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def number_of_lis(nums):
     length = [1] * len(nums)
     count = [1] * len(nums)
     for i, end in enumerate(nums):
         for j in range(i):
-            if nums[j] &gt;= end:
+            if nums[j] >= end:
                 continue
             candidate = length[j] + 1
-            if candidate &gt; length[i]:
+            if candidate > length[i]:
                 length[i], count[i] = candidate, count[j]
             elif candidate == length[i]:
                 count[i] += count[j]
     longest = max(length, default=0)
-    return sum(ways for size, ways in zip(length, count) if size == longest)</code><code class="language-java" data-code-language="java">int findNumberOfLIS(int[] nums) {
+    return sum(ways for size, ways in zip(length, count) if size == longest){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int findNumberOfLIS(int[] nums) {
     int n = nums.length, longest = 0;
     int[] length = new int[n], count = new int[n];
     Arrays.fill(length, 1);
     Arrays.fill(count, 1);
-    for (int i = 0; i &lt; n; i++) {
-        for (int j = 0; j &lt; i; j++) {
-            if (nums[j] &gt;= nums[i]) continue;
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < i; j++) {
+            if (nums[j] >= nums[i]) continue;
             int candidate = length[j] + 1;
-            if (candidate &gt; length[i]) {
+            if (candidate > length[i]) {
                 length[i] = candidate;
                 count[i] = count[j];
             } else if (candidate == length[i]) {
@@ -135,11 +138,11 @@
         longest = Math.max(longest, length[i]);
     }
     int ways = 0;
-    for (int i = 0; i &lt; n; i++) {
+    for (int i = 0; i < n; i++) {
         if (length[i] == longest) ways += count[i];
     }
     return ways;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('method-problem-673-review') %}
@@ -155,14 +158,15 @@
           {% call problem('62', 'method-problem-62') %}
             <p>从空网格左上走到右下，只能向下或向右，求路径数。</p>
             {% call example() %}
-              <p>示例输入 <code>rows = 2, cols = 3</code>，输出 <code>3</code>。</p>
+              <p data-problem-part="example">示例输入 <code>rows = 2, cols = 3</code>，输出 <code>3</code>。</p>
             {% endcall %}
 
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong><code>dp[row][col]</code> 是到达这一格的路径数。</strong></p>
+            <p data-problem-part="idea" class="problem-callout"><strong><code>dp[row][col]</code> 是到达这一格的路径数。</strong></p>
             <p>首行首列各只有一种走法。内部的路径要么由上到达，要么由左到达，把两个互斥来路相加。</p>
 
-            <figure class="problem-visual" data-grid-demo="62">
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="problem-visual" data-grid-demo="62">
               <figcaption>状态依赖图</figcaption>
               <div class="dp-state-diagram">
                 <ul class="dp-state-branches">
@@ -183,30 +187,30 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for row in range(1, rows):
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}for row in range(1, rows):
     for col in range(1, cols):
-        dp[row][col] = dp[row - 1][col] + dp[row][col - 1]</code><code class="language-java" data-code-language="java">for (int row = 1; row &lt; rows; row++) {
-    for (int col = 1; col &lt; cols; col++) {
+        dp[row][col] = dp[row - 1][col] + dp[row][col - 1]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int row = 1; row < rows; row++) {
+    for (int col = 1; col < cols; col++) {
         dp[row][col] = dp[row - 1][col] + dp[row][col - 1];
     }
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def unique_paths(rows, cols):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def unique_paths(rows, cols):
     dp = [[1] * cols for _ in range(rows)]
     for row in range(1, rows):
         for col in range(1, cols):
             dp[row][col] = dp[row - 1][col] + dp[row][col - 1]
-    return dp[-1][-1]</code><code class="language-java" data-code-language="java">int uniquePaths(int rows, int cols) {
+    return dp[-1][-1]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int uniquePaths(int rows, int cols) {
     int[][] dp = new int[rows][cols];
     Arrays.fill(dp[0], 1);
-    for (int row = 1; row &lt; rows; row++) dp[row][0] = 1;
-    for (int row = 1; row &lt; rows; row++) {
-        for (int col = 1; col &lt; cols; col++) {
+    for (int row = 1; row < rows; row++) dp[row][0] = 1;
+    for (int row = 1; row < rows; row++) {
+        for (int col = 1; col < cols; col++) {
             dp[row][col] = dp[row - 1][col] + dp[row][col - 1];
         }
     }
     return dp[rows - 1][cols - 1];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('method-problem-62-review') %}
@@ -217,14 +221,15 @@
           {% call problem('63', 'method-problem-63') %}
             <p>网格里有障碍，统计只向右或向下走到终点的路径数。</p>
             {% call example() %}
-              <p>示例输入 <code>grid = [[0, 1, 0], [0, 0, 0]]</code>，输出 <code>1</code>。</p>
+              <p data-problem-part="example">示例输入 <code>grid = [[0, 1, 0], [0, 0, 0]]</code>，输出 <code>1</code>。</p>
             {% endcall %}
 
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>滚动数组 <code>dp[col]</code> 在更新前是上方路径数，更新后是当前格路径数。</strong></p>
+            <p data-problem-part="idea" class="problem-callout"><strong>滚动数组 <code>dp[col]</code> 在更新前是上方路径数，更新后是当前格路径数。</strong></p>
             <p>遇到障碍就清零，空格将左侧路径数加到上方路径数。令 dp[0] 初始为 1，统一处理起点被挡住的情况。</p>
 
-            <figure class="problem-visual" data-grid-demo="63">
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="problem-visual" data-grid-demo="63">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>第一行</small><strong>1、0、0</strong></li>
@@ -234,43 +239,43 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for row in grid:
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}for row in grid:
     for col, blocked in enumerate(row):
         if blocked:
             dp[col] = 0
-        elif col &gt; 0:
-            dp[col] += dp[col - 1]</code><code class="language-java" data-code-language="java">for (int[] row : grid) {
-    for (int col = 0; col &lt; row.length; col++) {
+        elif col > 0:
+            dp[col] += dp[col - 1]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int[] row : grid) {
+    for (int col = 0; col < row.length; col++) {
         if (row[col] == 1) {
             dp[col] = 0;
-        } else if (col &gt; 0) {
+        } else if (col > 0) {
             dp[col] += dp[col - 1];
         }
     }
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def paths_with_obstacles(grid):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def paths_with_obstacles(grid):
     dp = [1] + [0] * (len(grid[0]) - 1)
     for row in grid:
         for col, blocked in enumerate(row):
             if blocked:
                 dp[col] = 0
-            elif col &gt; 0:
+            elif col > 0:
                 dp[col] += dp[col - 1]
-    return dp[-1]</code><code class="language-java" data-code-language="java">int uniquePathsWithObstacles(int[][] grid) {
+    return dp[-1]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int uniquePathsWithObstacles(int[][] grid) {
     int[] dp = new int[grid[0].length];
     dp[0] = 1;
     for (int[] row : grid) {
-        for (int col = 0; col &lt; row.length; col++) {
+        for (int col = 0; col < row.length; col++) {
             if (row[col] == 1) {
                 dp[col] = 0;
-            } else if (col &gt; 0) {
+            } else if (col > 0) {
                 dp[col] += dp[col - 1];
             }
         }
     }
     return dp[dp.length - 1];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('method-problem-63-review') %}
@@ -288,6 +293,7 @@
             <p class="problem-callout"><strong><code>dp[i][j]</code> 是以输入格 (i−1, j−1) 为右下角的最大边长。</strong></p>
             <p>当前格是 0 时边长为 0。是 1 时，能够同时延伸的边长受上、左、左上三处中最短的边长限制。</p>
 
+            <h4>算法演示</h4>
             <figure class="problem-visual" data-grid-demo="221">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
@@ -298,15 +304,15 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">if value == "1":
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}if value == "1":
     dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])
-    longest = max(longest, dp[i][j])</code><code class="language-java" data-code-language="java">if (matrix[i - 1][j - 1] == '1') {
+    longest = max(longest, dp[i][j]){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}if (matrix[i - 1][j - 1] == '1') {
     dp[i][j] = 1 + Math.min(dp[i - 1][j - 1],
             Math.min(dp[i - 1][j], dp[i][j - 1]));
     longest = Math.max(longest, dp[i][j]);
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def maximal_square(matrix):
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def maximal_square(matrix):
     rows, cols = len(matrix), len(matrix[0])
     dp = [[0] * (cols + 1) for _ in range(rows + 1)]
     longest = 0
@@ -315,12 +321,12 @@
             if value == "1":
                 dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])
                 longest = max(longest, dp[i][j])
-    return longest * longest</code><code class="language-java" data-code-language="java">int maximalSquare(char[][] matrix) {
+    return longest * longest{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int maximalSquare(char[][] matrix) {
     int rows = matrix.length, cols = matrix[0].length;
     int[][] dp = new int[rows + 1][cols + 1];
     int longest = 0;
-    for (int i = 1; i &lt;= rows; i++) {
-        for (int j = 1; j &lt;= cols; j++) {
+    for (int i = 1; i <= rows; i++) {
+        for (int j = 1; j <= cols; j++) {
             if (matrix[i - 1][j - 1] == '1') {
                 dp[i][j] = 1 + Math.min(dp[i - 1][j - 1],
                         Math.min(dp[i - 1][j], dp[i][j - 1]));
@@ -329,7 +335,7 @@
         }
     }
     return longest * longest;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('method-problem-221-review') %}
@@ -347,6 +353,7 @@
             <p class="problem-callout"><strong><code>dp[row][col]</code> 是从该格出发的最长递增路径长度。</strong></p>
             <p>一条路径长度至少为 1。按格值降序处理，读取数值更大的邻格时，该邻格的答案已经就绪。</p>
 
+            <h4>算法演示</h4>
             <figure class="problem-visual" data-grid-demo="329">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
@@ -357,17 +364,17 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
     r, c = row + dr, col + dc
-    if 0 &lt;= r &lt; rows and 0 &lt;= c &lt; cols and matrix[r][c] &gt; value:
-        dp[row][col] = max(dp[row][col], 1 + dp[r][c])</code><code class="language-java" data-code-language="java">for (int[] direction : directions) {
+    if 0 <= r < rows and 0 <= c < cols and matrix[r][c] > value:
+        dp[row][col] = max(dp[row][col], 1 + dp[r][c]){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int[] direction : directions) {
     int r = row + direction[0], c = col + direction[1];
-    if (0 &lt;= r &amp;&amp; r &lt; rows &amp;&amp; 0 &lt;= c &amp;&amp; c &lt; cols &amp;&amp; matrix[r][c] &gt; value) {
+    if (0 <= r && r < rows && 0 <= c && c < cols && matrix[r][c] > value) {
         dp[row][col] = Math.max(dp[row][col], 1 + dp[r][c]);
     }
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def longest_increasing_path(matrix):
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def longest_increasing_path(matrix):
     rows, cols = len(matrix), len(matrix[0])
     cells = sorted(
         ((matrix[r][c], r, c) for r in range(rows) for c in range(cols)),
@@ -377,31 +384,31 @@
     for value, row, col in cells:
         for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             r, c = row + dr, col + dc
-            if 0 &lt;= r &lt; rows and 0 &lt;= c &lt; cols and matrix[r][c] &gt; value:
+            if 0 <= r < rows and 0 <= c < cols and matrix[r][c] > value:
                 dp[row][col] = max(dp[row][col], 1 + dp[r][c])
-    return max(map(max, dp))</code><code class="language-java" data-code-language="java">int longestIncreasingPath(int[][] matrix) {
+    return max(map(max, dp)){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int longestIncreasingPath(int[][] matrix) {
     int rows = matrix.length, cols = matrix[0].length;
     int[][] dp = new int[rows][cols];
-    List&lt;int[]&gt; cells = new ArrayList&lt;&gt;();
-    for (int r = 0; r &lt; rows; r++) {
-        for (int c = 0; c &lt; cols; c++) cells.add(new int[] {r, c});
+    List<int[]> cells = new ArrayList<>();
+    for (int r = 0; r < rows; r++) {
+        for (int c = 0; c < cols; c++) cells.add(new int[] {r, c});
     }
-    cells.sort((a, b) -&gt; Integer.compare(matrix[b[0]][b[1]], matrix[a[0]][a[1]]));
-    int[][] directions = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
+    cells.sort((a, b) -> Integer.compare(matrix[b[0]][b[1]], matrix[a[0]][a[1]]));
+    int[][] directions = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
     int best = 0;
     for (int[] cell : cells) {
         int row = cell[0], col = cell[1], value = matrix[row][col];
         dp[row][col] = 1;
         for (int[] direction : directions) {
             int r = row + direction[0], c = col + direction[1];
-            if (0 &lt;= r &amp;&amp; r &lt; rows &amp;&amp; 0 &lt;= c &amp;&amp; c &lt; cols &amp;&amp; matrix[r][c] &gt; value) {
+            if (0 <= r && r < rows && 0 <= c && c < cols && matrix[r][c] > value) {
                 dp[row][col] = Math.max(dp[row][col], 1 + dp[r][c]);
             }
         }
         best = Math.max(best, dp[row][col]);
     }
     return best;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('method-problem-329-review') %}
@@ -423,6 +430,7 @@
             <p class="problem-callout"><strong><code>dp[i][j]</code> 是把第一个串的前 i 个字符改成第二个串前 j 个字符的最少次数。</strong></p>
             <p>一边为空时只能逐字插入或删除。末字符相同就沿用左上。末字符不同时，对应删除、插入和替换的上、左、左上各加一次，取最小。</p>
 
+            <h4>算法演示</h4>
             <figure class="problem-visual" data-grid-demo="72">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
@@ -433,17 +441,17 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">if a == b:
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}if a == b:
     dp[i][j] = dp[i - 1][j - 1]
 else:
-    dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])</code><code class="language-java" data-code-language="java">if (source.charAt(i - 1) == target.charAt(j - 1)) {
+    dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}if (source.charAt(i - 1) == target.charAt(j - 1)) {
     dp[i][j] = dp[i - 1][j - 1];
 } else {
     dp[i][j] = 1 + Math.min(dp[i - 1][j - 1],
             Math.min(dp[i - 1][j], dp[i][j - 1]));
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def edit_distance(source, target):
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def edit_distance(source, target):
     m, n = len(source), len(target)
     dp = [list(range(n + 1))] + [[i] + [0] * n for i in range(1, m + 1)]
     for i, a in enumerate(source, 1):
@@ -452,13 +460,13 @@ else:
                 dp[i][j] = dp[i - 1][j - 1]
             else:
                 dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])
-    return dp[m][n]</code><code class="language-java" data-code-language="java">int minDistance(String source, String target) {
+    return dp[m][n]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int minDistance(String source, String target) {
     int m = source.length(), n = target.length();
     int[][] dp = new int[m + 1][n + 1];
-    for (int i = 0; i &lt;= m; i++) dp[i][0] = i;
-    for (int j = 0; j &lt;= n; j++) dp[0][j] = j;
-    for (int i = 1; i &lt;= m; i++) {
-        for (int j = 1; j &lt;= n; j++) {
+    for (int i = 0; i <= m; i++) dp[i][0] = i;
+    for (int j = 0; j <= n; j++) dp[0][j] = j;
+    for (int i = 1; i <= m; i++) {
+        for (int j = 1; j <= n; j++) {
             if (source.charAt(i - 1) == target.charAt(j - 1)) {
                 dp[i][j] = dp[i - 1][j - 1];
             } else {
@@ -468,7 +476,7 @@ else:
         }
     }
     return dp[m][n];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('method-problem-72-review') %}
@@ -486,6 +494,7 @@ else:
             <p class="problem-callout"><strong><code>dp[i][j]</code> 是两个前缀结尾处的最长公共后缀长度。</strong></p>
             <p>末项相同就把左上角的公共后缀长度加 1。末项不同就归零。扫描全表，保留任何位置出现过的最大长度。</p>
 
+            <h4>算法演示</h4>
             <figure class="problem-visual" data-grid-demo="718">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
@@ -496,28 +505,28 @@ else:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">dp[i][j] = dp[i - 1][j - 1] + 1 if x == y else 0
-best = max(best, dp[i][j])</code><code class="language-java" data-code-language="java">dp[i][j] = a[i - 1] == b[j - 1] ? dp[i - 1][j - 1] + 1 : 0;
-best = Math.max(best, dp[i][j]);</code></pre>
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}dp[i][j] = dp[i - 1][j - 1] + 1 if x == y else 0
+best = max(best, dp[i][j]){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}dp[i][j] = a[i - 1] == b[j - 1] ? dp[i - 1][j - 1] + 1 : 0;
+best = Math.max(best, dp[i][j]);{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def repeated_subarray(a, b):
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def repeated_subarray(a, b):
     dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
     best = 0
     for i, x in enumerate(a, 1):
         for j, y in enumerate(b, 1):
             dp[i][j] = dp[i - 1][j - 1] + 1 if x == y else 0
             best = max(best, dp[i][j])
-    return best</code><code class="language-java" data-code-language="java">int findLength(int[] a, int[] b) {
+    return best{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int findLength(int[] a, int[] b) {
     int[][] dp = new int[a.length + 1][b.length + 1];
     int best = 0;
-    for (int i = 1; i &lt;= a.length; i++) {
-        for (int j = 1; j &lt;= b.length; j++) {
+    for (int i = 1; i <= a.length; i++) {
+        for (int j = 1; j <= b.length; j++) {
             dp[i][j] = a[i - 1] == b[j - 1] ? dp[i - 1][j - 1] + 1 : 0;
             best = Math.max(best, dp[i][j]);
         }
     }
     return best;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('method-problem-718-review') %}
@@ -535,6 +544,7 @@ best = Math.max(best, dp[i][j]);</code></pre>
             <p class="problem-callout"><strong><code>dp[i][j]</code> 是两个前缀的最长公共子序列长度。</strong></p>
             <p>末字符相同就把左上角的答案加 1。否则至少要丢掉一侧末字符，取上方和左方的较大值。</p>
 
+            <h4>算法演示</h4>
             <figure class="problem-visual" data-grid-demo="1143">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
@@ -545,16 +555,16 @@ best = Math.max(best, dp[i][j]);</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">if x == y:
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}if x == y:
     dp[i][j] = 1 + dp[i - 1][j - 1]
 else:
-    dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])</code><code class="language-java" data-code-language="java">if (a.charAt(i - 1) == b.charAt(j - 1)) {
+    dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}if (a.charAt(i - 1) == b.charAt(j - 1)) {
     dp[i][j] = 1 + dp[i - 1][j - 1];
 } else {
     dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def lcs_length(a, b):
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def lcs_length(a, b):
     dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
     for i, x in enumerate(a, 1):
         for j, y in enumerate(b, 1):
@@ -562,11 +572,11 @@ else:
                 dp[i][j] = 1 + dp[i - 1][j - 1]
             else:
                 dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
-    return dp[-1][-1]</code><code class="language-java" data-code-language="java">int longestCommonSubsequence(String a, String b) {
+    return dp[-1][-1]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int longestCommonSubsequence(String a, String b) {
     int m = a.length(), n = b.length();
     int[][] dp = new int[m + 1][n + 1];
-    for (int i = 1; i &lt;= m; i++) {
-        for (int j = 1; j &lt;= n; j++) {
+    for (int i = 1; i <= m; i++) {
+        for (int j = 1; j <= n; j++) {
             if (a.charAt(i - 1) == b.charAt(j - 1)) {
                 dp[i][j] = 1 + dp[i - 1][j - 1];
             } else {
@@ -575,7 +585,7 @@ else:
         }
     }
     return dp[m][n];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('method-problem-1143-review') %}
@@ -593,6 +603,7 @@ else:
             <p class="problem-callout"><strong>用最长公共子序列的长度 L 表示两串最多能共同保留的字符数。</strong></p>
             <p>分别计算两个前缀的 LCS。若最大保留长度为 L，两个串分别要删除 m−L 和 n−L 个字符。</p>
 
+            <h4>算法演示</h4>
             <figure class="problem-visual" data-grid-demo="583">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
@@ -603,11 +614,11 @@ else:
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">kept = dp[m][n]
-return (m - kept) + (n - kept)</code><code class="language-java" data-code-language="java">int kept = dp[m][n];
-return (m - kept) + (n - kept);</code></pre>
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}kept = dp[m][n]
+return (m - kept) + (n - kept){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int kept = dp[m][n];
+return (m - kept) + (n - kept);{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def min_deletions(a, b):
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def min_deletions(a, b):
     m, n = len(a), len(b)
     dp = [[0] * (n + 1) for _ in range(m + 1)]
     for i, x in enumerate(a, 1):
@@ -616,11 +627,11 @@ return (m - kept) + (n - kept);</code></pre>
                         else max(dp[i - 1][j], dp[i][j - 1]))
     kept = dp[m][n]
     return (m - kept) + (n - kept)
-</code><code class="language-java" data-code-language="java">int minDistance(String a, String b) {
+{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int minDistance(String a, String b) {
     int m = a.length(), n = b.length();
     int[][] dp = new int[m + 1][n + 1];
-    for (int i = 1; i &lt;= m; i++) {
-        for (int j = 1; j &lt;= n; j++) {
+    for (int i = 1; i <= m; i++) {
+        for (int j = 1; j <= n; j++) {
             dp[i][j] = a.charAt(i - 1) == b.charAt(j - 1)
                     ? 1 + dp[i - 1][j - 1]
                     : Math.max(dp[i - 1][j], dp[i][j - 1]);
@@ -628,7 +639,7 @@ return (m - kept) + (n - kept);</code></pre>
     }
     int kept = dp[m][n];
     return (m - kept) + (n - kept);
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('method-problem-583-review') %}
@@ -640,14 +651,15 @@ return (m - kept) + (n - kept);</code></pre>
           {% call problem('97', 'method-problem-97') %}
             <p>判断目标串能否由两个源串交错组成，并保持各源串的字符顺序。</p>
             {% call example() %}
-              <p>示例输入 <code>a = 'ac', b = 'bd', target = 'abcd'</code>，输出 <code>True</code>。</p>
+              <p data-problem-part="example">示例输入 <code>a = 'ac', b = 'bd', target = 'abcd'</code>，输出 <code>True</code>。</p>
             {% endcall %}
 
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong><code>dp[i][j]</code> 表示两源串的前 i、前 j 个字符能否交错成目标串的前 i+j 个字符。</strong></p>
+            <p data-problem-part="idea" class="problem-callout"><strong><code>dp[i][j]</code> 表示两源串的前 i、前 j 个字符能否交错成目标串的前 i+j 个字符。</strong></p>
             <p>如果目标末字符来自第一个串，就检查上格和它的末字符。来自第二个串则检查左格。两条来路取逻辑或。</p>
 
-            <figure class="problem-visual" data-grid-demo="97">
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="problem-visual" data-grid-demo="97">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>已拼 a、b</small><strong>dp[1][1] 为真</strong></li>
@@ -657,15 +669,15 @@ return (m - kept) + (n - kept);</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">last = target[i + j - 1]
-from_a = i &gt; 0 and dp[i - 1][j] and a[i - 1] == last
-from_b = j &gt; 0 and dp[i][j - 1] and b[j - 1] == last
-dp[i][j] = from_a or from_b</code><code class="language-java" data-code-language="java">char last = target.charAt(i + j - 1);
-boolean fromA = i &gt; 0 &amp;&amp; dp[i - 1][j] &amp;&amp; a.charAt(i - 1) == last;
-boolean fromB = j &gt; 0 &amp;&amp; dp[i][j - 1] &amp;&amp; b.charAt(j - 1) == last;
-dp[i][j] = fromA || fromB;</code></pre>
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}last = target[i + j - 1]
+from_a = i > 0 and dp[i - 1][j] and a[i - 1] == last
+from_b = j > 0 and dp[i][j - 1] and b[j - 1] == last
+dp[i][j] = from_a or from_b{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}char last = target.charAt(i + j - 1);
+boolean fromA = i > 0 && dp[i - 1][j] && a.charAt(i - 1) == last;
+boolean fromB = j > 0 && dp[i][j - 1] && b.charAt(j - 1) == last;
+dp[i][j] = fromA || fromB;{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def is_interleave(a, b, target):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def is_interleave(a, b, target):
     m, n = len(a), len(b)
     if m + n != len(target):
         return False
@@ -676,25 +688,25 @@ dp[i][j] = fromA || fromB;</code></pre>
             if i == j == 0:
                 continue
             last = target[i + j - 1]
-            from_a = i &gt; 0 and dp[i - 1][j] and a[i - 1] == last
-            from_b = j &gt; 0 and dp[i][j - 1] and b[j - 1] == last
+            from_a = i > 0 and dp[i - 1][j] and a[i - 1] == last
+            from_b = j > 0 and dp[i][j - 1] and b[j - 1] == last
             dp[i][j] = from_a or from_b
-    return dp[m][n]</code><code class="language-java" data-code-language="java">boolean isInterleave(String a, String b, String target) {
+    return dp[m][n]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}boolean isInterleave(String a, String b, String target) {
     int m = a.length(), n = b.length();
     if (m + n != target.length()) return false;
     boolean[][] dp = new boolean[m + 1][n + 1];
     dp[0][0] = true;
-    for (int i = 0; i &lt;= m; i++) {
-        for (int j = 0; j &lt;= n; j++) {
-            if (i == 0 &amp;&amp; j == 0) continue;
+    for (int i = 0; i <= m; i++) {
+        for (int j = 0; j <= n; j++) {
+            if (i == 0 && j == 0) continue;
             char last = target.charAt(i + j - 1);
-            boolean fromA = i &gt; 0 &amp;&amp; dp[i - 1][j] &amp;&amp; a.charAt(i - 1) == last;
-            boolean fromB = j &gt; 0 &amp;&amp; dp[i][j - 1] &amp;&amp; b.charAt(j - 1) == last;
+            boolean fromA = i > 0 && dp[i - 1][j] && a.charAt(i - 1) == last;
+            boolean fromB = j > 0 && dp[i][j - 1] && b.charAt(j - 1) == last;
             dp[i][j] = fromA || fromB;
         }
     }
     return dp[m][n];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('method-problem-97-review') %}
@@ -712,6 +724,7 @@ dp[i][j] = fromA || fromB;</code></pre>
             <p class="problem-callout"><strong><code>dp[i][j]</code> 是从源串前 i 个字符选出目标串前 j 个字符的方案数。</strong></p>
             <p>永远可以跳过源串末字符，沿用上格。如果末字符和目标末字符相同，还可以选它，加上左上格。</p>
 
+            <h4>算法演示</h4>
             <figure class="problem-visual" data-grid-demo="115">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
@@ -722,26 +735,26 @@ dp[i][j] = fromA || fromB;</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">dp[i][j] = dp[i - 1][j]
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}dp[i][j] = dp[i - 1][j]
 if x == y:
-    dp[i][j] += dp[i - 1][j - 1]</code><code class="language-java" data-code-language="java">dp[i][j] = dp[i - 1][j];
+    dp[i][j] += dp[i - 1][j - 1]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}dp[i][j] = dp[i - 1][j];
 if (source.charAt(i - 1) == target.charAt(j - 1)) {
     dp[i][j] += dp[i - 1][j - 1];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def num_distinct(source, target):
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def num_distinct(source, target):
     dp = [[1] + [0] * len(target) for _ in range(len(source) + 1)]
     for i, x in enumerate(source, 1):
         for j, y in enumerate(target, 1):
             dp[i][j] = dp[i - 1][j]
             if x == y:
                 dp[i][j] += dp[i - 1][j - 1]
-    return dp[-1][-1]</code><code class="language-java" data-code-language="java">int numDistinct(String source, String target) {
+    return dp[-1][-1]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int numDistinct(String source, String target) {
     int m = source.length(), n = target.length();
     int[][] dp = new int[m + 1][n + 1];
-    for (int i = 0; i &lt;= m; i++) dp[i][0] = 1;
-    for (int i = 1; i &lt;= m; i++) {
-        for (int j = 1; j &lt;= n; j++) {
+    for (int i = 0; i <= m; i++) dp[i][0] = 1;
+    for (int i = 1; i <= m; i++) {
+        for (int j = 1; j <= n; j++) {
             dp[i][j] = dp[i - 1][j];
             if (source.charAt(i - 1) == target.charAt(j - 1)) {
                 dp[i][j] += dp[i - 1][j - 1];
@@ -749,7 +762,7 @@ if (source.charAt(i - 1) == target.charAt(j - 1)) {
         }
     }
     return dp[m][n];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('method-problem-115-review') %}
@@ -763,14 +776,15 @@ if (source.charAt(i - 1) == target.charAt(j - 1)) {
           {% call problem('5', 'method-problem-5') %}
             <p>在一个字符串里找最长的连续回文片段。</p>
             {% call example() %}
-              <p>示例输入 <code>s = 'forgeeksskeegfor'</code>，输出 <code>'geeksskeeg'</code>。</p>
+              <p data-problem-part="example">示例输入 <code>s = 'forgeeksskeegfor'</code>，输出 <code>'geeksskeeg'</code>。</p>
             {% endcall %}
 
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong><code>dp[left][right]</code> 表示该闭区间内的字符串是否为回文。</strong></p>
+            <p data-problem-part="idea" class="problem-callout"><strong><code>dp[left][right]</code> 表示该闭区间内的字符串是否为回文。</strong></p>
             <p>两端相同，且长度不超过 2 或内部已判定为回文时，当前区间成立。区间按长度从小到大处理。</p>
 
-            <figure class="problem-visual" data-grid-demo="5">
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="problem-visual" data-grid-demo="5">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
                 <li><small>最内层</small><strong>ss 是回文</strong></li>
@@ -780,18 +794,18 @@ if (source.charAt(i - 1) == target.charAt(j - 1)) {
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">dp[left][right] = s[left] == s[right] and (
-    length &lt;= 2 or dp[left + 1][right - 1]
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}dp[left][right] = s[left] == s[right] and (
+    length <= 2 or dp[left + 1][right - 1]
 )
-if dp[left][right] and length &gt; best:
-    start, best = left, length</code><code class="language-java" data-code-language="java">dp[left][right] = s.charAt(left) == s.charAt(right)
-        &amp;&amp; (length &lt;= 2 || dp[left + 1][right - 1]);
-if (dp[left][right] &amp;&amp; length &gt; best) {
+if dp[left][right] and length > best:
+    start, best = left, length{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}dp[left][right] = s.charAt(left) == s.charAt(right)
+        && (length <= 2 || dp[left + 1][right - 1]);
+if (dp[left][right] && length > best) {
     start = left;
     best = length;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def longest_palindrome(s):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def longest_palindrome(s):
     n = len(s)
     dp = [[False] * n for _ in range(n)]
     start = best = 0
@@ -799,26 +813,26 @@ if (dp[left][right] &amp;&amp; length &gt; best) {
         for left in range(n - length + 1):
             right = left + length - 1
             dp[left][right] = s[left] == s[right] and (
-                length &lt;= 2 or dp[left + 1][right - 1]
+                length <= 2 or dp[left + 1][right - 1]
             )
-            if dp[left][right] and length &gt; best:
+            if dp[left][right] and length > best:
                 start, best = left, length
-    return s[start:start + best]</code><code class="language-java" data-code-language="java">String longestPalindrome(String s) {
+    return s[start:start + best]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}String longestPalindrome(String s) {
     int n = s.length(), start = 0, best = 0;
     boolean[][] dp = new boolean[n][n];
-    for (int length = 1; length &lt;= n; length++) {
-        for (int left = 0; left + length &lt;= n; left++) {
+    for (int length = 1; length <= n; length++) {
+        for (int left = 0; left + length <= n; left++) {
             int right = left + length - 1;
             dp[left][right] = s.charAt(left) == s.charAt(right)
-                    &amp;&amp; (length &lt;= 2 || dp[left + 1][right - 1]);
-            if (dp[left][right] &amp;&amp; length &gt; best) {
+                    && (length <= 2 || dp[left + 1][right - 1]);
+            if (dp[left][right] && length > best) {
                 start = left;
                 best = length;
             }
         }
     }
     return s.substring(start, start + best);
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('method-problem-5-review') %}
@@ -839,6 +853,7 @@ if (dp[left][right] &amp;&amp; length &gt; best) {
             <p class="problem-callout"><strong><code>dp[d][total]</code> 是掷 d 枚骰子得到 total 的方案数。</strong></p>
             <p>第 0 轮只有总和 0 可达。枚举最后一枚骰子的点数 face，再加上上一轮得到 total−face 的方案数。</p>
 
+            <h4>算法演示</h4>
             <figure class="problem-visual" data-grid-demo="1155">
               <figcaption>状态依赖图</figcaption>
               <ol class="dp-example-steps">
@@ -849,15 +864,15 @@ if (dp[left][right] &amp;&amp; length &gt; best) {
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">dp[d][total] = sum(
+            <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}dp[d][total] = sum(
     dp[d - 1][total - face] for face in range(1, min(faces, total) + 1)
-) % modulus</code><code class="language-java" data-code-language="java">long ways = 0;
-for (int face = 1; face &lt;= Math.min(faces, total); face++) {
+) % modulus{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}long ways = 0;
+for (int face = 1; face <= Math.min(faces, total); face++) {
     ways += dp[d - 1][total - face];
 }
-dp[d][total] = (int) (ways % mod);</code></pre>
+dp[d][total] = (int) (ways % mod);{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def dice_rolls(dice, faces, target):
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def dice_rolls(dice, faces, target):
     modulus = 10**9 + 7
     dp = [[0] * (target + 1) for _ in range(dice + 1)]
     dp[0][0] = 1
@@ -866,21 +881,21 @@ dp[d][total] = (int) (ways % mod);</code></pre>
             dp[d][total] = sum(
                 dp[d - 1][total - face] for face in range(1, min(faces, total) + 1)
             ) % modulus
-    return dp[dice][target]</code><code class="language-java" data-code-language="java">int numRollsToTarget(int dice, int faces, int target) {
+    return dp[dice][target]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int numRollsToTarget(int dice, int faces, int target) {
     final int mod = 1_000_000_007;
     int[][] dp = new int[dice + 1][target + 1];
     dp[0][0] = 1;
-    for (int d = 1; d &lt;= dice; d++) {
-        for (int total = 1; total &lt;= target; total++) {
+    for (int d = 1; d <= dice; d++) {
+        for (int total = 1; total <= target; total++) {
             long ways = 0;
-            for (int face = 1; face &lt;= Math.min(faces, total); face++) {
+            for (int face = 1; face <= Math.min(faces, total); face++) {
                 ways += dp[d - 1][total - face];
             }
             dp[d][total] = (int) (ways % mod);
         }
     }
     return dp[dice][target];
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('method-problem-1155-review') %}
@@ -888,7 +903,7 @@ dp[d][total] = (int) (ways % mod);</code></pre>
             {% endcall %}
           {% endcall %}
         </section>
-        <section id="two-dimensional-practice" class="lesson-section" data-toc>
+        <section id="two-dimensional-practice" class="lesson-section" data-toc data-no-heading-number>
           <h2>练习</h2>
           <details class="exercise">
             <summary>1. 相邻房子必须涂不同颜色。当前房子要涂红色，前一间只考虑另外<span class="exercise-fill"><strong>两种</strong></span>颜色的状态，取费用<span class="exercise-fill"><strong>较小</strong></span>的一项。</summary>
@@ -947,4 +962,3 @@ dp[d][total] = (int) (ways % mod);</code></pre>
             <p>枚举最后一枚骰子的合法点数，并把对应前驱的计数相加。</p>
           </details>
         </section>
-        <footer class="source"><a href="../markdown/recursive_DP.md#2-multi-channel-dp-2d-dp">查看 Markdown 原笔记</a></footer>

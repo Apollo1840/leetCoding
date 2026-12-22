@@ -1,25 +1,27 @@
+{% from "problem.html" import problem, solution, review %}
+{% from "problem-type/flow.html" import flow %}
+{% from "code.html" import language_code %}
 {% set section = problem_types.sections[article.article] %}
 {% set summary %}<p>{{ section.intro }}</p>{% endset %}
 {% for group in section.groups %}
 <section class="lesson-section" id="{{ article.article }}-{{ loop.index }}" data-toc>
   <h2>{{ group.title }}</h2>
-  {% if group.intro %}<p>{{ group.intro }}</p>{% endif %}
+  {% if group.intro %}
+  <p>{{ group.intro }}</p>
+  {% endif %}
   {% if group.template is defined %}
     {% include group.template %}
   {% endif %}
   {% for key, hint in group["items"] %}
-    {% set item = problems[key] %}
-    {% set reference = problem_types.cards.get(key) %}
-    {% if reference %}
-      {% set source, anchor = reference.split('#') %}
-      {% set card = content_element(reference) %}
-      {% set idea = card.select_one('p.problem-callout') %}
-      {% set example = card.select_one('p.problem-example, details.problem-example p') %}
-      {% set code = card.select_one('pre:has(code[data-code-language="python"]):has(code[data-code-language="java"])') %}
-      {% set complete = card.select_one('.problem-card-details pre:has(code[data-code-language="python"]):has(code[data-code-language="java"])') %}
-      {% set code = complete or code %}
-      <details class="problem-card" id="{{ article.article }}-problem-{{ key }}">
-        <summary>{{ item.number }} · {{ item.zh }} <span lang="en">{{ item.en }}</span></summary>
+    {% set card_id = article.article ~ '-problem-' ~ key %}
+    {% call problem(key, card_id) %}
+      {% set reference = problem_types.cards.get(key) %}
+      {% if reference %}
+        {% set card = content_element(reference) %}
+        {% set idea = card.find(attrs={'data-problem-part': 'idea'}) %}
+        {% set example = card.find(attrs={'data-problem-part': 'example'}) %}
+        {% set complete = card.find(attrs={'data-problem-part': 'complete-code'}) %}
+        {% set code = complete or card.find(attrs={'data-problem-part': 'core-code'}) %}
         <p>{{ hint }}</p>
         {% if example %}
         <p class="problem-example">{{ example.get_text() }}</p>
@@ -27,17 +29,35 @@
         {% if idea %}
         <p class="problem-callout">{{ idea.get_text() }}</p>
         {% endif %}
+        <h4>算法演示</h4>
+        {% set figure = card.find(attrs={'data-problem-part': 'demo'}) %}
+        {% if figure %}
+        <div class="problem-method-figure">{{ figure.decode() | safe }}</div>
+        {% else %}
+        {{ flow(key, card_id) }}
+        {% endif %}
         {% if code %}
         <details class="problem-card-details">
           <summary>{% if complete %}完整代码{% else %}核心代码{% endif %}</summary>
-          <pre>{% for language in ['python', 'java'] %}<code class="language-{{ language }}" data-code-language="{{ language }}">{{ code.select_one('[data-code-language="' ~ language ~ '"]').get_text() }}</code>{% endfor %}</pre>
+          {{ code.decode() | safe }}
         </details>
         {% endif %}
-        <p><a href="{{ source.split('/')[0] }}.html#{{ anchor }}">查看完整题卡</a></p>
-      </details>
-    {% else %}
-      <p><a href="https://leetcode.com/problems/{{ item.slug }}/">{{ item.number }} · {{ item.zh }}</a>。{{ hint }}</p>
-    {% endif %}
+      {% else %}
+        {% set card = problem_cards[key] %}
+        {% import "problem-type/solutions/" ~ card.source ~ ".html" as code %}
+        <p>{{ card.prompt }}</p>
+        <p class="problem-example">{{ card.example }}</p>
+        <h4>核心思路</h4>
+        <p class="problem-callout">{{ hint }}</p>
+        <p>{{ card.reasoning }}</p>
+        <h4>算法演示</h4>
+        {{ flow(key, card_id) }}
+        {% call solution() %}
+          {{ language_code(code['python_' ~ key], code['java_' ~ key]) }}
+        {% endcall %}
+        {% call review() %}<p>{{ card.review }}</p>{% endcall %}
+      {% endif %}
+    {% endcall %}
   {% endfor %}
 </section>
 {% endfor %}

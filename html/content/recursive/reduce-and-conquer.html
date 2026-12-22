@@ -1,3 +1,4 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, review, solution, example %}
 {% set summary %}<p lang="en">Reduce and Conquer</p>
           <p>每一步只求解一个规模更小的同类问题，再用这一步的信息更新结果。减一常见于前缀与逐行构造。折半也只保留一个子问题，快速幂和二分查找都能用这条思路解释。</p>{% endset %}
@@ -9,16 +10,16 @@
             <li>写出最小输入的答案，或找到能提前停止的条件。</li>
             <li>确定从子问题回到当前答案的更新规则。只依赖前一步时，可以将递归改成迭代，仅保留后续仍需访问的信息。</li>
           </ol>
-          <pre><code class="language-python" data-code-language="python">solve(size):
+          <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}solve(size):
     if size == 0:
         return 初始结果
     smaller = solve(size - 1)
     return extend(smaller, size)
-</code><code class="language-java" data-code-language="java">Result solve(int size) {
+{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}Result solve(int size) {
     if (size == 0) return baseCase();
     Result smaller = solve(size - 1);
     return extend(smaller, size);
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
           <table>
             <thead>
             <tr>
@@ -47,11 +48,12 @@
           {% call problem('66', 'rc-problem-66') %}
             <p>十进制数字数组最高位在左，求加一后的数组。</p>
             {% call example() %}
-              <p>示例 <code>[1, 2, 9]</code> 变成 <code>[1, 3, 0]</code>。</p>
+              <p data-problem-part="example">示例 <code>[1, 2, 9]</code> 变成 <code>[1, 3, 0]</code>。</p>
             {% endcall %}
 
             <h4>核心思路</h4>
-            <p class="problem-callout">从个位开始处理进位。当前位小于 9 时加一并返回。当前位等于 9 时改为 0，将进位交给左边更短的前缀。所有位都处理完仍有进位时，在最前面补 1。</p>
+            <p data-problem-part="idea" class="problem-callout">从个位开始处理进位。当前位小于 9 时加一并返回。当前位等于 9 时改为 0，将进位交给左边更短的前缀。所有位都处理完仍有进位时，在最前面补 1。</p>
+            <h4>算法演示</h4>
             <figure class="problem-visual" data-recursive-trace>
               <figcaption>示例推演</figcaption>
               <ol class="dp-example-steps">
@@ -61,14 +63,14 @@
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for i in range(len(digits) - 1, -1, -1):
-    if digits[i] &lt; 9:
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}for i in range(len(digits) - 1, -1, -1):
+    if digits[i] < 9:
         digits[i] += 1
         return digits
     digits[i] = 0
 
-return [1] + digits</code><code class="language-java" data-code-language="java">for (int i = digits.length - 1; i &gt;= 0; i--) {
-    if (digits[i] &lt; 9) {
+return [1] + digits{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int i = digits.length - 1; i >= 0; i--) {
+    if (digits[i] < 9) {
         digits[i]++;
         return digits;
     }
@@ -76,18 +78,18 @@ return [1] + digits</code><code class="language-java" data-code-language="java">
 }
 int[] result = new int[digits.length + 1];
 result[0] = 1;
-return result;</code></pre>
+return result;{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def plus_one(digits):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def plus_one(digits):
     for i in range(len(digits) - 1, -1, -1):
-        if digits[i] &lt; 9:
+        if digits[i] < 9:
             digits[i] += 1
             return digits
         digits[i] = 0
 
-    return [1] + digits</code><code class="language-java" data-code-language="java">int[] plusOne(int[] digits) {
-    for (int i = digits.length - 1; i &gt;= 0; i--) {
-        if (digits[i] &lt; 9) {
+    return [1] + digits{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int[] plusOne(int[] digits) {
+    for (int i = digits.length - 1; i >= 0; i--) {
+        if (digits[i] < 9) {
             digits[i]++;
             return digits;
         }
@@ -96,7 +98,7 @@ return result;</code></pre>
     int[] result = new int[digits.length + 1];
     result[0] = 1;
     return result;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('rc-problem-66-review') %}
@@ -109,11 +111,12 @@ return result;</code></pre>
           {% call problem('118', 'rc-problem-118') %}
             <p>生成前 <code>num_rows</code> 行。行下标从 0 开始。</p>
             {% call example() %}
-              <p>给定 <code>num_rows = 4</code>，结果为 <code>[[1], [1, 1], [1, 2, 1], [1, 3, 3, 1]]</code>。</p>
+              <p data-problem-part="example">给定 <code>num_rows = 4</code>，结果为 <code>[[1], [1, 1], [1, 2, 1], [1, 3, 3, 1]]</code>。</p>
             {% endcall %}
 
             <h4>核心思路</h4>
-            <p class="problem-callout">前 <code>r − 1</code> 行能直接扩展出前 <code>r</code> 行。新行两端都是 1，内部第 <code>j</code> 项等于上一行第 <code>j − 1</code> 和第 <code>j</code> 项之和。零行的结果是空列表。</p>
+            <p data-problem-part="idea" class="problem-callout">前 <code>r − 1</code> 行能直接扩展出前 <code>r</code> 行。新行两端都是 1，内部第 <code>j</code> 项等于上一行第 <code>j − 1</code> 和第 <code>j</code> 项之和。零行的结果是空列表。</p>
+            <h4>算法演示</h4>
             <figure class="problem-visual">
               <figcaption>计算杨辉三角中的一个内部元素</figcaption>
               <div class="dp-state-diagram">
@@ -134,12 +137,12 @@ return result;</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for j in range(1, width - 1):
-    row[j] = previous[j - 1] + previous[j]</code><code class="language-java" data-code-language="java">for (int j = 1; j &lt; width - 1; j++) {
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}for j in range(1, width - 1):
+    row[j] = previous[j - 1] + previous[j]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int j = 1; j < width - 1; j++) {
     row.set(j, previous.get(j - 1) + previous.get(j));
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def generate(num_rows):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def generate(num_rows):
     triangle = []
     for width in range(1, num_rows + 1):
         row = [1] * width
@@ -148,26 +151,26 @@ return result;</code></pre>
             for j in range(1, width - 1):
                 row[j] = previous[j - 1] + previous[j]
         triangle.append(row)
-    return triangle</code><code class="language-java" data-code-language="java">List&lt;List&lt;Integer&gt;&gt; generate(int numRows) {
-    List&lt;List&lt;Integer&gt;&gt; triangle = new ArrayList&lt;&gt;();
-    for (int width = 1; width &lt;= numRows; width++) {
-        List&lt;Integer&gt; row = new ArrayList&lt;&gt;(Collections.nCopies(width, 1));
+    return triangle{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}List<List<Integer>> generate(int numRows) {
+    List<List<Integer>> triangle = new ArrayList<>();
+    for (int width = 1; width <= numRows; width++) {
+        List<Integer> row = new ArrayList<>(Collections.nCopies(width, 1));
         if (!triangle.isEmpty()) {
-            List&lt;Integer&gt; previous = triangle.get(triangle.size() - 1);
-            for (int j = 1; j &lt; width - 1; j++) {
+            List<Integer> previous = triangle.get(triangle.size() - 1);
+            for (int j = 1; j < width - 1; j++) {
                 row.set(j, previous.get(j - 1) + previous.get(j));
             }
         }
         triangle.add(row);
     }
     return triangle;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             <details class="problem-card-details">
               <summary>递归写法</summary>
               <p>让子调用返回前 <code>num_rows - 1</code> 行，追加新行后把同一个列表交给上一层。</p>
-              <pre><code class="language-python" data-code-language="python">def generate_recursive(num_rows):
+              <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def generate_recursive(num_rows):
     if num_rows == 0:
         return []
     triangle = generate_recursive(num_rows - 1)
@@ -175,21 +178,21 @@ return result;</code></pre>
     middle = [left + right for left, right in zip(previous, previous[1:])]
     row = [1, *middle, 1] if previous else [1]
     triangle.append(row)
-    return triangle</code><code class="language-java" data-code-language="java">List&lt;List&lt;Integer&gt;&gt; generateRecursive(int numRows) {
-    if (numRows == 0) return new ArrayList&lt;&gt;();
-    List&lt;List&lt;Integer&gt;&gt; triangle = generateRecursive(numRows - 1);
-    List&lt;Integer&gt; row = new ArrayList&lt;&gt;();
+    return triangle{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}List<List<Integer>> generateRecursive(int numRows) {
+    if (numRows == 0) return new ArrayList<>();
+    List<List<Integer>> triangle = generateRecursive(numRows - 1);
+    List<Integer> row = new ArrayList<>();
     row.add(1);
     if (!triangle.isEmpty()) {
-        List&lt;Integer&gt; previous = triangle.get(triangle.size() - 1);
-        for (int j = 1; j &lt; previous.size(); j++) {
+        List<Integer> previous = triangle.get(triangle.size() - 1);
+        for (int j = 1; j < previous.size(); j++) {
             row.add(previous.get(j - 1) + previous.get(j));
         }
         row.add(1);
     }
     triangle.add(row);
     return triangle;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             </details>
             {% call review('rc-problem-118-review') %}
               <p>原递归写法先求 <code>generate(num_rows - 1)</code>，再追加新行。迭代版按相同顺序构造，省掉递归栈和外层列表的反复拼接。按单次整数运算 O(1) 计，生成 <code>n</code> 行需 O(n²) 时间和 O(n²) 输出空间，除此之外使用 O(1) 辅助空间。</p>
@@ -198,11 +201,12 @@ return result;</code></pre>
           {% call problem('119', 'rc-problem-119') %}
             <p>只返回下标为 <code>row_index</code> 的一行。</p>
             {% call example() %}
-              <p>示例 <code>row_index = 4</code>，返回 <code>[1, 4, 6, 4, 1]</code>。</p>
+              <p data-problem-part="example">示例 <code>row_index = 4</code>，返回 <code>[1, 4, 6, 4, 1]</code>。</p>
             {% endcall %}
 
             <h4>核心思路</h4>
-            <p class="problem-callout">同一个数组反复承载当前行。先在末尾补 1，再从右向左更新内部元素。更新 <code>row[j]</code> 时，旧的 <code>row[j - 1]</code> 仍在，旧的 <code>row[j]</code> 也尚未覆盖。</p>
+            <p data-problem-part="idea" class="problem-callout">同一个数组反复承载当前行。先在末尾补 1，再从右向左更新内部元素。更新 <code>row[j]</code> 时，旧的 <code>row[j - 1]</code> 仍在，旧的 <code>row[j]</code> 也尚未覆盖。</p>
+            <h4>算法演示</h4>
             <figure class="problem-visual" data-recursive-trace>
               <figcaption>示例推演</figcaption>
               <ol class="dp-example-steps">
@@ -213,28 +217,28 @@ return result;</code></pre>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for j in range(width - 2, 0, -1):
-    row[j] += row[j - 1]</code><code class="language-java" data-code-language="java">for (int j = width - 2; j &gt;= 1; j--) {
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}for j in range(width - 2, 0, -1):
+    row[j] += row[j - 1]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int j = width - 2; j >= 1; j--) {
     row.set(j, row.get(j) + row.get(j - 1));
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">def get_row(row_index):
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}def get_row(row_index):
     row = [1]
     for width in range(2, row_index + 2):
         row.append(1)
         for j in range(width - 2, 0, -1):
             row[j] += row[j - 1]
-    return row</code><code class="language-java" data-code-language="java">List&lt;Integer&gt; getRow(int rowIndex) {
-    List&lt;Integer&gt; row = new ArrayList&lt;&gt;();
+    return row{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}List<Integer> getRow(int rowIndex) {
+    List<Integer> row = new ArrayList<>();
     row.add(1);
-    for (int width = 2; width &lt;= rowIndex + 1; width++) {
+    for (int width = 2; width <= rowIndex + 1; width++) {
         row.add(1);
-        for (int j = width - 2; j &gt;= 1; j--) {
+        for (int j = width - 2; j >= 1; j--) {
             row.set(j, row.get(j) + row.get(j - 1));
         }
     }
     return row;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review('rc-problem-119-review') %}
@@ -242,7 +246,7 @@ return result;</code></pre>
             {% endcall %}
           {% endcall %}
         </section>
-        <section id="rc-practice" class="lesson-section" data-toc>
+        <section id="rc-practice" class="lesson-section" data-toc data-no-heading-number>
           <h2>总结与练习</h2>
           <table>
             <thead>
@@ -287,4 +291,3 @@ return result;</code></pre>
             <p>每次减一要走线性步数。快速幂的递归只求一次半幂，合并时复用这个结果。</p>
           </details>
         </section>
-        <footer class="source"><a href="../markdown/recursive_RC.md">查看 Markdown 原笔记</a></footer>

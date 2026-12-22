@@ -25,7 +25,7 @@
   gap: .35rem 1rem;
   margin-block-end: .55rem;
 }
-[data-lesson] .problem-card-header :is(h2, h3) {
+[data-lesson] .problem-card-header :is(h2, h3, h4) {
   margin: 0;
   font-size: 1.15rem;
   line-height: 1.45;
@@ -64,6 +64,23 @@
 .problem-card-details summary::marker { color: #787086; }
 .problem-card-details summary:hover { text-decoration: underline; text-underline-offset: .2em; }
 .problem-card-details p { margin-block-start: .35rem; color: var(--muted); }
+.problem-statement:not([open]) > .problem-statement-body { display: none; }
+.problem-statement-body { padding-block: .3rem .6rem; }
+.problem-statement-body p { margin: 0; color: var(--ink); }
+.problem-statement-fields {
+  display: grid;
+  gap: .55rem;
+  margin: .7rem 0 0;
+}
+.problem-statement-fields > div {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  gap: .3rem .5rem;
+}
+.problem-statement-fields dt { color: #244661; font-weight: 700; }
+.problem-statement-fields dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.problem-statement-fields ul { margin: .35rem 0 0; padding-inline-start: 1.25rem; }
+.problem-statement-fields code { white-space: pre-wrap; overflow-wrap: anywhere; }
 [data-lesson] .problem-card > pre {
   margin-block: .65rem .35rem;
   border-color: #ece4f0;
@@ -78,7 +95,7 @@
   background: #fdf5f7;
   font-size: .9rem;
 }
-.problem-card-review h4 { margin-block-start: 0; color: #75445a; }
+.problem-card-review :is(h4, h5) { margin: 0 0 .35rem; color: #75445a; }
 [data-lesson] .problem-card .problem-card-review p + p { margin-block-start: .35rem; }
 .problem-card-review code { background: #f8e8ee; }
 .problem-visual {
@@ -90,10 +107,76 @@
 }
 .problem-visual figcaption { font-size: .95rem; font-weight: 700; }
 .problem-visual-note { margin-block-start: .65rem; color: var(--muted); font-size: .88rem; }
+.algorithm-diagram {
+  --diagram-neutral: #e5e8f1;
+  --diagram-ink: #292441;
+  --diagram-purple: #6544aa;
+  --diagram-green: #167c60;
+  --diagram-amber: #a25422;
+}
+.algorithm-diagram svg {
+  display: block;
+  width: min(100%, 32rem);
+  height: auto;
+  margin: .75rem auto 0;
+  overflow: visible;
+}
+.algorithm-node { --node-fill: white; --node-stroke: #9ba6bd; --node-ink: var(--diagram-ink); }
+.algorithm-node text {
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--node-ink);
+  font: 650 15px system-ui, "PingFang SC", sans-serif;
+}
+.algorithm-node :is(rect, circle) {
+  fill: var(--node-fill);
+  stroke: var(--node-stroke);
+  stroke-width: 1.4;
+}
+.algorithm-node.focus { --node-fill: #ece1ff; --node-stroke: var(--diagram-purple); }
+.algorithm-node.keep { --node-fill: #ddf5e9; --node-stroke: var(--diagram-green); --node-ink: #125544; }
+.algorithm-node.reject { --node-fill: #fceadb; --node-stroke: var(--diagram-amber); --node-ink: #783b15; }
+.algorithm-node.dim { --node-fill: var(--diagram-neutral); --node-stroke: #a8afbf; --node-ink: #505b70; }
+.algorithm-node.legend { --node-ink: #505b70; }
+.algorithm-node.legend text { font-size: 13px; }
+.algorithm-edge {
+  stroke: #7889a6;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+.algorithm-edge.focus { stroke: var(--diagram-purple); stroke-width: 2.4; }
+.algorithm-edge.keep { stroke: var(--diagram-green); stroke-width: 2.4; }
+.algorithm-edge.reject { stroke: var(--diagram-amber); stroke-dasharray: 4 3; }
+.algorithm-edge.dim { stroke: #a8afbf; stroke-dasharray: 4 3; }
+.problem-method-figure { min-width: 0; margin-block-start: .85rem; }
 .problem-callout {
   margin-block-start: 1rem;
   padding: .75rem .95rem;
   border-inline-start: 3px solid var(--lesson-accent);
   border-radius: .35rem;
   background: var(--lesson-surface);
+}
+.leetcode-challenges-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+}
+[data-lesson] .leetcode-challenges-header h2 { margin: 0; }
+.leetcode-challenges-header button {
+  padding: .35rem .8rem;
+  border: 1px solid var(--lesson-accent);
+  border-radius: .5rem;
+  background: var(--lesson-surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+}
+.leetcode-challenges-header button:hover { border-color: currentColor; }
+.leetcode-challenges ul { margin-block: .75rem 0; padding-inline-start: 1.35rem; }
+.leetcode-challenges-status {
+  color: var(--muted);
+  font-size: .85rem;
 }

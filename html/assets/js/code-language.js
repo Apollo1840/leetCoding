@@ -19,6 +19,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     const settings = document.querySelector("[data-code-settings]");
+    if (!settings) return;
     const summary = settings.querySelector("summary");
     const options = [...settings.querySelectorAll('input[name="code-language"]')];
 

@@ -1,3 +1,4 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, example, solution, review %}
 {% from "ds/structure-flow.html" import flow, step, tokens %}
 {% set summary %}<p>单调栈按普通栈的方式进出，同时让栈内的值从栈底到栈顶保持单调。扫描数组时，可以用它保存还在等待答案的元素。</p>{% endset %}
@@ -17,6 +18,7 @@
   {% endcall %}
   <h4>核心思路</h4>
   <p class="problem-callout">只扫描一次 <code>nums2</code>。当前值每弹出一个栈顶，就为它确定一个答案。最后按 <code>nums1</code> 的顺序从字典里取值。</p>
+  <h4>算法演示</h4>
   {% call flow('下一个更大的值出现时，栈里的等待项出栈') %}
     {% for active, title, note, stack, answers in [
       (0, '读到 4 · 入栈', '目前只扫到 4，把它放进栈里等待。', [4], ['暂无']),
@@ -35,33 +37,45 @@
     {% endfor %}
   {% endcall %}
   {% call solution() %}
-    <pre><code class="language-python" data-code-language="python">def next_greater_element(nums1: list[int], nums2: list[int]) -&gt; list[int]:
+    <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}def next_greater_element(nums1: list[int], nums2: list[int]) -> list[int]:
     stack = []
     next_greater = {}
 
     for value in nums2:
-        while stack and stack[-1] &lt; value:
+        while stack and stack[-1] < value:
             waiting = stack.pop()
             next_greater[waiting] = value
         stack.append(value)
 
-    return [next_greater.get(value, -1) for value in nums1]</code><code class="language-java" data-code-language="java">int[] nextGreaterElement(int[] nums1, int[] nums2) {
-    Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
-    Map&lt;Integer, Integer&gt; nextGreater = new HashMap&lt;&gt;();
+    return [next_greater.get(value, -1) for value in nums1]{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int[] nextGreaterElement(int[] nums1, int[] nums2) {
+    Deque<Integer> stack = new ArrayDeque<>();
+    Map<Integer, Integer> nextGreater = new HashMap<>();
     for (int value : nums2) {
-        while (!stack.isEmpty() &amp;&amp; stack.peek() &lt; value) {
+        while (!stack.isEmpty() && stack.peek() < value) {
             nextGreater.put(stack.pop(), value);
         }
         stack.push(value);
     }
     int[] result = new int[nums1.length];
-    for (int i = 0; i &lt; nums1.length; i++) {
+    for (int i = 0; i < nums1.length; i++) {
         result[i] = nextGreater.getOrDefault(nums1[i], -1);
     }
     return result;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
   {% endcall %}
   {% call review() %}
     <p>每个值只入栈一次，最多出栈一次。虽然遇到 5 时会连续出栈，整个扫描的出栈次数仍至多为 <code>len(nums2)</code>。设 <code>m = len(nums1)</code>、<code>n = len(nums2)</code>，平均时间 O(m + n)，辅助空间 O(n)。题目保证元素互不相同，所以字典可以用值作为键。</p>
   {% endcall %}
 {% endcall %}
+
+        <section id="monotonic-stack-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 从左向右找下一个严格更大元素时，栈保存<span class="exercise-fill"><strong>尚未找到答案的元素</strong></span>。当前值严格大于栈顶值时，弹出的元素以<span class="exercise-fill"><strong>当前值</strong></span>作为答案。</summary>
+            <p>它在此前每一步都没有被弹出，所以当前值是右侧第一个严格更大的值。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 扫描结束仍在栈里的元素，其下一个更大元素记为<span class="exercise-fill"><strong><code>-1</code></strong></span>。每个元素最多入栈、出栈各<span class="exercise-fill"><strong>一次</strong></span>。</summary>
+            <p>一轮可能连续弹出多项，但总弹出次数不超过输入长度，因此总扫描用时 O(n)。</p>
+          </details>
+        </section>

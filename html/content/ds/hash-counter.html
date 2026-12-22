@@ -1,3 +1,4 @@
+{% from "code.html" import code_variant %}
 {% from "ds/hash-560.html" import subarray_sum %}
 {% from "problem.html" import problem, solution, review %}
 {% set summary %}<p>先确定计数的对象，再决定何时增减。字典里可以放元素频次、剩余库存、节点度数和中间状态的出现次数。</p>{% endset %}
@@ -7,56 +8,57 @@
             <figcaption>一个元素进入，只推动对应的计数柱</figcaption>
             <noscript>开启 JavaScript 后可操作演示。</noscript>
           </figure>
-          <pre><code class="language-python" data-code-language="python">from collections import Counter
+          <pre data-code-pair>{% call code_variant("python", literal=true) %}{% raw %}from collections import Counter
 
 counts = Counter(nums)             # 对现有数据一次计数
 counts[x] += 1                     # 也可以在扫描时更新
-counts[x] -= 1                     # 用完一份就减一</code><code class="language-java" data-code-language="java">Map&lt;Integer, Integer&gt; counts = new HashMap&lt;&gt;();
+counts[x] -= 1                     # 用完一份就减一{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}Map<Integer, Integer> counts = new HashMap<>();
 for (int num : nums) counts.merge(num, 1, Integer::sum);
 counts.merge(x, 1, Integer::sum);  // 扫描到一个 x
-counts.merge(x, -1, Integer::sum); // 用掉一个 x</code></pre>
+counts.merge(x, -1, Integer::sum); // 用掉一个 x{% endraw %}{% endcall %}</pre>
         </section>
 
         <section id="hash-inventory" class="lesson-section" data-toc>
           <h2>剩余库存与顺序出库</h2>
           {% call problem('350', 'hash-counter-350') %}
             <p>交集要保留重复值，每个值最多输出它在两个数组中的较小出现次数。</p>
-            <p class="problem-example">[1, 2, 2] 与 [2, 2, 3] 的交集是 [2, 2]。</p>
+            <p data-problem-part="example" class="problem-example">[1, 2, 2] 与 [2, 2, 3] 的交集是 [2, 2]。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>先建立库存。匹配一次就消耗一个，库存归零后跳过该元素。</strong></p>
-            <figure class="hash-demo" data-hash-demo="intersection">
+            <p data-problem-part="idea" class="problem-callout"><strong>先建立库存。匹配一次就消耗一个，库存归零后跳过该元素。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="hash-demo" data-hash-demo="intersection">
               <figcaption>库存与传送带 · 第三个 2 没有货可取</figcaption>
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">if stock[x] &gt; 0:
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}if stock[x] > 0:
     stock[x] -= 1
-    result.append(x)</code><code class="language-java" data-code-language="java">if (stock.getOrDefault(x, 0) &gt; 0) {
+    result.append(x){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}if (stock.getOrDefault(x, 0) > 0) {
     stock.merge(x, -1, Integer::sum);
     result.add(x);
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from collections import Counter
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from collections import Counter
 
 def intersect(nums1, nums2):
     stock = Counter(nums1)
     result = []
     for x in nums2:
-        if stock[x] &gt; 0:
+        if stock[x] > 0:
             stock[x] -= 1
             result.append(x)
-    return result</code><code class="language-java" data-code-language="java">int[] intersect(int[] nums1, int[] nums2) {
-    Map&lt;Integer, Integer&gt; stock = new HashMap&lt;&gt;();
+    return result{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int[] intersect(int[] nums1, int[] nums2) {
+    Map<Integer, Integer> stock = new HashMap<>();
     for (int x : nums1) stock.merge(x, 1, Integer::sum);
-    List&lt;Integer&gt; result = new ArrayList&lt;&gt;();
+    List<Integer> result = new ArrayList<>();
     for (int x : nums2) {
-        if (stock.getOrDefault(x, 0) &gt; 0) {
+        if (stock.getOrDefault(x, 0) > 0) {
             stock.merge(x, -1, Integer::sum);
             result.add(x);
         }
     }
     return result.stream().mapToInt(Integer::intValue).toArray();
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             {% call review() %}
               <p>可优先统计较短的数组。两次扫描的平均时间为 O(n + m)。</p>
@@ -64,21 +66,22 @@ def intersect(nums1, nums2):
           {% endcall %}
           {% call problem('791', 'hash-counter-791') %}
             <p>让出现在 order 中的字符按指定相对顺序排列，其他字符可放到后面。</p>
-            <p class="problem-example">order = "cba"，s = "abcd"，一种结果是 "cbad"。</p>
+            <p data-problem-part="example" class="problem-example">order = "cba"，s = "abcd"，一种结果是 "cbad"。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>先计数，再按 order 的出场顺序整组输出。</strong></p>
-            <figure class="hash-demo" data-hash-demo="custom-sort">
+            <p data-problem-part="idea" class="problem-callout"><strong>先计数，再按 order 的出场顺序整组输出。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="hash-demo" data-hash-demo="custom-sort">
               <figcaption>按发货单出库 · 一个键同时取走全部同类字符</figcaption>
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for char in order:
-    parts.append(char * stock.pop(char, 0))</code><code class="language-java" data-code-language="java">for (char c : order.toCharArray()) {
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}for char in order:
+    parts.append(char * stock.pop(char, 0)){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (char c : order.toCharArray()) {
     Integer count = stock.remove(c);
     if (count != null) result.append(String.valueOf(c).repeat(count));
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from collections import Counter
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from collections import Counter
 
 def custom_sort(order, s):
     stock = Counter(s)
@@ -86,17 +89,17 @@ def custom_sort(order, s):
     for char in order:
         parts.append(char * stock.pop(char, 0))
     parts.extend(char * count for char, count in stock.items())
-    return &quot;&quot;.join(parts)</code><code class="language-java" data-code-language="java">String customSortString(String order, String s) {
-    Map&lt;Character, Integer&gt; stock = new LinkedHashMap&lt;&gt;();
+    return "".join(parts){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}String customSortString(String order, String s) {
+    Map<Character, Integer> stock = new LinkedHashMap<>();
     for (char c : s.toCharArray()) stock.merge(c, 1, Integer::sum);
     StringBuilder result = new StringBuilder();
     for (char c : order.toCharArray()) {
         Integer count = stock.remove(c);
         if (count != null) result.append(String.valueOf(c).repeat(count));
     }
-    stock.forEach((c, count) -&gt; result.append(String.valueOf(c).repeat(count)));
+    stock.forEach((c, count) -> result.append(String.valueOf(c).repeat(count)));
     return result.toString();
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             {% call review() %}
               <p>相同字符一次输出完，再输出字典中的其余字符。平均时间为 O(len(order) + len(s))。</p>
@@ -108,39 +111,40 @@ def custom_sort(order, s):
           <h2>给图的节点计数</h2>
           {% call problem('997', 'hash-counter-997') %}
             <p>法官被其他 n − 1 人信任，并且自己不信任任何人。</p>
-            <p class="problem-example">3 人中 1 和 2 都只信任 3，3 不信任任何人，返回 3。</p>
+            <p data-problem-part="example" class="problem-example">3 人中 1 和 2 都只信任 3，3 不信任任何人，返回 3。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>对每条 a → b，给 a 的净入度减一，给 b 加一。</strong></p>
-            <figure class="hash-demo" data-hash-demo="judge">
+            <p data-problem-part="idea" class="problem-callout"><strong>对每条 a → b，给 a 的净入度减一，给 b 加一。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="hash-demo" data-hash-demo="judge">
               <figcaption>信任箭头 · 两端同时记账</figcaption>
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">for a, b in trust:
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}for a, b in trust:
     degree[a] -= 1
-    degree[b] += 1</code><code class="language-java" data-code-language="java">for (int[] edge : trust) {
+    degree[b] += 1{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}for (int[] edge : trust) {
     degree[edge[0]]--;
     degree[edge[1]]++;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from collections import Counter
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from collections import Counter
 
 def find_judge(n, trust):
     degree = Counter()
     for a, b in trust:
         degree[a] -= 1
         degree[b] += 1
-    return next((p for p in range(1, n + 1) if degree[p] == n - 1), -1)</code><code class="language-java" data-code-language="java">int findJudge(int n, int[][] trust) {
+    return next((p for p in range(1, n + 1) if degree[p] == n - 1), -1){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}int findJudge(int n, int[][] trust) {
     int[] degree = new int[n + 1];
     for (int[] edge : trust) {
         degree[edge[0]]--;
         degree[edge[1]]++;
     }
-    for (int p = 1; p &lt;= n; p++) {
+    for (int p = 1; p <= n; p++) {
         if (degree[p] == n - 1) return p;
     }
     return -1;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             {% call review() %}
               <p>信任关系无重复且没有自环，入度最多 n − 1。净入度达到 n − 1 时，出度只能是 0。平均时间 O(n + m)，m 为边数。</p>
@@ -152,21 +156,22 @@ def find_judge(n, trust):
           <h2>给中间结果计数</h2>
           {% call problem('1128', 'hash-counter-1128') %}
             <p>例如 [1,2]、[2,1] 和 [1,2] 属于同一组，共有 3 对。</p>
-            <p class="problem-example">[1, 2]、[2, 1]、[1, 2] 两两等价，共 3 对。</p>
+            <p data-problem-part="example" class="problem-example">[1, 2]、[2, 1]、[1, 2] 两两等价，共 3 对。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>将骨牌两端排序得到统一键。已有 m 张同类骨牌时，新骨牌贡献 m 对。</strong></p>
-            <figure class="hash-demo" data-hash-demo="pairs">
+            <p data-problem-part="idea" class="problem-callout"><strong>将骨牌两端排序得到统一键。已有 m 张同类骨牌时，新骨牌贡献 m 对。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="hash-demo" data-hash-demo="pairs">
               <figcaption>翻转后归入同组 · 用连线数出新配对</figcaption>
               <noscript>开启 JavaScript 后可操作演示。</noscript>
             </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">key = (min(a, b), max(a, b))
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}key = (min(a, b), max(a, b))
 total += count[key]
-count[key] += 1</code><code class="language-java" data-code-language="java">Domino key = new Domino(Math.min(a, b), Math.max(a, b));
+count[key] += 1{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}Domino key = new Domino(Math.min(a, b), Math.max(a, b));
 total += count.getOrDefault(key, 0);
-count.merge(key, 1, Integer::sum);</code></pre>
+count.merge(key, 1, Integer::sum);{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from collections import Counter
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from collections import Counter
 
 def equivalent_domino_pairs(dominoes):
     count = Counter()
@@ -175,10 +180,10 @@ def equivalent_domino_pairs(dominoes):
         key = (min(a, b), max(a, b))
         total += count[key]
         count[key] += 1
-    return total</code><code class="language-java" data-code-language="java">record Domino(int low, int high) {}
+    return total{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}record Domino(int low, int high) {}
 
 int numEquivDominoPairs(int[][] dominoes) {
-    Map&lt;Domino, Integer&gt; count = new HashMap&lt;&gt;();
+    Map<Domino, Integer> count = new HashMap<>();
     int total = 0;
     for (int[] domino : dominoes) {
         int a = domino[0], b = domino[1];
@@ -187,7 +192,7 @@ int numEquivDominoPairs(int[][] dominoes) {
         count.merge(key, 1, Integer::sum);
     }
     return total;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
             {% call review() %}
               <p>每一对只在后出现的骨牌入场时算一次。对同组 m 张骨牌统一计算，也可用 m(m−1)/2。</p>
@@ -201,7 +206,26 @@ int numEquivDominoPairs(int[][] dominoes) {
           {{ subarray_sum('hash-counter-560') }}
         </section>
 
-        <footer class="source hash-sources">
-          <a href="../markdown/DS_hash.md">查看 Markdown 原笔记</a>
-          <a href="https://chatgpt.com/share/6b182947-cb8c-83eb-9bb5-efdcc47bd327">查看共享讲解</a>
-        </footer>
+        <section id="hash-practice-counter" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 求保留重复值的数组交集时，先统计第一个数组的库存。扫描第二个数组，只有 <code>stock[x]</code> <span class="exercise-fill"><strong><code>&gt; 0</code></strong></span>时才输出 <code>x</code>，每输出一次就将库存<span class="exercise-fill"><strong>减 1</strong></span>。</summary>
+            <p>扫描次数受第二个数组的频次限制，库存又限制了第一个数组能匹配几次。因此每个值最多输出两边频次中的较小值。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 自定义字符串排序时，按 <code>order</code> 遍历。每遇到一个有库存的字符，就按其<span class="exercise-fill"><strong>全部剩余频次</strong></span>输出，并从字典里<span class="exercise-fill"><strong>删除该键</strong></span>。</summary>
+            <p>处理完整个 <code>order</code> 后，字典只剩未输出的字符，按各自频次追加到结果末尾。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 寻找小镇法官时，每条信任边 <code>a → b</code> 让 <code>a</code> 的净入度减 1，让 <code>b</code> 的净入度<span class="exercise-fill"><strong>加 1</strong></span>。法官的净入度为<span class="exercise-fill"><strong><code>n - 1</code></strong></span>。</summary>
+            <p>在无重复边、无自环的前提下，入度最多是 <code>n - 1</code>。净入度达到这个值，说明其他人全都信任此人，且此人的出度为 0。</p>
+          </details>
+          <details class="exercise">
+            <summary>4. 统计等价骨牌对时，用<span class="exercise-fill"><strong><code>(min(a, b), max(a, b))</code></strong></span>作为键。此前同类骨牌已有 <code>m</code> 张，当前骨牌新增<span class="exercise-fill"><strong><code>m</code></strong></span>对，再将频次加 1。</summary>
+            <p>排序使正放与翻转得到同一个键。每一对在后出现的骨牌入场时计入一次。</p>
+          </details>
+          <details class="exercise">
+            <summary>5. 统计和为 <code>k</code> 的非空子数组时，当前前缀和为 <code>s</code>，本轮累加<span class="exercise-fill"><strong><code>s - k</code></strong></span>的历史出现次数，再登记 <code>s</code>。扫描前将前缀和 <code>0</code> 的次数设为<span class="exercise-fill"><strong>1</strong></span>。</summary>
+            <p>初始的 0 对应空前缀，能数到从下标 0 开始的区间。当 <code>k = 0</code> 时，先查后写可以排除当前前缀与自己相减得到的空区间。</p>
+          </details>
+        </section>

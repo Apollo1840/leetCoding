@@ -1,28 +1,30 @@
+{% from "code.html" import code_variant %}
 {% from "problem.html" import problem, solution, review %}
 {% set summary %}<p>堆顶给出当前可用的优先项。刚用过的候选先在堆外等待，满足相邻约束或冷却时间才回堆。</p>{% endset %}
 <section id="heap-cooldown" class="lesson-section" data-toc>
           <h2>选了谁，暂时把谁移出候选</h2>
           {% call problem('767', 'heap-problem-767') %}
             <p>重新排列字符，使相邻位置字符不同。无法实现时返回空串。</p>
-            <p class="problem-example">"aab" 可重排为 "aba"，相邻字符都不同。</p>
+            <p data-problem-part="example" class="problem-example">"aab" 可重排为 "aba"，相邻字符都不同。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>刚输出的字符在堆外等待一个位置，下一次从其余字符中取剩余最多的一种。</strong></p>
-            <figure class="pq-demo" data-pq-demo="reorganize">
+            <p data-problem-part="idea" class="problem-callout"><strong>刚输出的字符在堆外等待一个位置，下一次从其余字符中取剩余最多的一种。</strong></p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="pq-demo" data-pq-demo="reorganize">
               <figcaption>隔一格再归队 · 等待区拦住刚拼上的字符</figcaption>
               <noscript><p>选出下一位后，上一位的字符才可以重新入堆。</p></noscript>
             </figure>
 
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">count, char = heappop(heap)
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}count, char = heappop(heap)
 answer.append(char)
-if hold and hold[0] &lt; 0:
+if hold and hold[0] < 0:
     heappush(heap, hold)
-hold = (count + 1, char)</code><code class="language-java" data-code-language="java">Letter next = heap.remove();
+hold = (count + 1, char){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}Letter next = heap.remove();
 answer.append(next.value());
-if (hold != null &amp;&amp; hold.count() &gt; 0) heap.add(hold);
-hold = new Letter(next.value(), next.count() - 1);</code></pre>
+if (hold != null && hold.count() > 0) heap.add(hold);
+hold = new Letter(next.value(), next.count() - 1);{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from collections import Counter
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from collections import Counter
 from heapq import heapify, heappop, heappush
 
 def reorganize(s):
@@ -32,27 +34,27 @@ def reorganize(s):
     while heap:
         count, char = heappop(heap)
         answer.append(char)
-        if hold and hold[0] &lt; 0:
+        if hold and hold[0] < 0:
             heappush(heap, hold)
         hold = (count + 1, char)
-    return "".join(answer) if len(answer) == len(s) else ""</code><code class="language-java" data-code-language="java">record Letter(char value, int count) {}
+    return "".join(answer) if len(answer) == len(s) else ""{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}record Letter(char value, int count) {}
 
 String reorganizeString(String s) {
-    Map&lt;Character, Integer&gt; counts = new HashMap&lt;&gt;();
+    Map<Character, Integer> counts = new HashMap<>();
     for (char c : s.toCharArray()) counts.merge(c, 1, Integer::sum);
-    PriorityQueue&lt;Letter&gt; heap = new PriorityQueue&lt;&gt;(
+    PriorityQueue<Letter> heap = new PriorityQueue<>(
             Comparator.comparingInt(Letter::count).reversed().thenComparingInt(Letter::value));
-    counts.forEach((value, count) -&gt; heap.add(new Letter(value, count)));
+    counts.forEach((value, count) -> heap.add(new Letter(value, count)));
     StringBuilder answer = new StringBuilder();
     Letter hold = null;
     while (!heap.isEmpty()) {
         Letter next = heap.remove();
         answer.append(next.value());
-        if (hold != null &amp;&amp; hold.count() &gt; 0) heap.add(hold);
+        if (hold != null && hold.count() > 0) heap.add(hold);
         hold = new Letter(next.value(), next.count() - 1);
     }
     return answer.length() == s.length() ? answer.toString() : "";
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review() %}
@@ -61,23 +63,24 @@ String reorganizeString(String s) {
           {% endcall %}
           {% call problem('621', 'heap-problem-621') %}
             <p>每次执行一个任务，同类型两次执行之间至少隔 cooldown 个时隙。求最短总时长。</p>
-            <p class="problem-example">任务 A、A、B，冷却时间 2，可按 A、B、空闲、A 排列，耗时 4。</p>
+            <p data-problem-part="example" class="problem-example">任务 A、A、B，冷却时间 2，可按 A、B、空闲、A 排列，耗时 4。</p>
             <h4>核心思路</h4>
-            <p class="problem-callout"><strong>用最大堆管理可执行任务，用队列管理冷却中的任务。就绪时回堆；全在冷却时跳到下一次释放。</strong></p>
-          <figure class="pq-demo" data-pq-demo="cooldown">
+            <p data-problem-part="idea" class="problem-callout"><strong>用最大堆管理可执行任务，用队列管理冷却中的任务。就绪时回堆；全在冷却时跳到下一次释放。</strong></p>
+          <h4>算法演示</h4>
+          <figure data-problem-part="demo" class="pq-demo" data-pq-demo="cooldown">
             <figcaption>任务运行与解锁 · 就绪堆、冷却轨、执行轨同时更新</figcaption>
             <noscript><p>刚执行的任务进入冷却轨，达到解锁时刻时才重新成为堆候选。</p></noscript>
           </figure>
             <h4>核心代码</h4>
-            <pre><code class="language-python" data-code-language="python">while waiting and waiting[0][0] &lt;= time:
+            <pre data-code-pair data-problem-part="core-code">{% call code_variant("python", literal=true) %}{% raw %}while waiting and waiting[0][0] <= time:
     _, entry = waiting.popleft()
     heappush(ready, entry)
-count, task = heappop(ready)</code><code class="language-java" data-code-language="java">while (!waiting.isEmpty() &amp;&amp; waiting.peekFirst().readyTime() &lt;= time) {
+count, task = heappop(ready){% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}while (!waiting.isEmpty() && waiting.peekFirst().readyTime() <= time) {
     ready.add(waiting.removeFirst().remaining());
 }
-int count = ready.remove();</code></pre>
+int count = ready.remove();{% endraw %}{% endcall %}</pre>
             {% call solution() %}
-              <pre><code class="language-python" data-code-language="python">from collections import Counter, deque
+              <pre data-code-pair data-problem-part="complete-code">{% call code_variant("python", literal=true) %}{% raw %}from collections import Counter, deque
 from heapq import heapify, heappop, heappush
 
 def least_interval(tasks, cooldown):
@@ -88,33 +91,33 @@ def least_interval(tasks, cooldown):
     while ready or waiting:
         if not ready:
             time = waiting[0][0]
-        while waiting and waiting[0][0] &lt;= time:
+        while waiting and waiting[0][0] <= time:
             _, entry = waiting.popleft()
             heappush(ready, entry)
         count, task = heappop(ready)
-        if count &lt; -1:
+        if count < -1:
             waiting.append((time + cooldown + 1, (count + 1, task)))
         time += 1
-    return time</code><code class="language-java" data-code-language="java">record Cooling(int readyTime, int remaining) {}
+    return time{% endraw %}{% endcall %}{% call code_variant("java", literal=true) %}{% raw %}record Cooling(int readyTime, int remaining) {}
 
 int leastInterval(char[] tasks, int cooldown) {
-    Map&lt;Character, Integer&gt; counts = new HashMap&lt;&gt;();
+    Map<Character, Integer> counts = new HashMap<>();
     for (char task : tasks) counts.merge(task, 1, Integer::sum);
-    PriorityQueue&lt;Integer&gt; ready = new PriorityQueue&lt;&gt;(Comparator.reverseOrder());
+    PriorityQueue<Integer> ready = new PriorityQueue<>(Comparator.reverseOrder());
     ready.addAll(counts.values());
-    Deque&lt;Cooling&gt; waiting = new ArrayDeque&lt;&gt;();
+    Deque<Cooling> waiting = new ArrayDeque<>();
     int time = 0;
     while (!ready.isEmpty() || !waiting.isEmpty()) {
         if (ready.isEmpty()) time = Math.max(time, waiting.peekFirst().readyTime());
-        while (!waiting.isEmpty() &amp;&amp; waiting.peekFirst().readyTime() &lt;= time) {
+        while (!waiting.isEmpty() && waiting.peekFirst().readyTime() <= time) {
             ready.add(waiting.removeFirst().remaining());
         }
         int count = ready.remove();
-        if (count &gt; 1) waiting.addLast(new Cooling(time + cooldown + 1, count - 1));
+        if (count > 1) waiting.addLast(new Cooling(time + cooldown + 1, count - 1));
         time++;
     }
     return time;
-}</code></pre>
+}{% endraw %}{% endcall %}</pre>
             {% endcall %}
 
             {% call review() %}
@@ -123,7 +126,18 @@ int leastInterval(char[] tasks, int cooldown) {
           {% endcall %}
         </section>
 
-        <footer class="source hash-sources">
-          <a href="../markdown/DS_priority_queue.md">查看 Markdown 原笔记</a>
-
-        </footer>
+        <section id="heap-deferred-exercises" class="lesson-section" data-toc data-no-heading-number>
+          <h2>练习</h2>
+          <details class="exercise">
+            <summary>1. 重排字符串时，刚输出的字符若还有库存，应留在堆外，等<span class="exercise-fill"><strong>选出下一个字符</strong></span>后才回堆。</summary>
+            <p>下一位只能从其他字符选。若堆已空但等待位仍有库存，说明重排失败。</p>
+          </details>
+          <details class="exercise">
+            <summary>2. 任务的冷却间隔为 n，若某任务在时刻 t 执行，最早可在<span class="exercise-fill"><strong><code>t + n + 1</code></strong></span>再次执行。</summary>
+            <p>时刻 t 和下次执行之间必须留下 n 个完整时隙。</p>
+          </details>
+          <details class="exercise">
+            <summary>3. 任务调度中，就绪堆为空但冷却队列还有任务，时钟可跳到<span class="exercise-fill"><strong>最早解锁时刻</strong></span>。</summary>
+            <p>同一冷却时长下，任务按执行顺序进入冷却队列，也按该顺序解锁。</p>
+          </details>
+        </section>
