@@ -3,7 +3,10 @@
 {% set heading = title_id or id ~ '-title' %}
 <section id="{{ id }}" class="problem-card{% if style %} {{ style }}{% endif %}" aria-labelledby="{{ heading }}" data-problem-key="{{ key }}"{% if related %} data-problem-related{% endif %}{% if toc %} data-toc{% endif %}>
   <header class="problem-card-header"{% if header_id %} id="{{ header_id }}"{% endif %}>
-    <h{{ level }} id="{{ heading }}"><span lang="en">{{ item.en }}</span> · {{ item.zh }}</h{{ level }}>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h{{ level }} id="{{ heading }}"><span lang="en">{{ item.en }}</span> · {{ item.zh }}</h{{ level }}>
+    </div>
     {% if item.number is defined %}
     <a href="https://leetcode.com/problems/{{ item.slug }}/"{% if minimum %} data-extrema="minimum"{% endif %}>{% if related %}参考 {% endif %}LeetCode {{ item.number }}</a>
     {% else %}

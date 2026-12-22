@@ -8,7 +8,8 @@
   <meta name="description" content="观解算法知识库 · 哈希集合、哈希表与优先队列的概念、方法和经典题型。">
   <link rel="stylesheet" href="lantai/static/lantai.css?v=5e14616770f1">
   <link rel="stylesheet" href="assets/css/problem-card.css?v=e764e190fb00">
-  <link rel="stylesheet" href="assets/css/code-language-picker.css?v=64b9b9abda71">
+  <link rel="stylesheet" href="assets/css/problem-card-view.css?v=61deaa5bd414">
+  <link rel="stylesheet" href="assets/css/code-language-picker.css?v=118ac8313636">
   <link rel="stylesheet" href="assets/css/ds-hash.css?v=1283e7360782">
   <link rel="stylesheet" href="assets/css/ds-heap.css?v=29ac2f64ed21">
   <link rel="stylesheet" href="assets/css/topic-roadmap.css?v=126927a485cb">
@@ -19,6 +20,7 @@
   <script src="assets/js/ds-structure.js?v=c5c0c64cb304" defer></script>
   <script src="assets/js/leetcode-challenges.js?v=76fe42adadeb" defer></script>
   <script src="assets/js/code-language.js?v=33476ff5b218"></script>
+  <script src="assets/js/problem-card-view.js?v=124ea08f9aa6"></script>
 </head>
 <body>
   <header class="masthead">
@@ -30,11 +32,18 @@
       </nav>
 <details class="masthead-actions code-settings" data-code-settings>
   <summary>设置</summary>
-  <fieldset>
-    <legend>编程语言</legend>
-    <label><input type="radio" name="code-language" value="python" checked>Python</label>
-    <label><input type="radio" name="code-language" value="java">Java</label>
-  </fieldset>
+  <div class="code-settings-panel">
+    <fieldset>
+      <legend>编程语言</legend>
+      <label><input type="radio" name="code-language" value="python" checked>Python</label>
+      <label><input type="radio" name="code-language" value="java">Java</label>
+    </fieldset>
+    <fieldset data-problem-view-settings>
+      <legend>题卡显示方式（全站）</legend>
+      <label><input type="radio" name="problem-card-view" value="open" checked>显示解题讲解</label>
+      <label><input type="radio" name="problem-card-view" value="closed">只看完整题目</label>
+    </fieldset>
+  </div>
 </details>
     </div>
     <div class="section-bar">
@@ -336,7 +345,10 @@ map.merge(x, 1, Integer::sum);               // 缺键时写 1，已有计数时
           <h2><span class="heading-number">1</span> 节点重复</h2>
 <section id="hash-visited-141" class="problem-card" aria-labelledby="hash-visited-141-title" data-problem-key="141">
   <header class="problem-card-header">
-    <h3 id="hash-visited-141-title"><span lang="en">Linked List Cycle</span> · 环形链表</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="hash-visited-141-title"><span lang="en">Linked List Cycle</span> · 环形链表</h3>
+    </div>
     <a href="https://leetcode.com/problems/linked-list-cycle/">LeetCode 141</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -407,7 +419,10 @@ node = node.next;</code></pre>
           <h2><span class="heading-number">2</span> 计算状态重复</h2>
 <section id="hash-visited-202" class="problem-card" aria-labelledby="hash-visited-202-title" data-problem-key="202">
   <header class="problem-card-header">
-    <h3 id="hash-visited-202-title"><span lang="en">Happy Number</span> · 快乐数</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="hash-visited-202-title"><span lang="en">Happy Number</span> · 快乐数</h3>
+    </div>
     <a href="https://leetcode.com/problems/happy-number/">LeetCode 202</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -490,7 +505,10 @@ node = node.next;</code></pre>
           <h2><span class="heading-number">3</span> 约束签名重复</h2>
 <section id="hash-visited-36" class="problem-card" aria-labelledby="hash-visited-36-title" data-problem-key="36">
   <header class="problem-card-header">
-    <h3 id="hash-visited-36-title"><span lang="en">Valid Sudoku</span> · 数独校验</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="hash-visited-36-title"><span lang="en">Valid Sudoku</span> · 数独校验</h3>
+    </div>
     <a href="https://leetcode.com/problems/valid-sudoku/">LeetCode 36</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -607,7 +625,10 @@ if (!seen.add(row) || !seen.add(col) || !seen.add(box)) return false;</code></pr
           <h2><span class="heading-number">1</span> 只从连续段的起点出发</h2>
 <section id="hash-existence-128" class="problem-card" aria-labelledby="hash-existence-128-title" data-problem-key="128">
   <header class="problem-card-header">
-    <h3 id="hash-existence-128-title"><span lang="en">Longest Consecutive Sequence</span> · 最长连号</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="hash-existence-128-title"><span lang="en">Longest Consecutive Sequence</span> · 最长连号</h3>
+    </div>
     <a href="https://leetcode.com/problems/longest-consecutive-sequence/">LeetCode 128</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -735,7 +756,10 @@ counts.merge(x, -1, Integer::sum); // 用掉一个 x</code></pre>
           <h2><span class="heading-number">2</span> 剩余库存与顺序出库</h2>
 <section id="hash-counter-350" class="problem-card" aria-labelledby="hash-counter-350-title" data-problem-key="350">
   <header class="problem-card-header">
-    <h3 id="hash-counter-350-title"><span lang="en">Intersection II</span> · 多重交集</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="hash-counter-350-title"><span lang="en">Intersection II</span> · 多重交集</h3>
+    </div>
     <a href="https://leetcode.com/problems/intersection-of-two-arrays-ii/">LeetCode 350</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -807,7 +831,10 @@ def intersect(nums1, nums2):
 </section>
 <section id="hash-counter-791" class="problem-card" aria-labelledby="hash-counter-791-title" data-problem-key="791">
   <header class="problem-card-header">
-    <h3 id="hash-counter-791-title"><span lang="en">Custom Sort String</span> · 自定排序</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="hash-counter-791-title"><span lang="en">Custom Sort String</span> · 自定排序</h3>
+    </div>
     <a href="https://leetcode.com/problems/custom-sort-string/">LeetCode 791</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -880,7 +907,10 @@ def custom_sort(order, s):
           <h2><span class="heading-number">3</span> 给图的节点计数</h2>
 <section id="hash-counter-997" class="problem-card" aria-labelledby="hash-counter-997-title" data-problem-key="997">
   <header class="problem-card-header">
-    <h3 id="hash-counter-997-title"><span lang="en">Find The Town Judge</span> · 小镇法官</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="hash-counter-997-title"><span lang="en">Find The Town Judge</span> · 小镇法官</h3>
+    </div>
     <a href="https://leetcode.com/problems/find-the-town-judge/">LeetCode 997</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -956,7 +986,10 @@ def find_judge(n, trust):
           <h2><span class="heading-number">4</span> 给中间结果计数</h2>
 <section id="hash-counter-1128" class="problem-card" aria-labelledby="hash-counter-1128-title" data-problem-key="1128">
   <header class="problem-card-header">
-    <h3 id="hash-counter-1128-title"><span lang="en">Domino Pairs</span> · 骨牌配对</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="hash-counter-1128-title"><span lang="en">Domino Pairs</span> · 骨牌配对</h3>
+    </div>
     <a href="https://leetcode.com/problems/number-of-equivalent-domino-pairs/">LeetCode 1128</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1034,7 +1067,10 @@ int numEquivDominoPairs(int[][] dominoes) {
           <p>骨牌题把每张骨牌归到一个键。下面这道题要先从数组中算出值得计数的键。</p>
           <section id="hash-counter-560" class="problem-card" aria-labelledby="hash-counter-560-title" data-problem-key="560">
   <header class="problem-card-header">
-    <h3 id="hash-counter-560-title"><span lang="en">Subarray Sum Equals K</span> · K和子段</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="hash-counter-560-title"><span lang="en">Subarray Sum Equals K</span> · K和子段</h3>
+    </div>
     <a href="https://leetcode.com/problems/subarray-sum-equals-k/">LeetCode 560</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1160,7 +1196,10 @@ counter.merge(preSum, 1, Integer::sum);</code></pre>
           <h2><span class="heading-number">1</span> 从目标反推查询键</h2>
 <section id="hash-locator-1" class="problem-card" aria-labelledby="hash-locator-1-title" data-problem-key="1">
   <header class="problem-card-header">
-    <h3 id="hash-locator-1-title"><span lang="en">Two Sum</span> · 两数之和</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="hash-locator-1-title"><span lang="en">Two Sum</span> · 两数之和</h3>
+    </div>
     <a href="https://leetcode.com/problems/two-sum/">LeetCode 1</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1294,7 +1333,10 @@ index.put(x, i);</code></pre>
           <h2><span class="heading-number">1</span> 字母异位词 · 频次签名</h2>
 <section id="hash-classic-242" class="problem-card" aria-labelledby="hash-classic-242-title" data-problem-key="242">
   <header class="problem-card-header">
-    <h3 id="hash-classic-242-title"><span lang="en">Valid Anagram</span> · 异位词</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="hash-classic-242-title"><span lang="en">Valid Anagram</span> · 异位词</h3>
+    </div>
     <a href="https://leetcode.com/problems/valid-anagram/">LeetCode 242</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1364,7 +1406,10 @@ def is_anagram(s, t):
 </section>
 <section id="hash-classic-49" class="problem-card" aria-labelledby="hash-classic-49-title" data-problem-key="49">
   <header class="problem-card-header">
-    <h3 id="hash-classic-49-title"><span lang="en">Group Anagrams</span> · 异位分组</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="hash-classic-49-title"><span lang="en">Group Anagrams</span> · 异位分组</h3>
+    </div>
     <a href="https://leetcode.com/problems/group-anagrams/">LeetCode 49</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1440,7 +1485,10 @@ def group_anagrams(words):
           <h2><span class="heading-number">2</span> 固定窗口 · 找出所有异位词</h2>
 <section id="hash-classic-438" class="problem-card" aria-labelledby="hash-classic-438-title" data-problem-key="438">
   <header class="problem-card-header">
-    <h3 id="hash-classic-438-title"><span lang="en">Find Anagrams</span> · 异位查找</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="hash-classic-438-title"><span lang="en">Find Anagrams</span> · 异位查找</h3>
+    </div>
     <a href="https://leetcode.com/problems/find-all-anagrams-in-a-string/">LeetCode 438</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1597,7 +1645,10 @@ def find_anagrams(s, p):
           <h2><span class="heading-number">2</span> 滑动窗口 · 维护当前区间</h2>
 <section id="hash-classic-76" class="problem-card" aria-labelledby="hash-classic-76-title" data-problem-key="76">
   <header class="problem-card-header">
-    <h3 id="hash-classic-76-title"><span lang="en">Minimum Window Substring</span> · 最小覆盖</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="hash-classic-76-title"><span lang="en">Minimum Window Substring</span> · 最小覆盖</h3>
+    </div>
     <a href="https://leetcode.com/problems/minimum-window-substring/">LeetCode 76</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1705,7 +1756,10 @@ def min_window(s, t):
 </section>
 <section id="hash-longest-substring" class="problem-card" aria-labelledby="hash-longest-substring-title" data-problem-key="3">
   <header class="problem-card-header">
-    <h3 id="hash-longest-substring-title"><span lang="en">Longest Substring</span> · 无重子串</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="hash-longest-substring-title"><span lang="en">Longest Substring</span> · 无重子串</h3>
+    </div>
     <a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/">LeetCode 3</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1783,7 +1837,10 @@ maxLength = Math.max(maxLength, right - left + 1);</code></pre>
           <p>同样是查找历史前缀和，560 记录出现次数，525 记录最早出现的位置。</p>
           <section id="hash-classic-560" class="problem-card" aria-labelledby="hash-classic-560-title" data-problem-key="560">
   <header class="problem-card-header">
-    <h3 id="hash-classic-560-title"><span lang="en">Subarray Sum Equals K</span> · K和子段</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="hash-classic-560-title"><span lang="en">Subarray Sum Equals K</span> · K和子段</h3>
+    </div>
     <a href="https://leetcode.com/problems/subarray-sum-equals-k/">LeetCode 560</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1860,7 +1917,10 @@ counter.merge(preSum, 1, Integer::sum);</code></pre>
 
 <section id="hash-classic-525" class="problem-card" aria-labelledby="hash-classic-525-title" data-problem-key="525">
   <header class="problem-card-header">
-    <h3 id="hash-classic-525-title"><span lang="en">Contiguous Array</span> · 连续数组</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="hash-classic-525-title"><span lang="en">Contiguous Array</span> · 连续数组</h3>
+    </div>
     <a href="https://leetcode.com/problems/contiguous-array/">LeetCode 525</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1936,7 +1996,10 @@ if (start != null) best = Math.max(best, right - start);</code></pre>
           <h2><span class="heading-number">4</span> 边界定位 · 直接读取区间端点</h2>
 <section id="hash-classic-697" class="problem-card" aria-labelledby="hash-classic-697-title" data-problem-key="697">
   <header class="problem-card-header">
-    <h3 id="hash-classic-697-title"><span lang="en">Degree Of An Array</span> · 数组的度</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="hash-classic-697-title"><span lang="en">Degree Of An Array</span> · 数组的度</h3>
+    </div>
     <a href="https://leetcode.com/problems/degree-of-an-array/">LeetCode 697</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2157,7 +2220,10 @@ int[] first = tasks.poll();</code></pre>
           <h2><span class="heading-number">2</span> 全取 · 排名与按频次排序</h2>
 <section id="heap-problem-506" class="problem-card" aria-labelledby="heap-problem-506-title" data-problem-key="506">
   <header class="problem-card-header">
-    <h3 id="heap-problem-506-title"><span lang="en">Relative Ranks</span> · 相对名次</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="heap-problem-506-title"><span lang="en">Relative Ranks</span> · 相对名次</h3>
+    </div>
     <a href="https://leetcode.com/problems/relative-ranks/">LeetCode 506</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2232,7 +2298,10 @@ String[] findRelativeRanks(int[] scores) {
 </section>
 <section id="heap-problem-451" class="problem-card" aria-labelledby="heap-problem-451-title" data-problem-key="451">
   <header class="problem-card-header">
-    <h3 id="heap-problem-451-title"><span lang="en">Frequency Sort</span> · 频次排序</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="heap-problem-451-title"><span lang="en">Frequency Sort</span> · 频次排序</h3>
+    </div>
     <a href="https://leetcode.com/problems/sort-characters-by-frequency/">LeetCode 451</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2310,7 +2379,10 @@ String frequencySort(String s) {
           <h2><span class="heading-number">3</span> 取前 K 个 · 两种排序键</h2>
 <section id="heap-problem-347" class="problem-card" aria-labelledby="heap-problem-347-title" data-problem-key="347">
   <header class="problem-card-header">
-    <h3 id="heap-problem-347-title"><span lang="en">Top K Frequent Elements</span> · 高频前K</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="heap-problem-347-title"><span lang="en">Top K Frequent Elements</span> · 高频前K</h3>
+    </div>
     <a href="https://leetcode.com/problems/top-k-frequent-elements/">LeetCode 347</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2381,7 +2453,10 @@ int[] topKFrequent(int[] nums, int k) {
 </section>
 <section id="heap-problem-1337" class="problem-card" aria-labelledby="heap-problem-1337-title" data-problem-key="1337">
   <header class="problem-card-header">
-    <h3 id="heap-problem-1337-title"><span lang="en">K Weakest Rows</span> · 最弱K行</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="heap-problem-1337-title"><span lang="en">K Weakest Rows</span> · 最弱K行</h3>
+    </div>
     <a href="https://leetcode.com/problems/the-k-weakest-rows-in-a-matrix/">LeetCode 1337</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2493,7 +2568,10 @@ int[] kWeakestRows(int[][] mat, int k) {
           <h2><span class="heading-number">1</span> 同一轮取两个极值</h2>
 <section id="heap-problem-1046" class="problem-card" aria-labelledby="heap-problem-1046-title" data-problem-key="1046">
   <header class="problem-card-header">
-    <h3 id="heap-problem-1046-title"><span lang="en">Last Stone Weight</span> · 最后一石</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="heap-problem-1046-title"><span lang="en">Last Stone Weight</span> · 最后一石</h3>
+    </div>
     <a href="https://leetcode.com/problems/last-stone-weight/">LeetCode 1046</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2561,7 +2639,10 @@ def last_stone_weight(stones):
 </section>
 <section id="heap-problem-2335" class="problem-card" aria-labelledby="heap-problem-2335-title" data-problem-key="2335">
   <header class="problem-card-header">
-    <h3 id="heap-problem-2335-title"><span lang="en">Fill Cups</span> · 最快装杯</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="heap-problem-2335-title"><span lang="en">Fill Cups</span> · 最快装杯</h3>
+    </div>
     <a href="https://leetcode.com/problems/minimum-amount-of-time-to-fill-cups/">LeetCode 2335</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2679,7 +2760,10 @@ def fill_cups(amount):
           <h2><span class="heading-number">1</span> 选了谁，暂时把谁移出候选</h2>
 <section id="heap-problem-767" class="problem-card" aria-labelledby="heap-problem-767-title" data-problem-key="767">
   <header class="problem-card-header">
-    <h3 id="heap-problem-767-title"><span lang="en">Reorganize String</span> · 重排字符</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="heap-problem-767-title"><span lang="en">Reorganize String</span> · 重排字符</h3>
+    </div>
     <a href="https://leetcode.com/problems/reorganize-string/">LeetCode 767</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2764,7 +2848,10 @@ String reorganizeString(String s) {
 </section>
 <section id="heap-problem-621" class="problem-card" aria-labelledby="heap-problem-621-title" data-problem-key="621">
   <header class="problem-card-header">
-    <h3 id="heap-problem-621-title"><span lang="en">Task Scheduler</span> · 任务调度</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="heap-problem-621-title"><span lang="en">Task Scheduler</span> · 任务调度</h3>
+    </div>
     <a href="https://leetcode.com/problems/task-scheduler/">LeetCode 621</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2902,7 +2989,10 @@ int leastInterval(char[] tasks, int cooldown) {
           <h2><span class="heading-number">2</span> 同一道题，压缩候选空间</h2>
 <section id="heap-bounded-top-347" class="problem-card" aria-labelledby="heap-bounded-top-347-title" data-problem-key="heap-bounded-top-347">
   <header class="problem-card-header">
-    <h3 id="heap-bounded-top-347-title"><span lang="en">Top K Frequent Elements</span> · 堆筛高频</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="heap-bounded-top-347-title"><span lang="en">Top K Frequent Elements</span> · 堆筛高频</h3>
+    </div>
     <a href="https://leetcode.com/problems/top-k-frequent-elements/">LeetCode 347</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2985,7 +3075,10 @@ int[] topKFrequent(int[] nums, int k) {
 </section>
 <section id="heap-bounded-top-1337" class="problem-card" aria-labelledby="heap-bounded-top-1337-title" data-problem-key="heap-bounded-top-1337">
   <header class="problem-card-header">
-    <h3 id="heap-bounded-top-1337-title"><span lang="en">K Weakest Rows</span> · 堆筛弱行</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="heap-bounded-top-1337-title"><span lang="en">K Weakest Rows</span> · 堆筛弱行</h3>
+    </div>
     <a href="https://leetcode.com/problems/the-k-weakest-rows-in-a-matrix/">LeetCode 1337</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3128,7 +3221,10 @@ int[] kWeakestRows(int[][] mat, int k) {
           <h2><span class="heading-number">1</span> 弹出一个格子，只推开它右边的门</h2>
 <section id="heap-problem-373" class="problem-card" aria-labelledby="heap-problem-373-title" data-problem-key="373">
   <header class="problem-card-header">
-    <h3 id="heap-problem-373-title"><span lang="en">K Smallest Pairs</span> · 最小和对</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="heap-problem-373-title"><span lang="en">K Smallest Pairs</span> · 最小和对</h3>
+    </div>
     <a href="https://leetcode.com/problems/find-k-pairs-with-smallest-sums/">LeetCode 373</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3259,7 +3355,10 @@ def k_smallest_pairs(nums1, nums2, k):
           <p>把区间看成半开区间 <code>[start, end)</code>。按 <code>start</code> 排序，堆用 <code>end</code> 决定最先释放谁。会议的权重是 1 间房，拼车的权重是一组人的人数。<a href="../markdown/special_topics/sections.md">更多区间题型</a></p>
 <section id="heap-problem-253" class="problem-card" aria-labelledby="heap-problem-253-title" data-problem-key="253">
   <header class="problem-card-header">
-    <h3 id="heap-problem-253-title"><span lang="en">Meeting Rooms II</span> · 会议室数</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="heap-problem-253-title"><span lang="en">Meeting Rooms II</span> · 会议室数</h3>
+    </div>
     <a href="https://leetcode.com/problems/meeting-rooms-ii/">LeetCode 253</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3331,7 +3430,10 @@ def min_meeting_rooms(intervals):
 </section>
 <section id="heap-problem-1094" class="problem-card" aria-labelledby="heap-problem-1094-title" data-problem-key="1094">
   <header class="problem-card-header">
-    <h3 id="heap-problem-1094-title"><span lang="en">Car Pooling</span> · 拼车</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="heap-problem-1094-title"><span lang="en">Car Pooling</span> · 拼车</h3>
+    </div>
     <a href="https://leetcode.com/problems/car-pooling/">LeetCode 1094</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3459,7 +3561,10 @@ def car_pooling(trips, capacity):
           <p>普通 BFS 按走过的边数分层。边权不同时，边少的路线可能更慢。Dijkstra 把“已经走了多久”当优先级，因此图上的 <code>B → C</code> 边权 1 要加上到 B 的时间 2，得到候选 <code>(3, C)</code>。</p>
 <section id="heap-classic-743" class="problem-card" aria-labelledby="heap-classic-743-title" data-problem-key="743">
   <header class="problem-card-header">
-    <h3 id="heap-classic-743-title"><span lang="en">Network Delay Time</span> · 网络延迟</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="heap-classic-743-title"><span lang="en">Network Delay Time</span> · 网络延迟</h3>
+    </div>
     <a href="https://leetcode.com/problems/network-delay-time/">LeetCode 743</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3623,7 +3728,10 @@ def network_delay_relaxation(times, n, source):
           <h2><span class="heading-number">2</span> 图搜索变式 · 状态与代价一起改</h2>
 <section id="heap-problem-787" class="problem-card" aria-labelledby="heap-problem-787-title" data-problem-key="787">
   <header class="problem-card-header">
-    <h3 id="heap-problem-787-title"><span lang="en">Cheapest Flights</span> · 最廉航班</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="heap-problem-787-title"><span lang="en">Cheapest Flights</span> · 最廉航班</h3>
+    </div>
     <a href="https://leetcode.com/problems/cheapest-flights-within-k-stops/">LeetCode 787</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3732,7 +3840,10 @@ def cheapest_flight(n, flights, src, dst, k):
 </section>
 <section id="heap-problem-847" class="problem-card" aria-labelledby="heap-problem-847-title" data-problem-key="847">
   <header class="problem-card-header">
-    <h3 id="heap-problem-847-title"><span lang="en">Visit All Nodes</span> · 最短遍历</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="heap-problem-847-title"><span lang="en">Visit All Nodes</span> · 最短遍历</h3>
+    </div>
     <a href="https://leetcode.com/problems/shortest-path-visiting-all-nodes/">LeetCode 847</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3833,7 +3944,10 @@ def shortest_visit_all(graph):
 </section>
 <section id="heap-problem-778" class="problem-card" aria-labelledby="heap-problem-778-title" data-problem-key="778">
   <header class="problem-card-header">
-    <h3 id="heap-problem-778-title"><span lang="en">Swim in Rising Water</span> · 涨水游泳</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="heap-problem-778-title"><span lang="en">Swim in Rising Water</span> · 涨水游泳</h3>
+    </div>
     <a href="https://leetcode.com/problems/swim-in-rising-water/">LeetCode 778</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3975,7 +4089,10 @@ def swim_in_water(grid):
           <h2><span class="heading-number">1</span> 其他经典 · 解锁、归并与扫线</h2>
 <section id="heap-problem-502" class="problem-card" aria-labelledby="heap-problem-502-title" data-problem-key="502">
   <header class="problem-card-header">
-    <h3 id="heap-problem-502-title"><span lang="en">IPO</span> · 项目投资</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="heap-problem-502-title"><span lang="en">IPO</span> · 项目投资</h3>
+    </div>
     <a href="https://leetcode.com/problems/ipo/">LeetCode 502</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -4064,7 +4181,10 @@ def maximize_capital(k, capital, profits, costs):
 </section>
 <section id="heap-problem-378" class="problem-card" aria-labelledby="heap-problem-378-title" data-problem-key="378">
   <header class="problem-card-header">
-    <h3 id="heap-problem-378-title"><span lang="en">Kth Smallest</span> · 第K小值</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="heap-problem-378-title"><span lang="en">Kth Smallest</span> · 第K小值</h3>
+    </div>
     <a href="https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/">LeetCode 378</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -4137,7 +4257,10 @@ def kth_smallest(matrix, k):
 </section>
 <section id="heap-problem-218" class="problem-card" aria-labelledby="heap-problem-218-title" data-problem-key="218">
   <header class="problem-card-header">
-    <h3 id="heap-problem-218-title"><span lang="en">Skyline</span> · 天际线</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="heap-problem-218-title"><span lang="en">Skyline</span> · 天际线</h3>
+    </div>
     <a href="https://leetcode.com/problems/the-skyline-problem/">LeetCode 218</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -4313,7 +4436,10 @@ def skyline(buildings):
 </section>
 <section id="stack-example" class="problem-card" aria-labelledby="stack-example-title" data-problem-key="20" data-toc>
   <header class="problem-card-header">
-    <h2 id="stack-example-title"><span lang="en">Valid Parentheses</span> · 括号匹配</h2>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h2 id="stack-example-title"><span lang="en">Valid Parentheses</span> · 括号匹配</h2>
+    </div>
     <a href="https://leetcode.com/problems/valid-parentheses/">LeetCode 20</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -4503,7 +4629,10 @@ def skyline(buildings):
 </section>
 <section id="monotonic-stack-example" class="problem-card" aria-labelledby="monotonic-stack-example-title" data-problem-key="496" data-toc>
   <header class="problem-card-header">
-    <h2 id="monotonic-stack-example-title"><span lang="en">Next Greater Element I</span> · 下一个更大元素 I</h2>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h2 id="monotonic-stack-example-title"><span lang="en">Next Greater Element I</span> · 下一个更大元素 I</h2>
+    </div>
     <a href="https://leetcode.com/problems/next-greater-element-i/">LeetCode 496</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -4758,7 +4887,10 @@ def skyline(buildings):
 </section>
 <section id="union-find-example" class="problem-card" aria-labelledby="union-find-example-title" data-problem-key="684" data-toc>
   <header class="problem-card-header">
-    <h2 id="union-find-example-title"><span lang="en">Redundant Connection</span> · 冗余连接</h2>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h2 id="union-find-example-title"><span lang="en">Redundant Connection</span> · 冗余连接</h2>
+    </div>
     <a href="https://leetcode.com/problems/redundant-connection/">LeetCode 684</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -4967,7 +5099,10 @@ private int find(int[] parent, int node) {
 </section>
 <section id="trie-example" class="problem-card" aria-labelledby="trie-example-title" data-problem-key="1268" data-toc>
   <header class="problem-card-header">
-    <h2 id="trie-example-title"><span lang="en">Search Suggestions System</span> · 搜索推荐</h2>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h2 id="trie-example-title"><span lang="en">Search Suggestions System</span> · 搜索推荐</h2>
+    </div>
     <a href="https://leetcode.com/problems/search-suggestions-system/">LeetCode 1268</a>
   </header>
   <details class="problem-card-details problem-statement">

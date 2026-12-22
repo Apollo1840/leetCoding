@@ -8,12 +8,14 @@
   <meta name="description" content="用决策树、动态路径和八道经典题学习 DFS 回溯。">
   <link rel="stylesheet" href="lantai/static/lantai.css?v=5e14616770f1">
   <link rel="stylesheet" href="assets/css/problem-card.css?v=e764e190fb00">
-  <link rel="stylesheet" href="assets/css/code-language-picker.css?v=64b9b9abda71">
+  <link rel="stylesheet" href="assets/css/problem-card-view.css?v=61deaa5bd414">
+  <link rel="stylesheet" href="assets/css/code-language-picker.css?v=118ac8313636">
   <link rel="stylesheet" href="assets/css/dfs-backtracking.css?v=6ebab1693d81">
   <script src="lantai/static/lantai.js?v=7ad68f801740" defer></script>
   <script src="assets/js/dfs-backtracking.js?v=f5729dc96654" defer></script>
   <script src="assets/js/leetcode-challenges.js?v=76fe42adadeb" defer></script>
   <script src="assets/js/code-language.js?v=33476ff5b218"></script>
+  <script src="assets/js/problem-card-view.js?v=124ea08f9aa6"></script>
 </head>
 <body>
   <header class="masthead">
@@ -25,11 +27,18 @@
       </nav>
 <details class="masthead-actions code-settings" data-code-settings>
   <summary>设置</summary>
-  <fieldset>
-    <legend>编程语言</legend>
-    <label><input type="radio" name="code-language" value="python" checked>Python</label>
-    <label><input type="radio" name="code-language" value="java">Java</label>
-  </fieldset>
+  <div class="code-settings-panel">
+    <fieldset>
+      <legend>编程语言</legend>
+      <label><input type="radio" name="code-language" value="python" checked>Python</label>
+      <label><input type="radio" name="code-language" value="java">Java</label>
+    </fieldset>
+    <fieldset data-problem-view-settings>
+      <legend>题卡显示方式（全站）</legend>
+      <label><input type="radio" name="problem-card-view" value="open" checked>显示解题讲解</label>
+      <label><input type="radio" name="problem-card-view" value="closed">只看完整题目</label>
+    </fieldset>
+  </div>
 </details>
     </div>
     <div class="section-bar">
@@ -223,7 +232,10 @@
           <nav class="badges" data-local-links aria-label="快速跳转至例题"><a href="#problem-17">Phone Letters · 按键字母</a><a href="#problem-78">Subsets · 子集</a><a href="#problem-46">Permutations · 全排列</a><a href="#problem-90">Subsets II · 去重子集</a><a href="#problem-131">Palindrome Partitioning · 回文分割</a><a href="#problem-126">Word Ladder II · 单词接龙</a></nav>
 <section id="problem-17" class="problem-card bt-case" aria-labelledby="problem-17-title" data-problem-key="17" data-toc>
   <header class="problem-card-header">
-    <h3 id="problem-17-title"><span lang="en">Phone Letters</span> · 按键字母</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="problem-17-title"><span lang="en">Phone Letters</span> · 按键字母</h3>
+    </div>
     <a href="https://leetcode.com/problems/letter-combinations-of-a-phone-number/">LeetCode 17</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -330,7 +342,10 @@ private void collectLetters(String digits, int i, StringBuilder path,
 </section>
 <section id="problem-78" class="problem-card bt-case" aria-labelledby="problem-78-title" data-problem-key="78" data-toc>
   <header class="problem-card-header">
-    <h3 id="problem-78-title"><span lang="en">Subsets</span> · 子集</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="problem-78-title"><span lang="en">Subsets</span> · 子集</h3>
+    </div>
     <a href="https://leetcode.com/problems/subsets/">LeetCode 78</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -444,7 +459,10 @@ private void enumerateChoices(int[] nums, int start, List&lt;Integer&gt; path, L
 </section>
 <section id="problem-46" class="problem-card bt-case" aria-labelledby="problem-46-title" data-problem-key="46" data-toc>
   <header class="problem-card-header">
-    <h3 id="problem-46-title"><span lang="en">Permutations</span> · 全排列</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="problem-46-title"><span lang="en">Permutations</span> · 全排列</h3>
+    </div>
     <a href="https://leetcode.com/problems/permutations/">LeetCode 46</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -552,7 +570,10 @@ private void permute(int[] nums, boolean[] used, List&lt;Integer&gt; path,
 </section>
 <section id="problem-90" class="problem-card bt-case" aria-labelledby="problem-90-title" data-problem-key="90" data-toc>
   <header class="problem-card-header">
-    <h3 id="problem-90-title"><span lang="en">Subsets II</span> · 去重子集</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="problem-90-title"><span lang="en">Subsets II</span> · 去重子集</h3>
+    </div>
     <a href="https://leetcode.com/problems/subsets-ii/">LeetCode 90</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -677,7 +698,10 @@ private void enumerateChoices(int[] nums, int start, List&lt;Integer&gt; path, L
 </section>
 <section id="problem-131" class="problem-card bt-case" aria-labelledby="problem-131-title" data-problem-key="131" data-toc>
   <header class="problem-card-header">
-    <h3 id="problem-131-title"><span lang="en">Palindrome Partitioning</span> · 回文分割</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="problem-131-title"><span lang="en">Palindrome Partitioning</span> · 回文分割</h3>
+    </div>
     <a href="https://leetcode.com/problems/palindrome-partitioning/">LeetCode 131</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -787,7 +811,10 @@ private void partition(String s, int start, boolean[][] palindrome,
 </section>
 <section id="problem-126" class="problem-card bt-case" aria-labelledby="problem-126-title" data-problem-key="126" data-toc>
   <header class="problem-card-header">
-    <h3 id="problem-126-title"><span lang="en">Word Ladder II</span> · 单词接龙</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="problem-126-title"><span lang="en">Word Ladder II</span> · 单词接龙</h3>
+    </div>
     <a href="https://leetcode.com/problems/word-ladder-ii/">LeetCode 126</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1010,7 +1037,10 @@ private void collect(String word, String goal, Map&lt;String, List&lt;String&gt;
           <h2><span class="heading-number">1</span> 网格搜索</h2>
 <section id="problem-79" class="problem-card bt-case" aria-labelledby="problem-79-title" data-problem-key="79" data-toc>
   <header class="problem-card-header">
-    <h3 id="problem-79-title"><span lang="en">Word Search</span> · 单词搜索</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="problem-79-title"><span lang="en">Word Search</span> · 单词搜索</h3>
+    </div>
     <a href="https://leetcode.com/problems/word-search/">LeetCode 79</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1158,7 +1188,10 @@ private boolean dfs(char[][] board, String word, int r, int c, int i) {
           <h2><span class="heading-number">1</span> 图上的路径</h2>
 <section id="problem-797" class="problem-card bt-case" aria-labelledby="problem-797-title" data-problem-key="797" data-toc>
   <header class="problem-card-header">
-    <h3 id="problem-797-title"><span lang="en">All Paths</span> · 全部路径</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="problem-797-title"><span lang="en">All Paths</span> · 全部路径</h3>
+    </div>
     <a href="https://leetcode.com/problems/all-paths-from-source-to-target/">LeetCode 797</a>
   </header>
   <details class="problem-card-details problem-statement">

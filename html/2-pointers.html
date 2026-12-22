@@ -7,12 +7,14 @@
   <title>综述 · 2P-双指针 · 观解 · Guanjie</title>
   <link rel="stylesheet" href="lantai/static/lantai.css?v=5e14616770f1">
   <link rel="stylesheet" href="assets/css/problem-card.css?v=e764e190fb00">
-  <link rel="stylesheet" href="assets/css/code-language-picker.css?v=64b9b9abda71">
+  <link rel="stylesheet" href="assets/css/problem-card-view.css?v=61deaa5bd414">
+  <link rel="stylesheet" href="assets/css/code-language-picker.css?v=118ac8313636">
   <link rel="stylesheet" href="assets/css/two-pointers.css?v=92b9a31248ae">
   <script src="lantai/static/lantai.js?v=7ad68f801740" defer></script>
   <script src="assets/js/two-pointers.js?v=15322d4598c6" defer></script>
   <script src="assets/js/leetcode-challenges.js?v=76fe42adadeb" defer></script>
   <script src="assets/js/code-language.js?v=33476ff5b218"></script>
+  <script src="assets/js/problem-card-view.js?v=124ea08f9aa6"></script>
 </head>
 <body>
   <header class="masthead">
@@ -24,11 +26,18 @@
       </nav>
 <details class="masthead-actions code-settings" data-code-settings>
   <summary>设置</summary>
-  <fieldset>
-    <legend>编程语言</legend>
-    <label><input type="radio" name="code-language" value="python" checked>Python</label>
-    <label><input type="radio" name="code-language" value="java">Java</label>
-  </fieldset>
+  <div class="code-settings-panel">
+    <fieldset>
+      <legend>编程语言</legend>
+      <label><input type="radio" name="code-language" value="python" checked>Python</label>
+      <label><input type="radio" name="code-language" value="java">Java</label>
+    </fieldset>
+    <fieldset data-problem-view-settings>
+      <legend>题卡显示方式（全站）</legend>
+      <label><input type="radio" name="problem-card-view" value="open" checked>显示解题讲解</label>
+      <label><input type="radio" name="problem-card-view" value="closed">只看完整题目</label>
+    </fieldset>
+  </div>
 </details>
     </div>
     <div class="section-bar">
@@ -200,7 +209,10 @@
         <section class="lesson-section" id="pointer-26" data-toc>
 <section id="pointer-26-card" class="problem-card" aria-labelledby="pointer-26-title" data-problem-key="26">
   <header class="problem-card-header">
-    <h2 id="pointer-26-title"><span lang="en">Remove Duplicates</span> · 数组去重</h2>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h2 id="pointer-26-title"><span lang="en">Remove Duplicates</span> · 数组去重</h2>
+    </div>
     <a href="https://leetcode.com/problems/remove-duplicates-from-sorted-array/">LeetCode 26</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -262,7 +274,10 @@
         <section class="lesson-section" id="pointer-3" data-toc>
 <section id="pointer-3-card" class="problem-card" aria-labelledby="pointer-3-title" data-problem-key="3">
   <header class="problem-card-header">
-    <h2 id="pointer-3-title"><span lang="en">Longest Substring</span> · 无重子串</h2>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h2 id="pointer-3-title"><span lang="en">Longest Substring</span> · 无重子串</h2>
+    </div>
     <a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/">LeetCode 3</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -393,7 +408,10 @@
         <section class="lesson-section" id="pointer-253" data-toc>
 <section id="pointer-253-card" class="problem-card" aria-labelledby="pointer-253-title" data-problem-key="253">
   <header class="problem-card-header">
-    <h2 id="pointer-253-title"><span lang="en">Meeting Rooms II</span> · 会议室数</h2>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h2 id="pointer-253-title"><span lang="en">Meeting Rooms II</span> · 会议室数</h2>
+    </div>
     <a href="https://leetcode.com/problems/meeting-rooms-ii/">LeetCode 253</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -503,7 +521,10 @@
         <section class="lesson-section" id="pointer-167" data-toc>
 <section id="pointer-167-card" class="problem-card" aria-labelledby="pointer-167-title" data-problem-key="167">
   <header class="problem-card-header">
-    <h2 id="pointer-167-title"><span lang="en">Two Sum II</span> · 两数和Ⅱ</h2>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h2 id="pointer-167-title"><span lang="en">Two Sum II</span> · 两数和Ⅱ</h2>
+    </div>
     <a href="https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/">LeetCode 167</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -606,7 +627,10 @@
         <section class="lesson-section" id="pointer-35" data-toc>
 <section id="pointer-35-card" class="problem-card" aria-labelledby="pointer-35-title" data-problem-key="35">
   <header class="problem-card-header">
-    <h2 id="pointer-35-title"><span lang="en">Search Insert</span> · 插入位置</h2>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h2 id="pointer-35-title"><span lang="en">Search Insert</span> · 插入位置</h2>
+    </div>
     <a href="https://leetcode.com/problems/search-insert-position/">LeetCode 35</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -682,7 +706,10 @@
         <section class="lesson-section" id="pointer-875" data-toc>
 <section id="pointer-875-card" class="problem-card" aria-labelledby="pointer-875-title" data-problem-key="875">
   <header class="problem-card-header">
-    <h2 id="pointer-875-title"><span lang="en">Koko Eating Bananas</span> · 珂珂吃蕉</h2>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h2 id="pointer-875-title"><span lang="en">Koko Eating Bananas</span> · 珂珂吃蕉</h2>
+    </div>
     <a href="https://leetcode.com/problems/koko-eating-bananas/">LeetCode 875</a>
   </header>
   <details class="problem-card-details problem-statement">

@@ -56,6 +56,7 @@ function checkCodeBlocks(doc, language) {
 
 async function run() {
   localStorage.removeItem("guanjie.codeLanguage");
+  localStorage.removeItem("guanjie.problemView");
   frame.width = 1280;
   for (const [index, file] of pages.entries()) {
     const doc = await visit(file + ".html");
@@ -75,6 +76,8 @@ async function run() {
         statements[0].querySelector("summary").textContent === "完整题目" &&
         statements[0].querySelectorAll(".problem-statement-fields dd").length === 4,
         "完整题目默认折叠 " + card.id);
+      const eye = card.querySelector(".problem-card-title [data-problem-eye]");
+      check(eye && !eye.hidden && eye.getAttribute("aria-pressed") === "false", "题卡默认睁眼 " + card.id);
     }
   }
   const dfs = await visit("ts.html#dfs-judge");
@@ -161,6 +164,42 @@ async function run() {
       }
     }
   }
+  const eye = cards[0].querySelector("[data-problem-eye]");
+  const statement = cards[0].querySelector(".problem-statement");
+  const explanation = cards[0].querySelector(".problem-callout");
+  eye.click();
+  check(eye.getAttribute("aria-pressed") === "true" && statement.open && !visible(problem, explanation) &&
+    visible(problem, eye.querySelector(".eye-closed")) && !visible(problem, eye.querySelector(".eye-open")) &&
+    !cards[1].querySelector(".problem-statement").open, "单张题卡闭眼");
+  statement.querySelector("summary").click();
+  check(statement.open, "闭眼状态保留完整题目");
+  eye.click();
+  check(!statement.open && visible(problem, explanation), "单张题卡睁眼恢复讲解");
+
+  function selectCardView(doc, mode) {
+    const settings = doc.querySelector("[data-code-settings]");
+    if (!settings.open) settings.querySelector("summary").click();
+    settings.querySelector(`[data-problem-view-settings] input[value="${mode}"]`).click();
+  }
+  selectCardView(problem, "closed");
+  for (const card of problem.querySelectorAll(".problem-card")) {
+    check(card.dataset.problemView === "closed" && card.querySelector(".problem-statement").open &&
+      [...card.children].filter(child => visible(problem, child)).every(child =>
+        child.matches(".problem-card-header, .problem-statement")), "全站闭眼隐藏讲解 " + card.id);
+  }
+  eye.click();
+  check(cards[0].dataset.problemView === "open", "全站闭眼时可以单独睁眼");
+  selectCardView(problem, "closed");
+  check(cards[0].dataset.problemView === "closed", "重复点击全站模式可重置单卡");
+  const practice = await visit("ts.html#dfs-judge-112");
+  const pathSum = practice.getElementById("dfs-judge-112");
+  check(pathSum.dataset.problemView === "closed" && pathSum.querySelector(".problem-statement").open &&
+    !visible(practice, pathSum.querySelector(".dfs-demo")), "跨页面保留全站闭眼");
+  selectCardView(practice, "open");
+  check(pathSum.dataset.problemView === "open" && !pathSum.querySelector(".problem-statement").open &&
+    visible(practice, pathSum.querySelector(".dfs-demo")), "全站睁眼恢复题卡");
+  report.textContent += "\n题卡睁眼与闭眼通过";
+
   for (const category of ["find", "judge", "count", "transform"]) {
     const doc = await visit("problem-" + category + ".html");
     check(!doc.querySelector("details.problem-card"), "题卡主体直接展示");
@@ -244,12 +283,15 @@ async function run() {
   report.textContent += "\n全部通过";
 }
 const savedLanguage = localStorage.getItem("guanjie.codeLanguage");
+const savedCardView = localStorage.getItem("guanjie.problemView");
 run().catch(error => {
   report.dataset.result = "failed";
   report.textContent += "\n" + error.message;
 }).finally(() => {
   if (savedLanguage === null) localStorage.removeItem("guanjie.codeLanguage");
   else localStorage.setItem("guanjie.codeLanguage", savedLanguage);
+  if (savedCardView === null) localStorage.removeItem("guanjie.problemView");
+  else localStorage.setItem("guanjie.problemView", savedCardView);
 });
 </script>
 </html>

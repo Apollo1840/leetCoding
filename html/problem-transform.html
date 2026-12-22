@@ -7,7 +7,8 @@
   <title>同类结构变换 · Transform · 转换与构造 · 观解 · Guanjie</title>
   <link rel="stylesheet" href="lantai/static/lantai.css?v=5e14616770f1">
   <link rel="stylesheet" href="assets/css/problem-card.css?v=e764e190fb00">
-  <link rel="stylesheet" href="assets/css/code-language-picker.css?v=64b9b9abda71">
+  <link rel="stylesheet" href="assets/css/problem-card-view.css?v=61deaa5bd414">
+  <link rel="stylesheet" href="assets/css/code-language-picker.css?v=118ac8313636">
   <link rel="stylesheet" href="assets/css/ds-hash.css?v=1283e7360782">
   <link rel="stylesheet" href="assets/css/ds-heap.css?v=29ac2f64ed21">
   <link rel="stylesheet" href="assets/css/ds-structure.css?v=f2a01d494ec2">
@@ -28,6 +29,7 @@
   <script src="assets/js/dp-grids.js?v=3fa8b606aadc" defer></script>
   <script src="assets/js/leetcode-challenges.js?v=76fe42adadeb" defer></script>
   <script src="assets/js/code-language.js?v=33476ff5b218"></script>
+  <script src="assets/js/problem-card-view.js?v=124ea08f9aa6"></script>
 </head>
 <body>
   <header class="masthead">
@@ -39,11 +41,18 @@
       </nav>
 <details class="masthead-actions code-settings" data-code-settings>
   <summary>设置</summary>
-  <fieldset>
-    <legend>编程语言</legend>
-    <label><input type="radio" name="code-language" value="python" checked>Python</label>
-    <label><input type="radio" name="code-language" value="java">Java</label>
-  </fieldset>
+  <div class="code-settings-panel">
+    <fieldset>
+      <legend>编程语言</legend>
+      <label><input type="radio" name="code-language" value="python" checked>Python</label>
+      <label><input type="radio" name="code-language" value="java">Java</label>
+    </fieldset>
+    <fieldset data-problem-view-settings>
+      <legend>题卡显示方式（全站）</legend>
+      <label><input type="radio" name="problem-card-view" value="open" checked>显示解题讲解</label>
+      <label><input type="radio" name="problem-card-view" value="closed">只看完整题目</label>
+    </fieldset>
+  </div>
 </details>
     </div>
     <div class="section-bar">
@@ -143,7 +152,10 @@
   <h2><span class="heading-number">1</span> 例题</h2>
 <section id="transform-in-place-problem-345" class="problem-card" aria-labelledby="transform-in-place-problem-345-title" data-problem-key="345">
   <header class="problem-card-header">
-    <h3 id="transform-in-place-problem-345-title"><span lang="en">Reverse Vowels of a String</span> · 反转字符串中的元音字母</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-in-place-problem-345-title"><span lang="en">Reverse Vowels of a String</span> · 反转字符串中的元音字母</h3>
+    </div>
     <a href="https://leetcode.com/problems/reverse-vowels-of-a-string/">LeetCode 345</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -293,7 +305,10 @@
 </section>
 <section id="transform-in-place-problem-917" class="problem-card" aria-labelledby="transform-in-place-problem-917-title" data-problem-key="917">
   <header class="problem-card-header">
-    <h3 id="transform-in-place-problem-917-title"><span lang="en">Reverse Only Letters</span> · 仅仅反转字母</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-in-place-problem-917-title"><span lang="en">Reverse Only Letters</span> · 仅仅反转字母</h3>
+    </div>
     <a href="https://leetcode.com/problems/reverse-only-letters/">LeetCode 917</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -461,7 +476,10 @@ private boolean isAsciiLetter(char c) {
 </section>
 <section id="transform-in-place-problem-26" class="problem-card" aria-labelledby="transform-in-place-problem-26-title" data-problem-key="26">
   <header class="problem-card-header">
-    <h3 id="transform-in-place-problem-26-title"><span lang="en">Remove Duplicates</span> · 数组去重</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-in-place-problem-26-title"><span lang="en">Remove Duplicates</span> · 数组去重</h3>
+    </div>
     <a href="https://leetcode.com/problems/remove-duplicates-from-sorted-array/">LeetCode 26</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -513,7 +531,10 @@ private boolean isAsciiLetter(char c) {
 </section>
 <section id="transform-in-place-problem-443" class="problem-card" aria-labelledby="transform-in-place-problem-443-title" data-problem-key="443">
   <header class="problem-card-header">
-    <h3 id="transform-in-place-problem-443-title"><span lang="en">String Compression</span> · 压缩字符串</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-in-place-problem-443-title"><span lang="en">String Compression</span> · 压缩字符串</h3>
+    </div>
     <a href="https://leetcode.com/problems/string-compression/">LeetCode 443</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -672,7 +693,10 @@ private boolean isAsciiLetter(char c) {
 </section>
 <section id="transform-in-place-problem-88" class="problem-card" aria-labelledby="transform-in-place-problem-88-title" data-problem-key="88">
   <header class="problem-card-header">
-    <h3 id="transform-in-place-problem-88-title"><span lang="en">Merge Sorted Array</span> · 合并两个有序数组</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-in-place-problem-88-title"><span lang="en">Merge Sorted Array</span> · 合并两个有序数组</h3>
+    </div>
     <a href="https://leetcode.com/problems/merge-sorted-array/">LeetCode 88</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -819,7 +843,10 @@ private boolean isAsciiLetter(char c) {
 </section>
 <section id="transform-in-place-problem-73" class="problem-card" aria-labelledby="transform-in-place-problem-73-title" data-problem-key="73">
   <header class="problem-card-header">
-    <h3 id="transform-in-place-problem-73-title"><span lang="en">Set Matrix Zeroes</span> · 矩阵置零</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-in-place-problem-73-title"><span lang="en">Set Matrix Zeroes</span> · 矩阵置零</h3>
+    </div>
     <a href="https://leetcode.com/problems/set-matrix-zeroes/">LeetCode 73</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1034,7 +1061,10 @@ private boolean isAsciiLetter(char c) {
 </section>
 <section id="transform-in-place-problem-733" class="problem-card" aria-labelledby="transform-in-place-problem-733-title" data-problem-key="733">
   <header class="problem-card-header">
-    <h3 id="transform-in-place-problem-733-title"><span lang="en">Flood Fill</span> · 图像渲染</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-in-place-problem-733-title"><span lang="en">Flood Fill</span> · 图像渲染</h3>
+    </div>
     <a href="https://leetcode.com/problems/flood-fill/">LeetCode 733</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1129,7 +1159,10 @@ int[][] floodFill(int[][] image, int sr, int sc, int color) {
 </section>
 <section id="transform-in-place-problem-130" class="problem-card" aria-labelledby="transform-in-place-problem-130-title" data-problem-key="130">
   <header class="problem-card-header">
-    <h3 id="transform-in-place-problem-130-title"><span lang="en">Surrounded Regions</span> · 被围绕的区域</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-in-place-problem-130-title"><span lang="en">Surrounded Regions</span> · 被围绕的区域</h3>
+    </div>
     <a href="https://leetcode.com/problems/surrounded-regions/">LeetCode 130</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1224,7 +1257,10 @@ void solve(char[][] board) {
 </section>
 <section id="transform-in-place-problem-48" class="problem-card" aria-labelledby="transform-in-place-problem-48-title" data-problem-key="48">
   <header class="problem-card-header">
-    <h3 id="transform-in-place-problem-48-title"><span lang="en">Rotate Image</span> · 旋转图像</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-in-place-problem-48-title"><span lang="en">Rotate Image</span> · 旋转图像</h3>
+    </div>
     <a href="https://leetcode.com/problems/rotate-image/">LeetCode 48</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1390,7 +1426,10 @@ void solve(char[][] board) {
   <h2><span class="heading-number">1</span> 例题</h2>
 <section id="transform-same-shape-problem-23" class="problem-card" aria-labelledby="transform-same-shape-problem-23-title" data-problem-key="23">
   <header class="problem-card-header">
-    <h3 id="transform-same-shape-problem-23-title"><span lang="en">Merge k Sorted Lists</span> · 多路归并</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-same-shape-problem-23-title"><span lang="en">Merge k Sorted Lists</span> · 多路归并</h3>
+    </div>
     <a href="https://leetcode.com/problems/merge-k-sorted-lists/">LeetCode 23</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1554,7 +1593,10 @@ private ListNode merge(ListNode left, ListNode right) {
 </section>
 <section id="transform-same-shape-problem-791" class="problem-card" aria-labelledby="transform-same-shape-problem-791-title" data-problem-key="791">
   <header class="problem-card-header">
-    <h3 id="transform-same-shape-problem-791-title"><span lang="en">Custom Sort String</span> · 自定排序</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-same-shape-problem-791-title"><span lang="en">Custom Sort String</span> · 自定排序</h3>
+    </div>
     <a href="https://leetcode.com/problems/custom-sort-string/">LeetCode 791</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1610,7 +1652,10 @@ def custom_sort(order, s):
 </section>
 <section id="transform-same-shape-problem-451" class="problem-card" aria-labelledby="transform-same-shape-problem-451-title" data-problem-key="451">
   <header class="problem-card-header">
-    <h3 id="transform-same-shape-problem-451-title"><span lang="en">Frequency Sort</span> · 频次排序</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-same-shape-problem-451-title"><span lang="en">Frequency Sort</span> · 频次排序</h3>
+    </div>
     <a href="https://leetcode.com/problems/sort-characters-by-frequency/">LeetCode 451</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1742,7 +1787,10 @@ String frequencySort(String s) {
 </section>
 <section id="transform-same-shape-problem-767" class="problem-card" aria-labelledby="transform-same-shape-problem-767-title" data-problem-key="767">
   <header class="problem-card-header">
-    <h3 id="transform-same-shape-problem-767-title"><span lang="en">Reorganize String</span> · 重排字符</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-same-shape-problem-767-title"><span lang="en">Reorganize String</span> · 重排字符</h3>
+    </div>
     <a href="https://leetcode.com/problems/reorganize-string/">LeetCode 767</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1809,7 +1857,10 @@ String reorganizeString(String s) {
 </section>
 <section id="transform-same-shape-problem-151" class="problem-card" aria-labelledby="transform-same-shape-problem-151-title" data-problem-key="151">
   <header class="problem-card-header">
-    <h3 id="transform-same-shape-problem-151-title"><span lang="en">Reverse Words in a String</span> · 反转字符串中的单词</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-same-shape-problem-151-title"><span lang="en">Reverse Words in a String</span> · 反转字符串中的单词</h3>
+    </div>
     <a href="https://leetcode.com/problems/reverse-words-in-a-string/">LeetCode 151</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1922,7 +1973,10 @@ String reorganizeString(String s) {
   <h2><span class="heading-number">1</span> 例题</h2>
 <section id="transform-same-type-problem-66" class="problem-card" aria-labelledby="transform-same-type-problem-66-title" data-problem-key="66">
   <header class="problem-card-header">
-    <h3 id="transform-same-type-problem-66-title"><span lang="en">Plus One</span> · 加一</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-same-type-problem-66-title"><span lang="en">Plus One</span> · 加一</h3>
+    </div>
     <a href="https://leetcode.com/problems/plus-one/">LeetCode 66</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2044,7 +2098,10 @@ String reorganizeString(String s) {
 </section>
 <section id="transform-same-type-problem-67" class="problem-card" aria-labelledby="transform-same-type-problem-67-title" data-problem-key="67">
   <header class="problem-card-header">
-    <h3 id="transform-same-type-problem-67-title"><span lang="en">Add Binary</span> · 二进制求和</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-same-type-problem-67-title"><span lang="en">Add Binary</span> · 二进制求和</h3>
+    </div>
     <a href="https://leetcode.com/problems/add-binary/">LeetCode 67</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2198,7 +2255,10 @@ String reorganizeString(String s) {
 </section>
 <section id="transform-same-type-problem-56" class="problem-card" aria-labelledby="transform-same-type-problem-56-title" data-problem-key="56">
   <header class="problem-card-header">
-    <h3 id="transform-same-type-problem-56-title"><span lang="en">Merge Intervals</span> · 合并区间</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-same-type-problem-56-title"><span lang="en">Merge Intervals</span> · 合并区间</h3>
+    </div>
     <a href="https://leetcode.com/problems/merge-intervals/">LeetCode 56</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2323,7 +2383,10 @@ String reorganizeString(String s) {
 </section>
 <section id="transform-same-type-problem-57" class="problem-card" aria-labelledby="transform-same-type-problem-57-title" data-problem-key="57">
   <header class="problem-card-header">
-    <h3 id="transform-same-type-problem-57-title"><span lang="en">Insert Interval</span> · 插入区间</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-same-type-problem-57-title"><span lang="en">Insert Interval</span> · 插入区间</h3>
+    </div>
     <a href="https://leetcode.com/problems/insert-interval/">LeetCode 57</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2471,7 +2534,10 @@ String reorganizeString(String s) {
 </section>
 <section id="transform-same-type-problem-435" class="problem-card" aria-labelledby="transform-same-type-problem-435-title" data-problem-key="435">
   <header class="problem-card-header">
-    <h3 id="transform-same-type-problem-435-title"><span lang="en">Non-overlapping Intervals</span> · 无重叠区间</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-same-type-problem-435-title"><span lang="en">Non-overlapping Intervals</span> · 无重叠区间</h3>
+    </div>
     <a href="https://leetcode.com/problems/non-overlapping-intervals/">LeetCode 435</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2586,7 +2652,10 @@ String reorganizeString(String s) {
 </section>
 <section id="transform-same-type-problem-474" class="problem-card" aria-labelledby="transform-same-type-problem-474-title" data-problem-key="474">
   <header class="problem-card-header">
-    <h3 id="transform-same-type-problem-474-title"><span lang="en">Ones and Zeroes</span> · 一和零</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-same-type-problem-474-title"><span lang="en">Ones and Zeroes</span> · 一和零</h3>
+    </div>
     <a href="https://leetcode.com/problems/ones-and-zeroes/">LeetCode 474</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2680,7 +2749,10 @@ String reorganizeString(String s) {
   <p>将输入改写成轮廓或下一种排列。先找必须变化的位置，再处理相邻状态。</p>
 <section id="transform-build-problem-218" class="problem-card" aria-labelledby="transform-build-problem-218-title" data-problem-key="218">
   <header class="problem-card-header">
-    <h3 id="transform-build-problem-218-title"><span lang="en">Skyline</span> · 天际线</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-build-problem-218-title"><span lang="en">Skyline</span> · 天际线</h3>
+    </div>
     <a href="https://leetcode.com/problems/the-skyline-problem/">LeetCode 218</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2763,7 +2835,10 @@ def skyline(buildings):
 </section>
 <section id="transform-build-problem-31" class="problem-card" aria-labelledby="transform-build-problem-31-title" data-problem-key="31">
   <header class="problem-card-header">
-    <h3 id="transform-build-problem-31-title"><span lang="en">Next Permutation</span> · 下一个排列</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-build-problem-31-title"><span lang="en">Next Permutation</span> · 下一个排列</h3>
+    </div>
     <a href="https://leetcode.com/problems/next-permutation/">LeetCode 31</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2921,7 +2996,10 @@ private void swap(int[] nums, int i, int j) {
   <p>收集树路径时要保存当前前缀，依赖排序时要等各先决条件满足再把节点加入结果。</p>
 <section id="transform-classic-problem-54" class="problem-card" aria-labelledby="transform-classic-problem-54-title" data-problem-key="54">
   <header class="problem-card-header">
-    <h3 id="transform-classic-problem-54-title"><span lang="en">Spiral Matrix</span> · 螺旋矩阵</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-classic-problem-54-title"><span lang="en">Spiral Matrix</span> · 螺旋矩阵</h3>
+    </div>
     <a href="https://leetcode.com/problems/spiral-matrix/">LeetCode 54</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3094,7 +3172,10 @@ private void swap(int[] nums, int i, int j) {
 </section>
 <section id="transform-classic-problem-210" class="problem-card" aria-labelledby="transform-classic-problem-210-title" data-problem-key="210">
   <header class="problem-card-header">
-    <h3 id="transform-classic-problem-210-title"><span lang="en">Course Schedule II</span> · 排课顺序</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-classic-problem-210-title"><span lang="en">Course Schedule II</span> · 排课顺序</h3>
+    </div>
     <a href="https://leetcode.com/problems/course-schedule-ii/">LeetCode 210</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3207,7 +3288,10 @@ def find_course_order(num_courses, prerequisites):
 </section>
 <section id="transform-classic-problem-113" class="problem-card" aria-labelledby="transform-classic-problem-113-title" data-problem-key="113">
   <header class="problem-card-header">
-    <h3 id="transform-classic-problem-113-title"><span lang="en">Path Sum II</span> · 路径总和 II</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-classic-problem-113-title"><span lang="en">Path Sum II</span> · 路径总和 II</h3>
+    </div>
     <a href="https://leetcode.com/problems/path-sum-ii/">LeetCode 113</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3348,7 +3432,10 @@ java.util.List&lt;java.util.List&lt;Integer&gt;&gt; pathSum(TreeNode root, int t
 </section>
 <section id="transform-classic-problem-797" class="problem-card" aria-labelledby="transform-classic-problem-797-title" data-problem-key="797">
   <header class="problem-card-header">
-    <h3 id="transform-classic-problem-797-title"><span lang="en">All Paths</span> · 全部路径</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-classic-problem-797-title"><span lang="en">All Paths</span> · 全部路径</h3>
+    </div>
     <a href="https://leetcode.com/problems/all-paths-from-source-to-target/">LeetCode 797</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3445,7 +3532,10 @@ private void dfs(int[][] graph, int node, List&lt;Integer&gt; path, List&lt;List
   <p>划分题要决定每段的边界，归类题则先为每组建立统一的键。</p>
 <section id="transform-classic-problem-131" class="problem-card" aria-labelledby="transform-classic-problem-131-title" data-problem-key="131">
   <header class="problem-card-header">
-    <h3 id="transform-classic-problem-131-title"><span lang="en">Palindrome Partitioning</span> · 回文分割</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-classic-problem-131-title"><span lang="en">Palindrome Partitioning</span> · 回文分割</h3>
+    </div>
     <a href="https://leetcode.com/problems/palindrome-partitioning/">LeetCode 131</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3553,7 +3643,10 @@ private void partition(String s, int start, boolean[][] palindrome,
 </section>
 <section id="transform-classic-problem-763" class="problem-card" aria-labelledby="transform-classic-problem-763-title" data-problem-key="763">
   <header class="problem-card-header">
-    <h3 id="transform-classic-problem-763-title"><span lang="en">Partition Labels</span> · 划分字母区间</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-classic-problem-763-title"><span lang="en">Partition Labels</span> · 划分字母区间</h3>
+    </div>
     <a href="https://leetcode.com/problems/partition-labels/">LeetCode 763</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3690,7 +3783,10 @@ private void partition(String s, int start, boolean[][] palindrome,
 </section>
 <section id="transform-classic-problem-49" class="problem-card" aria-labelledby="transform-classic-problem-49-title" data-problem-key="49">
   <header class="problem-card-header">
-    <h3 id="transform-classic-problem-49-title"><span lang="en">Group Anagrams</span> · 异位分组</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-classic-problem-49-title"><span lang="en">Group Anagrams</span> · 异位分组</h3>
+    </div>
     <a href="https://leetcode.com/problems/group-anagrams/">LeetCode 49</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3750,7 +3846,10 @@ def group_anagrams(words):
   <p>把每一步建模为选择一个未用元素或决定某个元素选与不选。遇到重复值时先明确同层去重规则。</p>
 <section id="transform-classic-problem-46" class="problem-card" aria-labelledby="transform-classic-problem-46-title" data-problem-key="46">
   <header class="problem-card-header">
-    <h3 id="transform-classic-problem-46-title"><span lang="en">Permutations</span> · 全排列</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-classic-problem-46-title"><span lang="en">Permutations</span> · 全排列</h3>
+    </div>
     <a href="https://leetcode.com/problems/permutations/">LeetCode 46</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3856,7 +3955,10 @@ private void permute(int[] nums, boolean[] used, List&lt;Integer&gt; path,
 </section>
 <section id="transform-classic-problem-78" class="problem-card" aria-labelledby="transform-classic-problem-78-title" data-problem-key="78">
   <header class="problem-card-header">
-    <h3 id="transform-classic-problem-78-title"><span lang="en">Subsets</span> · 子集</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-classic-problem-78-title"><span lang="en">Subsets</span> · 子集</h3>
+    </div>
     <a href="https://leetcode.com/problems/subsets/">LeetCode 78</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3968,7 +4070,10 @@ private void enumerateChoices(int[] nums, int start, List&lt;Integer&gt; path, L
 </section>
 <section id="transform-classic-problem-90" class="problem-card" aria-labelledby="transform-classic-problem-90-title" data-problem-key="90">
   <header class="problem-card-header">
-    <h3 id="transform-classic-problem-90-title"><span lang="en">Subsets II</span> · 去重子集</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-classic-problem-90-title"><span lang="en">Subsets II</span> · 去重子集</h3>
+    </div>
     <a href="https://leetcode.com/problems/subsets-ii/">LeetCode 90</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -4123,7 +4228,10 @@ private void enumerateChoices(int[] nums, int start, List&lt;Integer&gt; path, L
   <p>根据表示法处理成组符号，例如罗马数字中的减法规则。</p>
 <section id="transform-general-problem-12" class="problem-card" aria-labelledby="transform-general-problem-12-title" data-problem-key="12">
   <header class="problem-card-header">
-    <h3 id="transform-general-problem-12-title"><span lang="en">Integer to Roman</span> · 整数转罗马数字</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-general-problem-12-title"><span lang="en">Integer to Roman</span> · 整数转罗马数字</h3>
+    </div>
     <a href="https://leetcode.com/problems/integer-to-roman/">LeetCode 12</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -4257,7 +4365,10 @@ private void enumerateChoices(int[] nums, int start, List&lt;Integer&gt; path, L
 </section>
 <section id="transform-general-problem-13" class="problem-card" aria-labelledby="transform-general-problem-13-title" data-problem-key="13">
   <header class="problem-card-header">
-    <h3 id="transform-general-problem-13-title"><span lang="en">Roman to Integer</span> · 罗马数字转整数</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-general-problem-13-title"><span lang="en">Roman to Integer</span> · 罗马数字转整数</h3>
+    </div>
     <a href="https://leetcode.com/problems/roman-to-integer/">LeetCode 13</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -4410,7 +4521,10 @@ private int romanValue(char symbol) {
   <p>从规模参数构造一层或多层输出。</p>
 <section id="transform-general-problem-118" class="problem-card" aria-labelledby="transform-general-problem-118-title" data-problem-key="118">
   <header class="problem-card-header">
-    <h3 id="transform-general-problem-118-title"><span lang="en">Pascal&#39;s Triangle</span> · 杨辉三角</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-general-problem-118-title"><span lang="en">Pascal&#39;s Triangle</span> · 杨辉三角</h3>
+    </div>
     <a href="https://leetcode.com/problems/pascals-triangle/">LeetCode 118</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -4525,7 +4639,10 @@ private int romanValue(char symbol) {
 </section>
 <section id="transform-general-problem-119" class="problem-card" aria-labelledby="transform-general-problem-119-title" data-problem-key="119">
   <header class="problem-card-header">
-    <h3 id="transform-general-problem-119-title"><span lang="en">Pascal&#39;s Triangle II</span> · 杨辉单行</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-general-problem-119-title"><span lang="en">Pascal&#39;s Triangle II</span> · 杨辉单行</h3>
+    </div>
     <a href="https://leetcode.com/problems/pascals-triangle-ii/">LeetCode 119</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -4649,7 +4766,10 @@ private int romanValue(char symbol) {
   <p>输出可以是每个位置各自的值，也可以是枚举得到的新序列。</p>
 <section id="transform-general-problem-506" class="problem-card" aria-labelledby="transform-general-problem-506-title" data-problem-key="506">
   <header class="problem-card-header">
-    <h3 id="transform-general-problem-506-title"><span lang="en">Relative Ranks</span> · 相对名次</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-general-problem-506-title"><span lang="en">Relative Ranks</span> · 相对名次</h3>
+    </div>
     <a href="https://leetcode.com/problems/relative-ranks/">LeetCode 506</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -4797,7 +4917,10 @@ String[] findRelativeRanks(int[] scores) {
 </section>
 <section id="transform-general-problem-17" class="problem-card" aria-labelledby="transform-general-problem-17-title" data-problem-key="17">
   <header class="problem-card-header">
-    <h3 id="transform-general-problem-17-title"><span lang="en">Phone Letters</span> · 按键字母</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-general-problem-17-title"><span lang="en">Phone Letters</span> · 按键字母</h3>
+    </div>
     <a href="https://leetcode.com/problems/letter-combinations-of-a-phone-number/">LeetCode 17</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -4902,7 +5025,10 @@ private void collectLetters(String digits, int i, StringBuilder path,
 </section>
 <section id="transform-general-problem-238" class="problem-card" aria-labelledby="transform-general-problem-238-title" data-problem-key="238">
   <header class="problem-card-header">
-    <h3 id="transform-general-problem-238-title"><span lang="en">Product of Array Except Self</span> · 除自身以外数组的乘积</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-general-problem-238-title"><span lang="en">Product of Array Except Self</span> · 除自身以外数组的乘积</h3>
+    </div>
     <a href="https://leetcode.com/problems/product-of-array-except-self/">LeetCode 238</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -5057,7 +5183,10 @@ private void collectLetters(String digits, int i, StringBuilder path,
 </section>
 <section id="transform-general-problem-821" class="problem-card" aria-labelledby="transform-general-problem-821-title" data-problem-key="821">
   <header class="problem-card-header">
-    <h3 id="transform-general-problem-821-title"><span lang="en">Shortest Distance</span> · 字符距离</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-general-problem-821-title"><span lang="en">Shortest Distance</span> · 字符距离</h3>
+    </div>
     <a href="https://leetcode.com/problems/shortest-distance-to-a-character/">LeetCode 821</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -5129,7 +5258,10 @@ private void collectLetters(String digits, int i, StringBuilder path,
 </section>
 <section id="transform-general-problem-542" class="problem-card" aria-labelledby="transform-general-problem-542-title" data-problem-key="542">
   <header class="problem-card-header">
-    <h3 id="transform-general-problem-542-title"><span lang="en">01 Matrix</span> · 零一矩阵</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-general-problem-542-title"><span lang="en">01 Matrix</span> · 零一矩阵</h3>
+    </div>
     <a href="https://leetcode.com/problems/01-matrix/">LeetCode 542</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -5215,7 +5347,10 @@ private void collectLetters(String digits, int i, StringBuilder path,
   <p>输出结构由遍历顺序和分割规则决定。</p>
 <section id="transform-general-problem-114" class="problem-card" aria-labelledby="transform-general-problem-114-title" data-problem-key="114">
   <header class="problem-card-header">
-    <h3 id="transform-general-problem-114-title"><span lang="en">Flatten Binary Tree to Linked List</span> · 二叉树展开为链表</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-general-problem-114-title"><span lang="en">Flatten Binary Tree to Linked List</span> · 二叉树展开为链表</h3>
+    </div>
     <a href="https://leetcode.com/problems/flatten-binary-tree-to-linked-list/">LeetCode 114</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -5360,7 +5495,10 @@ private void collectLetters(String digits, int i, StringBuilder path,
 </section>
 <section id="transform-general-problem-108" class="problem-card" aria-labelledby="transform-general-problem-108-title" data-problem-key="108">
   <header class="problem-card-header">
-    <h3 id="transform-general-problem-108-title"><span lang="en">Sorted Array to BST</span> · 数组转树</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="transform-general-problem-108-title"><span lang="en">Sorted Array to BST</span> · 数组转树</h3>
+    </div>
     <a href="https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/">LeetCode 108</a>
   </header>
   <details class="problem-card-details problem-statement">

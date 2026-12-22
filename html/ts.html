@@ -8,7 +8,8 @@
   <meta name="description" content="观解算法知识库 · BFS 队列、分层与拓扑排序，DFS 路径、子树汇总与连通区域。">
   <link rel="stylesheet" href="lantai/static/lantai.css?v=5e14616770f1">
   <link rel="stylesheet" href="assets/css/problem-card.css?v=e764e190fb00">
-  <link rel="stylesheet" href="assets/css/code-language-picker.css?v=64b9b9abda71">
+  <link rel="stylesheet" href="assets/css/problem-card-view.css?v=61deaa5bd414">
+  <link rel="stylesheet" href="assets/css/code-language-picker.css?v=118ac8313636">
   <link rel="stylesheet" href="assets/css/topic-roadmap.css?v=126927a485cb">
   <link rel="stylesheet" href="assets/css/ts-bfs.css?v=433cb3c159da">
   <link rel="stylesheet" href="assets/css/ts-dfs.css?v=145464d97667">
@@ -17,6 +18,7 @@
   <script src="assets/js/ts-dfs.js?v=cbfbf5efe34e" defer></script>
   <script src="assets/js/leetcode-challenges.js?v=76fe42adadeb" defer></script>
   <script src="assets/js/code-language.js?v=33476ff5b218"></script>
+  <script src="assets/js/problem-card-view.js?v=124ea08f9aa6"></script>
 </head>
 <body>
   <header class="masthead">
@@ -28,11 +30,18 @@
       </nav>
 <details class="masthead-actions code-settings" data-code-settings>
   <summary>设置</summary>
-  <fieldset>
-    <legend>编程语言</legend>
-    <label><input type="radio" name="code-language" value="python" checked>Python</label>
-    <label><input type="radio" name="code-language" value="java">Java</label>
-  </fieldset>
+  <div class="code-settings-panel">
+    <fieldset>
+      <legend>编程语言</legend>
+      <label><input type="radio" name="code-language" value="python" checked>Python</label>
+      <label><input type="radio" name="code-language" value="java">Java</label>
+    </fieldset>
+    <fieldset data-problem-view-settings>
+      <legend>题卡显示方式（全站）</legend>
+      <label><input type="radio" name="problem-card-view" value="open" checked>显示解题讲解</label>
+      <label><input type="radio" name="problem-card-view" value="closed">只看完整题目</label>
+    </fieldset>
+  </div>
 </details>
     </div>
     <div class="section-bar">
@@ -521,7 +530,10 @@ static Map&lt;Integer, Integer&gt; bfsDistances(Map&lt;Integer, List&lt;Integer&
           <h2><span class="heading-number">1</span> 深度与父节点</h2>
 <section id="bfs-993" class="problem-card" aria-labelledby="bfs-993-title" data-problem-key="993" data-toc>
   <header class="problem-card-header">
-    <h3 id="bfs-993-title"><span lang="en">Cousins</span> · 堂兄弟</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="bfs-993-title"><span lang="en">Cousins</span> · 堂兄弟</h3>
+    </div>
     <a href="https://leetcode.com/problems/cousins-in-binary-tree/">LeetCode 993</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -654,7 +666,10 @@ def is_cousins(root, x, y):
           <h2><span class="heading-number">1</span> 无向图的可达性</h2>
 <section id="bfs-1971" class="problem-card" aria-labelledby="bfs-1971-title" data-problem-key="1971" data-toc>
   <header class="problem-card-header">
-    <h3 id="bfs-1971-title"><span lang="en">Valid Path</span> · 路径判定</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="bfs-1971-title"><span lang="en">Valid Path</span> · 路径判定</h3>
+    </div>
     <a href="https://leetcode.com/problems/find-if-path-exists-in-graph/">LeetCode 1971</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -762,7 +777,10 @@ def valid_path(n, edges, source, destination):
           <h2><span class="heading-number">2</span> 有向图的依赖顺序</h2>
 <section id="bfs-207" class="problem-card" aria-labelledby="bfs-207-title" data-problem-key="207" data-toc>
   <header class="problem-card-header">
-    <h3 id="bfs-207-title"><span lang="en">Course Schedule</span> · 课程表</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="bfs-207-title"><span lang="en">Course Schedule</span> · 课程表</h3>
+    </div>
     <a href="https://leetcode.com/problems/course-schedule/">LeetCode 207</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -868,7 +886,10 @@ class Solution:
 </section>
 <section id="bfs-210" class="problem-card" aria-labelledby="bfs-210-title" data-problem-key="210" data-toc>
   <header class="problem-card-header">
-    <h3 id="bfs-210-title"><span lang="en">Course Schedule II</span> · 排课顺序</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="bfs-210-title"><span lang="en">Course Schedule II</span> · 排课顺序</h3>
+    </div>
     <a href="https://leetcode.com/problems/course-schedule-ii/">LeetCode 210</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1031,7 +1052,10 @@ private List&lt;int[]&gt; children(int r, int c, int rows, int cols) {
           <h2><span class="heading-number">2</span> 识别岛屿与边界</h2>
 <section id="bfs-200" class="problem-card" aria-labelledby="bfs-200-title" data-problem-key="200" data-toc>
   <header class="problem-card-header">
-    <h3 id="bfs-200-title"><span lang="en">Number of Islands</span> · 岛屿数量</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="bfs-200-title"><span lang="en">Number of Islands</span> · 岛屿数量</h3>
+    </div>
     <a href="https://leetcode.com/problems/number-of-islands/">LeetCode 200</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1157,7 +1181,10 @@ private void eraseIsland(char[][] grid, int sr, int sc) {
 </section>
 <section id="bfs-695" class="problem-card" aria-labelledby="bfs-695-title" data-problem-key="695" data-toc>
   <header class="problem-card-header">
-    <h3 id="bfs-695-title"><span lang="en">Max Island Area</span> · 最大岛屿</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="bfs-695-title"><span lang="en">Max Island Area</span> · 最大岛屿</h3>
+    </div>
     <a href="https://leetcode.com/problems/max-area-of-island/">LeetCode 695</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1279,7 +1306,10 @@ int maxAreaOfIsland(int[][] grid) {
 </section>
 <section id="bfs-463" class="problem-card" aria-labelledby="bfs-463-title" data-problem-key="463" data-toc>
   <header class="problem-card-header">
-    <h3 id="bfs-463-title"><span lang="en">Island Perimeter</span> · 岛屿周长</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="bfs-463-title"><span lang="en">Island Perimeter</span> · 岛屿周长</h3>
+    </div>
     <a href="https://leetcode.com/problems/island-perimeter/">LeetCode 463</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1415,7 +1445,10 @@ private int measure(int[][] grid, int sr, int sc) {
 </section>
 <section id="bfs-1020" class="problem-card" aria-labelledby="bfs-1020-title" data-problem-key="1020" data-toc>
   <header class="problem-card-header">
-    <h3 id="bfs-1020-title"><span lang="en">Enclaves</span> · 飞地计数</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="bfs-1020-title"><span lang="en">Enclaves</span> · 飞地计数</h3>
+    </div>
     <a href="https://leetcode.com/problems/number-of-enclaves/">LeetCode 1020</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1538,7 +1571,10 @@ int numEnclaves(int[][] grid) {
           <h2><span class="heading-number">3</span> 计算跨海距离</h2>
 <section id="bfs-1162" class="problem-card" aria-labelledby="bfs-1162-title" data-problem-key="1162" data-toc>
   <header class="problem-card-header">
-    <h3 id="bfs-1162-title"><span lang="en">Farthest Water</span> · 地图分析</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="bfs-1162-title"><span lang="en">Farthest Water</span> · 地图分析</h3>
+    </div>
     <a href="https://leetcode.com/problems/as-far-from-land-as-possible/">LeetCode 1162</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1666,7 +1702,10 @@ int maxDistance(int[][] grid) {
 </section>
 <section id="bfs-934" class="problem-card" aria-labelledby="bfs-934-title" data-problem-key="934" data-toc>
   <header class="problem-card-header">
-    <h3 id="bfs-934-title"><span lang="en">Shortest Bridge</span> · 最短桥</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="bfs-934-title"><span lang="en">Shortest Bridge</span> · 最短桥</h3>
+    </div>
     <a href="https://leetcode.com/problems/shortest-bridge/">LeetCode 934</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1898,7 +1937,10 @@ private List&lt;int[]&gt; children(int r, int c, int rows, int cols) {
           <h2><span class="heading-number">2</span> 图像染色 · 从像素扩展</h2>
 <section id="bfs-733" class="problem-card" aria-labelledby="bfs-733-title" data-problem-key="733">
   <header class="problem-card-header">
-    <h3 id="bfs-733-title"><span lang="en">Flood Fill</span> · 图像渲染</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="bfs-733-title"><span lang="en">Flood Fill</span> · 图像渲染</h3>
+    </div>
     <a href="https://leetcode.com/problems/flood-fill/">LeetCode 733</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2015,7 +2057,10 @@ int[][] floodFill(int[][] image, int sr, int sc, int color) {
           <h2><span class="heading-number">3</span> 逆向水流 · 从海岸反推</h2>
 <section id="bfs-417" class="problem-card" aria-labelledby="bfs-417-title" data-problem-key="417">
   <header class="problem-card-header">
-    <h3 id="bfs-417-title"><span lang="en">Pacific Atlantic</span> · 双洋水流</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="bfs-417-title"><span lang="en">Pacific Atlantic</span> · 双洋水流</h3>
+    </div>
     <a href="https://leetcode.com/problems/pacific-atlantic-water-flow/">LeetCode 417</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2347,7 +2392,10 @@ static TreeInfo diameterAndHeight(TreeNode node) {
 
 <section id="dfs-problem-547" class="problem-card" aria-labelledby="dfs-problem-547-title" data-problem-key="547" data-toc>
   <header class="problem-card-header">
-    <h2 id="dfs-problem-547-title"><span lang="en">Number of Provinces</span> · 省份数量</h2>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h2 id="dfs-problem-547-title"><span lang="en">Number of Provinces</span> · 省份数量</h2>
+    </div>
     <a href="https://leetcode.com/problems/number-of-provinces/">LeetCode 547</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2462,7 +2510,10 @@ static TreeInfo diameterAndHeight(TreeNode node) {
 
 <section id="dfs-judge-112" class="problem-card" aria-labelledby="dfs-judge-112-title" data-problem-key="112" data-toc>
   <header class="problem-card-header">
-    <h2 id="dfs-judge-112-title"><span lang="en">Path Sum</span> · 路径总和</h2>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h2 id="dfs-judge-112-title"><span lang="en">Path Sum</span> · 路径总和</h2>
+    </div>
     <a href="https://leetcode.com/problems/path-sum/">LeetCode 112</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2561,7 +2612,10 @@ static TreeInfo diameterAndHeight(TreeNode node) {
 
 <section id="dfs-return-543" class="problem-card" aria-labelledby="dfs-return-543-title" data-problem-key="543" data-toc>
   <header class="problem-card-header">
-    <h2 id="dfs-return-543-title"><span lang="en">Diameter of Binary Tree</span> · 二叉树的直径</h2>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h2 id="dfs-return-543-title"><span lang="en">Diameter of Binary Tree</span> · 二叉树的直径</h2>
+    </div>
     <a href="https://leetcode.com/problems/diameter-of-binary-tree/">LeetCode 543</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2628,7 +2682,10 @@ int diameterOfBinaryTree(TreeNode root) {
 
 <section id="dfs-return-110" class="problem-card" aria-labelledby="dfs-return-110-title" data-problem-key="110" data-toc>
   <header class="problem-card-header">
-    <h2 id="dfs-return-110-title"><span lang="en">Balanced Binary Tree</span> · 平衡二叉树</h2>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h2 id="dfs-return-110-title"><span lang="en">Balanced Binary Tree</span> · 平衡二叉树</h2>
+    </div>
     <a href="https://leetcode.com/problems/balanced-binary-tree/">LeetCode 110</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2694,7 +2751,10 @@ boolean isBalanced(TreeNode root) {
 
 <section id="dfs-return-98" class="problem-card" aria-labelledby="dfs-return-98-title" data-problem-key="98" data-toc>
   <header class="problem-card-header">
-    <h2 id="dfs-return-98-title"><span lang="en">Validate BST</span> · 验证二叉搜索树</h2>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h2 id="dfs-return-98-title"><span lang="en">Validate BST</span> · 验证二叉搜索树</h2>
+    </div>
     <a href="https://leetcode.com/problems/validate-binary-search-tree/">LeetCode 98</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2800,7 +2860,10 @@ boolean isValidBST(TreeNode root) {
         </header>
         <section id="dfs-problem-112" class="problem-card" aria-labelledby="dfs-problem-112-title" data-problem-key="112" data-toc>
   <header class="problem-card-header">
-    <h2 id="dfs-problem-112-title"><span lang="en">Path Sum</span> · 路径总和</h2>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h2 id="dfs-problem-112-title"><span lang="en">Path Sum</span> · 路径总和</h2>
+    </div>
     <a href="https://leetcode.com/problems/path-sum/">LeetCode 112</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2858,7 +2921,10 @@ boolean isValidBST(TreeNode root) {
 
 <section id="dfs-problem-543" class="problem-card" aria-labelledby="dfs-problem-543-title" data-problem-key="543" data-toc>
   <header class="problem-card-header">
-    <h2 id="dfs-problem-543-title"><span lang="en">Diameter of Binary Tree</span> · 二叉树的直径</h2>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h2 id="dfs-problem-543-title"><span lang="en">Diameter of Binary Tree</span> · 二叉树的直径</h2>
+    </div>
     <a href="https://leetcode.com/problems/diameter-of-binary-tree/">LeetCode 543</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2925,7 +2991,10 @@ int diameterOfBinaryTree(TreeNode root) {
 
 <section id="dfs-problem-110" class="problem-card" aria-labelledby="dfs-problem-110-title" data-problem-key="110" data-toc>
   <header class="problem-card-header">
-    <h2 id="dfs-problem-110-title"><span lang="en">Balanced Binary Tree</span> · 平衡二叉树</h2>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h2 id="dfs-problem-110-title"><span lang="en">Balanced Binary Tree</span> · 平衡二叉树</h2>
+    </div>
     <a href="https://leetcode.com/problems/balanced-binary-tree/">LeetCode 110</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2991,7 +3060,10 @@ boolean isBalanced(TreeNode root) {
 
 <section id="dfs-problem-98" class="problem-card" aria-labelledby="dfs-problem-98-title" data-problem-key="98" data-toc>
   <header class="problem-card-header">
-    <h2 id="dfs-problem-98-title"><span lang="en">Validate BST</span> · 验证二叉搜索树</h2>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h2 id="dfs-problem-98-title"><span lang="en">Validate BST</span> · 验证二叉搜索树</h2>
+    </div>
     <a href="https://leetcode.com/problems/validate-binary-search-tree/">LeetCode 98</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3094,7 +3166,10 @@ boolean isValidBST(TreeNode root) {
         </header>
         <section id="dfs-problem-130" class="problem-card" aria-labelledby="dfs-problem-130-title" data-problem-key="130" data-toc>
   <header class="problem-card-header">
-    <h2 id="dfs-problem-130-title"><span lang="en">Surrounded Regions</span> · 被围绕的区域</h2>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h2 id="dfs-problem-130-title"><span lang="en">Surrounded Regions</span> · 被围绕的区域</h2>
+    </div>
     <a href="https://leetcode.com/problems/surrounded-regions/">LeetCode 130</a>
   </header>
   <details class="problem-card-details problem-statement">

@@ -7,7 +7,8 @@
   <title>对象是否合法 · Judge · 判定 · 观解 · Guanjie</title>
   <link rel="stylesheet" href="lantai/static/lantai.css?v=5e14616770f1">
   <link rel="stylesheet" href="assets/css/problem-card.css?v=e764e190fb00">
-  <link rel="stylesheet" href="assets/css/code-language-picker.css?v=64b9b9abda71">
+  <link rel="stylesheet" href="assets/css/problem-card-view.css?v=61deaa5bd414">
+  <link rel="stylesheet" href="assets/css/code-language-picker.css?v=118ac8313636">
   <link rel="stylesheet" href="assets/css/ds-hash.css?v=1283e7360782">
   <link rel="stylesheet" href="assets/css/ds-heap.css?v=29ac2f64ed21">
   <link rel="stylesheet" href="assets/css/ds-structure.css?v=f2a01d494ec2">
@@ -28,6 +29,7 @@
   <script src="assets/js/dp-grids.js?v=3fa8b606aadc" defer></script>
   <script src="assets/js/leetcode-challenges.js?v=76fe42adadeb" defer></script>
   <script src="assets/js/code-language.js?v=33476ff5b218"></script>
+  <script src="assets/js/problem-card-view.js?v=124ea08f9aa6"></script>
 </head>
 <body>
   <header class="masthead">
@@ -39,11 +41,18 @@
       </nav>
 <details class="masthead-actions code-settings" data-code-settings>
   <summary>设置</summary>
-  <fieldset>
-    <legend>编程语言</legend>
-    <label><input type="radio" name="code-language" value="python" checked>Python</label>
-    <label><input type="radio" name="code-language" value="java">Java</label>
-  </fieldset>
+  <div class="code-settings-panel">
+    <fieldset>
+      <legend>编程语言</legend>
+      <label><input type="radio" name="code-language" value="python" checked>Python</label>
+      <label><input type="radio" name="code-language" value="java">Java</label>
+    </fieldset>
+    <fieldset data-problem-view-settings>
+      <legend>题卡显示方式（全站）</legend>
+      <label><input type="radio" name="problem-card-view" value="open" checked>显示解题讲解</label>
+      <label><input type="radio" name="problem-card-view" value="closed">只看完整题目</label>
+    </fieldset>
+  </div>
 </details>
     </div>
     <div class="section-bar">
@@ -171,7 +180,10 @@
   <h2><span class="heading-number">1</span> 例题</h2>
 <section id="judge-value-problem-263" class="problem-card" aria-labelledby="judge-value-problem-263-title" data-problem-key="263">
   <header class="problem-card-header">
-    <h3 id="judge-value-problem-263-title"><span lang="en">Ugly Number</span> · 丑数</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-value-problem-263-title"><span lang="en">Ugly Number</span> · 丑数</h3>
+    </div>
     <a href="https://leetcode.com/problems/ugly-number/">LeetCode 263</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -257,7 +269,10 @@
 </section>
 <section id="judge-value-problem-202" class="problem-card" aria-labelledby="judge-value-problem-202-title" data-problem-key="202">
   <header class="problem-card-header">
-    <h3 id="judge-value-problem-202-title"><span lang="en">Happy Number</span> · 快乐数</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-value-problem-202-title"><span lang="en">Happy Number</span> · 快乐数</h3>
+    </div>
     <a href="https://leetcode.com/problems/happy-number/">LeetCode 202</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -314,7 +329,10 @@
 </section>
 <section id="judge-value-problem-217" class="problem-card" aria-labelledby="judge-value-problem-217-title" data-problem-key="217">
   <header class="problem-card-header">
-    <h3 id="judge-value-problem-217-title"><span lang="en">Contains Duplicate</span> · 存在重复元素</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-value-problem-217-title"><span lang="en">Contains Duplicate</span> · 存在重复元素</h3>
+    </div>
     <a href="https://leetcode.com/problems/contains-duplicate/">LeetCode 217</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -424,7 +442,10 @@
 </section>
 <section id="judge-value-problem-219" class="problem-card" aria-labelledby="judge-value-problem-219-title" data-problem-key="219">
   <header class="problem-card-header">
-    <h3 id="judge-value-problem-219-title"><span lang="en">Contains Duplicate II</span> · 存在重复元素 II</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-value-problem-219-title"><span lang="en">Contains Duplicate II</span> · 存在重复元素 II</h3>
+    </div>
     <a href="https://leetcode.com/problems/contains-duplicate-ii/">LeetCode 219</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -546,7 +567,10 @@
 </section>
 <section id="judge-value-problem-605" class="problem-card" aria-labelledby="judge-value-problem-605-title" data-problem-key="605">
   <header class="problem-card-header">
-    <h3 id="judge-value-problem-605-title"><span lang="en">Can Place Flowers</span> · 种花问题</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-value-problem-605-title"><span lang="en">Can Place Flowers</span> · 种花问题</h3>
+    </div>
     <a href="https://leetcode.com/problems/can-place-flowers/">LeetCode 605</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -667,7 +691,10 @@
 </section>
 <section id="judge-value-problem-125" class="problem-card" aria-labelledby="judge-value-problem-125-title" data-problem-key="125">
   <header class="problem-card-header">
-    <h3 id="judge-value-problem-125-title"><span lang="en">Valid Palindrome</span> · 验证回文串</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-value-problem-125-title"><span lang="en">Valid Palindrome</span> · 验证回文串</h3>
+    </div>
     <a href="https://leetcode.com/problems/valid-palindrome/">LeetCode 125</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -784,7 +811,10 @@
 </section>
 <section id="judge-value-problem-20" class="problem-card" aria-labelledby="judge-value-problem-20-title" data-problem-key="20">
   <header class="problem-card-header">
-    <h3 id="judge-value-problem-20-title"><span lang="en">Valid Parentheses</span> · 括号匹配</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-value-problem-20-title"><span lang="en">Valid Parentheses</span> · 括号匹配</h3>
+    </div>
     <a href="https://leetcode.com/problems/valid-parentheses/">LeetCode 20</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -947,7 +977,10 @@
   <h2><span class="heading-number">1</span> 例题</h2>
 <section id="judge-structure-problem-141" class="problem-card" aria-labelledby="judge-structure-problem-141-title" data-problem-key="141">
   <header class="problem-card-header">
-    <h3 id="judge-structure-problem-141-title"><span lang="en">Linked List Cycle</span> · 环形链表</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-structure-problem-141-title"><span lang="en">Linked List Cycle</span> · 环形链表</h3>
+    </div>
     <a href="https://leetcode.com/problems/linked-list-cycle/">LeetCode 141</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1001,7 +1034,10 @@
 </section>
 <section id="judge-structure-problem-234" class="problem-card" aria-labelledby="judge-structure-problem-234-title" data-problem-key="234">
   <header class="problem-card-header">
-    <h3 id="judge-structure-problem-234-title"><span lang="en">Palindrome Linked List</span> · 回文链表</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-structure-problem-234-title"><span lang="en">Palindrome Linked List</span> · 回文链表</h3>
+    </div>
     <a href="https://leetcode.com/problems/palindrome-linked-list/">LeetCode 234</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1146,7 +1182,10 @@ private ListNode reverse(ListNode node) {
 </section>
 <section id="judge-structure-problem-98" class="problem-card" aria-labelledby="judge-structure-problem-98-title" data-problem-key="98">
   <header class="problem-card-header">
-    <h3 id="judge-structure-problem-98-title"><span lang="en">Validate BST</span> · 验证二叉搜索树</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-structure-problem-98-title"><span lang="en">Validate BST</span> · 验证二叉搜索树</h3>
+    </div>
     <a href="https://leetcode.com/problems/validate-binary-search-tree/">LeetCode 98</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1206,7 +1245,10 @@ boolean isValidBST(TreeNode root) {
 </section>
 <section id="judge-structure-problem-110" class="problem-card" aria-labelledby="judge-structure-problem-110-title" data-problem-key="110">
   <header class="problem-card-header">
-    <h3 id="judge-structure-problem-110-title"><span lang="en">Balanced Binary Tree</span> · 平衡二叉树</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-structure-problem-110-title"><span lang="en">Balanced Binary Tree</span> · 平衡二叉树</h3>
+    </div>
     <a href="https://leetcode.com/problems/balanced-binary-tree/">LeetCode 110</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1266,7 +1308,10 @@ boolean isBalanced(TreeNode root) {
 </section>
 <section id="judge-structure-problem-101" class="problem-card" aria-labelledby="judge-structure-problem-101-title" data-problem-key="101">
   <header class="problem-card-header">
-    <h3 id="judge-structure-problem-101-title"><span lang="en">Symmetric Tree</span> · 对称二叉树</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-structure-problem-101-title"><span lang="en">Symmetric Tree</span> · 对称二叉树</h3>
+    </div>
     <a href="https://leetcode.com/problems/symmetric-tree/">LeetCode 101</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1380,7 +1425,10 @@ private boolean mirror(TreeNode left, TreeNode right) {
 </section>
 <section id="judge-structure-problem-785" class="problem-card" aria-labelledby="judge-structure-problem-785-title" data-problem-key="785">
   <header class="problem-card-header">
-    <h3 id="judge-structure-problem-785-title"><span lang="en">Is Graph Bipartite?</span> · 判断二分图</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-structure-problem-785-title"><span lang="en">Is Graph Bipartite?</span> · 判断二分图</h3>
+    </div>
     <a href="https://leetcode.com/problems/is-graph-bipartite/">LeetCode 785</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1491,7 +1539,10 @@ def is_bipartite(graph):
 </section>
 <section id="judge-structure-problem-36" class="problem-card" aria-labelledby="judge-structure-problem-36-title" data-problem-key="36">
   <header class="problem-card-header">
-    <h3 id="judge-structure-problem-36-title"><span lang="en">Valid Sudoku</span> · 数独校验</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-structure-problem-36-title"><span lang="en">Valid Sudoku</span> · 数独校验</h3>
+    </div>
     <a href="https://leetcode.com/problems/valid-sudoku/">LeetCode 36</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1594,7 +1645,10 @@ def is_bipartite(graph):
   <h2><span class="heading-number">1</span> 例题</h2>
 <section id="judge-pair-problem-205" class="problem-card" aria-labelledby="judge-pair-problem-205-title" data-problem-key="205">
   <header class="problem-card-header">
-    <h3 id="judge-pair-problem-205-title"><span lang="en">Isomorphic Strings</span> · 同构字符串</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-pair-problem-205-title"><span lang="en">Isomorphic Strings</span> · 同构字符串</h3>
+    </div>
     <a href="https://leetcode.com/problems/isomorphic-strings/">LeetCode 205</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1692,7 +1746,10 @@ def is_bipartite(graph):
 </section>
 <section id="judge-pair-problem-290" class="problem-card" aria-labelledby="judge-pair-problem-290-title" data-problem-key="290">
   <header class="problem-card-header">
-    <h3 id="judge-pair-problem-290-title"><span lang="en">Word Pattern</span> · 单词规律</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-pair-problem-290-title"><span lang="en">Word Pattern</span> · 单词规律</h3>
+    </div>
     <a href="https://leetcode.com/problems/word-pattern/">LeetCode 290</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1812,7 +1869,10 @@ def is_bipartite(graph):
 </section>
 <section id="judge-pair-problem-242" class="problem-card" aria-labelledby="judge-pair-problem-242-title" data-problem-key="242">
   <header class="problem-card-header">
-    <h3 id="judge-pair-problem-242-title"><span lang="en">Valid Anagram</span> · 异位词</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-pair-problem-242-title"><span lang="en">Valid Anagram</span> · 异位词</h3>
+    </div>
     <a href="https://leetcode.com/problems/valid-anagram/">LeetCode 242</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1866,7 +1926,10 @@ def is_anagram(s, t):
 </section>
 <section id="judge-pair-problem-993" class="problem-card" aria-labelledby="judge-pair-problem-993-title" data-problem-key="993">
   <header class="problem-card-header">
-    <h3 id="judge-pair-problem-993-title"><span lang="en">Cousins</span> · 堂兄弟</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-pair-problem-993-title"><span lang="en">Cousins</span> · 堂兄弟</h3>
+    </div>
     <a href="https://leetcode.com/problems/cousins-in-binary-tree/">LeetCode 993</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -1965,7 +2028,10 @@ def is_cousins(root, x, y):
   <h2><span class="heading-number">1</span> 例题</h2>
 <section id="judge-containment-problem-383" class="problem-card" aria-labelledby="judge-containment-problem-383-title" data-problem-key="383">
   <header class="problem-card-header">
-    <h3 id="judge-containment-problem-383-title"><span lang="en">Ransom Note</span> · 赎金信</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-containment-problem-383-title"><span lang="en">Ransom Note</span> · 赎金信</h3>
+    </div>
     <a href="https://leetcode.com/problems/ransom-note/">LeetCode 383</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2077,7 +2143,10 @@ def can_construct(ransom_note, magazine):
 </section>
 <section id="judge-containment-problem-392" class="problem-card" aria-labelledby="judge-containment-problem-392-title" data-problem-key="392">
   <header class="problem-card-header">
-    <h3 id="judge-containment-problem-392-title"><span lang="en">Is Subsequence</span> · 判断子序列</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-containment-problem-392-title"><span lang="en">Is Subsequence</span> · 判断子序列</h3>
+    </div>
     <a href="https://leetcode.com/problems/is-subsequence/">LeetCode 392</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2190,7 +2259,10 @@ def can_construct(ransom_note, magazine):
 </section>
 <section id="judge-containment-problem-925" class="problem-card" aria-labelledby="judge-containment-problem-925-title" data-problem-key="925">
   <header class="problem-card-header">
-    <h3 id="judge-containment-problem-925-title"><span lang="en">Long Pressed Name</span> · 长按键入</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-containment-problem-925-title"><span lang="en">Long Pressed Name</span> · 长按键入</h3>
+    </div>
     <a href="https://leetcode.com/problems/long-pressed-name/">LeetCode 925</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2312,7 +2384,10 @@ def can_construct(ransom_note, magazine):
 </section>
 <section id="judge-containment-problem-567" class="problem-card" aria-labelledby="judge-containment-problem-567-title" data-problem-key="567">
   <header class="problem-card-header">
-    <h3 id="judge-containment-problem-567-title"><span lang="en">Permutation in String</span> · 字符串的排列</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-containment-problem-567-title"><span lang="en">Permutation in String</span> · 字符串的排列</h3>
+    </div>
     <a href="https://leetcode.com/problems/permutation-in-string/">LeetCode 567</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2443,7 +2518,10 @@ def can_construct(ransom_note, magazine):
 </section>
 <section id="judge-containment-problem-79" class="problem-card" aria-labelledby="judge-containment-problem-79-title" data-problem-key="79">
   <header class="problem-card-header">
-    <h3 id="judge-containment-problem-79-title"><span lang="en">Word Search</span> · 单词搜索</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-containment-problem-79-title"><span lang="en">Word Search</span> · 单词搜索</h3>
+    </div>
     <a href="https://leetcode.com/problems/word-search/">LeetCode 79</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2555,7 +2633,10 @@ private boolean dfs(char[][] board, String word, int r, int c, int i) {
 </section>
 <section id="judge-containment-problem-572" class="problem-card" aria-labelledby="judge-containment-problem-572-title" data-problem-key="572">
   <header class="problem-card-header">
-    <h3 id="judge-containment-problem-572-title"><span lang="en">Subtree of Another Tree</span> · 另一棵树的子树</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-containment-problem-572-title"><span lang="en">Subtree of Another Tree</span> · 另一棵树的子树</h3>
+    </div>
     <a href="https://leetcode.com/problems/subtree-of-another-tree/">LeetCode 572</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2739,7 +2820,10 @@ private boolean same(TreeNode first, TreeNode second) {
   <h2><span class="heading-number">1</span> 例题</h2>
 <section id="judge-three-way-problem-97" class="problem-card" aria-labelledby="judge-three-way-problem-97-title" data-problem-key="97">
   <header class="problem-card-header">
-    <h3 id="judge-three-way-problem-97-title"><span lang="en">Interleaving String</span> · 交错串</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-three-way-problem-97-title"><span lang="en">Interleaving String</span> · 交错串</h3>
+    </div>
     <a href="https://leetcode.com/problems/interleaving-string/">LeetCode 97</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2833,7 +2917,10 @@ private boolean same(TreeNode first, TreeNode second) {
   <p>本类题检查给定计划执行过程中是否越界或重复。</p>
 <section id="judge-plan-problem-1094" class="problem-card" aria-labelledby="judge-plan-problem-1094-title" data-problem-key="1094">
   <header class="problem-card-header">
-    <h3 id="judge-plan-problem-1094-title"><span lang="en">Car Pooling</span> · 拼车</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-plan-problem-1094-title"><span lang="en">Car Pooling</span> · 拼车</h3>
+    </div>
     <a href="https://leetcode.com/problems/car-pooling/">LeetCode 1094</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -2901,7 +2988,10 @@ def car_pooling(trips, capacity):
 </section>
 <section id="judge-plan-problem-1496" class="problem-card" aria-labelledby="judge-plan-problem-1496-title" data-problem-key="1496">
   <header class="problem-card-header">
-    <h3 id="judge-plan-problem-1496-title"><span lang="en">Path Crossing</span> · 判断路径是否相交</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-plan-problem-1496-title"><span lang="en">Path Crossing</span> · 判断路径是否相交</h3>
+    </div>
     <a href="https://leetcode.com/problems/path-crossing/">LeetCode 1496</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3036,7 +3126,10 @@ def car_pooling(trips, capacity):
   <p>先写下可用于排除搜索区域的排序条件。</p>
 <section id="judge-search-problem-74" class="problem-card" aria-labelledby="judge-search-problem-74-title" data-problem-key="74">
   <header class="problem-card-header">
-    <h3 id="judge-search-problem-74-title"><span lang="en">Search a 2D Matrix</span> · 搜索二维矩阵</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-search-problem-74-title"><span lang="en">Search a 2D Matrix</span> · 搜索二维矩阵</h3>
+    </div>
     <a href="https://leetcode.com/problems/search-a-2d-matrix/">LeetCode 74</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3172,7 +3265,10 @@ def car_pooling(trips, capacity):
 </section>
 <section id="judge-search-problem-81" class="problem-card" aria-labelledby="judge-search-problem-81-title" data-problem-key="81">
   <header class="problem-card-header">
-    <h3 id="judge-search-problem-81-title"><span lang="en">Search in Rotated Sorted Array II</span> · 搜索旋转排序数组 II</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-search-problem-81-title"><span lang="en">Search in Rotated Sorted Array II</span> · 搜索旋转排序数组 II</h3>
+    </div>
     <a href="https://leetcode.com/problems/search-in-rotated-sorted-array-ii/">LeetCode 81</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3355,7 +3451,10 @@ def car_pooling(trips, capacity):
   <h2><span class="heading-number">1</span> 例题</h2>
 <section id="judge-partition-game-problem-416" class="problem-card" aria-labelledby="judge-partition-game-problem-416-title" data-problem-key="416">
   <header class="problem-card-header">
-    <h3 id="judge-partition-game-problem-416-title"><span lang="en">Partition Equal Subset Sum</span> · 等和划分</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-partition-game-problem-416-title"><span lang="en">Partition Equal Subset Sum</span> · 等和划分</h3>
+    </div>
     <a href="https://leetcode.com/problems/partition-equal-subset-sum/">LeetCode 416</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3416,7 +3515,10 @@ def car_pooling(trips, capacity):
 </section>
 <section id="judge-partition-game-problem-1025" class="problem-card" aria-labelledby="judge-partition-game-problem-1025-title" data-problem-key="1025">
   <header class="problem-card-header">
-    <h3 id="judge-partition-game-problem-1025-title"><span lang="en">Divisor Game</span> · 除数博弈</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-partition-game-problem-1025-title"><span lang="en">Divisor Game</span> · 除数博弈</h3>
+    </div>
     <a href="https://leetcode.com/problems/divisor-game/">LeetCode 1025</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3475,7 +3577,10 @@ def car_pooling(trips, capacity):
 </section>
 <section id="judge-partition-game-problem-55" class="problem-card" aria-labelledby="judge-partition-game-problem-55-title" data-problem-key="55">
   <header class="problem-card-header">
-    <h3 id="judge-partition-game-problem-55-title"><span lang="en">Jump Game</span> · 跳跃游戏</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-partition-game-problem-55-title"><span lang="en">Jump Game</span> · 跳跃游戏</h3>
+    </div>
     <a href="https://leetcode.com/problems/jump-game/">LeetCode 55</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3557,7 +3662,10 @@ def car_pooling(trips, capacity):
   <h2><span class="heading-number">1</span> 例题</h2>
 <section id="judge-word-path-problem-139" class="problem-card" aria-labelledby="judge-word-path-problem-139-title" data-problem-key="139">
   <header class="problem-card-header">
-    <h3 id="judge-word-path-problem-139-title"><span lang="en">Word Break</span> · 单词拆分</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-word-path-problem-139-title"><span lang="en">Word Break</span> · 单词拆分</h3>
+    </div>
     <a href="https://leetcode.com/problems/word-break/">LeetCode 139</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3642,7 +3750,10 @@ boolean wordBreak(String s, List&lt;String&gt; words, String mode) {
 </section>
 <section id="judge-word-path-problem-127" class="problem-card" aria-labelledby="judge-word-path-problem-127-title" data-problem-key="127">
   <header class="problem-card-header">
-    <h3 id="judge-word-path-problem-127-title"><span lang="en">Word Ladder</span> · 单词接龙</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-word-path-problem-127-title"><span lang="en">Word Ladder</span> · 单词接龙</h3>
+    </div>
     <a href="https://leetcode.com/problems/word-ladder/">LeetCode 127</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3794,7 +3905,10 @@ def ladder_length(begin_word, end_word, word_list):
 </section>
 <section id="judge-word-path-problem-112" class="problem-card" aria-labelledby="judge-word-path-problem-112-title" data-problem-key="112">
   <header class="problem-card-header">
-    <h3 id="judge-word-path-problem-112-title"><span lang="en">Path Sum</span> · 路径总和</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-word-path-problem-112-title"><span lang="en">Path Sum</span> · 路径总和</h3>
+    </div>
     <a href="https://leetcode.com/problems/path-sum/">LeetCode 112</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3846,7 +3960,10 @@ def ladder_length(begin_word, end_word, word_list):
 </section>
 <section id="judge-word-path-problem-1971" class="problem-card" aria-labelledby="judge-word-path-problem-1971-title" data-problem-key="1971">
   <header class="problem-card-header">
-    <h3 id="judge-word-path-problem-1971-title"><span lang="en">Valid Path</span> · 路径判定</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-word-path-problem-1971-title"><span lang="en">Valid Path</span> · 路径判定</h3>
+    </div>
     <a href="https://leetcode.com/problems/find-if-path-exists-in-graph/">LeetCode 1971</a>
   </header>
   <details class="problem-card-details problem-statement">
@@ -3930,7 +4047,10 @@ def valid_path(n, edges, source, destination):
 </section>
 <section id="judge-word-path-problem-207" class="problem-card" aria-labelledby="judge-word-path-problem-207-title" data-problem-key="207">
   <header class="problem-card-header">
-    <h3 id="judge-word-path-problem-207-title"><span lang="en">Course Schedule</span> · 课程表</h3>
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="judge-word-path-problem-207-title"><span lang="en">Course Schedule</span> · 课程表</h3>
+    </div>
     <a href="https://leetcode.com/problems/course-schedule/">LeetCode 207</a>
   </header>
   <details class="problem-card-details problem-statement">

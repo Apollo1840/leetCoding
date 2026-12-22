@@ -4,7 +4,7 @@
   "language": "zh-CN",
   "overview": "综述",
   "toc": "本页目录",
-  "head_scripts": ["assets/js/code-language.js"],
+  "head_scripts": ["assets/js/code-language.js", "assets/js/problem-card-view.js"],
   "masthead_actions": "code-settings.html",
   "code_languages": [
     {"id": "python", "label": "Python"},
@@ -759,6 +759,7 @@
   },
   "styles": [
     "assets/css/problem-card.css",
+    "assets/css/problem-card-view.css",
     "assets/css/code-language-picker.css"
   ]
 }

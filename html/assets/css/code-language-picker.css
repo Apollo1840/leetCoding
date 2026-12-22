@@ -17,17 +17,18 @@ html[data-code-language="java"] [data-code-pair] > [data-code-language="python"]
 }
 .code-settings summary::-webkit-details-marker { display: none; }
 .code-settings[open] summary, .code-settings summary:hover { background: #f0eaf9; }
-.code-settings fieldset {
+.code-settings-panel {
   position: absolute;
   inset: calc(100% + .3rem) 0 auto auto;
   min-width: 10rem;
-  margin: 0;
-  padding: .45rem .65rem .65rem;
+  padding: .35rem .65rem .6rem;
   border: 1px solid var(--line);
   border-radius: .55rem;
   background: var(--white);
   box-shadow: 0 .3rem 1rem #28263718;
 }
+.code-settings fieldset { min-width: 0; margin: 0; padding: .15rem 0 0; border: 0; }
+.code-settings fieldset + fieldset { margin-top: .4rem; border-top: 1px solid var(--line); }
 .code-settings legend {
   padding-inline: .3rem;
   background: var(--white);

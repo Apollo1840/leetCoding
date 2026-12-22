@@ -1,9 +1,16 @@
 <details class="masthead-actions code-settings" data-code-settings>
   <summary>设置</summary>
-  <fieldset>
-    <legend>编程语言</legend>
-    {% for language in site.code_languages %}
-    <label><input type="radio" name="code-language" value="{{ language.id }}"{% if loop.first %} checked{% endif %}>{{ language.label }}</label>
-    {% endfor %}
-  </fieldset>
+  <div class="code-settings-panel">
+    <fieldset>
+      <legend>编程语言</legend>
+      {% for language in site.code_languages %}
+      <label><input type="radio" name="code-language" value="{{ language.id }}"{% if loop.first %} checked{% endif %}>{{ language.label }}</label>
+      {% endfor %}
+    </fieldset>
+    <fieldset data-problem-view-settings>
+      <legend>题卡显示方式（全站）</legend>
+      <label><input type="radio" name="problem-card-view" value="open" checked>显示解题讲解</label>
+      <label><input type="radio" name="problem-card-view" value="closed">只看完整题目</label>
+    </fieldset>
+  </div>
 </details>

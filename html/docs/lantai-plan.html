@@ -3,6 +3,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>兰台架构修改计划与题卡样例</title>
+<link rel="stylesheet" href="../assets/css/problem-card-view.css">
+<script src="../assets/js/problem-card-view.js"></script>
 <style>
 * { box-sizing: border-box }
 :root { font: 16px/1.75 system-ui,sans-serif; color:#282637; background:#faf9fc; --accent:#513690; --line:#dedbe8 }
@@ -89,10 +91,16 @@ details[open] summary { margin-bottom:.6rem }
   <button type="button" aria-pressed="true" aria-controls="sample" data-key="pairs">Two Sum II</button>
   <button type="button" aria-pressed="false" aria-controls="sample" data-key="coins">Coin Change</button>
 </div>
-<div id="sample"></div>
+<div id="sample" data-problem-card-samples></div>
 <template id="problem-card">
   <section class="problem-card">
-    <header class="card-head"><h3><span lang="en" data-field="en"></span> · <span data-field="zh"></span></h3><a data-field="source"></a></header>
+    <header class="card-head problem-card-header">
+      <div class="problem-card-title">
+        <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+        <h3><span lang="en" data-field="en"></span> · <span data-field="zh"></span></h3>
+      </div>
+      <a data-field="source"></a>
+    </header>
     <details class="problem-statement">
       <summary>完整题目</summary>
       <div><h4>题意</h4><p data-field="task"></p><p data-field="rules"></p></div>
