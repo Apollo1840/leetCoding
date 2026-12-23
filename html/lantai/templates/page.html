@@ -28,7 +28,7 @@
 <body>
   <header class="masthead">
     <div class="shell topbar">
-      <a class="brand{% if site.icon is defined %} brand-with-icon{% endif %}" href="index.html">{% if site.icon is defined %}<img class="brand-icon" src="{{ version(site.icon) }}" width="32" height="32" alt="">{% endif %}<span>{{ site.brand }}</span>{% if site.subtitle %}<span class="brand-en">· {{ site.subtitle }}</span>{% endif %}</a>
+      <a class="brand{% if site.icon is defined %} brand-with-icon{% endif %}" href="index.html"{% if site.icon is defined %} aria-label="{{ site.brand }}"{% endif %}>{% if site.icon is defined %}<img class="brand-icon" src="{{ version(site.icon) }}" width="32" height="32" alt="">{% endif %}<span class="brand-name">{{ site.brand }}</span>{% if site.subtitle %}<span class="brand-en">· {{ site.subtitle }}</span>{% endif %}</a>
       <nav class="primary-nav nav-scroll" aria-label="一级导航">
         {% for top in site.sections %}
         <a class="top-link" href="{{ top.href }}"{% if top == section %} aria-current="true"{% endif %}>{{ top.label }}</a>

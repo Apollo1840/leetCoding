@@ -254,3 +254,6 @@ tbody th { font-weight: 650; }
   .brand-en { display: none; }
   .top-link { padding-inline: .45rem; font-size: .9rem; }
 }
+@media (max-width: 25rem) {
+  .brand-with-icon .brand-name { display: none; }
+}
