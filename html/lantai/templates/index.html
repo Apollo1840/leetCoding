@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="refresh" content="0; url={{ entry }}">
   <title>{{ brand }}</title>
+  {% if site.icon is defined %}
+  <link rel="icon" href="{{ version(site.icon) }}">
+  {% endif %}
 </head>
 <body>
   <main><h1>{{ brand }}</h1><a href="{{ entry }}">进入 {{ site.brand }}</a></main>

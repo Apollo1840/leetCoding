@@ -4,9 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>概念与基础代码 · DS-数据结构 · 观解 · Guanjie</title>
+  <title>概念与基础代码 · DS-数据结构 · 兰台-观解</title>
+  <link rel="icon" href="assets/lantai-app-icon.png?v=7edc046255e9">
   <meta name="description" content="观解算法知识库 · 哈希集合、哈希表与优先队列的概念、方法和经典题型。">
-  <link rel="stylesheet" href="lantai/static/lantai.css?v=5e14616770f1">
+  <link rel="stylesheet" href="lantai/static/lantai.css?v=0506e85a0901">
   <link rel="stylesheet" href="assets/css/problem-card.css?v=e764e190fb00">
   <link rel="stylesheet" href="assets/css/problem-card-view.css?v=61deaa5bd414">
   <link rel="stylesheet" href="assets/css/code-language-picker.css?v=118ac8313636">
@@ -25,7 +26,7 @@
 <body>
   <header class="masthead">
     <div class="shell topbar">
-      <a class="brand" href="index.html"><span>观解</span><span class="brand-en">· Guanjie</span></a>
+      <a class="brand brand-with-icon" href="index.html"><img class="brand-icon" src="assets/lantai-app-icon.png?v=7edc046255e9" width="32" height="32" alt=""><span>兰台-观解</span></a>
       <nav class="primary-nav nav-scroll" aria-label="一级导航">
         <a class="top-link" href="ds.html" aria-current="true">Method</a>
         <a class="top-link" href="problem-find.html">Problem</a>
@@ -235,7 +236,7 @@
         <a href="#trie-leetcode-challenges">LeetCode 题单</a>
       </nav>
     </aside>
-    <main class="document" data-lesson-title="DS-数据结构" data-site-title="观解 · Guanjie">
+    <main class="document" data-lesson-title="DS-数据结构" data-site-title="兰台-观解">
       <article id="hash" data-lesson>
         <header class="chapter">
           <p class="chapter-path">DS-数据结构 / 哈希集合和哈希表</p>
@@ -1633,7 +1634,7 @@ def find_anagrams(s, p):
               <thead><tr><th scope="col">问题线索</th><th scope="col">怎么找区间</th><th scope="col">代表题</th></tr></thead>
               <tbody>
                 <tr><td>区间内部是否满足频次或去重？</td><td>滑动窗口，维护当前窗口</td><td><a href="#hash-windows">76 / 3</a></td></tr>
-                <tr><td>区间和或数量差是多少？</td><td>前缀和，查找匹配的历史状态</td><td><a href="#hash-prefix">560 / 525</a></td></tr>
+                <tr><td>区间和、数量差或余数是否满足条件？</td><td>前缀和，查找匹配的历史状态</td><td><a href="#hash-prefix">560 / 525 / 1590</a></td></tr>
                 <tr><td>已经知道哪些出现必须包含在内？</td><td>直接由首次与末次确定区间</td><td><a href="#hash-boundaries">697</a></td></tr>
               </tbody>
             </table>
@@ -1834,7 +1835,7 @@ maxLength = Math.max(maxLength, right - left + 1);</code></pre>
 
         <section id="hash-prefix" class="lesson-section" data-toc>
           <h2><span class="heading-number">3</span> 前缀和 · 查找历史状态</h2>
-          <p>同样是查找历史前缀和，560 记录出现次数，525 记录最早出现的位置。</p>
+          <p>同样是查找历史前缀，560 记录出现次数，525 记录最早位置，1590 按余数记录最近位置。</p>
           <section id="hash-classic-560" class="problem-card" aria-labelledby="hash-classic-560-title" data-problem-key="560">
   <header class="problem-card-header">
     <div class="problem-card-title">
@@ -1990,6 +1991,103 @@ if (start != null) best = Math.max(best, right - start);</code></pre>
 </aside>
 
 </section>
+<section id="hash-classic-1590" class="problem-card" aria-labelledby="hash-classic-1590-title" data-problem-key="1590">
+  <header class="problem-card-header">
+    <div class="problem-card-title">
+      <button type="button" class="problem-card-eye" data-problem-eye aria-label="只看完整题目" aria-pressed="false" hidden></button>
+      <h3 id="hash-classic-1590-title"><span lang="en">Make Sum Divisible by P</span> · 使数组和能被 P 整除</h3>
+    </div>
+    <a href="https://leetcode.com/problems/make-sum-divisible-by-p/">LeetCode 1590</a>
+  </header>
+  <details class="problem-card-details problem-statement">
+  <summary>完整题目</summary>
+  <div class="problem-statement-body">
+    <p>给定正整数数组 nums 和正整数 p，删除一段尽可能短的连续子数组，使剩余元素的和能被 p 整除。</p>
+    <dl class="problem-statement-fields">
+      <div><dt>输出</dt><dd>返回最短删除长度。若无解，返回 -1。</dd></div>
+      <div><dt>约束</dt><dd>
+        <p>可以删除空子数组，不能删除整个数组。</p>
+        <ul>
+          <li><code>1 ≤ nums.length ≤ 10⁵</code></li>
+          <li><code>1 ≤ nums[i], p ≤ 10⁹</code></li>
+        </ul>
+      </dd></div>
+      <div><dt>示例输入</dt><dd><code>nums = [3,1,4,2], p = 6</code></dd></div>
+      <div><dt>示例输出</dt><dd><code>1</code></dd></div>
+    </dl>
+  </div>
+</details>
+
+            <p>删除最短连续子数组，使余下元素的和能被 <code>p</code> 整除。可以删空段，不能删整个数组。</p>
+            <p data-problem-part="example" class="problem-example"><code>nums = [3, 1, 4, 2]</code>，<code>p = 6</code>。总和为 10，删除 <code>[4]</code> 后余下 6，答案为 1。</p>
+            <h4>核心思路</h4>
+            <p data-problem-part="idea" class="problem-callout"><strong>关键公式</strong><br>
+              <code>need = (prefix_mod - target) % p</code><br>
+              <code>target = sum(nums) % p</code>，<code>prefix_mod = P[R] % p</code>。在哈希表里找余数为 <code>need</code> 的最近左边界。</p>
+            <p>令 <code>P[k] = sum(nums[:k])</code>。删去 <code>[L, R)</code> 后要满足 <code>(P[R] - P[L]) % p == target</code>，移项得 <code>P[L] % p == (prefix_mod - target) % p</code>。固定 <code>R</code> 时，<code>L</code> 越靠右，删除区间越短。</p>
+            <h4>算法演示</h4>
+            <figure data-problem-part="demo" class="problem-visual">
+              <figcaption>右边界走到 4 后面，用余数找到左边界</figcaption>
+              <p><code>[3, 1] ｜ [4] ｜ [2]</code></p>
+              <p class="problem-visual-note"><code>target = 10 % 6 = 4</code>。此时 <code>R = 3</code>，<code>prefix_mod = 8 % 6 = 2</code>，要找的余数是 <code>(2 - 4) % 6 = 4</code>。表里余数 4 的最近边界是 <code>L = 2</code>，所以删去 <code>[2, 3)</code>，长度为 1。</p>
+            </figure>
+            <h4>核心代码</h4>
+            <pre data-code-pair data-problem-part="core-code"><code class="language-python" data-code-language="python">need = (prefix_mod - target) % p
+if need in latest:
+    best = min(best, right - latest[need])
+latest[prefix_mod] = right</code><code class="language-java" data-code-language="java">int need = Math.floorMod(prefixMod - target, p);
+Integer left = latest.get(need);
+if (left != null) best = Math.min(best, right - left);
+latest.put(prefixMod, right);</code></pre>
+<details class="problem-card-details">
+  <summary>完整代码</summary>
+              <pre data-code-pair data-problem-part="complete-code"><code class="language-python" data-code-language="python">class Solution:
+    def minSubarray(self, nums: list[int], p: int) -&gt; int:
+        target = sum(nums) % p
+        if target == 0:
+            return 0
+
+        latest = {0: 0}
+        prefix_mod = 0
+        best = len(nums)
+        for right, value in enumerate(nums, start=1):
+            prefix_mod = (prefix_mod + value) % p
+            need = (prefix_mod - target) % p
+            if need in latest:
+                best = min(best, right - latest[need])
+            latest[prefix_mod] = right
+        return best if best &lt; len(nums) else -1</code><code class="language-java" data-code-language="java">import java.util.HashMap;
+import java.util.Map;
+
+class Solution {
+    public int minSubarray(int[] nums, int p) {
+        long total = 0;
+        for (int value : nums) total += value;
+        int target = (int) (total % p);
+        if (target == 0) return 0;
+
+        Map&lt;Integer, Integer&gt; latest = new HashMap&lt;&gt;();
+        latest.put(0, 0);
+        int prefixMod = 0, best = nums.length;
+        for (int right = 1; right &lt;= nums.length; right++) {
+            prefixMod = (int) (((long) prefixMod + nums[right - 1]) % p);
+            int need = Math.floorMod(prefixMod - target, p);
+            Integer left = latest.get(need);
+            if (left != null) best = Math.min(best, right - left);
+            latest.put(prefixMod, right);
+        }
+        return best &lt; nums.length ? best : -1;
+    }
+}</code></pre>
+
+</details>
+<aside class="problem-card-review">
+  <h4>评述</h4>
+              <p>空前缀用 <code>{0: 0}</code> 登记。余数相同就覆盖为最近边界。最短长度仍等于数组长度时，返回 <code>-1</code>。Java 用 <code>Math.floorMod</code> 将差值归一到 <code>[0, p)</code>。平均时间 O(n)，哈希表最多保存 <code>min(p, n + 1)</code> 条记录。</p>
+
+</aside>
+
+</section>
         </section>
 
         <section id="hash-boundaries" class="lesson-section" data-toc>
@@ -2095,6 +2193,7 @@ record[2] = i;</code></pre>
             <li><a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/" data-challenge-url>3. <span lang="en">Longest Substring</span> · 无重子串</a></li>
             <li><a href="https://leetcode.com/problems/subarray-sum-equals-k/" data-challenge-url>560. <span lang="en">Subarray Sum Equals K</span> · K和子段</a></li>
             <li><a href="https://leetcode.com/problems/contiguous-array/" data-challenge-url>525. <span lang="en">Contiguous Array</span> · 连续数组</a></li>
+            <li><a href="https://leetcode.com/problems/make-sum-divisible-by-p/" data-challenge-url>1590. <span lang="en">Make Sum Divisible by P</span> · 使数组和能被 P 整除</a></li>
             <li><a href="https://leetcode.com/problems/degree-of-an-array/" data-challenge-url>697. <span lang="en">Degree Of An Array</span> · 数组的度</a></li>
           </ul>
         </section>

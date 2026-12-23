@@ -1143,6 +1143,12 @@
     "number": 238,
     "slug": "product-of-array-except-self"
   },
+  "1590": {
+    "en": "Make Sum Divisible by P",
+    "zh": "使数组和能被 P 整除",
+    "number": 1590,
+    "slug": "make-sum-divisible-by-p"
+  },
   "114": {
     "en": "Flatten Binary Tree to Linked List",
     "zh": "二叉树展开为链表",

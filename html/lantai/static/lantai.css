@@ -40,6 +40,8 @@ h1, h2, h3 { line-height: 1.25; }
 }
 .brand { display: inline-flex; justify-self: start; gap: .45rem; align-items: baseline; text-decoration: none; color: var(--ink); font-size: 1.35rem; font-weight: 750; white-space: nowrap; }
 .brand-en { color: var(--muted); font-family: Georgia, serif; font-size: 1.06rem; font-weight: 500; }
+.brand-with-icon { align-items: center; gap: .55rem; }
+.brand-icon { display: block; flex: none; border-radius: 8px; }
 .masthead-actions { grid-column: 3; justify-self: end; }
 .nav-scroll {
   display: flex;
